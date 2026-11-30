@@ -14,6 +14,7 @@ L²-invariants, much of it in answer to questions of Grothendieck's Les Dérivat
 | [WB-0013](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0013.md) | [Classifying spaces of finite monoids with bounded homology](https://hexagonmath.org/2611.01042) | deposited, version 1 | [`work/WB-0013/v1`](work/WB-0013/v1/README.md) |
 | [WB-0014](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0014.md) | [The first L²-Betti number of aspherical manifolds and Poincaré duality groups of dimension at least three](https://hexagonmath.org/2611.01043) | deposited, version 1 | [`work/WB-0014/v1`](work/WB-0014/v1/README.md) |
 | [WB-0019](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0019.md) | [Grothendieck smoothness and forgetting a marked point in the Charney–Lee category](https://hexagonmath.org/2611.01423) | deposited, version 1 | [`work/WB-0019/v1`](work/WB-0019/v1/README.md) |
+| [WB-0020](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0020.md) | [Weak fundamental localizers that are not fundamental localizers, and Corollaire 7.7.2 of Grothendieck's Les Dérivateurs](https://hexagonmath.org/2611.01424) | deposited, version 1 | [`work/WB-0020/v1`](work/WB-0020/v1/README.md) |
 
 ## How this repository works
 

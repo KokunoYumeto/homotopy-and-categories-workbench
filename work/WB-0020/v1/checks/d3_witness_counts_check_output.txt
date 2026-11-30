@@ -1,0 +1,10 @@
+faces of L_8, L_4: 50 26
+double collage of Q <-f- P -> e: 77 ; of Q <-id- Q -> e: 53
+C_8 and C_4 with t+, t-: 10 6
+faces of S_6, S_3: 38 20 ; objects of P: 58
+arrows of L, of K, label 0, label 1: 146 74 164 134 ; total: 518
+degree of h (L_8 -> L_4): 2
+degrees of u, v (S_6 -> S_3): 1 2
+X_1, X_2 sieves: True True ; cover: True ; X_0: ['0', 'q']
+components of X_0, X_1, X_2, X: 2 2 1 1
+X: vertices, edges, 2-chains: 6 6 0 ; Euler characteristic: 0
