@@ -1,0 +1,7 @@
+# Small finite models of the complex projective plane after Ben-Bassat
+
+WB-0021, version 1: [hexagon:2611.01426](https://hexagonmath.org/2611.01426), deposited 30 November 2026.
+
+Ben-Bassat proved Fiedorowicz's conjecture that every finite simply connected CW complex is the classifying space of a finite monoid up to homotopy, and asked how small a monoid model of the complex projective plane can be. A previously constructed monoid with twenty-three elements gives a category with two objects and twenty-two arrows. We give the complete construction, an integral resolution with a primitive cup square, and a proof of the compression equivalence by contractible comma categories. We also prove that deleting the complement of an equivariant retract of a biset preserves the homotopy type of the projective plane, and rule out permutation bisets. An explicit acyclic model has five objects and thirty-two arrows, proving that five is the least possible acyclic object count. These results verify upper bounds and structural restrictions; the least arrow count and the classification of all minimizers remain unresolved here.
+
+Files: the paper (`small_models_complex_projective_plane.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); the programs of the checks in `checks/`, with their outputs.

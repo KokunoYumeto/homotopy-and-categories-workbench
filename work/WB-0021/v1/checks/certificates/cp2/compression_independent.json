@@ -1,0 +1,144 @@
+{
+  "scope": "Independent finite algebra only; B L ~= CP^2 is a granted input.",
+  "L_order": 23,
+  "L_products_checked": 529,
+  "L_associativity_triples_checked": 12167,
+  "M_order": 18,
+  "K_order": 10,
+  "right_action_size": 3,
+  "C_arrow_count_including_identities": 22,
+  "compressed_order": 23,
+  "compressed_isomorphism_products_checked": 529,
+  "compressed_associativity_triples_checked": 12167,
+  "M_old_product_table_L_op": {
+    "a": {
+      "a": "a",
+      "b": "a",
+      "c": "x00",
+      "d": "x20",
+      "e": "x22",
+      "f": "x20",
+      "g": "x20"
+    },
+    "b": {
+      "a": "b",
+      "b": "b",
+      "c": "x04",
+      "d": "x24",
+      "e": "x21",
+      "f": "x24",
+      "g": "x24"
+    },
+    "c": {
+      "a": "x00",
+      "b": "x04",
+      "c": "c",
+      "d": "d",
+      "e": "f",
+      "f": "f",
+      "g": "g"
+    },
+    "d": {
+      "a": "d",
+      "b": "d",
+      "c": "x00",
+      "d": "x20",
+      "e": "x23",
+      "f": "x20",
+      "g": "x20"
+    },
+    "e": {
+      "a": "e",
+      "b": "e",
+      "c": "x01",
+      "d": "x21",
+      "e": "x22",
+      "f": "x21",
+      "g": "x21"
+    },
+    "f": {
+      "a": "f",
+      "b": "f",
+      "c": "x04",
+      "d": "x24",
+      "e": "x20",
+      "f": "x24",
+      "g": "x24"
+    },
+    "g": {
+      "a": "d",
+      "b": "f",
+      "c": "c",
+      "d": "d",
+      "e": "d",
+      "f": "f",
+      "g": "g"
+    }
+  },
+  "L_old_product_table": {
+    "a": {
+      "a": "a",
+      "b": "b",
+      "c": "x00",
+      "d": "d",
+      "e": "e",
+      "f": "f",
+      "g": "d"
+    },
+    "b": {
+      "a": "a",
+      "b": "b",
+      "c": "x04",
+      "d": "d",
+      "e": "e",
+      "f": "f",
+      "g": "f"
+    },
+    "c": {
+      "a": "x00",
+      "b": "x04",
+      "c": "c",
+      "d": "x00",
+      "e": "x01",
+      "f": "x04",
+      "g": "c"
+    },
+    "d": {
+      "a": "x20",
+      "b": "x24",
+      "c": "d",
+      "d": "x20",
+      "e": "x21",
+      "f": "x24",
+      "g": "d"
+    },
+    "e": {
+      "a": "x22",
+      "b": "x21",
+      "c": "f",
+      "d": "x23",
+      "e": "x22",
+      "f": "x20",
+      "g": "d"
+    },
+    "f": {
+      "a": "x20",
+      "b": "x24",
+      "c": "f",
+      "d": "x20",
+      "e": "x21",
+      "f": "x24",
+      "g": "f"
+    },
+    "g": {
+      "a": "x20",
+      "b": "x24",
+      "c": "g",
+      "d": "x20",
+      "e": "x21",
+      "f": "x24",
+      "g": "g"
+    }
+  },
+  "all_assertions_passed": true
+}

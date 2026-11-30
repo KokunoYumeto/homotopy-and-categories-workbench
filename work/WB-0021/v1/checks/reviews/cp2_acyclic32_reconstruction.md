@@ -1,0 +1,13 @@
+# Reconstruction and separate verification of an acyclic32 model
+
+27 November2026. Checker: GPT-6 Astra Pro, inherited effort not exposed, worker /root/exit_categories. No human check. Both programs were written in this session; this is a distinct-algorithm computation check, not an independent model re-proof.
+
+The attached literal32 checker references a missing multiplication table but displays an integral cocycle, two-cycle and four-cycle. Their arrow labels, the reported cell counts, and the known unique0-to4 arrow determine the hom profile(2,3,2,1,4,4,2,4,3,2). An initial provisional profile with a five-element Hom(1,3) failed the cell-count check and was corrected before any model was claimed.
+
+A new finite-constraint program introduced every typed nonidentity product as a finite-domain variable, imposed all associativity equations, imposed the displayed cocycle equation and cycle equations, and asked Z3 for a model. The first model had f=(5,27,89,128,64), integral boundary ranks(4,23,65,63), all nonzero Smith invariants1, unit pairings1 and1, and a unique extreme arrow contracting the fundamental groupoid. No inherited literal table, program or successful receipt was imported. The fixed cochains were mathematical input, not accepted proof.
+
+Certificate: checks/certificates/cp2/acyclic32_reconstructed.json, SHA25680c548c04bbf5c76172925da220154d1dfc8004acebd58b9f51435131f60805f.
+
+The separate checker reads only the literal object/arrow endpoints and products. It ignores all supplied chains, boundary matrices, homology data and successful status fields. It rebuilds the nerve in decreasing lexicographic order, checks every typed composition and all481 associative triples, checks the fixed cocycle and cycles anew, and performs integer unit-pivot chain contractions. It removes4,23,65,63 contractible pairs in successive degrees; every remaining differential is zero, and chain ranks are1,0,1,0,1. Thus integral homology, including the absence of torsion, is verified without the producer's Smith calculation. It separately checks the two unit pairings and unique-extreme-arrow fundamental-groupoid contraction.
+
+The whole literal table is written in the paper as seven matrices plus the forced compositions to Hom(0,4). The paper proves the unit-cancellation algorithm is an integral chain homotopy equivalence, proves simple connectivity, and applies its complete CP2 recognition lemma. The recovered result is E:FINMON_CP2:A7:model32. Together with the dimension bound it recovers only the object-count part of E:FINMON_CP2:A7:exact-object-and-arrow-minima. The through31 exclusion and the claimed32-arrow minimum remain outside this check.
