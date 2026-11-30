@@ -1,0 +1,1811 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype,enumitem,booktabs,longtable}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}\newcommand{\V}{\mathcal V}\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}\newcommand{\K}{\mathcal K}
+\newcommand{\aug}{\operatorname{aug}}\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/homotopy-and-categories-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{Exact colimits for ordered binary vector spaces, after Isbell and Mitchell\\
+\large The dyadic coefficient criterion and the total-category question\thanks{AI-produced.
+The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the
+closing paragraph for who proved, wrote and checked what. No human has checked this text.
+To the extent that any rights exist in it, they are dedicated to the public domain under
+CC0~1.0.}}
+\author{}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Isbell and Mitchell characterized exact colimits by finite affine equalization,
+and the recent paper \emph{Exactness of colimits and amenability are independent
+for categories of finite substructures} applied this criterion to ordered
+binary vector spaces. We settle its coefficient question: the category
+of nonzero finite-dimensional binary vector spaces with an arbitrary linear order
+on their nonzero vectors is exact over a commutative ring precisely when
+two is invertible. The positive proof constructs compatible polynomials
+in free noncommuting functional variables. A binary Fourier change of
+generators turns restrictions into coordinate deletions; a finite product
+of kernel elements then restores complete functional support. Exact
+auxiliary colimits turn the resulting dyadic word measures into actual
+embedding equalizers. We also determine, with exact certificates, the smallest mass
+of every natural-order marginal system on the thirty ordered Fano planes:
+it is one in eight cases and two in twenty-two cases. Thus this entire
+dimension-three obstruction method detects only the prime two. A separate
+four-point argument shows that a normalized average using the fixed
+full-dual evaluation code necessarily inverts three. Allowing repeated
+coordinates overcomes this obstruction in every target of dimension at
+most three: exact integer certificates give mass $16$, and exact
+auxiliary colimits lift them to actual embedding equalizers. For the
+natural target order, masses $12$ and $784$ already combine to mass $4$.
+We also prove that every countable subcategory of a total small category
+lies in a countable total subcategory preserving any countable list of
+exact and nonexact coefficient rings. Thus a counterexample to the
+all-prime implication for total categories, if one exists, has countably
+many morphisms. We strengthen this reduction to a category with a strict
+natural-number degree and finite incoming slices, preserving its entire
+profile of exact coefficient rings. The construction gives a faithful
+functor and an exact left Kan extension for a countable category.
+We give complete proofs of the relation-image and saturation criteria
+that isolate two further questions. The general amenability implication
+under the strong amalgamation hypotheses and the all-prime implication
+under total asphericity remain undecided.
+\end{abstract}
+
+\section{Questions and results}
+
+The coefficient ring is essential in the theory of exact colimits.
+For a small category $A$ and a commutative ring $R$ with identity, say that
+$A$ is \emph{exact over $R$} if
+$\colim_A:\operatorname{Fun}(A,R\text{-Mod})\to R\text{-Mod}$ is exact.
+All functors in this definition are covariant.
+For a finite parallel family $a_0,\ldots,a_k:P\to Q$, an
+\emph{affine equalizer} is a finite combination
+$t=\sum_h t_h[h]\in R[A(Q,D)]$, for some object $D$, such that
+\[
+ \aug(t):=\sum_h t_h=1,\qquad ta_i=ta_0\quad(1\leq i\leq k).
+\]
+Composition is extended linearly. The coefficients may have either sign.
+In the embedding categories considered below, exactness is equivalent to the
+existence of these equalizers; this is the form of the criterion of
+\citet[Theorem 3.1 and Proposition 3.3]{IM} that we prove in
+Section~\ref{sec:affine}.
+
+Let $\V$ have as objects nonzero finite-dimensional $\F_2$-vector spaces
+with an arbitrary linear order on their nonzero vectors. Its arrows are
+injective linear maps preserving these orders. Theorem~1.5 of
+\citet{Substructures} proves that the automorphism group of its
+Fra\"iss\'e limit is amenable, that $\V$ is
+exact over every $\Q$-algebra, and that it is not exact over any nonzero
+ring in which $2$ is not invertible. We settle the intermediate
+coefficient question.
+
+\begin{theorem}[The coefficient criterion]\label{thm:dyadic-general}
+The category $\V$ is exact over a commutative ring $R$ with identity
+if and only if $2$ is invertible in $R$.
+More explicitly, for every finite parallel family in $\V$ there is an
+integral equalizing combination of embeddings into one larger object
+whose augmentation is a power of two.
+\end{theorem}
+
+The negative implication is the parity obstruction of
+\citet[Theorem 1.5(c)]{Substructures}. Our contribution is the positive implication,
+proved in Section~\ref{sec:general-dyadic}. It does not depend on the
+finite computations below. A compatible-marginal lift in a free
+associative algebra supplies the first step. A separate ideal-product
+construction forces every surviving word to contain every nonzero
+functional, which is what makes the categorical lifting valid.
+
+The following explicit version of the earlier rational construction
+records a simpler, but arithmetically weaker, mass.
+
+\begin{theorem}[A dimension-dependent integral mass]\label{thm:mass}
+For $d\geq1$ put $n_d=2^d-1$ and $N_d=n_d!$.
+For every finite family $a_0,\ldots,a_k:P\to Q$ in $\V$ with
+$\dim Q=d$, there are $D\in\V$ and
+$t\in\Z[\V(Q,D)]$ such that $ta_i=ta_0$ for every $i$ and
+$\aug(t)=N_d$. Consequently this family has an affine equalizer over
+every ring in which $N_d$ is a unit. In particular, it has an affine
+equalizer over $\F_p$ whenever $p>2^d-1$.
+If $\dim P=1$, one can instead take $\aug(t)=1$ over $\Z$.
+\end{theorem}
+
+The proof refines the evaluation-code averaging argument of
+\citet[Section 5.3]{Substructures}. It carries out the average integrally and
+chooses the order of outside vectors from the coordinate order, avoiding
+an independent average over those vectors. The rational theorem and
+the underlying construction are credited to that paper. For example,
+$N_1=1$, $N_2=6$, and $N_3=5040$. These are sufficient masses, with no
+assertion of optimality. Every family whose target has dimension at most
+two has an integral affine equalizer: its domain has dimension one,
+or rigidity makes all arrows in the family equal.
+
+A \emph{natural order} on $\F_2^d$ is the order of its nonzero vectors
+obtained from an ordered basis by comparing two coordinate vectors at the
+largest coordinate where they differ, with $0$ preceding $1$.
+Restricting a natural order to a subspace again gives a natural order.
+For an ordered three-dimensional space $Q$, let $a_0,\ldots,a_6:P\to Q$
+be its seven ordered plane inclusions, where $P$ is a fixed ordered
+two-dimensional space. A signed measure on the 168 natural orders of
+$Q$ has \emph{equal plane marginals} if the orders induced on $P$ by all
+seven maps have the same signed distribution.
+
+\begin{theorem}[All ordered Fano planes]\label{thm:fano}
+There are thirty isomorphism types of ordered three-dimensional binary
+vector spaces. The least positive integral mass of a signed measure on
+their natural orders with equal plane marginals is one for eight types
+and two for twenty-two types. Each assertion is certified by an integer
+measure, together, in the mass-two cases, with a parity functional
+excluding odd mass. In particular every type has a mass-one measure over
+$\Z[1/2]$.
+\end{theorem}
+
+This theorem concerns distributions on natural orders, not distributions
+on embeddings into a larger object of $\V$. A measure in its conclusion
+does not by itself give an affine equalizer in $\V$. It does show that no
+obstruction depending only on the induced natural order of a plane inside
+a three-dimensional target can exclude any coefficient ring in which two
+is invertible. The exact matrices and independently executable verifier
+are part of the workbench.
+
+The coordinate orders in the evaluation-code proof behave differently
+from natural orders on the original vector space. Proposition~\ref{prop:code-three}
+shows that the full-dual code in dimension three cannot yield a normalized
+dyadic average, even when arbitrary signed coordinate weights are allowed.
+This excludes one attempted improvement of the proof; it does not exclude
+dyadic equalizers in the original embedding category.
+
+Allowing repeated evaluation coordinates gives a positive conclusion
+for all thirty target-order types.
+\begin{theorem}[Dyadic equalizers through dimension three]\label{thm:dyadic-target}
+For every finite family $a_0,\ldots,a_k:P\to Q$ in $\V$ with
+$\dim Q\leq3$, there are $D\in\V$ and
+$t\in\Z[\V(Q,D)]$ with $ta_i=ta_0$ for every $i$ and
+$\aug(t)=16$. Thus every such family has an affine equalizer over every
+ring in which $2$ is invertible.
+For the three-dimensional natural reference order $1<2<\cdots<7$,
+one can take augmentation $4$.
+\end{theorem}
+This theorem concerns actual embeddings into a larger ordered vector
+space. Its certificate supplies a mass-$16$ code measure for each of
+the thirty reference-order types, checked on all seven plane
+restrictions. For the natural order, two measures have masses $12$ and
+$784$, with $784-65\cdot12=4$. The categorical lifting is proved in
+Section~\ref{sec:repeated-code}. The bound $16$ is sufficient, with no
+claim of optimality. Theorem~\ref{thm:dyadic-general} covers all larger
+dimensions without providing comparably small masses.
+
+The broader questions concern the relation between algebraic exactness,
+amenability, and Grothendieck's total asphericity. A category is
+\emph{total} if, for every set-valued covariant functor, each connected
+component of its category of elements has weakly contractible nerve.
+Total categories need not be exact over any nonzero ring
+\citep[Theorem A]{D1}. The question whether totality together with
+exactness over every prime field forces rational exactness remains.
+Section~\ref{sec:gates} gives the saturation obstruction to the usual
+lifting argument and the analytic obstruction to promoting amenability
+to rational exactness. Neither obstruction is removed by the finite
+calculation of Theorem~\ref{thm:fano}.
+
+The total-category question can, however, be restricted to countable
+categories. Here and below, \emph{countable} means that the set of
+morphisms is countable; a full subcategory on countably many objects
+need not have this property.
+
+\begin{theorem}[Countable total subcategories]\label{thm:countable-hull}
+Let $A$ be a nonempty connected small total category. Let $(R_i)_{i\in I}$
+and $(S_j)_{j\in J}$ be countable families of commutative rings such that
+$A$ is exact over every $R_i$ and is not exact over any $S_j$.
+Every countable subcategory $B_0\subseteq A$ is contained in a countable
+connected total subcategory $B\subseteq A$ which is exact over every $R_i$ and
+is not exact over any $S_j$.
+If all hom-sets of $A$ are countable, $B$ can be chosen full.
+Consequently, a total category exact over every $\F_p$ but not over
+$\Q$ exists if and only if one with countably many morphisms exists.
+\end{theorem}
+
+The proof in Section~\ref{sec:countable-hull} uses finite presentations
+of set-valued functors and finite witnesses for their cycles and loops.
+It preserves the failure of rational exactness through a finite
+affine-cocone criterion. It does not construct a counterexample, and
+it imposes no Fra\"iss\'e or amenability structure on $B$.
+
+The countable reduction can be strengthened to a restriction on the
+shape of the category, while preserving every coefficient ring at once.
+
+\begin{theorem}[Total replacements with finite slices]\label{thm:direct-replacement}
+Let $A$ be a nonempty connected small total category. There are a
+nonempty connected total category $B$ and a faithful functor $B\to A$
+such that every slice $B/b$ is finite. The objects of $B$ admit degrees
+in $\mathbb N$, strictly increased by every nonidentity arrow, with
+finitely many objects in each bounded degree range.
+For every commutative ring $R$, $B$ is exact over $R$ if and only if
+$A$ is exact over $R$.
+Consequently the all-prime implication for total categories holds in
+general if and only if it holds for categories with these finiteness
+and degree properties.
+\end{theorem}
+
+The proof first preserves the prime-field profile in a countable
+subcategory. It then replaces that category by successive finite
+levels of copies of its objects and arrows. The comma categories
+computing left Kan extension are filtered and contain final rays of
+identity-labelled copies. This proves the coefficient comparison;
+Quillen's Theorem A proves the comparison for every set action.
+The resulting category may have parallel arrows. The theorem does
+not reduce the question to posets or assert existence of a counterexample.
+
+\section{Proof overview}
+
+The countable-subcategory theorem has a separate proof. Exactness is
+expressed by affine cocones on finite quivers, allowing finitely many
+targets; failure is therefore witnessed by one finite quiver. For
+totality, every finite cycle or loop in an arbitrary set-action category
+lifts to a finitely presented set functor. Its filling in the ambient
+total category uses only finitely many arrows and finitely many proofs
+of equality in that presentation. Closing a countable subcategory under
+these witnesses proves the theorem. Keeping the equality proofs is
+essential, since extension of a presentation need not be injective.
+
+For the further acyclic replacement, enumerate the arrows of the
+countable category. Copies at a later level admit every fixed earlier
+arrow once that arrow has appeared in the enumeration. Paths with the
+same composite label define the same arrow. This gives finite incoming
+slices, while the category of arrows into any fixed original object is
+filtered. A final identity-labelled ray computes the Kan-extension
+counit. Categories of representatives of a fixed set-colimit element
+are also filtered, giving the totality comparison by Quillen's theorem.
+
+The general dyadic proof works with a free associative algebra whose letters
+are the nonzero linear functionals on a binary vector space. Restriction
+to a subspace deletes zero letters. Over $\Z[1/2]$, Fourier generators
+indexed by vectors make these restriction maps coordinate deletions.
+Inclusion--exclusion therefore lifts compatible polynomial marginals.
+For a hyperplane, the square of a full-support polynomial lifts to a
+full-support polynomial upstairs. Subtracting a product with one kernel
+factor for each hyperplane restores full support simultaneously and
+preserves all marginals after a common power. Induction gives compatible
+word measures in every bounded dimension.
+
+A rational average can be normalized only after its mass is inverted.
+For the simpler factorial construction, we preserve the
+integer mass throughout the evaluation-code construction and lift its
+kernel element through an integrally exact auxiliary category. The
+auxiliary objects are ordered bases together with an independent order on
+their subset sums. Their Ramsey property follows from the theorem of
+\citet[Theorem 4.46]{HN} on ordered relations. This is the one
+structural Ramsey theorem used in the proof.
+
+A finite calculation about natural orders has to be separated
+from a universal statement about the embedding category. We enumerate
+all reference orders in dimension three modulo the linear group. The
+resulting integer matrices have 168 rows and 36 columns. Each positive
+result is checked by multiplying an explicit integer vector by the
+matrix; each negative result is checked by a mod-two functional.
+The verification uses no numerical approximation.
+
+The repeated-coordinate calculation has a further step. Its equal word
+marginals describe isomorphic marked support objects in the exact
+auxiliary category. Their signed sum therefore lies in a kernel after
+colimit. Exactness lifts that class to an objectwise kernel, which is a
+combination of actual embeddings. This step is what gives
+Theorem~\ref{thm:dyadic-target} its stronger conclusion.
+
+For the two general questions, we reduce exactness to a finite-family
+map between smooth permutation modules. Amenability places zero in the
+norm closure of the images of probability vectors. Rational
+nonexactness would force augmentation to descend to an unbounded
+functional on the image. Modular exactness, in contrast, produces
+torsion in the saturation quotient of that image. The distinction
+between these two mechanisms is why neither a real invariant mean nor a
+separate computation in each prime field completes the argument.
+
+\section{Affine equalizers and continuous actions}\label{sec:affine}
+
+We establish the algebraic criterion in a setting that includes strong
+Fra\"iss\'e classes. Let $M$ be a nonempty countable set, let $G$ act faithfully on it,
+and let $\K$ be a $G$-invariant collection of finite subsets containing
+$\varnothing$, such that every finite subset of $M$ is contained in some
+$B\in\K$. Write $G_B$ for the pointwise stabilizer of $B$ and give $G$
+the topology in which these stabilizers form a basis at the identity.
+Let $\A$ have the nonempty members of $\K$ as objects and the restrictions
+$g|_B:B\to C$ with $gB\subseteq C$ as arrows. A module is
+\emph{smooth} if every element has an open stabilizer.
+
+\begin{proposition}[The coinvariant criterion]\label{prop:dictionary}
+The category $\A$ is exact over $R$ if and only if coinvariants preserve
+monomorphisms of smooth $R[G]$-modules. This exactness depends only on the
+topos of continuous $G$-sets.
+\end{proposition}
+\begin{proof}
+For a functor $V:\A\to R\text{-Mod}$ form the directed colimit
+$S(V)=\colim_{B\in\K,\,B\ne\varnothing}V(B)$ over inclusions.
+The formula
+$g[B,v]=[gB,V(g|_B)v]$ is well defined: its two expressions agree after
+any enlargement of $B$. It defines a smooth action, since $G_B$ fixes
+$[B,v]$. Directed colimits of modules are exact, so $S$ is exact.
+Every arrow factors as an isomorphism onto its image followed by an
+inclusion. The defining relations for a colimit therefore give
+$\colim_\A V=S(V)_G$.
+
+For a smooth module $N$, define $T(N)(B)=N^{G_B}$ and send $n$ along
+$g|_B$ to $gn$. If two extensions agree on $B$, their quotient fixes $n$;
+also $G_C$ fixes $gn$ whenever $gB\subseteq C$. Thus this is a functor,
+it preserves monomorphisms, and $S(T(N))=N$. It follows that exactness of
+coinvariants implies exactness of $\colim_\A$, while applying an exact
+$\colim_\A$ to $T(N')\hookrightarrow T(N)$ proves the converse.
+
+Module objects over the constant ring $R$ in the topos of continuous
+$G$-sets are precisely the smooth modules. Coinvariants are left adjoint
+to the trivial-action functor, which is induced by the canonical
+geometric morphism to sets. Equivalences of toposes preserve this
+description and hence the exactness property.
+\end{proof}
+
+This direct proof is Theorem~1.2 of \citet{Substructures}. It agrees with Artin's
+description of continuous actions by atomic sheaves, in the module form
+of \citet[Theorem 5.1 and the equivalence immediately following it]{DLLX}.
+Caramello's interpretation of Fra\"iss\'e limits by homogeneous-model
+toposes supplies the model-theoretic context \citep{Caramello}.
+This does not identify arbitrary presheaves with continuous modules;
+the exact functor $S$ and the fixed-point functor $T$ are essential.
+
+There is also a distinction between compatible signed expansion weights
+and measures in the sense of \citet[Definitions 3.1 and 6.2]{HS}.
+The latter satisfy multiplicativity along embeddings. The former need
+not: the order-cone weights in \citet[Section 4.1]{Substructures} assign weight
+zero to the extension $x,y$ of a reference-ordered two-point antichain,
+whereas adjoining $z$ with $x\prec z$ and reference order $x<y<z$
+gives weight $-1$ to $x,y,z$. Multiplicativity would preserve zero
+under this extension. Their representation categories also concern
+smooth modules over a completed algebra, a condition stronger than
+smoothness of an ordinary group module \citep[Remark 10.10]{HS}.
+Thus those exactness results do not supply the missing implication here.
+
+\begin{proposition}[Finite affine criterion]\label{prop:criterion}
+The category $\A$ is exact over $R$ if and only if every finite parallel
+family has an affine equalizer over $R$.
+\end{proposition}
+\begin{proof}
+Write $X_B=G/G_B$, identified with the restrictions $B\to M$, and
+$E_B=R[X_B]$. These modules are smooth and transitive permutation
+modules, so $(E_B)_G=R$ by augmentation. For a family
+$a_0,\ldots,a_k:P\to Q$ define
+$D:E_Q\to E_P^k$ by $D(t)=(ta_i-ta_0)_{i=1}^k$ and put $J=\im D$.
+The composite $J\hookrightarrow E_P^k\to (E_P^k)_G$ vanishes.
+If coinvariants are exact, $J_G=0$. Right exactness applied to
+$\ker D\to E_Q\to J\to0$ gives an element $t\in\ker D$ of
+augmentation one. Its finite support lies in some finite $C\in\K$,
+giving the required equalizer.
+
+Conversely, let $N'\subseteq N$ be smooth and suppose
+$n'\in N'\cap I_GN$, where $I_GN$ is generated by $(g-1)n$.
+Write $n'=\sum_{i=1}^k(g_i-1)n_i$. Choose $P\in\K$ fixing all
+$n_i$ and $Q\in\K$ containing $P$ and all $g_iP$. Apply the
+equalizer hypothesis to $a_0:P\subseteq Q$ and $a_i=g_i|_P$.
+For $t=\sum_h t_h[h]$, choose extensions $\hat h\in G$ of its
+support maps. Equal marginals imply
+$\sum_h t_h\hat h g_i n_i=\sum_h t_h\hat h n_i$, because the rule
+$[g|_P]\mapsto gn_i$ is well defined. Summing gives
+$\sum_h t_h\hat h n'=0$. Since $\sum_h t_h=1$, we obtain
+$n'=-\sum_h t_h(\hat h-1)n'\in I_GN'$. Thus coinvariants preserve
+monomorphisms, and Proposition~\ref{prop:dictionary} applies.
+\end{proof}
+
+\section{Integral masses from ordered bases}\label{sec:mass}
+
+This section makes the coefficient arithmetic in the evaluation-code
+construction explicit. We first explain why its auxiliary category is
+integrally exact.
+
+\begin{lemma}[Ramsey equalizers]\label{lem:ramsey}
+Let $A$ be a category with finite hom-sets and the Ramsey property for
+embeddings. Every finite parallel family in $A$ has an integral affine
+equalizer.
+\end{lemma}
+\begin{proof}
+For $a_0,\ldots,a_k:P\to Q$, the case $k=0$ is immediate. Put
+$L=3k+1$ and choose a Ramsey target $C$ for $P,Q$ and $L^k$ colours.
+Let $J$ be the image of
+\[
+ \Z[A(Q,C)]\longrightarrow \Z[A(P,C)]^k\oplus\Z,
+ \quad t\longmapsto ((ta_i-ta_0)_i,\aug t).
+\]
+If $(0,1)\notin J$, its nonzero image $x$ in the quotient admits a
+character to $\R/\Z$ taking $x$ a distance at least $1/3$ from zero.
+Indeed one defines this on the cyclic group generated by $x$ and extends
+it, using divisibility of $\R/\Z$. Write the character as functions
+$f_i:A(P,C)\to\R/\Z$ and a constant $c$ at the last coordinate.
+For every $h:Q\to C$ it gives
+$\sum_i(f_i(ha_i)-f_i(ha_0))+c=0$.
+Colour each arrow $P\to C$ by the $k$ intervals of length $1/L$
+containing its $f_i$ values. On a monochromatic copy of $Q$, the sum
+has distance less than $k/L<1/3$ from zero, contradicting the choice
+of $c$. Hence $(0,1)\in J$.
+\end{proof}
+
+Let $\C$ consist of nonempty finite sets with an order on their points
+and an independent order on their nonempty subsets. Its embeddings
+preserve both. The functor $u:\C\to\V$ sends a set $E$ to
+$\F_2^E$, with the order on nonzero vectors given by their supports.
+
+\begin{lemma}[The exact auxiliary category]\label{lem:aux}
+The category $\C$ has finite hom-sets and common successors, is Ramsey,
+and is exact over every commutative ring.
+\end{lemma}
+\begin{proof}
+Fix $A,B\in\C$ and put $b=|B|$. Encode each nonempty subset
+$\{s_1<\cdots<s_j\}$ of size at most $b$ by the $b$-tuple
+$(s_1,\ldots,s_j,s_j,\ldots,s_j)$. The order on subsets gives an
+order on this $b$-ary relation. Theorem~4.46 of \citet{HN} is the
+Ramsey theorem for finite relational structures with ordered points and
+independently ordered relation tuples. Apply it to these encodings of
+$A$ and $B$. In the Ramsey structure it produces, keep the order of all
+encoded subsets whose tuples occur; extend this to an order on every
+subset, placing the unencoded subsets arbitrarily. Every encoded copy
+of $A$ or $B$ is still an embedding of $\C$. Restricting a colouring
+to encoded copies proves the Ramsey assertion.
+
+The class $\C$ is hereditary and has amalgamation: orders of points
+can be amalgamated over the common substructure; orders on subsets can
+then be amalgamated over its subsets; place any new mixed subsets
+afterwards. It has countably many finite types and joint embeddings.
+Its Fra\"iss\'e limit therefore presents it as a category of the form
+in Section~\ref{sec:affine}. Lemma~\ref{lem:ramsey} and
+Proposition~\ref{prop:criterion} imply integral exactness. Forgetting
+scalars preserves and computes module colimits, so integral exactness
+implies exactness over every commutative ring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mass}]
+Put $E=Q^\vee\setminus\{0\}$ and define the evaluation embedding
+$j:Q\hookrightarrow\F_2^E$ by $j(v)_\ell=\ell(v)$.
+There are $n_d$ coordinates. Let $\Omega$ consist of all orders on $E$.
+For each coordinate order, put the nonzero vectors outside $j(Q)$ first,
+in their induced natural order, then the nonzero vectors of $j(Q)$ in
+the prescribed order of $Q$. Thus $|\Omega|=N_d$.
+Each choice gives an object $E_\omega\in\C$ and an arrow
+$j:Q\to u(E_\omega)$.
+
+For $Y\in\V$, let $X_Y:\C\to\Z\text{-Mod}$ be
+$X_Y(C)=\Z[\V(Y,uC)]$. Form the integral class
+\[
+ \mu=\sum_{\omega\in\Omega}[E_\omega,j]\in\colim_\C X_Q.
+\]
+Its augmentation is $N_d$. We show that its images under every $a_i$
+coincide. For an embedding $h:P\to uC$, let $E_h$ be the union of the
+coordinate supports of its vectors. The inclusion $E_h\hookrightarrow C$
+is an arrow of $\C$, so $[C,h]=[E_h,h]$. Consequently it suffices to
+compare the isomorphism types of these marked support objects.
+
+For $h=ja_i$ the support is
+$E_i=\{\ell\in E:\ell a_i\ne0\}$. A vector $j(v)$ belongs to
+$\F_2^{E_i}$ precisely when every functional vanishing on $a_i(P)$
+vanishes on $v$, hence precisely when $v\in a_i(P)$. Thus
+\[
+ \F_2^{E_i}\cap j(Q)=ja_i(P).
+\]
+The natural order of coordinate vectors restricts to the natural order
+for any ordered subset of the coordinates. Hence the induced orders
+consist of a coordinate order on $E_i$, its natural order on the outside
+vectors, and then the prescribed order of $P$.
+Restriction of permutations to a fixed subset has fibres of constant
+cardinality, so every induced coordinate order occurs equally often.
+For any two $i,i'$, there is a bijection
+$\beta:E_i\to E_{i'}$ with
+$\beta(\ell)a_{i'}=\ell a_i$: each nonzero functional of $P$ has
+exactly $2^{d-\dim P}$ extensions along either injection. This bijection
+identifies the marked support objects and their order distributions.
+The images of $\mu$ therefore coincide integrally.
+
+Let $D:X_Q\to X_P^k$ have components $t\mapsto ta_i-ta_0$.
+Exactness of $\colim_\C$ lifts $\mu\in\ker(\colim D)$ to
+$\colim\ker D$. An element of this colimit is a finite sum of classes;
+joint embeddings in $\C$ move the summands to one object $C$.
+We obtain $t\in\ker D(C)$ of augmentation $N_d$, and take $uC$
+as the target in $\V$. Inverting $N_d$ normalizes $t$.
+
+If $\dim P=1$, all coordinate functionals on its support $E_i$ equal
+the same nonzero functional, and $|E_i|=2^{d-1}$ for every $i$.
+For any one chosen coordinate order on $E$, the marked support objects
+are therefore isomorphic: the unique increasing bijection identifies
+their coordinate orders, their natural outside orders, and their
+all-ones marked vector. One summand $[E_\omega,j]$ already lies in
+$\ker(\colim D)$. The same exactness argument lifts it with mass one.
+\end{proof}
+
+\section{Dyadic equalizers in every dimension}\label{sec:general-dyadic}
+
+Put $R_0=\Z[1/2]$. For a finite-dimensional binary space $Q$, including
+the zero space as an auxiliary convention, define
+\[
+ A_Q=R_0\langle x_\lambda:0\ne\lambda\in Q^\vee\rangle,
+ \qquad x_0=1.
+\]
+This is a free associative algebra; its generators do not commute.
+The augmentation sends each $x_\lambda$ to one. An injection $a:P\to Q$
+induces the algebra map
+\[
+ \phi_a:A_Q\longrightarrow A_P,\qquad
+ x_\lambda\longmapsto x_{\lambda a}.
+\]
+Thus a zero restriction deletes the corresponding letter of a word.
+Let $J_Q$ be the two-sided monomial ideal spanned by words containing
+every nonzero $Q$-functional at least once. Set $A_0=J_0=R_0$.
+
+\begin{theorem}[Compatible complete-support polynomials]\label{thm:word-polynomials}
+For every $n\geq0$ there is a family $t_Q\in J_Q$, indexed by all
+ordered binary spaces of dimension at most $n$, such that
+\[
+ \aug(t_Q)=1,\qquad \phi_a(t_Q)=t_P
+\]
+for every order-preserving linear injection $a:P\to Q$ between these
+spaces. The family is allowed to depend on the bound $n$.
+\end{theorem}
+
+We prove the theorem through two explicit polynomial operations.
+For $v\in Q$, with $d=\dim Q$, define
+\[
+ u_v=2^{-d}\sum_{\lambda\in Q^\vee}(-1)^{\lambda(v)}x_\lambda.
+\]
+Character orthogonality gives
+\[
+ \sum_{v\in Q}u_v=1,\qquad
+ x_\lambda=\sum_{v\in Q}(-1)^{\lambda(v)}u_v.
+\]
+Hence the $u_v$ for $v\ne0$ are free associative generators, with
+$u_0=1-\sum_{v\ne0}u_v$. These are inverse affine linear substitutions,
+so this assertion requires no commutativity of the generators.
+Summing characters over the fibres of $Q^\vee\to P^\vee$ gives
+\begin{equation}\label{eq:fourier-restriction}
+ \phi_a(u_v)=
+ \begin{cases}
+ u_w,&v=a(w),\\
+ 0,&v\notin a(P).
+ \end{cases}
+\end{equation}
+Indeed a fibre is a coset of the annihilator of $a(P)$; its character
+sum is zero off $a(P)$ and is $2^{d-\dim P}(-1)^{\mu(w)}$ at $a(w)$.
+
+For an actual subspace $U\subset Q$, write $\rho_U$ for restriction.
+It has the algebra section $\iota_U:A_U\to A_Q$ sending $u_v$ to $u_v$
+for every nonzero $v\in U$. The projection $\iota_U\rho_U$ deletes all
+other generators, and these projections commute, with product the
+projection for the intersection.
+
+\begin{lemma}[Compatible polynomial marginals]\label{lem:polynomial-lift}
+Let $k\geq1$ and let $U_1,\ldots,U_k\subset Q$ be subspaces. Suppose polynomials
+$s_U\in A_U$ are given on their nonempty-family intersections, compatibly
+under restriction. Then
+\[
+ z=\sum_{\varnothing\ne I\subseteq\{1,\ldots,k\}}
+       (-1)^{|I|+1}\iota_{U_I}(s_{U_I}),
+ \qquad U_I=\bigcap_{i\in I}U_i,
+\]
+restricts to $s_{U_j}$ for every $j$. If every $s_U$ has augmentation
+one, so does $z$.
+\end{lemma}
+\begin{proof}
+After restriction to $U_j$, the term indexed by $I$ is the section
+inside $U_j$ of $s_{U_I\cap U_j}$. Pair every nonempty $I$ not containing
+$j$ with $I\cup\{j\}$: the restricted terms agree and their signs are
+opposite. The only unpaired term is $I=\{j\}$, giving $s_{U_j}$.
+This also covers zero intersections and repeated intersections.
+For augmentation, the sum of the coefficients in this formula is
+$\sum_{\varnothing\ne I}(-1)^{|I|+1}=1$.
+\end{proof}
+
+The preceding lemma does not assert full support. The next operation
+is the essential additional step.
+
+\begin{lemma}[Restoring complete support]\label{lem:support-product}
+Suppose compatible polynomials $s_U\in J_U$ of augmentation one are
+given on all proper ordered subspaces of a nonzero $d$-dimensional
+space $Q$. Put $k=2^d-1$. There is $T_Q\in J_Q$ of augmentation one
+whose restriction to every proper $P\subset Q$ is $s_P^{2k}$.
+\end{lemma}
+\begin{proof}
+List the $k$ hyperplanes as $U_1,\ldots,U_k$, and obtain $z\in A_Q$
+from Lemma~\ref{lem:polynomial-lift}. For each $i$ choose
+$j_i\in J_Q$ with
+\begin{equation}\label{eq:square-support-lift}
+ \rho_{U_i}(j_i)=s_{U_i}^2.
+\end{equation}
+Here is a direct construction of that choice. If $\nu$ is the unique
+nonzero functional annihilating $U_i$, each nonzero functional $\mu$
+on $U_i$ has precisely two extensions $\lambda,\lambda+\nu$ to $Q$.
+Every word in $s_{U_i}^2$ contains $\mu$ at least twice. Assign two of
+its occurrences to these two extensions, assign further occurrences
+arbitrarily, and insert $\nu$ once. The resulting word contains every
+nonzero functional on $Q$ and restricts to the given word. Extend this
+choice linearly. When $d=1$, the subspace is zero and one simply takes
+$j_i=x_\nu$.
+
+Define the ordered product
+\begin{equation}\label{eq:support-product}
+ T_Q=z^{2k}-(z^2-j_1)(z^2-j_2)\cdots(z^2-j_k).
+\end{equation}
+Its all-$z^2$ term cancels. Every remaining term contains some $j_i$,
+so belongs to the two-sided ideal $J_Q$. Thus $T_Q\in J_Q$.
+On restriction to $U_i$, the $i$-th factor of the product is zero by
+\eqref{eq:square-support-lift}. Hence
+$\rho_{U_i}(T_Q)=s_{U_i}^{2k}$. Every proper subspace lies in a
+hyperplane, so compatibility proves the same formula for every proper
+$P$. Each $z^2-j_i$ has augmentation zero, while $z$ has augmentation
+one; therefore $T_Q$ has augmentation one. These arguments do not
+reorder any noncommuting factors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:word-polynomials}]
+At bound zero take $t_0=1$. Suppose the family is constructed through
+dimension $n-1$, and put $N=2(2^n-1)$. Replace every polynomial already
+chosen in lower dimension by its $N$-th power. This preserves full
+support, augmentation, and all restriction identities among those
+dimensions.
+
+For each isomorphism class of ordered $n$-dimensional spaces $Q$, apply
+Lemma~\ref{lem:support-product} to the old lower-dimensional family.
+Its result restricts to the newly powered polynomial on every proper
+subspace. Transport the choice across ordered linear isomorphisms.
+This is unambiguous because an order-preserving permutation of a finite
+linear order is the identity. For an arbitrary proper embedding,
+factor it through its image; for an equal-dimensional embedding, use
+this transport. Thus all required restriction identities hold.
+The only divisions anywhere in this induction occur in the Fourier
+change of generators and are by powers of two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic-general}]
+The necessity of invertibility of two is
+\citet[Theorem 1.5(c)]{Substructures}. For sufficiency, fix a family
+$a_0,\ldots,a_r:P\to Q$ and apply
+Theorem~\ref{thm:word-polynomials} with bound $\dim Q$.
+Every word $c=(\lambda_1,\ldots,\lambda_m)$ in $t_Q$ contains all
+nonzero functionals. Use the evaluation embedding
+\[
+ j_c:Q\longrightarrow\F_2^{\{1,\ldots,m\}},\qquad
+ v\longmapsto(\lambda_1(v),\ldots,\lambda_m(v)).
+\]
+As in Section~\ref{sec:mass}, order the vectors outside $j_cQ$
+naturally from the coordinate order, then put the nonzero vectors of
+$j_cQ$ last in their prescribed order. This gives an auxiliary object
+$C_c\in\C$ and an embedding $j_c:Q\to uC_c$.
+
+For $a:P\to Q$, put $E_a=\{i:\lambda_i a\ne0\}$.
+If $v\notin aP$, some functional vanishes on $aP$ and not on $v$.
+It occurs in $c$, at a coordinate outside $E_a$. Consequently
+\[
+ j_cQ\cap\F_2^{E_a}=j_caP.
+\]
+The full auxiliary marked-support object therefore consists of its
+ordered coordinates, its natural order on vectors outside the marked
+copy of $P$, and that copy last in the prescribed order of $P$.
+It is completely determined by the restricted word $\phi_a(c)$,
+including the induced order on every nonempty subset of coordinates.
+Thus equality of the polynomial marginals gives equality of the
+corresponding classes in $\colim_\C X_P$, where
+$X_Y(C)=\Z[\V(Y,uC)]$.
+
+Clear the powers-of-two denominators in $t_Q$. Its code class then has
+integral augmentation $2^b$ and lies in the kernel after colimit of
+the difference map $X_Q\to X_P^r$ associated with the family.
+Integral exactness of $\C$ lifts it from the colimit of the objectwise
+kernels. Joint embeddings combine finitely many representatives into
+one auxiliary object, as in the proof of Theorem~\ref{thm:mass};
+augmentation is preserved. Forgetting coordinates gives an actual
+integral embedding equalizer of augmentation $2^b$.
+This can be normalized in every $R$ in which two is invertible.
+Proposition~\ref{prop:criterion} proves exactness over $R$.
+\end{proof}
+
+\begin{remark}[Explicit sufficient bounds]\label{rem:bounds}
+The proof gives a dimension-dependent power of two, without a claim
+of optimality. Set $L_0=D_0=0$ and
+\[
+ \begin{split}
+ L_n&=(2^n-1)(2L_{n-1}+1),\\
+ D_n&=2(2^n-1)\bigl(D_{n-1}+(n-1)L_{n-1}\bigr).
+ \end{split}
+\]
+All polynomials at bound $n$ can have degree at most $L_n$ and
+coefficients in $2^{-D_n}\Z$. Indeed
+$\iota_U(x_\mu)=1-2\sum_{v\in U,\,\mu(v)=1}u_v^Q$ has denominator
+dividing $2^{n-1}$. A polynomial of degree at most $L_{n-1}$ therefore
+acquires at most $(n-1)L_{n-1}$ additional powers of two in its
+denominator. The polynomial $j_i$ has degree at most $2L_{n-1}+1$;
+the product \eqref{eq:support-product} gives the recurrences.
+The first $(L_n,D_n)$ are $(1,0)$, $(9,6)$, $(133,336)$, and
+$(4005,22050)$. The finite certificate of
+Theorem~\ref{thm:dyadic-target} is much sharper in dimension three.
+\end{remark}
+
+\section{The analytic and arithmetic obstructions}\label{sec:gates}
+
+We state the exact barriers to two tempting inference steps. These
+criteria do not assert a bound that is absent from their hypotheses.
+Continue with the action-category setting of Section~\ref{sec:affine}.
+
+\begin{proposition}[The filling-norm obstruction]\label{prop:filling}
+Suppose $G$ is amenable and $\A$ is not exact over $\Q$. Then some finite
+family $a_0,\ldots,a_k:P\to Q$ gives a map
+\[
+ D:\Q[X_Q]\longrightarrow\Q[X_P]^k,
+ \qquad D(t)=(ta_i-ta_0)_i,
+\]
+whose image $J$ admits a $G$-invariant linear functional
+$\lambda(Dt)=\aug t$. There are $w_n\in J$ with
+$\lambda(w_n)=1$, ambient $\ell^1$ norm tending to zero, and
+quotient filling norm
+$\inf_{Dt=w_n}\|t\|_1=1$. In particular the quotient filling norm
+cannot be bounded by a constant times the ambient norm.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:criterion} gives a family with no rational
+augmentation-one kernel vector. Any kernel vector of nonzero
+augmentation could be normalized, so augmentation vanishes on
+$\ker D$. It therefore defines $\lambda$, and
+$|\lambda(Dt)|\leq\|t\|_1$.
+
+Amenability implies that zero belongs to the norm closure of the
+convex hull of the vectors $D[g]$, $g\in X_Q$. Here is a direct
+argument. Otherwise the Hahn--Banach separation theorem gives bounded
+functions $f_1,\ldots,f_k:X_P\to\R$ and $c>0$ such that
+$\sum_i(f_i(ga_i)-f_i(ga_0))\geq c$ for every $g$.
+After a common rescaling take these functions in $[-1,1]$.
+The closure of their simultaneous $G$-orbit in
+$([-1,1]^{X_P})^k$ is compact and has a continuous $G$-action: each
+coordinate has an open stabilizer. Amenability gives an invariant
+probability measure on this orbit closure. The expectations of
+evaluation at any two points of the transitive set $X_P$ agree.
+The expectation of the displayed sum is therefore zero, whereas it is
+at least $c$ throughout the orbit closure, a contradiction.
+
+Choose finitely supported probability vectors $t_n$ with
+$\|Dt_n\|_1\to0$, and approximate their coefficients by nonnegative
+rationals of sum one. Since $D$ is bounded in $\ell^1$, the rational
+vectors still have images tending to zero. Set $w_n=Dt_n$.
+Then $\lambda(w_n)=1$; every preimage has norm at least one and
+$t_n$ has norm one. This proves the assertion.
+\end{proof}
+
+This is the relation-image form of the convex Ramsey phenomenon
+\citep[Theorem 7.1]{Moore}. The critical functional is algebraic:
+amenability controls bounded functionals, whereas rational nonexactness
+would produce this unbounded one.
+
+\begin{proposition}[Exactness after fixing a finite base]
+\label{prop:local-transport}
+Let $U:B\to A$ and $F:A\to B$ be functors of small categories, with a
+natural transformation $\eta:\mathrm{id}_A\to UF$. If $B$ is exact
+over a ring $R$, then $A$ is exact over $R$.
+
+Suppose, for a fixed object $Z$ of $A$, that there is a functor
+$F_Z:A\to(Z\downarrow A)$ and a natural transformation
+$\mathrm{id}_A\to UF_Z$, where $U$ forgets the arrow from $Z$.
+Then $A$ and $Z\downarrow A$ are exact over precisely the same rings.
+If all morphisms of $A$ are embeddings, any finite Ramsey-degree bound
+for $F_Z(P)$ in the coslice is also a bound for $P$ in $A$.
+
+In the strong Fra\"iss\'e setting, empty-base functorial amalgamation
+supplies these functors, functorially only in the variable object.
+Hence exactness is equivalent to exactness of smooth coinvariants for
+any fixed finite strong pointwise stabilizer. If every open subgroup
+is such a stabilizer, an exact open subgroup suffices.
+\end{proposition}
+\begin{proof}
+For every $V:A\to R\text{-Mod}$ define natural maps
+\[
+ \colim_A V\xrightarrow{s_V}\colim_B VU
+ \xrightarrow{r_V}\colim_A V,
+ \qquad
+ s_V[a,v]=[F(a),V(\eta_a)v].
+\]
+Naturality of $\eta$ makes $s_V$ well-defined. The comparison $r_V$
+sends $[b,w]$ to $[U(b),w]$, so the colimit relation for $\eta_a$
+gives $r_Vs_V=\mathrm{id}$. Thus $\colim_A$ is a natural retract
+of the exact functor $\colim_B U^*$ when $B$ is exact. In particular
+it preserves monomorphisms, and its usual right exactness proves
+the first assertion. The displayed direction of $\eta$ is essential.
+
+For the converse with $B=Z\downarrow A$, the left Kan extension of
+$W:B\to R\text{-Mod}$ is
+\[
+ (U_!W)(a)=\bigoplus_{z:Z\to a}W(a,z).
+\]
+An arrow $f:a\to a'$ sends the $z$-summand by $W(f)$ into the
+$fz$-summand. The comma category for each fixed composite $z$ has
+terminal object $(a,z,\mathrm{id}_a)$, proving the formula.
+Consequently $U_!$ is exact and
+$\colim_B W\cong\colim_A U_!W$. Exactness of $A$ therefore implies
+exactness of its coslice without an amalgamation hypothesis.
+
+For the degree assertion, fix a target $Q$ and a finite number of
+colors. Choose a coslice Ramsey witness $(D,z)$ for $F_Z(P)$ and
+$F_Z(Q)$. Given a coloring $c$ of $A(P,D)$, color
+$h:F_Z(P)\to(D,z)$ by $c(U(h)\eta_P)$. The resulting embedding
+$t:F_Z(Q)\to(D,z)$ uses at most $d$ colors. Naturality shows that
+$U(t)\eta_Q:Q\to D$ uses at most $d$ colors on its $P$-subcopies,
+since every $a:P\to Q$ lifts to $F_Z(a)$.
+
+Finally, embed finite strong extensions of an actual $Z\subset M$
+into $M$ over $Z$. This identifies the coslice, up to equivalence,
+with finite strong substructures containing $Z$ and embeddings
+fixing $Z$. Every such embedding extends to an element of $G_Z$;
+the actual supports containing $Z$ form a cofinal directed family.
+The proof of Proposition~\ref{prop:dictionary} therefore identifies
+its exactness with exactness of smooth $R[G_Z]$-coinvariants.
+The one-variable empty-base amalgam provides the required $F_Z$
+and $\eta$, which proves the remaining assertions.
+\end{proof}
+
+\begin{proposition}[Saturation and prime lifting]\label{prop:saturation}
+For a finite family let
+$D:\Z[X_Q]\to\Z[X_P]^k$, put $J=\im D$, and define
+\[
+ J^{\mathrm{sat}}=(\Q J)\cap\Z[X_P]^k,
+ \qquad T=J^{\mathrm{sat}}/J.
+\]
+Assume the family has an affine equalizer over every prime field.
+If $T$ has bounded exponent, the family has a rational affine equalizer.
+More precisely, if $eT=0$, any prime $p\nmid e$ suffices.
+If the family has no rational affine equalizer, then $T[p]\ne0$
+for every prime $p$.
+\end{proposition}
+\begin{proof}
+Lift a mod-$p$ affine equalizer to an integral finite vector $t$.
+Then $Dt=pv$ for some integral $v$, and $\aug t\equiv1\pmod p$.
+Because $v=D(t/p)$, it lies in $J^{\mathrm{sat}}$. If $eT=0$,
+write $ev=Du$. Then $D(et-pu)=0$, and
+$\aug(et-pu)\equiv e\pmod p$ is nonzero. Normalization over $\Q$
+proves the first assertion. For the second assertion, the class of
+$v$ is killed by $p$. If it were zero, the same argument with $e=1$
+would produce a rational equalizer. Thus it is a nonzero element of
+$T[p]$.
+\end{proof}
+
+The proposition applies without assuming totality. Totality does not
+enter its proof and cannot replace the bounded-exponent hypothesis
+without a separate theorem. Its pointwise form works in any nonempty
+category with common successors: replace the two permutation modules
+by the integral representable functors $\Z[A(Q,-)]$ and
+$\Z[A(P,-)]^k$, and take saturation at each object. A single exponent
+annihilating the resulting quotient functor suffices, by precisely the
+same lifting calculation at the target of a modular equalizer.
+Thus a bounded-exponent theorem would provide one route to the
+total-asphericity question. No such theorem is established here.
+
+The earlier working manuscript gives a stronger description of what an
+all-prime counterexample would require. We recover its algebraic
+argument here; this is the algebraic portion of
+\citet[Theorem C.5 and Proposition C.7]{EmbeddingNotes}, not a new
+consequence of totality.
+
+\begin{proposition}[The all-prime rational obstruction]\label{prop:rational-gate}
+Let $A$ be a small category with common successors, exact over every
+prime field, and write $T_i=L_i\colim_A$ on abelian-group diagrams.
+Every objectwise torsion diagram is $T_i$-acyclic for $i>0$, and every
+objectwise torsion-free diagram has uniquely divisible $T_i$ for $i>0$.
+Rational exactness and integral exactness are therefore equivalent.
+
+For a finite parallel family put
+\[
+ U=\Z[A(Q,-)],\quad V=\Z[A(P,-)]^k,
+ \quad D(t)=(ta_i-ta_0)_i,\quad K=\ker D,
+\]
+and let $I\subseteq\Z$ be the augmentation image of $\colim_A K$.
+Then $I=0$ or $I=\Z$. If $I=0$, the functors
+\[
+ S=\{s\in U\otimes\Q:D_{\Q}s\in V\},\qquad
+ T=(\operatorname{coker}D)_{\mathrm{tor}}
+\]
+satisfy, by augmentation and its induced quotient map,
+\[
+ \colim_A S\cong\Q,\qquad \colim_A T\cong\Q/\Z.
+\]
+If hom-sets are finite, each individual $T(C)$ has only finitely many
+prime divisors, so this obstruction requires unboundedly many targets.
+\end{proposition}
+\begin{proof}
+The category bar complex computing $T_i$ is unchanged when a diagram
+killed by $p$ is regarded as a diagram over $\F_p$. Such diagrams are
+therefore acyclic in positive degrees. Filtration by powers of $p$,
+finite primary decomposition, and then the filtered union of the
+subdiagrams killed by $m!$ prove the same assertion for all torsion
+diagrams. Here the bar complex commutes with filtered colimits, which
+are exact in abelian groups. In particular $A$ is exact over $\Z/m$
+for every positive $m$.
+
+If $M$ is objectwise torsion-free, the long exact sequence of
+$0\to M\xrightarrow{p}M\to M/pM\to0$ makes multiplication by $p$
+an isomorphism on every positive $T_i(M)$. Thus these groups are
+uniquely divisible. If $A$ is rationally exact, rationalizing the bar
+complex makes them zero. For arbitrary $M$, its torsion subdiagram is
+acyclic and its torsion-free quotient has zero $T_1$; the long exact
+sequence gives $T_1(M)=0$. Integral exactness follows. The converse is
+immediate by forgetting scalars.
+
+Write a subscript $\Q$ for rationalization. Since $U\subseteq S$,
+the quotient $U_\Q/S$ is torsion. The representable $U_\Q$ is
+colimit-acyclic and has colimit $\Q$, so the long exact sequence
+identifies $\colim S$ with a subgroup of $\Q$ containing $\Z$.
+In fact this subgroup contains $1/m$ for every $m$. Exactness over
+$\Z/m$ gives an affine equalizer modulo $m$ for the family: the
+colimit of the image of the reduced $D$ injects into the target
+colimit, where its map is zero, so the kernel colimit surjects onto
+$\Z/m$. Common successors combine finitely many representatives at
+one object. Lift the resulting vector to an integral $t$ with
+$Dt=mv$ and $\aug t=1+mb$. Then $t/m\in S$ has augmentation
+$1/m+b$. Subtracting an integer proves $1/m\in\colim S$.
+Consequently
+\[
+ \colim S=\Q,\qquad \colim(S/U)=\Q/\Z.
+\]
+
+Put $J=\im D$ and $J^{\mathrm{sat}}=J_\Q\cap V$. The map $D_\Q$
+gives a short exact sequence of torsion diagrams
+\[
+ 0\longrightarrow K_\Q/K\longrightarrow S/U
+ \longrightarrow J^{\mathrm{sat}}/J=T\longrightarrow0.
+\]
+Indeed $D_\Q:S\to J^{\mathrm{sat}}$ is onto, and
+$K_\Q\cap U=K$. Colimits preserve this exact sequence by torsion
+acyclicity. If $I=0$, augmentation vanishes on $K_\Q$ after clearing
+each finite denominator. Thus the injective map
+$\colim(K_\Q/K)\to\Q/\Z$ has zero image, proving
+$\colim T=\Q/\Z$.
+
+If $I\ne0$, a nonzero-augmentation integral kernel vector can be
+normalized over $\Q$. Hence $\colim K_\Q\to\Q$ is surjective,
+and the same injective map
+$\colim(K_\Q/K)\to\Q/\Z$ is also surjective. The torsion quotient
+$K_\Q/K$ gives an exact sequence
+\[
+ 0\longrightarrow\colim K\longrightarrow\colim K_\Q
+ \longrightarrow\colim(K_\Q/K)\longrightarrow0.
+\]
+An element of the middle group with augmentation one maps to zero in
+$\Q/\Z$, hence comes from $\colim K$. Therefore $I=\Z$.
+Finally, finite hom-sets make every pointwise cokernel finitely
+generated, so its torsion has finite prime support.
+\end{proof}
+
+\begin{proposition}[The coefficient profile]\label{prop:coefficient-profile}
+For any small category $A$, let $E(A)\subseteq\operatorname{Spec}\Z$
+contain the generic point exactly when $A$ is exact over $\Q$,
+and contain $(p)$ exactly when $A$ is exact over $\F_p$.
+For every commutative ring $R$,
+\[
+ A\text{ is exact over }R
+ \quad\Longleftrightarrow\quad
+ \im(\operatorname{Spec}R\to\operatorname{Spec}\Z)\subseteq E(A).
+\]
+Equivalently, one needs $\F_p$-exactness for every prime which is
+not a unit in $R$, and also $\Q$-exactness when $R$ has characteristic
+zero. The zero ring imposes no condition.
+\end{proposition}
+\begin{proof}
+If $A$ is exact over $R$ and $R\to K$ maps to a field, restriction
+of scalars shows that it is exact over $K$. Indeed colimits of
+$K$-module diagrams are unchanged as $R$-module colimits: their
+relation submodules are stable under all $K$-scalars.
+If $k$ is the prime field of $K$, extension of scalars $K\otimes_k-$
+preserves colimits and preserves and reflects monomorphisms.
+Thus $K$-exactness implies $k$-exactness.
+A nonzero $R/pR$ has a field quotient of characteristic $p$.
+If $R$ has characteristic zero, $R\otimes\Q$ is nonzero and has
+a field quotient of characteristic zero. This proves necessity.
+
+For sufficiency use the coefficient bar complex, whose term in
+degree $n$ is the direct sum of $M(a_0)$ over strings
+$a_0\to\cdots\to a_n$ in $A$. It computes derived colimits over
+$R$ and, after forgetting scalars, over $\Z$.
+It commutes with filtered colimits.
+As in Proposition~\ref{prop:rational-gate}, $\F_p$-exactness implies
+acyclicity in positive degrees for every $p$-primary torsion diagram:
+first filter a diagram killed by $p^r$ by powers of $p$, then take
+the filtered union of its bounded-exponent subdiagrams.
+Consequently torsion diagrams supported at the nonunit primes of
+$R$ are acyclic.
+
+Let $M$ be an arbitrary $R$-module diagram, $T$ its abelian torsion
+subdiagram, and $N=M/T$. Multiplication by a unit prime of $R$
+is an automorphism, so $T$ is supported only at the permitted primes
+and is acyclic. The torsion-free diagram $N$ embeds in
+$N_\Q=N\otimes\Q$, with torsion quotient $U=N_\Q/N$.
+This quotient has no torsion at a unit prime $p$: if $px\in N$,
+choose $n\in N$ with $pn=px$; torsion-freeness of $N_\Q$ gives
+$x=n$. Thus $U$ is also acyclic.
+
+If $R$ has positive characteristic, every $M$ is torsion and the
+proof is complete. Otherwise $\Q$-exactness makes $N_\Q$ acyclic.
+The long exact sequences for
+$0\to N\to N_\Q\to U\to0$ and $0\to T\to M\to N\to0$
+give vanishing of every positive derived colimit of $M$.
+This proves $R$-exactness.
+Finally, $(p)$ belongs to the spectral image precisely when
+$R/pR\ne0$, and the generic point belongs precisely when
+$R\otimes\Q\ne0$. These are the stated arithmetic conditions.
+\end{proof}
+
+
+\section{Countable total subcategories}\label{sec:countable-hull}
+
+This section proves Theorem~\ref{thm:countable-hull} by closing a
+countable arrow set under finite algebraic and homotopical witnesses.
+We use totality in its category-of-elements form, equivalent to the
+definition by final functors by \citet[Proposition 2.3]{D1}.
+Write $\operatorname{El}_C(F)$ for the category of elements of a
+covariant functor $F:C\to\operatorname{Set}$.
+
+\subsection{Finite quivers detect coefficient exactness}
+
+A finite quiver in $A$ consists of finite sets $V,E$, objects $a_v$
+for $v\in V$, and arrows $f_e:a_{s(e)}\to a_{t(e)}$ for $e\in E$.
+Distinct vertices may denote the same object. An affine cocone over a
+ring $R$, with finitely many targets, consists of objects $r_1,\ldots,r_m$
+and elements $t_{v,j}\in R[A(a_v,r_j)]$ such that
+\begin{equation}\label{eq:quiver-cocone}
+ t_{t(e),j}f_e=t_{s(e),j}\quad(e\in E),\qquad
+ \sum_{j=1}^m\aug(t_{v,j})=1\quad(v\in V).
+\end{equation}
+The category $A$ is exact over $R$ if and only if every finite quiver
+has such a cocone. No common-successor hypothesis is needed for this
+version of the criterion.
+
+For the forward implication put $P_v=R[A(a_v,-)]$ and define
+\[
+ D:\bigoplus_{v\in V}P_v\longrightarrow
+   \bigoplus_{e\in E}R[A(a_{s(e)},-)],\qquad
+ D(t)_e=t_{t(e)}f_e-t_{s(e)}.
+\]
+The colimit of every covariant representable free module is $R$ by
+augmentation, since $a_v/A$ has the initial object $1_{a_v}$.
+Thus $\colim D:R^V\to R^E$ is the incidence map
+$(c_v)\mapsto(c_{t(e)}-c_{s(e)})_e$. Its kernel contains the
+all-ones vector. Exactness lifts this vector to $\colim\ker D$.
+Represent that class by a finite sum of elements of $(\ker D)(r_j)$.
+Their components are the required $t_{v,j}$.
+
+Conversely let $N\hookrightarrow M$ be a monomorphism of $R$-module
+diagrams and let $z\in\colim N$ map to zero in $\colim M$.
+Choose a finite representative for $z$. Its vanishing in $\colim M$
+is witnessed by a finite sum of defining relations
+$M(f_e)m_e-m_e$. Include their endpoints, arrows and the support of
+$z$ in one finite quiver, adding isolated vertices if necessary.
+In $\bigoplus_v M(a_v)$ the representative $(n_v)$ of $z$ is therefore
+a sum of these edge relations. For each $j$, apply the map with
+$v$-component $M(t_{v,j})$. Every relation maps to zero by
+\eqref{eq:quiver-cocone}, so
+\[
+ \sum_vN(t_{v,j})n_v=0\quad\text{in }N(r_j).
+\]
+Here pointwise injectivity permits the conclusion in $N$ from its
+validity in $M$. Passing to $\colim N$ and summing over $j$ recovers
+$z$, because the augmentation sums are one. Hence $z=0$.
+Colimits are right exact, so preservation of monomorphisms proves
+the criterion.
+
+In particular, failure of $R$-exactness has a finite quiver witness.
+If a subcategory contains that quiver, a cocone in the subcategory
+would give one in $A$: inclusions of hom-sets induce injections of
+the corresponding free modules and preserve all the equations.
+Thus this finite obstruction persists under the inclusions used below.
+
+\subsection{Finite presentations and their equality witnesses}
+
+A finite presentation of a covariant set functor on $C\subseteq A$
+has the form
+\begin{equation}\label{eq:finite-set-presentation}
+ P_C=\operatorname{coeq}\left(
+   \coprod_{\nu=1}^{s}C(c_\nu,-)
+   \rightrightarrows\coprod_{j=1}^{t}C(b_j,-)\right).
+\end{equation}
+Each of the two maps on the $\nu$th summand is specified by a
+generator summand and an arrow $b_j\to c_\nu$.
+For any intermediate subcategory $C\subseteq D\subseteq A$, replace
+the hom-sets of $C$ by those of $D$ in this presentation and call the
+result $P_D$. This is left Kan extension: extension preserves the
+coproduct and coequalizer and takes $C(b,-)$ to $D(b,-)$.
+The explicit presentation gives the same fact directly.
+
+An element of $P_A(a)$ is represented by a pair $(j,\alpha)$ with
+$\alpha:b_j\to a$. Two representatives are equal precisely when a
+finite zigzag of generating relation pairs, postcomposed with arrows
+$c_\nu\to a$, joins them. This follows from the definition of the
+equivalence relation generated by a set of pairs. Extension of the
+presentation need not send distinct elements to distinct elements.
+
+Suppose a finite collection of simplices of
+$N\operatorname{El}_A(P_A)$ is specified, together with finitely many
+identifications of their vertices and faces. Suppose also that part
+of this data must agree with the image of specified simplices of
+$N\operatorname{El}_C(P_C)$. These data lift to
+$N\operatorname{El}_D(P_D)$ after adjoining finitely many objects and
+arrows to $C$ and closing under composition.
+
+Indeed, choose one term representing each listed element-vertex.
+For the prescribed old vertices choose representatives of their given
+$P_C$-classes. Adjoin the representative arrows and all base-category
+arrows in the listed simplices. For each required arrow with base map
+$f$, choose a finite congruence proof of the necessary equality
+$[f\alpha]=[\alpha']$. For each required label identification choose
+such a proof as well. Adjoin every postcomposition arrow in these
+finitely many proofs. All these equalities now hold in $P_D$;
+compositional equalities hold because $D$ is a subcategory of $A$.
+This also handles distinct old labels that become equal only after
+extension: their finite equality proofs are included explicitly.
+
+There are two useful consequences. If a finite integral cycle in
+$N\operatorname{El}_C(P_C)$ bounds after extension to $A$, choose a
+finite bounding chain. Include all face identifications used in its
+boundary equation in the preceding construction. The same chain
+equation then holds after extension to $D$. We use unnormalized
+simplicial chains, so no assumption that a simplex stays nondegenerate
+is needed. Their homology is the usual homology because the degenerate
+subcomplex is contractible.
+
+Similarly, if a finite edge loop becomes nullhomotopic after extension,
+its triviality has a finite proof by edge cancellations and triangle
+relations, using the edge-and-triangle presentation of the fundamental
+groupoid of a simplicial set. Adjoining the finitely many simplices and
+equality proofs in this word proof lifts its nullhomotopy to $D$.
+An enlargement with finitely many generating arrows may have infinitely
+many arrows; it is countable if $C$ is countable.
+
+\subsection{Closing a countable subcategory}
+
+Start with a nonempty countable subcategory $C_0$ containing $B_0$.
+For every $S_j$, include a finite obstruction quiver given by the
+criterion above. The subcategory generated by these countably many
+arrows is still countable.
+
+Given a countable $C_m\subseteq A$, choose the following witnesses
+inside $A$.
+For each pair of objects of $C_m$, choose a finite zigzag joining
+them; this is possible since $A$ is connected.
+For each finite quiver in $C_m$ and each $R_i$, choose an affine
+cocone as in \eqref{eq:quiver-cocone}, and include its targets and
+the finitely many arrows in its supports.
+
+There are countably many finite presentations
+\eqref{eq:finite-set-presentation} on $C_m$. Each has countable
+values and a countable category of elements, so its nerve has
+countably many finite integral cycles and finite edge loops.
+For every positive-degree cycle and every edge loop extend the
+presentation to $A$. Totality makes each action component weakly
+contractible, so the cycle bounds and the loop is nullhomotopic.
+Choose finite witnesses, and include the finitely many objects and
+arrows from their presentation lifts just proved.
+
+Let $C_{m+1}$ be the subcategory generated by all these data.
+There are countably many tasks, each adjoining finitely many arrows;
+closing under finite composition preserves countability. This remains
+true when a coefficient ring $R_i$ is uncountable: one cocone is
+selected for each quiver and ring, rather than for each tuple of
+scalars. Its finite coefficients do not change the number of arrows
+adjoined. Set
+\[
+                         B=\bigcup_{m\geq0}C_m.
+\]
+It is nonempty, connected and countable. Every finite quiver in $B$
+occurs at some stage and has the prescribed $R_i$-cocones at the next
+stage. Hence $B$ is exact over every $R_i$. The obstruction quivers
+exclude exactness over each $S_j$.
+
+If $A$ has countable hom-sets, at every stage take the full
+subcategory on the chosen countable set of objects. Its set of arrows
+is still countable. The union is full because any pair of its objects
+lies together in some stage. No such fullification is made without
+the hom-set hypothesis.
+
+\subsection{Testing every set-valued diagram}
+
+It remains to prove totality of $B$, including functors with
+uncountable values. Let $F:B\to\operatorname{Set}$ be arbitrary,
+and choose a finite edge loop or a finite positive-degree integral
+cycle in $N\operatorname{El}_B(F)$. In the cycle case include all
+faces of its finitely many simplices. All base objects, arrows and
+necessary composites belong to one $C_m$.
+
+Form a finite presentation $P$ on $C_m$ with one generator at $a$
+for each distinct element-vertex $(a,u)$ in this data. For every
+arrow $f:(a,u)\to(b,v)$ occurring in the data impose the relation
+$P(f)x_{(a,u)}=x_{(b,v)}$. These are relations of the form
+\eqref{eq:finite-set-presentation}; they hold in $F$, so they define
+a natural map $P_B\to F$.
+
+The chosen loop or cycle lifts to a loop or cycle in
+$N\operatorname{El}_{C_m}(P)$. For a cycle, cancelling faces have
+the same base arrow strings and the same initial element-vertex,
+hence the same generator. The finite arrow relations give all other
+face compatibilities. Repeated occurrences of a vertex use the same
+generator from the outset. Consequently the lifted chain is already
+a cycle; no injectivity of its map to $F$ is being assumed.
+The same argument gives a closed edge word in the loop case.
+
+By construction, this witness is filled in the presentation extended
+to $C_{m+1}$. Extend further to $B$ and apply $P_B\to F$ to fill the
+original cycle or loop. Every homology class is represented by a
+finite chain, and every fundamental-group class by a finite edge word.
+Thus every component of $\operatorname{El}_B(F)$ is simply connected
+and has zero positive integral homology.
+
+The realization of its nerve is a CW complex. A first nonzero higher
+homotopy group would be identified by the Hurewicz theorem with the
+homology group in that degree, which is zero. Hence every component
+is weakly contractible. This proves totality and completes the proof
+of Theorem~\ref{thm:countable-hull}. Taking the rings $R_i$ to be
+all prime fields and the sole $S_j$ to be $\Q$ gives its final
+assertion.
+
+If disconnected total categories are allowed, a rationally nonexact
+one has a rationally nonexact connected component: module colimits
+split as direct sums over components. Exactness over the prime fields
+passes to that component by extending its diagrams by zero, and
+totality passes by extending set functors by the empty set. Thus the
+same counterexample reduction also applies under that convention.
+
+\section{Acyclic replacements with finite slices}\label{sec:direct-replacement}
+
+We now restrict the shape of a possible total-category counterexample,
+while preserving its entire coefficient profile. The following
+construction works for an arbitrary countable category, without
+assuming totality or any coefficient exactness.
+
+Acyclic categories already model ordinary homotopy types: for example,
+\citet[Theorem 4.6]{Bruckner} constructs a model structure equivalent
+to the Thomason model structure on small categories. The comparison
+below additionally preserves exactness for every coefficient ring and
+the homotopy types of categories of elements for arbitrary set actions.
+
+\begin{proposition}[Replacement of a countable category]\label{prop:countable-replacement}
+Let $D$ be a nonempty category with countably many morphisms.
+There are a countable category $B$ and a faithful functor $p:B\to D$
+with the following properties.
+The objects of $B$ have degrees in $\mathbb N$, strictly increased
+by nonidentity arrows, with finitely many objects of bounded degree;
+every slice $B/b$ is finite.
+For every commutative ring $R$, left Kan extension
+\[
+ p_!:\operatorname{Fun}(B,R\text{-Mod})
+       \longrightarrow\operatorname{Fun}(D,R\text{-Mod})
+\]
+is exact and its counit $p_!p^*M\to M$ is an isomorphism.
+Consequently $B$ is $R$-exact if and only if $D$ is $R$-exact,
+simultaneously for all $R$.
+For every set-valued functor $F$ on $B$, the canonical map
+\[
+ N\operatorname{El}_B(F)\longrightarrow
+ N\operatorname{El}_D(p_!F)
+\]
+is a weak equivalence. Totality is therefore preserved and reflected,
+and $p$ induces a bijection on connected components.
+\end{proposition}
+
+\subsection{Finite levels and eventual arrows}
+
+Enumerate the arrows of $D$ as $f_0,f_1,\ldots$, allowing repetitions
+if there are finitely many. Let $O_n$ be the finite set of their
+sources and targets through $f_n$, and set
+\[
+ E_n=\{f_0,\ldots,f_n\}\cup\{1_a:a\in O_n\}.
+\]
+The objects of $B$ are $(a,n)$ with $a\in O_n$.
+Permit an elementary arrow $(a,n)\to(b,n+1)$ labelled by each
+$u:a\to b$ in $E_n$. For $n<m$, define
+$B((a,n),(b,m))$ to be the subset of $D(a,b)$ consisting of the
+composite labels of elementary paths from level $n$ to level $m$.
+Thus paths with the same composite label define the same arrow.
+At a fixed level there are only identity arrows, and there are
+no arrows to a lower level.
+
+Composition is multiplication of labels. Concatenation of elementary
+paths proves closure under composition; equality of labels makes
+this composition well defined and associative. Projection to the
+labels gives a faithful functor $p:B\to D$.
+Degree is the level $n$, so it strictly increases on every
+nonidentity arrow. Each bounded range has finitely many objects.
+Between fixed levels there are finitely many elementary paths and
+hence finitely many arrows. For a fixed target $(a,m)$ only finitely
+many sources occur, all at levels at most $m$. Thus $B/(a,m)$
+has finitely many objects and morphisms.
+
+Every object of $D$ appears in all sufficiently late $O_n$,
+because its identity appears in the enumeration.
+More precisely, if $(a,n)\in B$ and $u:a\to b$ is any arrow of $D$,
+then for every sufficiently large $m$ there is a unique arrow
+$(a,n)\to(b,m)$ with label $u$. To construct it, move by identity
+labels to a level $r\geq n$ at which $u\in E_r$, use $u$ once,
+then move by identities to level $m$. Uniqueness follows from the
+definition of each hom-set as a set of labels.
+
+\subsection{Filtered comma categories and the counit}
+
+For $d\in D$, the comma category $I_d=(p\downarrow d)$ has objects
+$((a,n),u)$ with $u:a\to d$. Its arrows have labels $h$ satisfying
+$u=v\,p(h)$. This is the direction indexing the pointwise left
+Kan extension of covariant diagrams.
+
+Every finite diagram in $I_d$ has a cocone to an identity-labelled
+copy $((d,m),1_d)$ at a sufficiently large level. For each object
+$((a,n),u)$ choose its eventual arrow labelled $u$ to $(d,m)$.
+Every triangle commutes because its two paths have the same label,
+and $p$ is faithful. The category $I_d$ is nonempty, so it is filtered.
+
+The identity-labelled copies of $d$ form a full ray $J_d\subseteq I_d$.
+For each $x=((a,n),u)\in I_d$, an arrow from $x$ to a member of
+this ray must have label $u$ and is therefore unique when it exists.
+It exists at all sufficiently late levels, and existence at one
+level implies existence at every later one. Thus $(x\downarrow J_d)$
+is a nonempty tail of $\mathbb N$, with an initial object.
+This proves that $J_d$ is final for computing colimits.
+
+The pointwise Kan formula is
+\[
+ (p_!F)(d)=\colim_{((b,u)\in p\downarrow d)}F(b).
+\]
+Filtered module colimits are exact, so $p_!$ is exact over every
+ring. On the final ray, $p^*M$ has constant value $M(d)$ and
+identity transition maps. Its colimit is $M(d)$, and the counit
+is the identity under this identification. Hence $p_!p^*M\to M$
+is an isomorphism. The same calculation applies to set-valued
+functors.
+
+The colimit adjunction gives
+\[
+ \colim_BF\cong\colim_Dp_!F.
+\]
+If $D$ is $R$-exact, this identity and exactness of $p_!$ prove
+$R$-exactness of $B$. Conversely, restriction $p^*$ is exact and
+\[
+ \colim_Bp^*M\cong\colim_Dp_!p^*M\cong\colim_DM.
+\]
+Thus $R$-exactness of $B$ implies that of $D$. An explicit failing
+short exact sequence also pulls back to one with the same failing
+colimit sequence, so this comparison preserves nonexactness.
+
+\subsection{Categories of elements and totality}
+
+For an arbitrary $F:B\to\operatorname{Set}$, put $G=p_!F$.
+The unit defines a comparison
+$\eta_F:\operatorname{El}_B(F)\to\operatorname{El}_D(G)$.
+Over an object $(d,y)$ its comma category
+$(\eta_F\downarrow(d,y))$ has objects $(b,x,u)$ with
+$u:p(b)\to d$ and with $(b,u,x)$ representing the class $y$
+in $\colim_{I_d}F(b)$. Its arrows are $h:b\to b'$ satisfying
+\[
+ F(h)x=x',\qquad u=u'p(h).
+\]
+It is the category of representatives of one fixed colimit
+element in a set-valued diagram on the filtered category $I_d$.
+
+Such a category is nonempty and filtered. Every colimit element
+has a representative. Two representatives of the same element
+become equal at a common later stage: a finite zigzag of colimit
+relations witnesses their equality, and filteredness gives a
+common cocone where all those relations hold. Parallel arrows
+between representatives are equalized by a later arrow in $I_d$;
+its image under the set functor gives the required arrow between
+elements. These are precisely the filteredness conditions.
+
+Nonempty filtered categories have contractible nerves, and
+Quillen's Theorem A, in its overcategory form, now gives
+\[
+ N\operatorname{El}_B(F)\simeq
+ N\operatorname{El}_D(p_!F)
+\]
+\citep[Section 1, Theorem A and Proposition 3, Corollary 2]{Quillen}.
+If $D$ is total, this proves totality of $B$ for every $F$.
+Conversely take $F=p^*G$ for a set functor on $D$ and use the
+counit $p_!p^*G\cong G$ to reflect totality.
+
+All copies of a fixed object of $D$ are joined by identity-labelled
+arrows. Every arrow of $D$ occurs between appropriate copies.
+Thus a zigzag in $D$ connects the corresponding copies in $B$;
+a zigzag in $B$ projects to one in $D$. This proves the asserted
+bijection on components and completes the proof of
+Proposition~\ref{prop:countable-replacement}.
+
+\subsection{The reduction for total categories}
+
+\begin{corollary}[Preserving all coefficient rings]\label{cor:profile-hull}
+Every total small category $A$ and every countable subcategory
+$B_0\subseteq A$ admit a countable total subcategory $D\subseteq A$
+containing $B_0$ such that $E(D)=E(A)$. Thus $D$ and $A$ are
+exact over exactly the same commutative rings.
+If $A$ is nonempty and connected, $D$ may be chosen nonempty and connected.
+If $A$ has countable hom-sets, $D$ may be full.
+\end{corollary}
+\begin{proof}
+If $A$ is connected and nonempty, apply
+Theorem~\ref{thm:countable-hull} to the countable family of all prime
+fields, including $\Q$: preserve exactness for those in $E(A)$
+and preserve nonexactness for the others.
+Proposition~\ref{prop:coefficient-profile} then gives the conclusion.
+
+For arbitrary $A$, select all components meeting $B_0$ and, for
+each prime field over which $A$ is nonexact, one component
+with that failure. There are countably many selected components.
+Apply the connected case in each, preserving its complete field
+profile, and take the union. Exactness over a field holds on a
+disjoint union precisely when it holds on every component.
+The selected obstruction components therefore give $E(D)=E(A)$.
+Totality and the asserted fullness are also componentwise.
+For empty $A$ take $D$ empty; if $A$ is nonempty and no component
+was selected, include one arbitrary component.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:direct-replacement}]
+Use Corollary~\ref{cor:profile-hull} to obtain a connected countable
+total subcategory $D\subseteq A$ with the same coefficient profile.
+Apply Proposition~\ref{prop:countable-replacement} and compose
+$B\to D\subseteq A$. This functor is faithful; its domain has all
+the required finiteness properties, is connected and total, and
+has the same exact coefficient rings as $A$.
+Taking all prime fields as the exact coefficients and $\Q$ as
+a nonexact coefficient gives the asserted counterexample reduction.
+The component reduction following Theorem~\ref{thm:countable-hull}
+also covers an initially disconnected counterexample.
+\end{proof}
+
+
+\section{The complete dimension-three certificate}\label{sec:fano}
+
+We describe the finite calculation so that its logical scope is
+independent of the software used to discover the witnesses.
+Identify $Q\setminus\{0\}$ with the binary integers $1,\ldots,7$;
+addition is exclusive-or. A reference order is a permutation $o$ of
+these seven integers. The group $\operatorname{GL}_3(\F_2)$ has
+$(8-1)(8-2)(8-4)=168$ elements and acts freely on reference orders,
+because an automorphism preserving a finite linear order fixes every
+point. There are therefore $7!/168=30$ types.
+
+List the seven plane triples in reference order, and then list them
+lexicographically as $a_0,\ldots,a_6$. Fix the six permutations
+$\sigma$ of three positions. For a natural order $b$ on $Q$, write
+$\tau_i(b)$ for the permutation describing its restriction along $a_i$.
+Define the integer matrix with rows indexed by $b$ and columns by
+$(i,\sigma)$, $1\leq i\leq6$, by
+\[
+ D_o(b;(i,\sigma))=
+ [\tau_i(b)=\sigma]-[\tau_0(b)=\sigma].
+\]
+An integer vector $w$ on the 168 rows has equal plane marginals
+precisely when $D_o^{\mathsf T}w=0$. Its mass is $\sum_b w_b$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fano}]
+The certificate gives, for one representative of each of the thirty
+orbits, an integer vector $w$ satisfying
+$D_o^{\mathsf T}w=0$. Eight vectors have mass one and twenty-two
+have mass two. In every mass-two case it also gives a vector
+$z\in\F_2^{36}$ satisfying $D_oz=\mathbf1$. For any integral
+$w'$ with $D_o^{\mathsf T}w'=0$, reduction modulo two yields
+\[
+ \sum_b w'_b=\mathbf1^{\mathsf T}w'
+ =z^{\mathsf T}D_o^{\mathsf T}w'=0\pmod2.
+\]
+Thus the minimum mass is exactly two in those cases, and exactly one
+in the other cases. The verifier reconstructs the group, all plane
+triples and all matrix entries, checks these vector identities, checks
+that the thirty orbits are disjoint, and checks that their union is
+all $7!$ reference orders. These finitely many integer identities are
+the certificate of the theorem. Dividing a mass-two vector by two gives
+the asserted normalized measure over $\Z[1/2]$.
+\end{proof}
+
+The generator uses integer normal forms only to find the vectors.
+The separate verifier uses Python's standard library and checks every
+identity directly. The two programs, \emph{Fano natural-order
+certificates}, are cited through the workbench at
+\url{\workbenchurl}. A finite search for similar obstructions in
+larger dimensions would require new matrices and gives no automatic
+passage from this theorem to exactness.
+
+\section{Why the fixed evaluation code requires three}\label{sec:code-three}
+
+The factorial in Theorem~\ref{thm:mass} can be reduced by prescribing the
+outside order naturally, as its proof does. The remaining coordinate
+average has a genuine odd-prime obstruction if the full-dual code is
+kept fixed. We make the restriction on this assertion explicit.
+
+Let $Q=\F_2^3$ have the reference order $1<\cdots<7$ in binary notation,
+and let $P=\F_2^2$ have its three nonzero vectors in the order
+$x_1<x_2<x_3$. Consider the three arrows $a_y:P\to Q$ given by
+\[
+ (a_yx_1,a_yx_2,a_yx_3)=(1,y,1+y),\qquad y\in\{2,4,6\}.
+\]
+Set $E=Q^\vee\setminus\{0\}$. For a coordinate order $\sigma$ on $E$,
+restrict its list of functionals along $a_y$ and delete the zero
+functional. Encode each remaining functional by
+\[
+ \ell(1)+2\ell(y)\in\{1,2,3\}.
+\]
+The resulting word $w_y(\sigma)$ has length six, with each letter
+occurring twice. A signed coordinate average has \emph{equal word
+marginals} when its three pushforwards under $w_2,w_4,w_6$ coincide.
+
+\begin{proposition}[An odd factor in the fixed code]\label{prop:code-three}
+For any commutative ring $R$, a finite $R$-linear combination of the
+coordinate orders of $E$ with equal word marginals has augmentation
+in $3R$. In particular it cannot have augmentation one over $\Z[1/2]$.
+The same obstruction holds for combinations of auxiliary objects using
+this fixed evaluation embedding $j:Q\to\F_2^E$, even if the orders on
+their other vectors vary arbitrarily.
+\end{proposition}
+\begin{proof}
+For a word containing two occurrences of each letter, delete the two
+occurrences of $2$ and put $f(w)=1$ if the remaining word is $1331$ or
+$3113$, and $f(w)=0$ otherwise. We claim
+\[
+ f(w_2(\sigma))+f(w_4(\sigma))+f(w_6(\sigma))=1
+ \quad\text{in }\Z
+\]
+for every coordinate order $\sigma$.
+
+The four functionals satisfying $\ell(1)=1$ form an affine plane over
+$\F_2$. On this four-element set, the three functions
+$\ell\mapsto\ell(2),\ell(4),\ell(6)$ give its three partitions into two
+parallel pairs. The coordinate order selects the partition consisting
+of its two endpoints and its two middle points. Every partition into
+two pairs of an affine binary plane is one of those three partitions:
+the sum of its four points is zero, so the two pairs have the same
+nonzero difference. Exactly one of the three indicators is therefore
+one, proving the claim.
+
+Integrate the displayed identity against the signed coordinate average.
+Equal word marginals make the three integrals equal to the same element
+$r\in R$. Its mass is consequently $3r$. Finally, the word attached to
+a marked support object is unchanged by an auxiliary embedding: new
+coordinates restrict to zero and are deleted, and the old coordinate
+order is preserved. Hence it defines a map out of the auxiliary
+colimit. Any equalizer class supported on this fixed code must have
+equal word marginals, regardless of how its outside vectors are ordered.
+\end{proof}
+
+The workbench includes a separate verification of the identity for all
+$7!=5040$ coordinate orders. This finite check agrees with the four-point
+proof; its characteristic-three certificate makes no claim about other
+evaluation codes, combinations using different supports, or general
+embeddings in $\V$. Those additional possibilities are essential to the
+general coefficient theorem.
+
+\section{Repeated coordinates and actual embedding equalizers}\label{sec:repeated-code}
+
+We give all details of the passage from the finite certificates to
+Theorem~\ref{thm:dyadic-target}. Let $Q=\F_2^3$ have any prescribed
+reference order. A \emph{code word of multiplicity $m$} is a word
+$c=(\ell_1,\ldots,\ell_{7m})$ in the nonzero functionals on $Q$, each
+occurring exactly $m$ times. On the ordered coordinate set
+$E=\{1,\ldots,7m\}$ it defines an injection
+\[
+ j_c:Q\longrightarrow\F_2^E,\qquad
+ v\longmapsto(\ell_1(v),\ldots,\ell_{7m}(v)).
+\]
+Order the nonzero vectors outside $j_cQ$ naturally from the coordinate
+order, and place $j_cQ\setminus\{0\}$ last, in the prescribed order of
+$Q$. This makes an object of the auxiliary category $\C$, together with
+an embedding of $Q$ into its underlying object of $\V$.
+
+Let $a:P\to Q$ be an ordered plane inclusion and let
+$E_a=\{i:\ell_i a\ne0\}$. The complement consists of the $m$ copies of
+the unique nonzero functional annihilating $aP$. Consequently
+\[
+ j_cQ\cap\F_2^{E_a}=j_caP.
+\]
+The induced order on $\F_2^{E_a}\setminus\{0\}$ therefore places its
+vectors outside $j_caP$ first in their natural order and places the
+marked plane last in its prescribed order. Natural coordinate orders
+restrict under passage to a coordinate subset. Hence the isomorphism
+type of this marked support object is determined by the word obtained
+from $c$ by restricting along $a$ and deleting the zero functionals.
+Each of its three nonzero functional labels occurs $2m$ times.
+
+\begin{lemma}[Integer code measures for every reference order]\label{lem:two-code-measures}
+For every ordered three-dimensional binary space there is an integral
+signed measure of mass $16$ on code words of multiplicity one or two
+whose seven ordered-plane word marginals agree. The thirty certified
+measures have supports of between $806$ and $1389$ words.
+For the natural reference order there are also separate measures of
+mass $12$ on $371$ multiplicity-one words and of mass $784$ on $690$
+multiplicity-two words, each with equal plane marginals.
+\end{lemma}
+\begin{proof}
+The certificate lists every word and its integer weight for thirty
+reference orders. Its verifier independently reconstructs
+$\operatorname{GL}_3(\F_2)$ and checks that the thirty reference-order
+orbits are disjoint and cover all $5040$ orders. For each representative
+it reconstructs the seven planes from binary addition, computes
+the restrictions by the binary dot product, deletes zero functionals,
+and adds the signed weights separately for each resulting word.
+All seven resulting integer dictionaries coincide. It also checks
+that every source functional occurs once or twice in each word, and
+that the total mass is exactly $16$ in each case. A separate check
+verifies the two smaller measures stated for the natural order.
+
+For reproducibility, the first search family consists of all $7!$
+permutations of the nonzero dual. For the second, a surjection
+$\F_2^4\to Q^\vee$ is evaluated on the natural order of $\F_2^4$ and
+the zero images are deleted; each nonzero image then occurs twice.
+These give matrices with $5040$ rows and $540$ difference columns, and
+$2520$ rows and $1260$ difference columns, respectively. Exact
+rational solutions, with every omitted equation checked, are cleared
+of denominators. Integer B\'ezout combinations of their masses give
+powers of two dividing $16$, and the final measures are scaled to
+mass $16$. Two reference orders use one additional exact solution.
+These descriptions explain how the candidates were found, but the
+verification needs neither the search nor its rational linear algebra.
+The standard-library verifier and the complete integer certificates
+are part of the workbench at
+\url{\workbenchurl}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic-target}]
+First suppose $\dim Q=3$ and $P$ is a plane, and include all seven
+arrows $P\to Q$.
+For $V\in\V$, put $X_V(C)=\Z[\V(V,C)]$, where the right-hand $C$
+means the underlying ordered vector space of an auxiliary object.
+Composition with the seven arrows gives a natural difference map
+$D:X_Q\to X_P^6$.
+
+View each code in Lemma~\ref{lem:two-code-measures} as its marked
+auxiliary object $j_c$. The support calculation above shows that equal
+word marginals give equal classes in $\colim_\C X_P$. Thus its
+mass-$16$ measure determines
+\[
+ \mu\in\ker(\colim_\C D),\qquad \aug(\mu)=16.
+\]
+By Lemma~\ref{lem:aux}, integral colimits over $\C$ are exact.
+Therefore $\mu$ lifts from $\colim_\C\ker D$. Represent this lift by
+finitely many objectwise kernel vectors. The joint embedding property
+of $\C$ transports all of them to one auxiliary object; add their
+images there. The resulting vector $t$ is a finite integral
+combination of embeddings of $Q$, has augmentation $16$, and equalizes
+all seven arrows. Forgetting the auxiliary coordinate order gives the
+required object $D$ of $\V$.
+
+Every smaller plane family is included in these seven maps. If
+$\dim P=1$, Theorem~\ref{thm:mass} gives augmentation one and it can be
+multiplied by sixteen. If $\dim P=\dim Q$, rigidity makes all arrows
+equal, so sixteen times any one embedding suffices. These observations
+also cover targets of dimension less than three. Finally, division by
+sixteen gives the asserted affine equalizer whenever two is invertible.
+For the natural three-dimensional reference order, combine the two
+smaller measures before lifting: $\mu_{784}-65\mu_{12}$ has mass $4$,
+and the same exactness argument gives that sharper sufficient mass.
+\end{proof}
+
+\section{What remains open}
+
+The coefficient question for $\V$ is settled by
+Theorem~\ref{thm:dyadic-general}: every finite embedding family has a
+dyadic affine equalizer, and the prime two is the only obstruction to
+exactness. The smaller masses remain of separate quantitative interest.
+Theorem~\ref{thm:dyadic-target} gives actual mass $16$ in every target
+of dimension at most three and mass $4$ in the natural three-dimensional
+order. No optimal bound is proved for these embedding equalizers.
+Proposition~\ref{prop:code-three} explains why the original fixed
+full-dual code alone cannot supply the general positive theorem;
+the complete-support polynomial construction permits varying and
+repeated coordinates.
+
+For amenable strong Fra\"iss\'e classes with rigid finite structures,
+functorial amalgamation over nonempty and empty bases, and every open
+subgroup a finite pointwise stabilizer, it remains unknown here whether
+the relation images in Proposition~\ref{prop:filling} can occur.
+No boundedness theorem is established from these structural
+hypotheses. For a total category exact over every prime field, the
+remaining issue is whether a rationally obstructed family can have the
+full saturation pattern $\colim T=\Q/\Z$ in
+Proposition~\ref{prop:rational-gate}. Prime-power exactness and the
+weaker condition $T[p]\ne0$ for every prime already follow from the
+existing algebraic argument. Theorems~\ref{thm:countable-hull} and
+\ref{thm:direct-replacement} reduce this remaining question to categories
+with a strict natural-number degree, finitely many objects of bounded
+degree, and finite incoming slices. All coefficient exactness and
+nonexactness conditions are preserved. The remaining issue is therefore
+whether totality rules out this rational obstruction even for that
+restricted shape. No such exclusion is established here.
+
+\paragraph{Method and records.}
+This paper is AI-produced. The mathematics and text were produced by a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 26 and 27 November 2026, which checked the proofs and the exact certificates. A
+separate reconstruction of the general polynomial argument, after its
+statement and the Fourier/ideal-product approach were given, used
+a different ideal-product proof. A further independent reconstruction
+used only the polynomial theorem's statement, with no method hint;
+the same checker then reconstructed the categorical lifting from the
+definitions and the stated auxiliary exactness and affine criterion.
+Both reconstructions and the author proof received a complete reading
+by another reviewer of the same model. The countable-subcategory theorem received a separate
+complete targeted proof check and a further reconstruction from its
+statement, using universal finite simplicial diagrams instead of
+homology and fundamental-group tests. Both full proofs were read by
+another reviewer of the same model. The finite-slice total replacement
+also received a reconstruction from its statement, with the countable
+hull theorem as an explicit input. That reconstruction gave the stronger
+replacement of every countable category. A further reviewer reconstructed
+that stronger statement without any construction hint. Both full
+reconstructions and a separate direct construction of the total
+replacement received complete targeted readings. The coefficient-profile
+argument and its all-ring hull consequence also received a reconstruction
+from their statements, with prior exposure to the known torsion argument
+disclosed and the earlier hull theorem granted. Both proofs were read
+in full by separate reviewers. No human has checked this text. Before posting, on 30 November 2026, Claude Opus~5.5 (Anthropic) at
+effort max read every proof, reran the four certificate verifiers described in Sections~\ref{sec:fano}--\ref{sec:repeated-code}
+(all pass), and looked at every page. The certificate verifier does not use the
+normal-form implementation used to generate its witnesses. Detailed
+check records are available through \url{\recordurl}, with editable
+sources and programs at \url{\workbenchurl}. The text and accompanying
+original work are dedicated to the public domain under CC0 1.0.
+
+\setlength{\bibsep}{3pt}
+\begin{thebibliography}{9}
+\bibitem[Bruckner(2015)]{Bruckner}
+Bruckner, R. (2015). \emph{A model structure on the category of small
+acyclic categories} (arXiv:1508.00992v1), Theorem 4.6.
+\url{https://arxiv.org/abs/1508.00992}.
+
+\bibitem[Caramello(2014)]{Caramello}
+Caramello, O. (2014). Fra\"iss\'e's construction from a topos-theoretic
+perspective. \emph{Logica Universalis, 8}, 261--281.
+\url{https://doi.org/10.1007/s11787-014-0104-6}.
+\bibitem[Di et~al.(2025)]{DLLX}
+Di, Z., Li, L., Liang, L., \& Xu, F. (2025).
+\emph{Sheaves of modules on atomic sites and discrete representations
+of topological groups} (arXiv:2108.13600v4), Section 5.1.
+\url{https://arxiv.org/abs/2108.13600}.
+\bibitem[Exactness of colimits(2026)]{Substructures}
+\emph{Exactness of colimits and amenability are independent for categories
+of finite substructures}. (2026). Hexagon 2611.01041v1, Theorems 1.2
+and 1.5, Proposition 2.4, Lemma 5.1, Section 5.3.
+\url{https://hexagonmath.org/2611.01041v1}.
+\bibitem[Exact, total and filtered(2026)]{D1}
+\emph{Exact, total and filtered small categories}. (2026).
+Hexagon 2611.01026v1, Theorem A and Proposition 2.3.
+\url{https://hexagonmath.org/2611.01026v1}.
+\bibitem[Harman and Snowden(2026)]{HS}
+Harman, N., \& Snowden, A. (2026). Oligomorphic groups and tensor
+categories. \emph{Inventiones mathematicae}. Advance online publication.
+Definitions 3.1 and 6.2; Remark 10.10.
+\url{https://doi.org/10.1007/s00222-026-01452-2}.
+\bibitem[GPT-6 Astra(2026)]{EmbeddingNotes}
+GPT-6 Astra. (2026, November 18).
+\emph{Exact colimits, total asphericity, and categories of embeddings}
+[Unpublished working manuscript of a run of GPT-6 Astra, ChatGPT Pro mode]. Theorem C.5 and
+Proposition C.7.
+\bibitem[Hubi\v cka and Ne\v set\v ril(2019)]{HN}
+Hubi\v cka, J., \& Ne\v set\v ril, J. (2019). All those Ramsey classes
+(Ramsey classes with closures and forbidden homomorphisms).
+\emph{Advances in Mathematics, 356}, 106791, Theorem 4.46.
+\url{https://doi.org/10.1016/j.aim.2019.106791}.
+\bibitem[Isbell and Mitchell(1976)]{IM}
+Isbell, J., \& Mitchell, B. (1976). Exact colimits and fixed points.
+\emph{Transactions of the American Mathematical Society, 220},
+289--298. \url{https://doi.org/10.1090/S0002-9947-1976-0404377-3}.
+\bibitem[Moore(2013)]{Moore}
+Moore, J. T. (2013). Amenability and Ramsey theory.
+\emph{Fundamenta Mathematicae, 220}, 263--280, Theorem 7.1.
+\url{https://doi.org/10.4064/fm220-3-6}.
+\bibitem[Quillen(1973)]{Quillen}
+Quillen, D. (1973). Higher algebraic $K$-theory: I.
+In H. Bass (Ed.), \emph{Algebraic $K$-theory I: Higher $K$-theories}
+(Lecture Notes in Mathematics, Vol. 341, pp. 85--147). Springer.
+Section 1, Theorem A, pp. 93--96; Proposition 3, Corollary 2.
+\url{https://doi.org/10.1007/BFb0067053}.
+\end{thebibliography}
+\end{document}

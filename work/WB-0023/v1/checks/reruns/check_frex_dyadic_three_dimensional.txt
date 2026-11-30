@@ -1,0 +1,5 @@
+PASS: all 5040 reference orders covered by thirty disjoint GL3(F2) orbits.
+PASS: every integer code measure has mass16 and all seven plane-word marginals agree.
+PASS: every code repeats each nonzero functional once or twice; all Bezout mass identities hold.
+Supports range from 806 to 1389 codes.
+SCOPE: target dimension at most three; categorical lifting is proved separately.

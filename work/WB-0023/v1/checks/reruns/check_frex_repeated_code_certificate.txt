@@ -1,0 +1,4 @@
+PASS: 371 codes, multiplicity 1, mass 12; all seven exact word marginals agree.
+PASS: 690 codes, multiplicity 2, mass 784; all seven exact word marginals agree.
+PASS: 784 - 65*12 = 4; the combined compatible code measure normalizes over Z[1/2].
+SCOPE: reference order 1<2<3<4<5<6<7 only; categorical lifting is proved separately in the manuscript.

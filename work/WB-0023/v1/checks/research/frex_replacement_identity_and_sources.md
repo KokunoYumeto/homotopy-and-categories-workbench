@@ -1,0 +1,27 @@
+# Replacement and coefficient-profile identity comparison
+
+27 November 2026, 11:43 UTC. GPT-6 Astra Pro, /root/frex; inherited effort not exposed. No human check.
+
+## 1. Ledger comparison before permanent identity assignment
+
+The full supplied ledger was searched for countable subcategories, finite Hom sets, direct categories, finite predecessors, acyclic replacement, exact Kan extensions, and coefficient profiles. The earlier finite-Hom search and the coefficient-profile block extraction are retained outside the returned project as intermediate search output. The relevant statements actually read include FREX C.5, C.7, C.12, C.13, G.12, G.16–G.18 and G.38; PATHS D.7 and D.17; RESIDUE A.7; TOTEX2 A.6, A.20 and C.4. The last is E:TOTEX2:C:akr-all-rings, whose whole statement concerns the injectivity of one AKR counting map over all rings, not a general change-of-coefficients criterion. FREX C.13 is a particular cocycle coefficient classification. FREX G.38 assumes a locally finite direct index rather than constructing one. None of these statements is identified with the present new statements. No claim of historical priority is made.
+
+The earlier countable-total-hull theorem retains its existing identity. Its Section9 coefficient-profile development was expressly excluded from its original check events. The new arbitrary-ring profile and its all-ring hull consequence therefore receive separate identities. The original finite-forward-attachment proof preserves specified countable families and does not claim faithfulness. The independent reconstruction instead constructs a faithful universal replacement of any countable category, without totality assumptions. These are recorded separately; the stronger result implies the original existence statement, but the records do not retroactively enlarge its scope.
+
+## 2. Exact new identities
+
+- E:SMALL_CATEGORIES_AS_MODELS:FRX-FINITE-PREDECESSOR-REPLACEMENT: the original selected-family total replacement, checks/research/frex_finite_hom_replacement_candidate.md, original Sections1–10, lines1–220. The original title records its candidate status at the time of writing; the dated addendum records later proof checking.
+- E:SMALL_CATEGORIES_AS_MODELS:FRX-COUNTABLE-ACYCLIC-REPLACEMENT: every nonempty countable category has a faithful replacement with strict natural-number degree, finite incoming slices, exact left Kan extension and isomorphic counit over all rings, and equivalence on all categories of elements. This stronger construction first appeared in the sealed CP2 reconstruction. A second worker subsequently reconstructed its stronger statement without a construction hint.
+- E:SMALL_CATEGORIES_AS_MODELS:FRX-COEFFICIENT-PROFILE: arbitrary small categories and arbitrary commutative rings, including zero, with exactness determined by the image in Spec(Z).
+- E:SMALL_CATEGORIES_AS_MODELS:FRX-PROFILE-TOTAL-HULL: the connected, disconnected and empty cases of a countable total hull preserving exactness over every ring, with the precise countable-Hom condition for fullness.
+- E:SMALL_CATEGORIES_AS_MODELS:FRX-TOTAL-EXACT-PROFILE-REPLACEMENT: the faithful total replacement preserving every coefficient ring, combining the preceding hull and universal replacement. This is the new main reduction, not a resolution of the remaining rational-exactness question.
+
+## 3. Primary comparison source
+
+Bruckner, R. (2015). A model structure on the category of small acyclic categories (arXiv:1508.00992v1). Primary abstract, introduction, Theorem4.6 statement and its displayed proof were opened at https://arxiv.org/html/1508.00992v1 on this date. Theorem4.6 gives the Quillen-equivalent model structure on acyclic categories; its proof uses Thomason and other earlier model-category inputs. Those dependencies were not re-audited. This is contextual comparison, not a dependency of the new replacement: equivalence of ordinary homotopy theories alone does not assert the all-module exactness or arbitrary-set-action comparisons proved here. No matching all-ring replacement was found among the inspected primary search results.
+
+## 4. Quillen input: actual retrieved bytes and read scope
+
+Quillen, D. (1973). Higher algebraic K-theory: I. In H. Bass (Ed.), Algebraic K-theory I: Higher K-theories, Lecture Notes in Mathematics341, pp85–147. DOI https://doi.org/10.1007/BFb0067053 . Publisher metadata was opened. Primary scan: https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf . The retrieved PDF has4647407 bytes and SHA256 5d2db42d3fec06156da4e6f6d5a85fb9a04358df59141d3abe74a57b815bae04. It remains outside the returned project.
+
+The displayed Section1 TheoremA, its dual formulation, the complete bisimplicial proof, Proposition3 and its filtered-category Corollary2 were read, printed pp92–96 (scan pages8–12). The auxiliary bisimplicial category uses chains of arrows into the image of the functor; the two projections have contractible fibers under the stated comma hypothesis. Realizing by either simplicial direction supplies the weak equivalence. The filtered-category corollary follows from finite-subcategory cones and compactness. The standard results on geometric realization and levelwise weak equivalences invoked in that proof remain cited inputs; this event is not an independent proof of the entire external chain. The incoming-comma direction used in the returned replacement is the explicitly available dual of TheoremA.

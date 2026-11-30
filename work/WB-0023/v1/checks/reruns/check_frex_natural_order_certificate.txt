@@ -1,0 +1,2 @@
+PASS: 5040 reference orders, 30 isomorphism types; minimum masses 1 (8 types), 2 (22 types).
+PASS: all integer marginal equations and all 22 parity lower-bound certificates.

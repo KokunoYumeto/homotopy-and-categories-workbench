@@ -1,0 +1,4 @@
+check_frex_natural_order_certificate start 04:11:55 end 04:11:55 exit 0
+check_frex_evaluation_code_obstruction start 04:11:55 end 04:11:55 exit 0
+check_frex_dyadic_three_dimensional start 04:11:55 end 04:11:59 exit 0
+check_frex_repeated_code_certificate start 04:11:59 end 04:11:59 exit 0

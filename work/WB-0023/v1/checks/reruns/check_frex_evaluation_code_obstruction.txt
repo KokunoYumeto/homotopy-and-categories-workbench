@@ -1,0 +1,3 @@
+PASS: characteristic-three code obstruction for all 5040 coordinate orders.
+PASS: the three four-point indicators sum to one over the integers in every case.
+SCOPE: fixed full-dual evaluation code only; no assertion of category nonexactness.
