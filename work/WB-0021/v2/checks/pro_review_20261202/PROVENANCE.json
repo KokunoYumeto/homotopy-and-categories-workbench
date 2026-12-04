@@ -1,0 +1,95 @@
+{
+  "reviewer": "GPT-6 Astra Pro (OpenAI); separate mode and effort unexposed; /root/p08_computations",
+  "review_date": "2026-12-02",
+  "historical_repository": "https://github.com/KokunoYumeto/homotopy-and-categories-workbench",
+  "historical_commit": "6110fbd5815cfac9f81438042122cdc5a55399dd",
+  "historical_programs": [
+    {
+      "file": "code/certify_upper.py",
+      "source_url": "https://raw.githubusercontent.com/KokunoYumeto/homotopy-and-categories-workbench/6110fbd5815cfac9f81438042122cdc5a55399dd/work/WB-0021/v1/checks/code/cp2/certify_upper.py",
+      "sha256": "6013ec4ea794bd44630f01eee211aaaa9a673be10d3cd8b537c4d8e826b2e49c",
+      "unchanged": true
+    },
+    {
+      "file": "code/check_acyclic32.py",
+      "source_url": "https://raw.githubusercontent.com/KokunoYumeto/homotopy-and-categories-workbench/6110fbd5815cfac9f81438042122cdc5a55399dd/work/WB-0021/v1/checks/code/cp2/check_acyclic32.py",
+      "sha256": "a84686657b9cc6420e0d2a86b889891adc2d0c8ab052e7fe0dbedb004b0e0c59",
+      "unchanged": true
+    },
+    {
+      "file": "code/verify_compression_independent.py",
+      "source_url": "https://raw.githubusercontent.com/KokunoYumeto/homotopy-and-categories-workbench/6110fbd5815cfac9f81438042122cdc5a55399dd/work/WB-0021/v1/checks/code/cp2/verify_compression_independent.py",
+      "sha256": "8294961fd8279c5c5056c23741476dd17b044d881f1963423e543ae3a9ff8963",
+      "unchanged": true
+    },
+    {
+      "file": "code/verify_acyclic32_statement_only.py",
+      "source_url": "https://raw.githubusercontent.com/KokunoYumeto/homotopy-and-categories-workbench/6110fbd5815cfac9f81438042122cdc5a55399dd/work/WB-0021/v1/checks/code/cp2/verify_acyclic32_statement_only.py",
+      "sha256": "f70a4ccc13c5688c78d0e53e813504faf72fa5bcc1d954fd29378418957dd036",
+      "unchanged": true
+    }
+  ],
+  "current_review_program": {
+    "file": "code/bind_printed_data.py",
+    "sha256": "bcc230e7df89257fe3cd0237f509138a45a770b86171414f285e6c119da294a6",
+    "authored_in_current_review": true,
+    "purpose": "Bind all printed integral bases/differentials and exceptional cup word to the replayed upper certificate; bind portable table to independently replayed literal matrices."
+  },
+  "runner": {
+    "file": "run_all.py",
+    "sha256": "5816753d9d9b9fa1a48cd55602e31a5f96e434c7daa766d64614368ae861848d",
+    "authored_in_current_review": true,
+    "purpose": "Isolated relative-path execution and six byte-exact output comparisons; no ignored fields."
+  },
+  "fixture": {
+    "file": "inputs/acyclic32_table.json",
+    "sha256": "f6dc337b4e70469c17b4785c1ab9218e87ddfddea20723bd90685ec46336a0e8",
+    "origin": "Exactly ends/composition fields extracted from historical acyclic32_reconstructed.json; all 148 products independently rebound to the literal statement-only certificate by new binder.",
+    "historical_report_sha256": "80c548c04bbf5c76172925da220154d1dfc8004acebd58b9f51435131f60805f",
+    "historical_report_delivered": false
+  },
+  "expected_outputs": [
+    {
+      "file": "expected/acyclic32_statement_only/certificate.json",
+      "sha256": "955876b99ddf94c33418b06e7a0ecc184fd72e875049a718e3b539e0c01c6785",
+      "origin": "Fresh current-review execution"
+    },
+    {
+      "file": "expected/acyclic32_statement_only/summary.json",
+      "sha256": "1660b48334fcdd536f44efeee9f25b81b87af0f3325125ade0d24b6e486a197c",
+      "origin": "Fresh current-review execution"
+    },
+    {
+      "file": "expected/acyclic32_unit_check.json",
+      "sha256": "c7b125195dbe06b63eebbfdc815a4a7e896d51926e88d92881f5d00ab8b00932",
+      "origin": "Fresh current-review execution"
+    },
+    {
+      "file": "expected/finite_algebra_result.json",
+      "sha256": "8b1bc9a7f4710fff23bceb43eca1da8cf12996ecc204fa4075bebfbd60a857a9",
+      "origin": "Fresh current-review execution"
+    },
+    {
+      "file": "expected/printed_data_result.json",
+      "sha256": "8153807ff1e366c8f47f1f65c7ff701862bb2bb20d3b2b45e0319a2759db0bf2",
+      "origin": "Fresh current-review execution"
+    },
+    {
+      "file": "expected/upper22_certificate.json",
+      "sha256": "6914fe42a44aa624497a6d01dd66054df363fa87b510147ba82a70591ef45c67",
+      "origin": "Fresh current-review execution"
+    }
+  ],
+  "historical_comparison": {
+    "four_program_outputs": "All five full outputs from the original-input runs are byte-identical to the pinned historical records; no ignored fields.",
+    "portable_acyclic_output": "Regenerated with minimal table; only input_sha256 differs from the original-input result. The portable run compares its entire output byte for byte."
+  },
+  "scope_limits": [
+    "These programs verify explicit upper witnesses and printed integral/cup data; they do not enumerate all smaller categories or monoids.",
+    "Current read/replays occurred after exposure to the manuscript and existing outputs. Historical statement-only/independent program headers are preserved as historical text, not asserted as the methodology of this review.",
+    "FINMON_CP2 lower-bound theorems are imported prior computer-assisted results under D010. Their census programs/streams/receipts were absent from the complete retrieved 256-entry source-only tree; none was rerun here.",
+    "The upstream acyclic32 lower bound concerns exactly five objects. No unrestricted acyclic-arrow lower bound 32 is inferred."
+  ],
+  "upstream_source_commit": "ae80d3c85be3f159306576e0911a4a28364ea0e0",
+  "upstream_tree_sha256": "c8673cdb1edc756d3766e87ca77569992bb9a3ce06127ade0e78eaf07f7752c0"
+}

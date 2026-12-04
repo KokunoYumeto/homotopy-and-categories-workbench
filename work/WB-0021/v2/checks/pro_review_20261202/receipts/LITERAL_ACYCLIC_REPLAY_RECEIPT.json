@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-02T20:27:49.271581+00:00",
+  "checker": "GPT-6 Astra Pro (OpenAI); /root/p08_math; separate mode and effort unexposed",
+  "check_type": "Full code read followed by separate-instance execution of unchanged historical literal verifier; targeted, after exposure to manuscript proof and author outputs",
+  "program_source": "review/E_II_CP2_v2/computations/author_replay/checks/code/cp2/verify_acyclic32_statement_only.py",
+  "program_sha256": "f70a4ccc13c5688c78d0e53e813504faf72fa5bcc1d954fd29378418957dd036",
+  "executed_copy": "review/E_II_CP2_v2/math/literal_replay/checks/code/cp2/verify_acyclic32_statement_only.py",
+  "code_read_scope": "Entire 245-line Python program read. Literal hom-sets and all seven composition matrices match the manuscript. Typed identity/associativity checks enumerate every composable triple. Complete normalized nerve and all integral boundary matrices are reconstructed. NumPy dtype=object keeps exact integers. Elementary cancellations retain I,P,H; the program checks PI=1, both chain-map equations and 1-IP=dH+Hd in every degree, with zero reduced boundary and ranks 1,0,1,0,1. Its derived two-cocycle and fundamental cycle have unit Alexander-Whitney square pairing, and the oriented 4-cycle matches the displayed tensor-factor formula.",
+  "scope_limit": "This historical script chooses its own simplex ordering and derives a cocycle from the contraction. It independently certifies the literal category homotopy inputs; it is not a separate verification of the exact printed alpha rectangle or decreasing-order pivot history. Those are covered by the posting verifier/root gate. The historical header describing the original statement-only creation is preserved; it does not describe this current after-exposure review.",
+  "exit_code": 0,
+  "certificate_path": "review/E_II_CP2_v2/math/literal_replay/checks/certificates/cp2/acyclic32_statement_only/certificate.json",
+  "certificate_sha256": "955876b99ddf94c33418b06e7a0ecc184fd72e875049a718e3b539e0c01c6785",
+  "summary_path": "review/E_II_CP2_v2/math/literal_replay/checks/certificates/cp2/acyclic32_statement_only/summary.json",
+  "summary_sha256": "1660b48334fcdd536f44efeee9f25b81b87af0f3325125ade0d24b6e486a197c",
+  "author_replay_outputs_identical_byte_for_byte": true,
+  "mathematical_results": {
+    "composable_pairs_including_identities": 148,
+    "associativity_triples_including_identities": 481,
+    "associativity_triples_without_identities": 128,
+    "simplex_counts": [
+      5,
+      27,
+      89,
+      128,
+      64
+    ],
+    "reduced_ranks": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "cup_square_on_H4_generator": 1,
+    "number_of_unit_cancellations": 155,
+    "cocycle_support_size": 17,
+    "H2_cycle_support_size": 12,
+    "H4_cycle_support_size": 64
+  },
+  "assertions_enabled": true,
+  "python_optimization_flag": 0,
+  "PYTHONOPTIMIZE": null
+}

@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Kar}{\operatorname{Kar}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/homotopy-and-categories-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Small finite models of the complex projective plane\newline after Ben-Bassat\thanks{AI-produced.
+The results were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro
+mode) and checked before posting by Claude Opus~5.5 (Anthropic) at effort max; see the last
+section for who found, wrote and checked what. No human has checked this text. To the extent
+that any rights exist in it, they are dedicated to the public domain under CC0~1.0.}}
+\author{}
+\date{Version 2, 4 December 2026\\Prepared 1 December; reviewed 2 December 2026\\Version 1: 30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ben-Bassat proved Fiedorowicz's conjecture that every finite simply connected CW complex is the classifying space of a finite monoid up to homotopy, and asked how small a monoid model of the complex projective plane can be.
+A previously constructed monoid with twenty-three elements gives a category with two objects and twenty-two arrows.
+We give the complete construction, an integral resolution with a primitive cup square, and a proof of the compression equivalence by contractible comma categories.
+We also prove that deleting the complement of an equivariant retract of a biset preserves the homotopy type of the projective plane, and rule out permutation bisets.
+An explicit acyclic model has five objects and thirty-two arrows, and five is the least possible acyclic object count.
+Together with earlier computational lower bounds, these constructions give an unrestricted arrow minimum between nineteen and twenty-two, exact monoid minimum twenty-three, and exact arrow minimum thirty-two among five-object acyclic models.
+The exact unrestricted arrow minimum and the classification of categories attaining it remain unresolved.
+\end{abstract}
+
+\section{The question and the verified results}
+This paper concerns the size of a finite category, with every identity counted as an arrow.
+For a category $\C$, let $N\C$ be its nerve and $B\C=|N\C|$ its classifying space.
+The invariant under consideration is
+\[
+ a(\CP^2)=\min\{\,|\operatorname{Mor}\C|:\C\text{ finite},\ B\C\simeq\CP^2\,\}.
+\]
+The minimum among one-object categories is the minimum order of a finite monoid.
+The minimum number of objects among acyclic categories is a different invariant: an acyclic category has no nonidentity endomorphisms and no arrows in both directions between different objects.
+Allowing nontrivial endomorphism monoids changes both the constructions and the lower-bound problem.
+
+\citet[Theorem C]{BenBassat2026} proved the existence of finite monoid models for every finite simply connected CW complex, answering the conjecture of \citet[p.~323]{Fiedorowicz1984}.
+His explicit examples for $\CP^2$ have $1795$ and $122$ elements, and his final computational discussion asks for the least monoid order.
+\citet[Sections 2--3]{Carcacia2026} develops the complementary problem for finite acyclic categories, using cone attachments and object counts.
+The previously published twenty-three-element monoid, its integral resolution and its cup cocycle occur in \citet[Proposition 5.3]{D2}.
+We use that explicit example, with the finite arithmetic written out below, and prove its comparison with a twenty-two-arrow category.
+No optimality of either number is assumed in the proofs.
+
+\begin{theorem}\label{thm:upper}
+There is a finite category $\C$ with two objects $a,b$ such that
+\[
+ |\C(a,a)|=18,\qquad |\C(b,b)|=1,\qquad
+ |\C(a,b)|=3,\qquad \C(b,a)=\varnothing,
+\]
+and $B\C\simeq\CP^2$.
+In particular, $a(\CP^2)\leq22$.
+The category is specified by the transformation pairs in Section~\ref{sec:monoid} and the restriction in Section~\ref{sec:22}; these data determine every composition.
+\end{theorem}
+
+This upper bound puts the complexity into one endomorphism monoid and a three-element set of arrows to a sink.
+Its proof is integral: rational homology alone would not recognize the projective plane, and neither would a nonzero square that was a nonunit multiple of the top class.
+The comparison used to obtain the category is the following general result.
+
+\begin{theorem}\label{thm:compression}
+Let $M$ be a finite monoid with a proper rectangular-band minimal ideal
+$K=I\times J$, whose product is $(i,j)(i',j')=(i,j')$.
+Let $S$ be a nonempty finite right $M$-set, and suppose every element of $K$ acts as a constant transformation of $S$.
+Let $\C(M,S)$ have source endomorphism monoid $M$, a sink with only its identity, and cross-hom set $S$, with precomposition given by the right action.
+There is a finite monoid
+\[
+ M'=(M\setminus K)\amalg(I\times S),\qquad
+ |M'|=|M|-|I||J|+|I||S|,
+\]
+such that $B\C(M,S)\simeq BM'$.
+Its multiplication is given explicitly in Section~\ref{sec:compression}.
+\end{theorem}
+
+The proof uses Quillen's Theorem A, with the comma categories identified rather than only their homology.
+The construction belongs to the same circle of ideas as the collage and retract-object arguments in \citet[Section 2]{BenBassat2026}; its size formula makes it useful for the arrow-minimum question.
+Theorems~\ref{thm:retract} and~\ref{thm:permutation} give two restrictions on possible smaller two-object models.
+The exact minimum among arbitrary finite categories, and all minimizing categories up to isomorphism and opposition, are not determined by these results.
+
+\begin{theorem}\label{thm:acyclic}
+There is an acyclic category with five objects and thirty-two arrows whose classifying space is homotopy equivalent to $\CP^2$.
+The minimum number of objects among all finite acyclic models of $\CP^2$ is therefore exactly five.
+The hom-set sizes and every composition are displayed in Section~\ref{sec:acyclic}.
+The known five-object acyclic arrow minimum is recorded in Proposition~\ref{prop:known-size-bounds}.
+\end{theorem}
+
+
+The earlier computational results also settle the monoid minimum and the arrow minimum at five acyclic objects.
+We record their exact scopes separately from the upper constructions proved below.
+
+\begin{proposition}[Known size bounds and monoid classification]\label{prop:known-size-bounds}
+Counting every identity as an arrow,
+\[
+ 19\leq a(\CP^2)\leq22.
+\]
+The least order of a finite monoid whose classifying space is homotopy equivalent to $\CP^2$ is $23$.
+There are exactly two ordinary isomorphism classes of such monoids of order $23$, interchanged by opposition, and hence one class up to isomorphism and opposition.
+Among finite acyclic categories with exactly five objects and classifying space homotopy equivalent to $\CP^2$, the least arrow count is $32$.
+\end{proposition}
+
+The unrestricted lower bound is \citet[Theorem~1.395, pp.~286--287]{FINMONCP2}; the monoid minimum and classification are \citet[Theorem~1.37, pp.~30--31]{FINMONCP2}.
+The five-object acyclic lower bound is \citet[Theorem~1.93 and the following remark, p.~67]{FINMONCP2}.
+The attaining upper constructions are verified below.
+
+\section{Proof overview}
+The upper-bound proof has an algebraic part and a topological part.
+The algebraic part begins with a monoid of pairs of transformations on sets of sizes three and five.
+Its fifteen constant pairs form a rectangular band.
+Four idempotents in the integral monoid algebra give a projective resolution of length four.
+Explicit bases reduce exactness to equations between small free abelian groups.
+A two-cocycle and a comparison with the normalized bar resolution give unit pairings in degrees two and four.
+Aperiodicity makes the fundamental group trivial, and the relative Hurewicz theorem then recognizes the homotopy type as $\CP^2$.
+
+The topological part replaces a rectangular minimal ideal by a band of constant states.
+One idempotent adds a retract object to the new monoid.
+The category with two objects maps to this retract completion.
+One comma category has a terminal object; the other is assembled from contractible action categories by coning off the rows of the minimal ideal.
+Quillen's theorem proves the comparison.
+For the explicit monoid, a two-element invariant subset of the three states reduces the source monoid to eighteen elements; restoring the third state under compression recovers the original twenty-three-element monoid, with opposite multiplication.
+
+The structural restrictions use the double mapping cylinder of a biset action bar.
+An equivariant retract gives a topological retract whose quotient is a suspension.
+The nonzero square prevents the degree-two generator from disappearing in that retract.
+For permutation actions, a finite covering and transfer force every degree-two class to vanish on both corners, so its square vanishes.
+
+\section{A recognition lemma}\label{sec:recognition}
+This section states precisely why the integral calculation suffices.
+
+\begin{lemma}\label{lem:recognition}
+Let $X$ be a simply connected CW complex with
+\[
+ H_i(X;\Z)=
+ \begin{cases}\Z,&i=0,2,4,\\0,&\text{otherwise}.
+ \end{cases}
+\]
+If a generator $u\in H^2(X;\Z)$ has square generating $H^4(X;\Z)$, then $X\simeq\CP^2$.
+\end{lemma}
+\begin{proof}
+By the Hurewicz theorem, choose $f:S^2\to X$ inducing an isomorphism on $H_2$ and on $\pi_2$.
+Replace $f$ by its mapping-cylinder inclusion, writing the resulting pair as $(X,S^2)$ without changing the homotopy type of $X$.
+The pair is two-connected.
+Its relative integral homology is $\Z$ in degree four and zero in every other degree.
+Relative Hurewicz first gives $\pi_3(X,S^2)=0$ and then
+$\pi_4(X,S^2)\cong H_4(X,S^2)\cong\Z$; see \citet[Theorem 4.37]{Hatcher2002}.
+Represent a generator by a map of pairs $(D^4,S^3)\to(X,S^2)$, whose boundary is a map $h:S^3\to S^2$.
+The resulting map $S^2\cup_hD^4\to X$ is an integral homology equivalence.
+Both spaces are simply connected, so the homological Whitehead theorem makes it a homotopy equivalence \citep[Corollary 4.33]{Hatcher2002}.
+The square condition says that the Hopf invariant of $h$ is $\pm1$.
+The Hopf invariant is a homomorphism $\pi_3(S^2)\to\Z$ and takes the Hopf map, a generator, to $1$ \citep[Example 4.51 and Proposition 4B.1]{Hatcher2002}.
+Thus $h$ is the Hopf map or its negative.
+Changing the orientation of the attached four-cell identifies the resulting homotopy types, both of which are $\CP^2$.
+\end{proof}
+
+\section{The twenty-three-element monoid}\label{sec:monoid}
+This section verifies the explicit monoid used by the upper construction.
+Put $I=\{0,1,2\}$ and $J=\{0,1,2,3,4\}$.
+For transformations $\sigma:I\to I$ and $\tau:J\to J$, use the product
+\[
+ (\sigma,\tau)(\sigma',\tau')=(\sigma\circ\sigma',\tau'\circ\tau).
+\]
+Let $L$ consist of the identity, all fifteen pairs $x_{ij}$ of constant maps with values $i,j$, and the following seven pairs.
+A word records the images of the states in increasing order.
+\[
+\begin{array}{c|ccccccc}
+ &a&b&c&d&e&f&g\\\hline
+\sigma&002&002&010&202&202&202&212\\
+\tau&02200&41144&04034&03300&12211&40044&00334
+\end{array}
+\]
+The convention for a product of endomorphisms is categorical: $mn$ means $m\circ n$.
+
+\begin{proposition}\label{prop:23}
+The set $L$ is a monoid of order twenty-three and $BL\simeq\CP^2$.
+\end{proposition}
+\begin{proof}
+Composition of transformations is associative, so it suffices to check closure.
+Products involving a constant pair are
+\[
+ mx_{ij}=x_{\sigma_m(i),j},\qquad
+ x_{ij}m=x_{i,\tau_m(j)}.
+\]
+Products of the seven remaining elements are obtained by the displayed transformation rule; they belong to the same twenty-three-element set.
+For reproducibility, the complete table is determined by the two words of each actor, with no unspecified choice.
+Every element satisfies $m^3=m^2$: $a,b,c,g$ are idempotent, while
+$d^2=x_{20}$, $e^2=x_{22}$ and $f^2=x_{24}$.
+In the group completion these equations force every element to be the identity.
+The fundamental group of the nerve is the group with generators the arrows and relations $[m][n]=[mn]$, as follows from its two-skeleton.
+Thus $BL$ is simply connected.
+
+Set $R=\Z L$ and introduce the idempotents
+\[
+ p=x_{00},\qquad q=c-x_{00},\qquad r=1-c,\qquad t=a-x_{00}.
+\]
+The left ideals $P=Rp$, $E=Rq$, $F=Rr$, $G=Rt$ are projective.
+Consider the augmented sequence
+\begin{equation}\label{eq:resolution}
+0\longrightarrow P\xrightarrow{d_4}G\oplus G
+\xrightarrow{d_3}P\oplus F\xrightarrow{d_2}E
+\xrightarrow{d_1}P\xrightarrow{\epsilon}\Z\longrightarrow0,
+\end{equation}
+where $\epsilon$ is augmentation and the maps are determined $R$-linearly by
+\begin{align*}
+d_1(q)&=x_{10}-x_{00},& d_2(p,0)&=x_{03}-x_{00},\\
+d_2(0,r)&=c+d-g-x_{00},&
+d_3(t,0)&=(x_{00}-x_{20},b+e-f-x_{01}),\\
+d_3(0,t)&=(0,a-x_{00}),&
+d_4(p)&=(x_{02}-x_{00},x_{00}-x_{02}).
+\end{align*}
+Each stated image is fixed on the left by the generating idempotent of its source, which is exactly the condition for the map out of that left ideal to be well defined.
+
+Here are integral bases in which exactness can be checked directly:
+\begin{align*}
+P:&\quad x_{00},x_{10},x_{20};\\
+E:&\quad x_{03}-x_{00},\ x_{04}-x_{00},\ x_{13}-x_{10},\ x_{14}-x_{10},\\
+ &\quad x_{23}-x_{20},\ x_{24}-x_{20},\ c-x_{00},\ d-x_{20},\ f-x_{20},\ g-x_{20};\\
+F:&\quad x_{02}-x_{00},\ x_{04}-x_{01},\ x_{12}-x_{10},\ x_{14}-x_{11},\\
+ &\quad x_{22}-x_{20},\ x_{24}-x_{21},\ a-x_{00},\ b-x_{01},\ c-1,\ f-e;\\
+G:&\quad x_{02}-x_{00},\ x_{12}-x_{10},\ x_{22}-x_{20},\ a-x_{00}.
+\end{align*}
+To verify that these are bases, multiply each generating idempotent by each of the twenty-three elements.
+Every product lies in the displayed integer span; conversely every displayed vector is such a product or an integer combination of them.
+Linear independence follows by the coefficients of $x_{i3},x_{i4},c,d,f,g$ for $E$, of $x_{i2},x_{i4},a,b,c,f$ for $F$, and immediately for $P,G$.
+
+Write $E_i$ for the displayed basis of $E$, $V_i$ for the concatenated basis of $P\oplus F$, and $W_i$ for that of $G\oplus G$; subscripts start at one.
+The only nonzero values of $d_1$ are
+\[
+ E_7\mapsto -P_1+P_2,\quad
+ E_8,E_9\mapsto P_1-P_3,\quad
+ E_{10}\mapsto P_2-P_3.
+\]
+Hence its image is $\ker\epsilon$, and its kernel has basis
+\[
+ E_1,\ldots,E_6,\ E_8-E_9,\ E_7+E_8-E_{10}.
+\]
+The nonzero values of $d_2$ are
+\begin{align*}
+V_1&\mapsto E_1,& V_2&\mapsto E_3,&V_3&\mapsto E_5,\\
+V_5&\mapsto-E_1-E_2,&V_7&\mapsto-E_3-E_4,&V_9&\mapsto-E_5-E_6,\\
+V_{11}&\mapsto-E_1+E_8-E_9,&
+V_{12}&\mapsto-E_7-E_8+E_{10},&
+V_{13}&\mapsto-E_5+E_8-E_9.
+\end{align*}
+These generate the displayed kernel of $d_1$, and their relations show that $\ker d_2$ has basis
+\[
+ V_4,V_6,V_8,V_{10},V_1-V_3+V_{11}-V_{13}.
+\]
+The map $d_3$ sends $W_1,W_5$ to $V_4$, $W_2,W_6$ to $V_6$, $W_3,W_7$ to $V_8$, $W_8$ to $V_{10}$, and $W_4$ to the last displayed vector.
+Its image is therefore $\ker d_2$, and its kernel has basis
+$W_1-W_5,W_2-W_6,W_3-W_7$.
+These are the respective images of the three basis vectors of $P$ under $d_4$.
+This proves exactness of \eqref{eq:resolution} over the integers, including injectivity at the left end.
+
+For an idempotent $v\in R$, the tensor product $\Z\otimes_RRv$ is the image of the endomorphism $\epsilon(v)$ of $\Z$.
+The augmentations of $p,q,r,t$ are $1,0,0,0$.
+Tensoring \eqref{eq:resolution} with the trivial right module therefore gives $\Z$ in degrees $0,2,4$ and zero groups elsewhere.
+Consequently $H_i(BL;\Z)$ has the groups in Lemma~\ref{lem:recognition}.
+
+It remains to compute a primitive cup square.
+Let $\lambda:J\times I\to\Z$ be zero except for
+\[
+\lambda(1,1)=\lambda(1,2)=\lambda(2,2)=\lambda(4,1)=1,
+\qquad \lambda(3,1)=-1,
+\]
+and define
+\begin{equation}\label{eq:cocycle}
+ u(m,n)=\lambda(\tau_m(0),\sigma_n(0)).
+\end{equation}
+It is normalized and satisfies
+\[
+u(n,l)-u(mn,l)+u(m,nl)-u(m,n)=0.
+\]
+This is a finite identity of the displayed transformations.
+One can check it by substituting each constant actor using the two product formulas, then the seven pairs in the table; the accompanying arithmetic certificate checks every ordered triple as well.
+The Alexander--Whitney formula represents its square by
+$u(m_1,m_2)u(m_3,m_4)$.
+
+For completeness, the integral generators used for evaluating this square are determined without any kernel choice.
+Let $B_\bullet$ be the normalized free left $R$ bar resolution, with
+\begin{align*}
+\partial(z[m_1|\cdots|m_n])={}&zm_1[m_2|\cdots|m_n]\\
+&+\sum_{i=1}^{n-1}(-1)^iz[m_1|\cdots|m_im_{i+1}|\cdots|m_n]
++(-1)^nz[m_1|\cdots|m_{n-1}],
+\end{align*}
+where a word containing the identity is zero.
+Define an additive contraction by
+$s(z[m_1|\cdots|m_n])=[z|m_1|\cdots|m_n]$ for $z\ne1$ and by zero for $z=1$.
+The cancellation of adjacent faces gives $\partial s+s\partial=\id$ in positive degrees, and in degree zero after subtracting the augmentation.
+Set $F_0(p)=p[\ ]$.
+For the generating idempotent $v$ of a summand in degree $n>0$, recursively set
+\[
+ F_n(v)=v\,s\bigl(F_{n-1}(d_nv)\bigr),
+\]
+and extend $R$-linearly.
+The factor $v$ ensures that this extension is well defined.
+Induction using the contraction identity gives $\partial F_n=F_{n-1}d_n$.
+This is a comparison over the identity of the trivial module and hence induces an isomorphism on homology after tensoring.
+
+Let $z_2,z_4$ be the images of $F_2(p,0),F_4(p)$ after tensoring.
+For instance,
+\[
+ z_2=[x_{00}|x_{00}]-[x_{00}|x_{10}]
+      -[x_{03}|x_{00}]+[x_{03}|x_{10}].
+\]
+Substitution in \eqref{eq:cocycle} gives $u(z_2)=-1$.
+The same recursion gives $z_4$ with $108$ nonzero words.
+Among those words, exactly one contributes to $u\smile u$:
+\[
+ [x_{02}|x_{20}|x_{03}|x_{10}],\qquad
+ \text{coefficient }-1,\quad
+ u(x_{02},x_{20})u(x_{03},x_{10})=-1.
+\]
+Thus $(u\smile u)(z_4)=1$.
+The recursion, not a numerical approximation, specifies the whole cycle; its complete expansion and each differential equality are included in the certificate.
+The two pairings show that $[u]$ and $[u]^2$ are integral generators.
+Lemma~\ref{lem:recognition} proves $BL\simeq\CP^2$.
+\end{proof}
+
+The program \emph{CP2 Upper Certificate} in the \href{\workbenchurl}{workbench} reconstructs the multiplication table from the transformations and verifies all $23^3$ associativity and cocycle equations, the projective-ideal bases, the integer differentials, the comparison chains and both pairings.
+It also verifies the twenty-two-arrow category constructed below.
+The exactness argument above makes the meaning of every matrix check explicit.
+
+\section{Compression of a constant minimal band}\label{sec:compression}
+This section proves Theorem~\ref{thm:compression}, including the comma-category contractions.
+For $m\in M$, left and right multiplication induce transformations
+$\sigma_m:I\to I$ and $\tau_m:J\to J$ with
+\[
+ m(i,j)=(\sigma_m(i),j),\qquad (i,j)m=(i,\tau_m(j)).
+\]
+These formulas follow directly from the rectangular-band law and associativity.
+If $k\in K$ acts constantly on $S$, write $c_k$ for its value.
+The right-action identities give $c_{kl}=c_l$ for $k,l\in K$.
+Consequently $c_{(i,j)}$ depends only on $j$; write it as $c_j$.
+Moreover $c_{\tau_m(j)}=c_jm$.
+Define
+\[
+\eta(i,j)=(i,c_j)\in I\times S.
+\]
+Then $\eta(mk)=m\eta(k)$ and $\eta(km)=\eta(k)m$ for the actions below.
+
+On $M'=(M\setminus K)\amalg(I\times S)$, keep an old product when it lies outside $K$, and replace it by its $\eta$-image when it lies in $K$.
+Set
+\[
+ m(i,s)=(\sigma_m(i),s),\qquad
+ (i,s)m=(i,sm),\qquad
+ (i,s)(j,t)=(i,t).
+\]
+The equivariance equations for $\eta$, together with the left and right action laws, verify associativity for every placement of old and new factors.
+For three old factors whose product enters the ideal, both bracketings give the $\eta$-image of their product in $M$; if no intermediate product enters the ideal, associativity is unchanged.
+The old identity remains an identity because $K$ is proper.
+The map $q:M\to M'$ equal to the identity off $K$ and to $\eta$ on $K$ is a unital homomorphism.
+
+Fix $i_0\in I$, $s_0\in S$ and $e=(i_0,s_0)$.
+In the full subcategory $D$ of $\Kar(M')$ on the idempotents $1,e$, use
+$D(v,w)=wM'v$.
+Then
+\[
+ D(1,1)=M',\quad D(e,e)=\{e\},\quad
+ D(1,e)=\{i_0\}\times S,\quad D(e,1)=I\times\{s_0\}.
+\]
+The inclusion of the object $1$ induces $BM'\simeq BD$.
+Indeed, for an object $v\in\{1,e\}$ its comma category has objects $x\in vM'$ and morphisms $x\to y$ labelled $m\in M'$ with $ym=x$.
+Since $v^2=v$, the arrow $x\to v$ labelled $x$ defines a natural transformation from the identity functor to the constant functor at $v$.
+Its nerve is contractible, and Quillen's Theorem A applies \citep[Theorem A]{Quillen1973}.
+
+There is a functor $F:\C(M,S)\to D$ taking the source to $1$, the sink to $e$, a source endomorphism to its $q$-image, and $s\in S$ to $(i_0,s)$.
+The right-action law is exactly its composition condition.
+The comma category $F\downarrow e$ has the sink with its identity as terminal object.
+
+The objects of $F\downarrow1$ over the source are $n\in M'$, and those over the sink are $*_i$, $i\in I$.
+An arrow $n\to n'$ over a source endomorphism $m$ satisfies $n'q(m)=n$.
+An arrow from a source object to $*_i$ is labelled by a state $s$ and exists exactly when its source is $(i,s)$.
+There are no other nonidentity arrows with a star as source.
+
+For a right $M$-set $T$, let $A(T)$ have objects $t\in T$ and arrows $t\to t'$ labelled $m$ when $t'm=t$.
+Its $d$-simplices are naturally $T\times M^d$, parametrized by the final object and the successive labels.
+Thus this nerve construction preserves pushouts of right $M$-sets and inclusions.
+The right-act pushout
+$M'=M\amalg_K(I\times S)$ yields a pushout description of the source part of the comma category.
+Adding $*_i$ cones off the whole row action category $A(S)$.
+Hence its classifying space is
+\begin{equation}\label{eq:pushout}
+ BA(M)\ \amalg_{BA(K)}\
+ \coprod_{i\in I}\operatorname{Cone}(BA(S)).
+\end{equation}
+There are no omitted mixed simplices: a chain ending at $*_i$ has all earlier vertices in its row, since $K$ is a right ideal and right multiplication preserves rows.
+The inclusion $BA(K)\to BA(M)$ is a simplicial cofibration, so \eqref{eq:pushout} computes the corresponding homotopy pushout.
+
+The category $A(M)$ has terminal object $1$.
+Each row of $K$ is $e_iM$ for any idempotent $e_i$ in that row.
+As above, the arrows $x\to e_i$ labelled $x$ give a natural contraction of $A(e_iM)$: naturality is precisely $ym=x$.
+Thus $BA(K)\to I$ is a homotopy equivalence.
+Each cone in \eqref{eq:pushout} is contractible, and the map from its row component of $BA(K)$ is a homotopy equivalence.
+The whole map from $BA(K)$ to the disjoint union of cones is therefore a homotopy equivalence.
+Its homotopy pushout with $BA(M)$ is homotopy equivalent to the contractible space $BA(M)$.
+Both comma categories are contractible, so Quillen's Theorem A proves $B\C(M,S)\simeq BD\simeq BM'$, as asserted.
+
+\section{The category with twenty-two arrows}\label{sec:22}
+This section applies compression to the explicit monoid without a search over unspecified actions.
+Let $L$ be the monoid of Section~\ref{sec:monoid} and put $L^{\op}$ for its opposite.
+Every transformation $\sigma_m$ in the seven-element table preserves $\{0,2\}\subset I$.
+Therefore
+\[
+ M=\{1,a,b,c,d,e,f,g\}
+    \amalg\{x_{ij}:i\in\{0,2\},\ j\in J\}
+\]
+is an eighteen-element submonoid of $L^{\op}$.
+Its minimal ideal is the rectangular band $J\times\{0,2\}$, where $x_{ij}$ is written in coordinates $(j,i)$.
+The seven nonconstant actors cannot lie in that ideal, while multiplication by a constant enters it; it is indeed the minimal ideal.
+
+Use the right action on $S=I$ given by $s\cdot m=\sigma_m(s)$.
+For opposite multiplication $m*n=nm$ in $L$, one has
+\[
+ (s\cdot m)\cdot n=\sigma_n\sigma_m(s)=\sigma_{m*n}(s).
+\]
+All band elements act constantly.
+Compression replaces $J\times\{0,2\}$ by $J\times I$.
+Sending the new element $(j,i)$ to $x_{ij}$ identifies the compressed monoid with $L^{\op}$: on old elements the product is opposite multiplication, and the mixed products are the same two transformation formulas with their roles exchanged.
+Theorem~\ref{thm:compression} gives
+\[
+ B\C(M,I)\simeq B(L^{\op})\cong BL\simeq\CP^2.
+\]
+The middle homeomorphism reverses every simplex.
+There are $18+1+3=22$ arrows, proving Theorem~\ref{thm:upper}.
+The literal typed composition table satisfies all $6862$ composable-triple associativity equations; these are checked directly by the certificate as well as implied by the action construction.
+
+\section{Two restrictions on smaller models}\label{sec:restrictions}
+This section gives structural tests whose conclusions do not assume any finite census.
+Let $M,N$ be finite monoids and let $S$ be a nonempty finite left-$N$, right-$M$ biset.
+Its collage $\C_S$ has two objects, corner monoids $M,N$, cross-hom set $S$ and no arrows in the reverse direction.
+The classifying space has the double mapping cylinder model
+\[
+ BM\longleftarrow E_S\longrightarrow BN,
+\]
+where $E_S$ is the two-sided action bar.
+One way to verify this model is to divide each nonconstant nerve simplex at its unique crossing arrow; the remaining blocks are words of endomorphisms in the two corners.
+Their face maps are precisely the two action-bar faces and the two endpoint maps.
+This is the collage description of \citet[Lemma 2.5]{BenBassat2026}.
+
+\begin{theorem}\label{thm:retract}
+Suppose $T\subseteq S$ is a nonempty sub-biset with an equivariant retraction $r:S\to T$.
+If $B\C_S\simeq\CP^2$, then $B\C_T\simeq\CP^2$.
+Consequently an arrow-minimal collage of this homotopy type has no proper equivariant retract of its cross-hom biset.
+\end{theorem}
+\begin{proof}
+Inclusion and retraction give functors that are the identity on both corners, hence a retraction $B\C_S\to B\C_T$.
+Choose the double mapping cylinders as CW models.
+The action-bar inclusion $E_T\subseteq E_S$ is a simplicial subcomplex, and the two vertex spaces coincide.
+Their quotient is
+\[
+ B\C_S/B\C_T\cong\Sigma(E_S/E_T),
+\]
+the reduced suspension of the pointed quotient.
+All positive-dimensional products in its reduced cohomology vanish.
+
+If $H^2(B\C_T;\Q)$ were zero, the generator in $H^2(B\C_S;\Q)$ would lift from the quotient by the long exact sequence of the pair.
+Its square would then be zero, contrary to $B\C_S\simeq\CP^2$.
+Every integral homology group of $B\C_T$ is a direct summand of the corresponding group of $B\C_S$.
+It follows that $H_2(B\C_T;\Z)=\Z$ and that the retraction and inclusion are isomorphisms there.
+The degree-two generator therefore pulls back to a generator on $B\C_S$.
+Its square is nonzero, forcing $H_4(B\C_T;\Z)=\Z$; the split maps are isomorphisms in that degree too, and the square is primitive.
+All other positive integral homology groups vanish.
+Its fundamental group is a retract of the trivial group, hence trivial.
+Lemma~\ref{lem:recognition} identifies its homotopy type.
+The arrow count has decreased by $|S|-|T|$ when the retract is proper.
+\end{proof}
+
+\begin{theorem}\label{thm:permutation}
+If both actions on $S$ are by permutations, every product of two degree-two rational cohomology classes of $B\C_S$ is zero.
+In particular, such a collage does not have the homotopy type of $\CP^2$.
+\end{theorem}
+\begin{proof}
+For a finite monoid $M$, the group $H^1(BM;\Q)$ is zero.
+Indeed a one-cocycle is a homomorphism from $M$ to the additive group $\Q$; the eventual repetition of powers of each element forces its value to vanish.
+The same holds for $N$.
+
+For the left-action factor, identify $B(N^{\mathrm{op}})$ with $BN$ by reversing simplices; this fixes the variance convention.
+The commuting permutation actions define a finite covering
+$p:E_S\to BM\times BN$, with $|S|$ sheets.
+In the action-category model each simplex of the base has exactly $|S|$ lifts, one for each initial state, and all transitions are bijections.
+The diagonal action bar has the same realization, over the product, as the two-sided bar used above.
+Summing lifts gives the usual transfer, whose composite with pullback is multiplication by $|S|$.
+Thus $p^*$ is injective on rational cohomology.
+K\"unneth and the vanishing of first cohomology identify
+\[
+ H^2(BM\times BN;\Q)=H^2(BM;\Q)\oplus H^2(BN;\Q).
+\]
+For a degree-two class on the double mapping cylinder, the two corner restrictions have equal pullbacks to $E_S$.
+Their difference therefore lies in the kernel of $p^*$, so both restrictions are zero.
+
+Let $A$ and $B$ be overlapping cylinder neighborhoods of the two corners that cover $B\C_S$ and deformation retract onto $BM$ and $BN$ respectively.
+Every degree-two class lifts both to relative cohomology with respect to $A$ and with respect to $B$.
+Lift one of two classes relative to $A$ and the other relative to $B$.
+Their relative cup product lies in
+$H^4(B\C_S,A\cup B;\Q)=0$.
+Its image is the ordinary product, which therefore vanishes.
+\end{proof}
+
+
+\section{An acyclic model on five objects}\label{sec:acyclic}
+This section gives a second explicit model, for the acyclic object-count problem studied by \citet{Carcacia2026}.
+The five objects are $0,1,2,3,4$ and their identity arrows have the same labels.
+There are no other endomorphisms and no arrows from a larger object to a smaller one.
+The nonidentity hom-sets are
+\[
+\begin{array}{c|ccccc}
+(i,j)&01&02&03&04&12\\\hline
+\C(i,j)&5,6&7,8,9&10,11&12&13,14,15,16\\[2pt]\hline
+(i,j)&13&14&23&24&34\\\hline
+\C(i,j)&17,18,19,20&21,22&23,24,25,26&27,28,29&30,31
+\end{array}
+\]
+To avoid confusing the order of arrows with the order of multiplication in a monoid, the matrices below give $b\circ a$ with $a$ indexing rows and $b$ indexing columns, both in increasing order in their indicated hom-set.
+Write $P_{ijk}$ for this matrix on $\C(i,j)\times\C(j,k)$.
+Every composition with endpoints $0,4$ is the sole arrow $12$.
+The remaining matrices are
+\begin{align*}
+P_{012}&=\begin{pmatrix}7&7&8&8\\8&9&7&9\end{pmatrix},&
+P_{013}&=\begin{pmatrix}10&10&11&10\\10&11&10&10\end{pmatrix},\\
+P_{023}&=\begin{pmatrix}10&10&10&11\\10&10&11&10\\10&11&10&10\end{pmatrix},&
+P_{123}&=\begin{pmatrix}17&17&18&19\\17&18&20&19\\20&20&19&18\\17&18&19&17\end{pmatrix},\\
+P_{124}&=\begin{pmatrix}21&21&22\\21&22&22\\22&22&21\\21&22&21\end{pmatrix},&
+P_{134}&=\begin{pmatrix}21&21\\21&22\\22&21\\22&22\end{pmatrix},\\
+P_{234}&=\begin{pmatrix}27&27\\27&28\\28&29\\29&27\end{pmatrix}.&&
+\end{align*}
+These data specify all products, including identities.
+Associativity is automatic when an identity occurs.
+For a triple of nonidentity arrows its object sequence is one of the five increasing four-term sequences.
+Three have endpoints $0,4$, so both composites are $12$.
+For $0123$ and $1234$, substitution in the displayed matrices gives the same value in both bracketings for each of their $32$ triples.
+Thus the data define an acyclic category.
+There are $5+27=32$ arrows.
+
+Here is an integral homotopy-type check with all the required inputs explicit.
+Let $C_d$ be free on composable words of $d$ nonidentity arrows and let $C_0$ be free on the objects.
+The differential deletes the first or last arrow, or composes two consecutive arrows, with alternating signs.
+It follows directly from the hom-set sizes that
+\[
+ (\operatorname{rank}C_0,\ldots,\operatorname{rank}C_4)=(5,27,89,128,64),\qquad C_d=0\quad(d>4).
+\]
+Ordering words in decreasing lexicographic order fixes each integer matrix without a choice.
+The following elementary reduction describes the whole homology calculation.
+Starting with $d=1$ and proceeding to $d=4$, choose the first entry $\varepsilon=\pm1$ of the matrix $D_d$, reading rows and then columns.
+If it is in row $i$ and column $j$, delete that row and column and replace every surviving entry by
+\[
+ (D_d)_{ab}-(D_d)_{aj}\varepsilon^{-1}(D_d)_{ib}.
+\]
+Delete column $i$ from $D_{d-1}$ and row $j$ from $D_{d+1}$ when those matrices exist; repeat until there is no unit entry.
+A row or column belonging to a zero-rank group is the empty matrix with its prescribed dimensions.
+Applied to the seven displayed product matrices, this gives
+\[
+\begin{array}{c|rrrr}
+ d&1&2&3&4\\\hline
+ \text{unit cancellations}&4&23&65&63
+\end{array}
+\]
+and every residual matrix is zero.
+The remaining chain ranks are $(1,0,1,0,1)$.
+This calculation can be checked entirely by integer additions and multiplications; it involves no numerical rank decision.
+
+For clarity, each reduction step is an integral chain homotopy equivalence.
+Subtract multiples of column $j$ to clear row $i$, then multiples of row $i$ to clear column $j$.
+The adjacent basis changes alter only the row of $D_{d+1}$ and the column of $D_{d-1}$ that will be deleted: the identities $D_dD_{d+1}=0$ and $D_{d-1}D_d=0$ force both to become zero.
+The isolated map $\Z\xrightarrow{\varepsilon}\Z$ is contractible, and its removal gives exactly the displayed formula.
+The stated reduction therefore proves integral homology $\Z$ in degrees $0,2,4$ and zero otherwise, including the absence of torsion.
+
+Define an integral two-cochain $\alpha$ as zero except for the following rectangles of composable pairs:
+\[
+\begin{array}{c|c|r}
+ a&b&\alpha(a,b)\\\hline
+ 5&15,16,17,19,21&1\\
+ 7,15&23,26,27&1\\
+ 8,13&24,28&-1\\
+ 11,18,24&30&-1
+\end{array}
+\]
+Each row assigns its value to every indicated pair.
+Put
+\[
+(r_{13},r_{14},r_{15},r_{16})=(1,-2,-1,2),\qquad
+(s_{23},s_{24},s_{25},s_{26})=(3,-1,-1,-1),
+\]
+and form the chains
+\begin{align*}
+ y&=\sum_{b=13}^{16}r_b\bigl([5,b]-[6,b]\bigr),\\
+ z&=\sum_{b=13}^{16}\sum_{c=23}^{26}r_bs_c
+ \bigl([5,b,c,30]-[5,b,c,31]-[6,b,c,30]+[6,b,c,31]\bigr).
+\end{align*}
+Using the seven composition matrices in the alternating nerve faces gives
+\[
+ \delta\alpha=0,\qquad \partial y=0,\qquad \partial z=0,
+ \qquad \alpha(y)=1,\qquad (\alpha\smile\alpha)(z)=1.
+\]
+The last two evaluations use the ordinary Alexander--Whitney formula
+$(\alpha\smile\alpha)([a,b,c,d])=\alpha(a,b)\alpha(c,d)$.
+For the cycle equations, the first and last faces of $z$ cancel in pairs.
+The three remaining face types reduce, respectively, to
+\[
+\begin{aligned}
+ \sum_b r_b\bigl(\mathbf1_{b\circ5=v}-\mathbf1_{b\circ6=v}\bigr)&=0
+       &&(v\in\C(0,2)),\\
+ \sum_{b,c}r_bs_c\mathbf1_{c\circ b=v}&=0
+       &&(v\in\C(1,3)),\\
+ \sum_c s_c\bigl(\mathbf1_{30\circ c=v}-\mathbf1_{31\circ c=v}\bigr)&=0
+       &&(v\in\C(2,4)).
+\end{aligned}
+\]
+These are small sums in the displayed matrices; the first also proves $\partial y=0$.
+The cocycle equation is
+$\alpha(b,c)-\alpha(b\circ a,c)+\alpha(a,c\circ b)-\alpha(a,b)=0$
+for each of the $128$ composable triples.
+Together with the integral homology calculation, the unit pairings show that $[\alpha]$ and $[\alpha]^2$ generate $H^2$ and $H^4$.
+
+It remains to check the fundamental group.
+Choose one arrow $p_i:0\to i$ and one arrow $q_i:i\to4$ for each object, using the identity at an endpoint.
+Since $\C(0,4)=\{12\}$, every arrow $a:i\to j$ satisfies
+$q_j\circ a\circ p_i=q_j\circ p_j=12$.
+In the groupoid presentation of the fundamental groupoid, cancel $q_j$ to obtain $a\circ p_i=p_j$.
+Every arrow is consequently $p_jp_i^{-1}$ in that groupoid, so every loop is trivial.
+Lemma~\ref{lem:recognition} proves that this category has classifying space $\CP^2$.
+
+The arithmetic verifier \emph{Acyclic32 Unit Check} in the \href{\workbenchurl}{workbench} reads only the literal arrows and products, reconstructs the nerve in decreasing lexicographic order, performs exactly the unit cancellations just specified, and checks the cocycle, cycles and both pairings.
+The verification uses the fixed displayed table and the integral contraction calculation.
+
+Finally, the nerve of an acyclic category on $k$ objects has dimension at most $k-1$, because a nonidentity composable chain never repeats an object.
+Nonzero $H_4$ therefore forces $k\geq5$.
+The example attains this bound, proving Theorem~\ref{thm:acyclic}.
+
+\section{The lower-bound question}
+The prior results in Proposition~\ref{prop:known-size-bounds} distinguish the remaining unrestricted question from the settled monoid and five-object acyclic problems.
+For arbitrary finite categories, the exact arrow minimum lies in $\{19,20,21,22\}$.
+Determining it requires deciding whether a model with nineteen, twenty or twenty-one arrows exists, and then classifying every category attaining the true minimum up to isomorphism and opposition.
+The monoid minimum and its minimizers are already determined by the cited classification.
+
+A finite calculation of some homology groups alone does not settle a candidate with nontrivial endomorphisms: its nerve can have cells in all dimensions, and the higher homology must also be controlled.
+Similarly, a list of hom-set sizes specifies a scope of possible categories but does not verify associativity, integral homology, or cup products for its members.
+The unrestricted lower bound through eighteen arrows uses the prior theorem cited above.
+
+The acyclic object minimum is five by Theorem~\ref{thm:acyclic}, using the homological bound of \citet[Proposition 3.4(a), p.~13]{Carcacia2026}.
+At exactly five objects, the displayed thirty-two-arrow model attains the prior lower bound of Proposition~\ref{prop:known-size-bounds}.
+This fixed-object result makes no claim about the arrow minimum over acyclic models with more objects.
+The exact unrestricted value of $a(\CP^2)$ and the classification of its minimizing categories remain open.
+
+\section*{Provenance and checks}
+This paper is AI-produced. No human has proved, written or checked any part of it.
+
+\paragraph{Who found and wrote what.} The twenty-three-element monoid and its integral resolution are from our earlier deposit \citep[Proposition 5.3]{D2}. The compression theorem, the twenty-two-arrow category, the two structural restrictions and the five-object acyclic model were found, proved and written by a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 26 and 27 November 2026. The lower bound for acyclic models is the homological bound of \citet[Proposition 3.4(a), p.~13]{Carcacia2026}.
+
+\paragraph{Earlier lower bounds and classification.}
+The unrestricted nineteen-arrow lower bound, the exact monoid minimum and its classification, and the exact five-object acyclic arrow minimum are imported from the earlier computational theorems of \citet[Theorems~1.37, 1.93 and~1.395]{FINMONCP2}.
+The present review checked their statements, proof scope and application here; it did not rerun their lower-bound censuses.
+
+\paragraph{How it was checked.} The writing run checked the explicit construction and the integral certificates. Separate instances of GPT-6 Astra (ChatGPT Pro mode) reconstructed, from the statements alone, the compression theorem (granting the published monoid homotopy input) and the literal acyclic model (computing its integral chains and cup square independently). Before posting, Claude Opus~5.5 (Anthropic) at effort max read every proof and every page, reran the three certificate programs named in the text and in the records, and checked that \citet{Carcacia2026} treats spheres, Moore spaces, real projective spaces and lens spaces but not the complex projective plane. Nothing is formalized.
+
+\paragraph{Records.} The editable paper, the programs and the check records are in our \href{\workbenchurl}{homotopy and categories workbench}; permanent records are indexed at \url{\recordurl}. The check by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 1 December 2026 corrected the two locators for the acyclic homological bound; the mathematical statements and proofs were unchanged by that check. Claude Opus~5.5 (Anthropic) at effort max checked the corrected locators in the cited version on 1 December 2026; this check is in the records of this work. A targeted review by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 2 December 2026 checked the cited object bound, incorporated the precisely scoped prior size and classification results, reran the explicit witness certificates with separate checks, and verified their agreement with the printed data.
+
+\begin{thebibliography}{99}
+\bibitem[Ben-Bassat(2026)]{BenBassat2026}
+Ben-Bassat, O. (2026). \emph{On a conjecture of Fiedorowicz} (arXiv:2610.38760v1). \url{https://arxiv.org/abs/2610.38760v1}.
+\bibitem[Carcac\'ia-Campos(2026)]{Carcacia2026}
+Carcac\'ia-Campos, I. (2026). \emph{How many points does it take to see the homotopy of a space? Minimal acyclic categorical models} (arXiv:2611.09718v1). \url{https://arxiv.org/abs/2611.09718v1}.
+\bibitem[{Classifying spaces}(2026)]{D2}
+\emph{Classifying spaces of finite monoids with bounded homology}. (2026). Hexagon preprint 2611.01042v1, Proposition 5.3. AI-produced: GPT-6 Astra (ChatGPT Pro mode) and Claude Fable~5.2 at effort max. \url{https://hexagonmath.org/2611.01042v1}.
+\bibitem[{Finite categorical models}(2026)]{FINMONCP2}
+\emph{Finite categorical models of $\CP^2$ and two-dimensional resolutions of $S^2$}. (2026).
+AI-produced by GPT-6 Astra (OpenAI, ChatGPT Pro mode).
+Working research record dated 25 November 2026, checkpoint 27 archived 26 November 2026, 373 pp.
+Theorems~1.37 (pp.~30--31), 1.93 and following remark (p.~67), and~1.395 (pp.~286--287).
+\href{https://raw.githubusercontent.com/KokunoYumeto/grothendieck-montpellier-archive/ae80d3c85be3f159306576e0911a4a28364ea0e0/raw/research_returns/FINMON_CP2_checkpoint_27_20261126T0120Z_unzipped/FINMON_CP2/FINMON_CP2_paper.pdf}{Pinned checkpoint 27 PDF}.
+\bibitem[Fiedorowicz(1984)]{Fiedorowicz1984}
+Fiedorowicz, Z. (1984). Classifying spaces of topological monoids and categories. \emph{American Journal of Mathematics, 106}(2), 301--350. \url{https://doi.org/10.2307/2374307}.
+\bibitem[Hatcher(2002)]{Hatcher2002}
+Hatcher, A. (2002). \emph{Algebraic topology}. Cambridge University Press. \url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+\bibitem[Quillen(1973)]{Quillen1973}
+Quillen, D. (1973). Higher algebraic $K$-theory I. In H. Bass (Ed.), \emph{Algebraic $K$-theory I: Higher $K$-theories} (Lecture Notes in Mathematics, Vol. 341, pp. 85--147). Springer. Theorem A.
+\end{thebibliography}
+\end{document}

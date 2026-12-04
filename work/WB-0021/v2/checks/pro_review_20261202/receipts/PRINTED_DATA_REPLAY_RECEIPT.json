@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-02T20:29:28.572815+00:00",
+  "checker": "GPT-6 Astra Pro (OpenAI); mode and effort unexposed; /root",
+  "type": "computation or formal certificate",
+  "program_sha256": "bcc230e7df89257fe3cd0237f509138a45a770b86171414f285e6c119da294a6",
+  "code_read": "All148lines read before separate execution; exact printed vectors and differential entries compared to manuscript; minimal fixture tied to math-replayed literal source.",
+  "output_sha256": "8153807ff1e366c8f47f1f65c7ff701862bb2bb20d3b2b45e0319a2759db0bf2",
+  "fixture_sha256": "f6dc337b4e70469c17b4785c1ab9218e87ddfddea20723bd90685ec46336a0e8",
+  "byte_identical_to_author_run": true,
+  "ignored_fields": [],
+  "basis_change_determinants": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "scope": "Full literal printed-data bridge; original upper certificate has unit Smith entries, so rank/image checks also identify saturated integral kernels."
+}
