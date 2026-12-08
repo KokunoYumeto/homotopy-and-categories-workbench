@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-07T01:49:26.206655+00:00",
+  "program_sha256": "1839b28901063741c21fc301b8cbaf797ad5f557e6cb63329851e2ad6659a3eb",
+  "run_directory": "/tmp/paper3-nerve-initial-jlfd0dpy",
+  "initial_files": [
+    "twograph_nerve_check.py"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "twograph_nerve_check.py"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "c3aae815a7527335faae0d4512e26b8549f30cff4a40d68fc63ce7f2ff12357e",
+  "stderr_bytes": 0,
+  "kind": "Initial isolated execution; final empty-folder replay pending"
+}

@@ -9,7 +9,7 @@ L²-invariants, much of it in answer to questions of Grothendieck's Les Dérivat
 
 | Number | Work | State | Records |
 |---|---|---|---|
-| [WB-0011](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0011.md) | [Totally aspherical small categories need not be filtered or have exact colimits](https://hexagonmath.org/2611.01026) | deposited, version 2 | [`work/WB-0011/v2`](work/WB-0011/v2/README.md) |
+| [WB-0011](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0011.md) | [Totally aspherical small categories need not be filtered or have exact colimits](https://hexagonmath.org/2611.01026) | deposited, version 3 | [`work/WB-0011/v3`](work/WB-0011/v3/README.md) |
 | [WB-0012](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0012.md) | [Exactness of colimits and amenability are independent for categories of finite substructures](https://hexagonmath.org/2611.01041) | deposited, version 1 | [`work/WB-0012/v1`](work/WB-0012/v1/README.md) |
 | [WB-0013](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0013.md) | [Classifying spaces of finite monoids with bounded homology](https://hexagonmath.org/2611.01042) | deposited, version 1 | [`work/WB-0013/v1`](work/WB-0013/v1/README.md) |
 | [WB-0014](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0014.md) | [The first L²-Betti number of aspherical manifolds and Poincaré duality groups of dimension at least three](https://hexagonmath.org/2611.01043) | deposited, version 1 | [`work/WB-0014/v1`](work/WB-0014/v1/README.md) |

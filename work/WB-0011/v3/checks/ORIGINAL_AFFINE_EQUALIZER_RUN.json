@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root/trace_source_audit",
+  "source_url": "https://raw.githubusercontent.com/KokunoYumeto/homotopy-and-categories-workbench/main/work/WB-0011/v1/checks/totex2_affine_equalizer_check.py",
+  "source_git_blob": "c1892e518f3a15853a94b0b6ef730f245b9b5b1e",
+  "source_sha256": "b2989f9161b0e812d2a922e329060db25adf4e6b1f289c5fc4bce8fcd58ca9bb",
+  "source_unchanged": true,
+  "run_dir": "/tmp/paper3_original_affine_a1t427km",
+  "initial_files": [
+    "totex2_affine_equalizer_check.py"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "totex2_affine_equalizer_check.py"
+  ],
+  "started_utc": "2026-12-07T01:32:29.206350+00:00",
+  "ended_utc": "2026-12-07T01:32:35.242552+00:00",
+  "elapsed_seconds": 6.036968273998355,
+  "exit_code": 0,
+  "stdout_bytes": 128,
+  "stderr_bytes": 0,
+  "stdout_sha256": "4882ce21dc925bb753c3375c85778c6c64d040a311915130294da565836a7d7a",
+  "historical_output_sha256": "4882ce21dc925bb753c3375c85778c6c64d040a311915130294da565836a7d7a",
+  "stdout_exactly_matches_historical": true,
+  "scope": "All positive ordered 3-uniform hypergraphs on 3 through 7 vertices; strictly closed W images; exact Q/F2/F3/F5 Gaussian elimination. Integral nonexistence follows via Z-to-Q; n=1,2 have no W arrow."
+}

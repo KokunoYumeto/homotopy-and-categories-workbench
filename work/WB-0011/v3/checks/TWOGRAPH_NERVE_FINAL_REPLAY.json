@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-07T02:03:10.208592+00:00",
+  "program_sha256": "1839b28901063741c21fc301b8cbaf797ad5f557e6cb63329851e2ad6659a3eb",
+  "directory_initially_empty": true,
+  "run_directory": "/tmp/paper3-nerve-final-replay-uax0bgm5",
+  "files_before_run": [
+    "twograph_nerve_check.py"
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "twograph_nerve_check.py"
+  ],
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "stdout_sha256": "c3aae815a7527335faae0d4512e26b8549f30cff4a40d68fc63ce7f2ff12357e",
+  "matches_initial_stdout_exactly": true,
+  "outputs_parsed_as_json": true,
+  "independent_code_check": "POST_FREEZE_TWOGRAPH_AND_CLASSES_COMPARISON.md, completed before this replay"
+}
