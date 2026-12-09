@@ -1,0 +1,310 @@
+{
+  "freeze_time_utc": "2026-12-09T03:43:45.525765+00:00",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode, run AUDITS_1_20261209, worker w18_protected_minima",
+  "scope": "complete protected independent monoid minimum and equality proof; separate root acceptance pending",
+  "submitted_proof_exposure": false,
+  "earlier_freezes_modified": false,
+  "file_count": 60,
+  "files": [
+    {
+      "file": "AUDITS_1_20261209_ATTEMPTS.md",
+      "bytes": 19091,
+      "sha256": "197fc5c86b6cf9a6d32e75e0cd4e718bc40b401218668227ca759430e48534f9"
+    },
+    {
+      "file": "AUDITS_1_20261209_EXPOSURES.md",
+      "bytes": 11965,
+      "sha256": "de2f4d93f09e09d28ac3bd4f9e9fff018eb84e12e1e7febd88637701e37a93cb"
+    },
+    {
+      "file": "AUDITS_1_20261209_MONOID_ATTAINMENT_PROOF.md",
+      "bytes": 8385,
+      "sha256": "5c77c80e88b1b1f36ecd0ad08df25e36f31ad0206bc1f2bfb23b85e64171cdbd"
+    },
+    {
+      "file": "AUDITS_1_20261209_MONOID_FREEZE_README.md",
+      "bytes": 4758,
+      "sha256": "59b450ca1a90b732020b390c0bd8dc7bed9c8a373fd9aaf433a36bd5c09c7e3a"
+    },
+    {
+      "file": "AUDITS_1_20261209_MONOID_GLOBAL_REDUCTION_DRAFT.md",
+      "bytes": 7307,
+      "sha256": "f2b7461d6ef874385a8053ab55ae0ec95ab7ce2e15da2daf7180c48416816e9f"
+    },
+    {
+      "file": "AUDITS_1_20261209_MONOID_MINIMUM_PROOF.md",
+      "bytes": 27550,
+      "sha256": "c2487fa67caea1693136ee47bc56ba6a98d85237d282415f78177b4efc50359f"
+    },
+    {
+      "file": "AUDITS_1_20261209_STRUCTURAL_REDUCTIONS.md",
+      "bytes": 10148,
+      "sha256": "25566114c472f6b9015ebe493e02bc25d30ccebc93d9250df34d40d6e734e285"
+    },
+    {
+      "file": "AUDITS_1_20261209_ambient_square_result.jsonl",
+      "bytes": 64369,
+      "sha256": "1d22e5ddda4553b84db85a11cfe0e0479c1b6588b7fcfaaf53446ff1830b899d"
+    },
+    {
+      "file": "AUDITS_1_20261209_ambient_verification_result.json",
+      "bytes": 3433,
+      "sha256": "d459f32ce17646e14eea9c33629e11847f53c9002172a8c935b048780d2ab64c"
+    },
+    {
+      "file": "AUDITS_1_20261209_attained_monoid_definition.py",
+      "bytes": 790,
+      "sha256": "36d79b85c2a92ccb56cc87ac51b427c2b0e812d9911167d3d4b8f811e1835ba3"
+    },
+    {
+      "file": "AUDITS_1_20261209_category_arithmetic.py",
+      "bytes": 9351,
+      "sha256": "bfbbeca6ff00ed025fefccf7e0cd8e68153314f5c0a757cc4e25238cac77642d"
+    },
+    {
+      "file": "AUDITS_1_20261209_even_square_certificate.py",
+      "bytes": 4339,
+      "sha256": "69ca8e79aa00449f280b72b992c5c33058612b6be97b90ee20752e65c145bcf0"
+    },
+    {
+      "file": "AUDITS_1_20261209_even_square_certificate_result.json",
+      "bytes": 226814,
+      "sha256": "486715340d55a97e2f102d7497104a47f86d7622056c90f4f91cfc212eaab6a6"
+    },
+    {
+      "file": "AUDITS_1_20261209_extension_homology.py",
+      "bytes": 4239,
+      "sha256": "4713d41104afb0bef5cf81f9144a0ba82118a95077a4e00dbd94fabebd591abe"
+    },
+    {
+      "file": "AUDITS_1_20261209_extension_homology_result.json",
+      "bytes": 41399,
+      "sha256": "371863124643956fa90f1f4b0ec6ce5f123ebcbc75d2b23b9add98bf70405045"
+    },
+    {
+      "file": "AUDITS_1_20261209_faithful_extensions.py",
+      "bytes": 4945,
+      "sha256": "aad69f35720e6788335a94904b821f95337b9702468918148ac4761f4c5135c4"
+    },
+    {
+      "file": "AUDITS_1_20261209_faithful_extensions_result.json",
+      "bytes": 1300757,
+      "sha256": "6e13516499f45094e5b9b24e4362c044c7b5ad6c3271d0edb1d2de3215153f8e"
+    },
+    {
+      "file": "AUDITS_1_20261209_global_monoid_controls.py",
+      "bytes": 3778,
+      "sha256": "987ded41bba8872b48ef3e7db9615d51249b14526a79fa6d50ae80fa0a541a9e"
+    },
+    {
+      "file": "AUDITS_1_20261209_global_monoid_verification_result.json",
+      "bytes": 2019,
+      "sha256": "8e33fae0033d64a3cd33bacd1a44e2121a78476bf0a334b32e08f45777d9a978"
+    },
+    {
+      "file": "AUDITS_1_20261209_mod3_ambient_pairs.py",
+      "bytes": 6476,
+      "sha256": "3a1c43427377ca233cec7760be976c0a3b8bb544c8cf631a0f1831440ac4c5a2"
+    },
+    {
+      "file": "AUDITS_1_20261209_mod3_ambient_pairs_result.json",
+      "bytes": 10806993,
+      "sha256": "67c87569cf7ab925e7eb9d6ccf12c6064190ddd5cdf94442a2dda54b37348280"
+    },
+    {
+      "file": "AUDITS_1_20261209_monoid_certificate_environment.json",
+      "bytes": 414,
+      "sha256": "a490ee5200b89b526ec5d664897a2c6c97ee378234a0c623b2325cccd7beb2de"
+    },
+    {
+      "file": "AUDITS_1_20261209_monoid_reproduction_receipt.json",
+      "bytes": 15070,
+      "sha256": "5317b2c2c8345fb48361009f2427516a2ee1943691881bd5b5e5f6f0eb1a8b22"
+    },
+    {
+      "file": "AUDITS_1_20261209_monoid_resolution.py",
+      "bytes": 15947,
+      "sha256": "931ff37753d0bdc69945710529b38a6b7b0b1ff50278a2e126fb621bd28b2278"
+    },
+    {
+      "file": "AUDITS_1_20261209_monoid_resolution_result.json",
+      "bytes": 60147,
+      "sha256": "a4354d86fd11a28be5a15ab09894ce9acf66788e14ebe94da3667d9cdbd50a69"
+    },
+    {
+      "file": "AUDITS_1_20261209_monoid_single_deletions.json",
+      "bytes": 1659,
+      "sha256": "39bdcf837a9622e7932c831d49eb38f6a92fe0d8775fe465a665a3eda4f99d12"
+    },
+    {
+      "file": "AUDITS_1_20261209_order18_square_failure_control.json",
+      "bytes": 55087,
+      "sha256": "3a220a448728c69ac38e9fa859fe30a150d56dba91eb4f80374d7179ea6d51a4"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_all_candidates_input.txt",
+      "bytes": 8509835,
+      "sha256": "b4188f7a09358163435443300fcd11033dae68741bef777e07b27cb39aac0812"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_candidates.jsonl",
+      "bytes": 21198806,
+      "sha256": "1bb681e189c5c5160b89c38dd6ba14fa03df15223416c59bc4b2e70f885a72c8"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_counts.jsonl",
+      "bytes": 26588,
+      "sha256": "d5cdfc46795f2bcb146524fa4903325434f0d15f6599135431c9824a2d8f557d"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_input.txt",
+      "bytes": 1198640,
+      "sha256": "cceea540b351a59daabe644cd27b7f263729183e4c9bc1fd3ba0c2b7dd173326"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_maps.json",
+      "bytes": 4178850,
+      "sha256": "357b6dd50a254378306593cfe70b6e952fb2c201223ad9547f59eef02eaf4929"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_classification_certificate.json",
+      "bytes": 52580,
+      "sha256": "7ee138e673ac9d12b79e33f357717cd06ab86db2839c1ec15b9bfb689eb19eb7"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_coverage_verification.jsonl",
+      "bytes": 17751,
+      "sha256": "80118a993c5f9b3556ef553ef0acf920abd6e01bdb1d1ca50bdc0c730142f44c"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square.cpp",
+      "bytes": 3543,
+      "sha256": "056524d7636474844adcb7c09045a8039db685c817377832972401145f2a94a8"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_census.cpp",
+      "bytes": 1667,
+      "sha256": "c05d6067e9aaace3884bbff5c16f70fbb159b7a1cfa828beaf1b33a2d0ea827f"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_census_input.txt",
+      "bytes": 7312491,
+      "sha256": "18687e1434071363cd80e624b6e2982ea8c7588b05f3f6c791991e0017c40a70"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_census_result.jsonl",
+      "bytes": 42207752,
+      "sha256": "b3e2c20c536af0843af57c08d879dde7f77c1ba5a40644018dc70a9b98bfbe02"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_input.txt",
+      "bytes": 1896863,
+      "sha256": "342b5084c897a817cead3a579ca11f169a79dbb0b5b01af9489547c78346398b"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_survivors.json",
+      "bytes": 8904,
+      "sha256": "1be54eb76813773eb79e25b9ac33409c1f51cbc25369f46c41ace04be76c6b6a"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_submonoids.cpp",
+      "bytes": 2895,
+      "sha256": "1f2985564fc1074fd9500dc13bf83f3b9ce9c1cb2fdb3de9e46e444b1f4adb90"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_survivor_analysis.py",
+      "bytes": 2780,
+      "sha256": "7bd8ce92b8d1d186e37dcc9ddd4e4c9f63f5992036a8f82bdc00a1692fce5eb7"
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_survivor_analysis_result.json",
+      "bytes": 1466020,
+      "sha256": "e8799654f4ce6c317d7e7eaca953f4900d5c09192a3faa2b4433e3c1f81abd49"
+    },
+    {
+      "file": "AUDITS_1_20261209_prepare_global_certificates.py",
+      "bytes": 2433,
+      "sha256": "71da3af1e990fc0a5dfe88990eb7ea78280339c2fa4a582883758fbba525f47a"
+    },
+    {
+      "file": "AUDITS_1_20261209_prepare_pair_census.py",
+      "bytes": 2113,
+      "sha256": "4138e1577291db174a51aefe3e669f1fe049be01d3b3f1958d578bb0e8980755"
+    },
+    {
+      "file": "AUDITS_1_20261209_prepare_pair_square.py",
+      "bytes": 1586,
+      "sha256": "b0adea5df3957ff42cab0ca66a4c71ba01a95a480b9c7a9afc23ff3f938e3f43"
+    },
+    {
+      "file": "AUDITS_1_20261209_rational_pair_square.py",
+      "bytes": 2753,
+      "sha256": "f8355b483897dd16b458b5eeb343c9445a5e74fcc089c51e090741e0fd8a98b5"
+    },
+    {
+      "file": "AUDITS_1_20261209_rational_pair_square_result.json",
+      "bytes": 17644,
+      "sha256": "5c371c41e1ba1e31098748cd281cf3e6ac35a1c1861204a0459c40c3df495102"
+    },
+    {
+      "file": "AUDITS_1_20261209_reproduce_monoid_certificate.py",
+      "bytes": 4734,
+      "sha256": "f4f1860bd73dc6596811e5314b346a21731e44a4989355ef3b823fe73a6895a6"
+    },
+    {
+      "file": "AUDITS_1_20261209_square_primitive_certificates.txt",
+      "bytes": 21047257,
+      "sha256": "33cb51f5c7d91493f9bf666e141b957ac757b51aeb4b07c3d8230d19afd3084f"
+    },
+    {
+      "file": "AUDITS_1_20261209_square_primitive_verification.json",
+      "bytes": 57,
+      "sha256": "c8bf049cd0815cd2bd2c92645924992c7b0193e4c66ac9314eefff1adc55dd81"
+    },
+    {
+      "file": "AUDITS_1_20261209_subgroup_obstructions.py",
+      "bytes": 1967,
+      "sha256": "745be4550dbea599f19d08f061eb89f06f5d010daa73921ad7307e7722e67f2e"
+    },
+    {
+      "file": "AUDITS_1_20261209_subgroup_obstructions_result.json",
+      "bytes": 18044,
+      "sha256": "74192e55cbfa0072eccb5d3d94df113ef2abc20eaeb9fa26095a01d9cc17c7c7"
+    },
+    {
+      "file": "AUDITS_1_20261209_survivor_homology.py",
+      "bytes": 2266,
+      "sha256": "dd93021728700a26f7356a5168922a808d496215257787ba4c17644d1572c2ef"
+    },
+    {
+      "file": "AUDITS_1_20261209_survivor_homology_result.json",
+      "bytes": 7501,
+      "sha256": "7e2ca18b2ebe25fc189e0fcae0269788c1c88b315702d585879003adc005589b"
+    },
+    {
+      "file": "AUDITS_1_20261209_verify_order18_control.py",
+      "bytes": 1411,
+      "sha256": "03b8983a2efefd8be796d8bc2ed2840ded86ef74d4579d229a4c10be887dc3fc"
+    },
+    {
+      "file": "AUDITS_1_20261209_verify_pair_ambients.py",
+      "bytes": 6174,
+      "sha256": "6ed66f9071e2b93462934bbf61392194e27e238b520e4fb72fa6067307dc0197"
+    },
+    {
+      "file": "AUDITS_1_20261209_verify_pair_coverage.cpp",
+      "bytes": 3086,
+      "sha256": "e2d8077de9c961e21441b95a0b3d9f1d4705b1782bce7e01ceee8f0ac422b17f"
+    },
+    {
+      "file": "AUDITS_1_20261209_verify_square_primitives.cpp",
+      "bytes": 1641,
+      "sha256": "40f3a68fbc48b39cab5161f63fb0b3ee9218618ff8f45f544d6c8660291d7a6c"
+    },
+    {
+      "file": "CHECK_EVENTS.tsv",
+      "bytes": 10573,
+      "sha256": "42e05fe05512b1eaf5558e3d658810f1c2c7cfccdfb1aa3ab68c2f4865cdd31f"
+    }
+  ]
+}

@@ -1,0 +1,2311 @@
+{
+  "scope": "faithful one-element extensions of the five literal single-deletion submonoids only",
+  "records": [
+    {
+      "class_index": 0,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 1,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 2,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 3,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 4,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 5,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        4675,
+        5474,
+        6426,
+        12524,
+        14068,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 6,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        4675,
+        5474,
+        6426,
+        12524,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 7,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        4675,
+        5474,
+        6426,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 8,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        4675,
+        5474,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 9,
+      "canonical_nonideal_codes": [
+        6,
+        3131,
+        4675,
+        6426,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 10,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        3900,
+        5474,
+        6427,
+        12524,
+        13293,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 11,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        3900,
+        5474,
+        6427,
+        12524,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 12,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        3900,
+        5474,
+        6427,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 13,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        3900,
+        5474,
+        12524,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 14,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        3900,
+        6427,
+        12524,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 15,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        4681,
+        5474,
+        6436,
+        12518,
+        14074,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 16,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        4681,
+        5474,
+        6436,
+        12518,
+        15819,
+        43927
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 17,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        4681,
+        5474,
+        6436,
+        14074,
+        15819,
+        43927
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 18,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        4681,
+        5474,
+        12518,
+        14074,
+        15819,
+        43927
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 19,
+      "canonical_nonideal_codes": [
+        6,
+        3137,
+        4681,
+        6432,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 20,
+      "canonical_nonideal_codes": [
+        6,
+        3900,
+        4681,
+        5474,
+        6430,
+        13299,
+        14068,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 21,
+      "canonical_nonideal_codes": [
+        6,
+        3900,
+        4681,
+        5474,
+        6430,
+        13299,
+        15819,
+        43936
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 22,
+      "canonical_nonideal_codes": [
+        6,
+        3900,
+        4681,
+        5474,
+        6430,
+        14068,
+        15819,
+        43936
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 23,
+      "canonical_nonideal_codes": [
+        6,
+        3900,
+        4681,
+        5474,
+        13299,
+        14068,
+        15819,
+        43936
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 24,
+      "canonical_nonideal_codes": [
+        6,
+        3900,
+        4681,
+        6426,
+        13293,
+        14074,
+        15819,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 25,
+      "canonical_nonideal_codes": [
+        6,
+        3912,
+        4675,
+        5474,
+        6435,
+        13293,
+        14074,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 26,
+      "canonical_nonideal_codes": [
+        6,
+        3912,
+        4675,
+        5474,
+        6435,
+        13293,
+        15819,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 27,
+      "canonical_nonideal_codes": [
+        6,
+        3912,
+        4675,
+        5474,
+        6435,
+        14074,
+        15819,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 28,
+      "canonical_nonideal_codes": [
+        6,
+        3912,
+        4675,
+        5474,
+        13293,
+        14074,
+        15819,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 29,
+      "canonical_nonideal_codes": [
+        6,
+        3912,
+        4675,
+        6427,
+        13299,
+        14068,
+        15819,
+        43936
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 30,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        9551,
+        15819,
+        62506,
+        63287,
+        64849
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 31,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        9551,
+        15819,
+        62506,
+        63287,
+        72057
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 32,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        9551,
+        15819,
+        62512,
+        63275,
+        65618
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 33,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        9551,
+        15819,
+        62512,
+        63275,
+        72060
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 34,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        15819,
+        62506,
+        63287,
+        64849,
+        72057
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 35,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7049,
+        15819,
+        62512,
+        63275,
+        65618,
+        72060
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 36,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        9552,
+        15819,
+        62506,
+        64050,
+        65618
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 37,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        9552,
+        15819,
+        62506,
+        64050,
+        72055
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 38,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        9552,
+        15819,
+        62512,
+        64056,
+        64849
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 39,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        9552,
+        15819,
+        62512,
+        64056,
+        72061
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 40,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        15819,
+        62506,
+        64050,
+        65618,
+        72055
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 41,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        7824,
+        15819,
+        62512,
+        64056,
+        64849,
+        72061
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 42,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        9551,
+        15819,
+        62506,
+        63287,
+        64849,
+        72057
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 43,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        9551,
+        15819,
+        62512,
+        63275,
+        65618,
+        72060
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 44,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        9552,
+        15819,
+        62506,
+        64050,
+        65618,
+        72055
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 45,
+      "canonical_nonideal_codes": [
+        6,
+        6268,
+        9552,
+        15819,
+        62512,
+        64056,
+        64849,
+        72061
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 46,
+      "canonical_nonideal_codes": [
+        6,
+        6426,
+        10174,
+        15819,
+        37506,
+        38287,
+        39849,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 47,
+      "canonical_nonideal_codes": [
+        6,
+        6426,
+        10174,
+        15819,
+        37512,
+        38275,
+        40618,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 48,
+      "canonical_nonideal_codes": [
+        6,
+        6427,
+        10949,
+        15819,
+        37506,
+        39050,
+        40618,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 49,
+      "canonical_nonideal_codes": [
+        6,
+        6427,
+        10949,
+        15819,
+        37512,
+        39056,
+        39849,
+        43936
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 50,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        10949,
+        15819,
+        38275,
+        39056,
+        40618
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 51,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        10949,
+        15819,
+        38275,
+        39056,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 52,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        10949,
+        15819,
+        38287,
+        39050,
+        39849
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 53,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        10949,
+        15819,
+        38287,
+        39050,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 54,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        15819,
+        38275,
+        39056,
+        40618,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 55,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10168,
+        15819,
+        38287,
+        39050,
+        39849,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 56,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10949,
+        15819,
+        38275,
+        39056,
+        40618,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 57,
+      "canonical_nonideal_codes": [
+        6,
+        6432,
+        10949,
+        15819,
+        38287,
+        39050,
+        39849,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 58,
+      "canonical_nonideal_codes": [
+        6,
+        7043,
+        7824,
+        15819,
+        63275,
+        64056,
+        65618,
+        72051
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 59,
+      "canonical_nonideal_codes": [
+        6,
+        7043,
+        7824,
+        15819,
+        63287,
+        64050,
+        64849,
+        72060
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 60,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 61,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 62,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 63,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 64,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 65,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        4675,
+        5474,
+        6426,
+        12524,
+        14068,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 66,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        4675,
+        5474,
+        6426,
+        12524,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 67,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        4675,
+        5474,
+        6426,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 68,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        4675,
+        5474,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 69,
+      "canonical_nonideal_codes": [
+        3125,
+        3131,
+        4675,
+        6426,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 70,
+      "canonical_nonideal_codes": [
+        3125,
+        3876,
+        4717,
+        6159,
+        6404,
+        13341,
+        15564,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 71,
+      "canonical_nonideal_codes": [
+        3125,
+        3876,
+        4717,
+        6159,
+        6404,
+        13341,
+        15819,
+        43984
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 72,
+      "canonical_nonideal_codes": [
+        3125,
+        3876,
+        4717,
+        6159,
+        6404,
+        15564,
+        15819,
+        43984
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 73,
+      "canonical_nonideal_codes": [
+        3125,
+        3876,
+        4717,
+        6159,
+        13341,
+        15564,
+        15819,
+        43984
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 74,
+      "canonical_nonideal_codes": [
+        3125,
+        3876,
+        6159,
+        6384,
+        13311,
+        15594,
+        15819,
+        43924
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 75,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        11067,
+        15819,
+        37760,
+        38541,
+        39322
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 76,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        11067,
+        15819,
+        37760,
+        39322,
+        44074
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 77,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        11067,
+        15819,
+        38020,
+        38802,
+        39583
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 78,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        11067,
+        15819,
+        38020,
+        38802,
+        44304
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 79,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        15819,
+        37760,
+        38541,
+        39322,
+        44074
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 80,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        9505,
+        15819,
+        38020,
+        38802,
+        39583,
+        44304
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 81,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        11067,
+        15819,
+        37760,
+        38541,
+        39322,
+        44074
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 82,
+      "canonical_nonideal_codes": [
+        3125,
+        6314,
+        11067,
+        15819,
+        38020,
+        38802,
+        39583,
+        44304
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 83,
+      "canonical_nonideal_codes": [
+        3125,
+        6418,
+        10182,
+        11744,
+        15819,
+        38255,
+        39791,
+        40572
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 84,
+      "canonical_nonideal_codes": [
+        3125,
+        6418,
+        10182,
+        11744,
+        15819,
+        38255,
+        39791,
+        43891
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 85,
+      "canonical_nonideal_codes": [
+        3125,
+        6418,
+        10182,
+        15819,
+        38255,
+        39791,
+        40572,
+        43891
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 86,
+      "canonical_nonideal_codes": [
+        3125,
+        6418,
+        10182,
+        15819,
+        38333,
+        39114,
+        39765,
+        43965
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 87,
+      "canonical_nonideal_codes": [
+        3125,
+        9393,
+        10174,
+        15819,
+        37506,
+        38287,
+        39849,
+        43932
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 88,
+      "canonical_nonideal_codes": [
+        3125,
+        9393,
+        10174,
+        15819,
+        37512,
+        38275,
+        40618,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 89,
+      "canonical_nonideal_codes": [
+        3125,
+        10168,
+        10949,
+        15819,
+        38275,
+        39056,
+        40618,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 90,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3900,
+        5474,
+        6427,
+        12524,
+        13293,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 91,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3900,
+        5474,
+        6427,
+        12524,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 92,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3900,
+        5474,
+        6427,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 93,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3900,
+        5474,
+        12524,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 94,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3900,
+        6427,
+        12524,
+        13293,
+        15819,
+        43930
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 95,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 96,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 97,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 98,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 99,
+      "canonical_nonideal_codes": [
+        3131,
+        3137,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 100,
+      "canonical_nonideal_codes": [
+        3131,
+        3900,
+        4675,
+        5474,
+        6426,
+        12524,
+        14068,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 101,
+      "canonical_nonideal_codes": [
+        3131,
+        3900,
+        4675,
+        5474,
+        6426,
+        12524,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 102,
+      "canonical_nonideal_codes": [
+        3131,
+        3900,
+        4675,
+        5474,
+        6426,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 103,
+      "canonical_nonideal_codes": [
+        3131,
+        3900,
+        4675,
+        5474,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 104,
+      "canonical_nonideal_codes": [
+        3131,
+        3900,
+        4675,
+        6426,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 105,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        4675,
+        5474,
+        6426,
+        12524,
+        14068,
+        15819
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 106,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        4675,
+        5474,
+        6426,
+        12524,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 107,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        4675,
+        5474,
+        6426,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 108,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        4675,
+        5474,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 109,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        4675,
+        6426,
+        12524,
+        14068,
+        15819,
+        43935
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 110,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        10168,
+        12518,
+        13299,
+        15819
+      ],
+      "H2_rational_dimension": 1,
+      "status": "missing_H4",
+      "betti": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "class_index": 111,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        10949,
+        12518,
+        13299,
+        15819
+      ],
+      "H2_rational_dimension": 1,
+      "status": "missing_H4",
+      "betti": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "class_index": 112,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        37506
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 113,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        37512
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 114,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        38275
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 3,
+      "betti": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 115,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        38287
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 116,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        39050
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 117,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        39056
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 3,
+      "betti": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 118,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        13299,
+        15819,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "CP2",
+      "betti": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "cup_square": -1,
+      "resolution_length": 4
+    },
+    {
+      "class_index": 119,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        37506,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 120,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        37512,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 121,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        38275,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 122,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        38287,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 123,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        39050,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 124,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        12518,
+        15819,
+        39056,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 125,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        37506,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 126,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        37512,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 127,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        38275,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 128,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        38287,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 129,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        39050,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 130,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        6432,
+        13299,
+        15819,
+        39056,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 131,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        37506,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 132,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        37512,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 133,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        38275,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 3,
+      "betti": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 134,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        38287,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 135,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        39050,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 136,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        5474,
+        12518,
+        13299,
+        15819,
+        39056,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 3,
+      "betti": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 137,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        37506,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 138,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        37512,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 139,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        38275,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    },
+    {
+      "class_index": 140,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        38287,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 141,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        39050,
+        43926
+      ],
+      "H2_rational_dimension": 0,
+      "status": "wrong_second_homology"
+    },
+    {
+      "class_index": 142,
+      "canonical_nonideal_codes": [
+        3131,
+        3912,
+        6432,
+        12518,
+        13299,
+        15819,
+        39056,
+        43926
+      ],
+      "H2_rational_dimension": 1,
+      "status": "wrong_integral_homology",
+      "known_through": 4,
+      "betti": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "torsion": {
+        "0": [],
+        "1": [],
+        "2": [],
+        "3": []
+      },
+      "resolution_terminates": true
+    }
+  ]
+}

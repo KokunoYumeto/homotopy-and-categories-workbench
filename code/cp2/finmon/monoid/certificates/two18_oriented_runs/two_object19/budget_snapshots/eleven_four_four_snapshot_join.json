@@ -1,0 +1,208 @@
+{
+  "status": "PASS_EXACT_SEVEN_TO_EIGHT_NINETEEN_SNAPSHOT_JOIN",
+  "utc": "2026-11-26T01:00:54.546480+00:00",
+  "program": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/code/finalize_eleven_four_four_nineteen.py",
+    "bytes": 6694,
+    "sha256": "e59807545b00fc77359135ef29eb8aee52017ff986716a2623d3d839522edd7d"
+  },
+  "previous_snapshot": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/two_object19_7_complete_snapshot.json",
+    "bytes": 37027,
+    "sha256": "caab49761ce212dd3de70f24a51d6bb1136f0f9b875137afdc5e310d67c0ffd3"
+  },
+  "initial_inventory": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/two_object19_initial_inventory.json",
+    "bytes": 31185,
+    "sha256": "93078fe181704edbf140c12393f7ed3b8da6f162eebfcb6b370fddddcc848156"
+  },
+  "new_snapshot": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/two_object19_8_complete_snapshot.json",
+    "bytes": 37822,
+    "sha256": "83ae788e7223e6de64aede6af97f2773e64dd60899133271da0267e3617170a5"
+  },
+  "new_analytic_budget_join": {
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/eleven_four_four_complete.json",
+    "bytes": 1627,
+    "sha256": "24c030790bed330996e8c4cd8a818f611d2c1b98e028b8ad601093c29dc78f8e"
+  },
+  "root_review": {
+    "path": "/workspace/library-files/FINMON_CP2_work/root_checked_records/eleven_four_four_root_review.json",
+    "bytes": 3644,
+    "sha256": "d92c297a66607c4b852696c7913a5c13dfa4a33d8a0dbff52c4779acad9ff798"
+  },
+  "peer_review": {
+    "path": "/workspace/library-files/FINMON_CP2_work/acyclic_reviews/eleven_four_four_converse_independent_review_001.json",
+    "bytes": 12404,
+    "sha256": "43c6efd99c132014d940388c546a4d46fe1be60e39955ca858e831f87ddd8844"
+  },
+  "changed_row_indices": [
+    66
+  ],
+  "unchanged_rows": 90,
+  "complete_profiles": [
+    [
+      9,
+      3,
+      7
+    ],
+    [
+      10,
+      3,
+      6
+    ],
+    [
+      11,
+      3,
+      5
+    ],
+    [
+      12,
+      1,
+      6
+    ],
+    [
+      12,
+      2,
+      5
+    ],
+    [
+      13,
+      1,
+      5
+    ],
+    [
+      13,
+      2,
+      4
+    ],
+    [
+      11,
+      4,
+      4
+    ]
+  ],
+  "pending_profiles": [
+    [
+      5,
+      4,
+      10
+    ],
+    [
+      5,
+      5,
+      9
+    ],
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      5,
+      7,
+      7
+    ],
+    [
+      5,
+      8,
+      6
+    ],
+    [
+      6,
+      4,
+      9
+    ],
+    [
+      6,
+      5,
+      8
+    ],
+    [
+      6,
+      6,
+      7
+    ],
+    [
+      6,
+      7,
+      6
+    ],
+    [
+      6,
+      8,
+      5
+    ],
+    [
+      7,
+      4,
+      8
+    ],
+    [
+      7,
+      5,
+      7
+    ],
+    [
+      7,
+      6,
+      6
+    ],
+    [
+      7,
+      7,
+      5
+    ],
+    [
+      7,
+      8,
+      4
+    ],
+    [
+      8,
+      4,
+      7
+    ],
+    [
+      8,
+      5,
+      6
+    ],
+    [
+      8,
+      6,
+      5
+    ],
+    [
+      8,
+      7,
+      4
+    ],
+    [
+      9,
+      4,
+      6
+    ],
+    [
+      9,
+      5,
+      5
+    ],
+    [
+      9,
+      6,
+      4
+    ],
+    [
+      10,
+      4,
+      5
+    ],
+    [
+      10,
+      5,
+      4
+    ]
+  ],
+  "scope": "Only the reviewed(11,4,4) analytic theorem is added; no unfinished numerical result is used."
+}

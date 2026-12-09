@@ -1,0 +1,115 @@
+[
+  {
+    "deleted_original_label": 16,
+    "projective_dimensions": [
+      3,
+      13,
+      25,
+      20,
+      6
+    ],
+    "terminates": true,
+    "betti_computed": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion_computed": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "last_betti_is_provisional": false
+  },
+  {
+    "deleted_original_label": 17,
+    "projective_dimensions": [
+      3,
+      13,
+      25,
+      20,
+      6
+    ],
+    "terminates": true,
+    "betti_computed": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion_computed": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "last_betti_is_provisional": false
+  },
+  {
+    "deleted_original_label": 18,
+    "projective_dimensions": [
+      3,
+      12,
+      10
+    ],
+    "terminates": true,
+    "betti_computed": [
+      1,
+      0,
+      1
+    ],
+    "torsion_computed": {
+      "0": [],
+      "1": []
+    },
+    "last_betti_is_provisional": false
+  },
+  {
+    "deleted_original_label": 20,
+    "projective_dimensions": [
+      3,
+      13,
+      25,
+      20,
+      6
+    ],
+    "terminates": true,
+    "betti_computed": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion_computed": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "last_betti_is_provisional": false
+  },
+  {
+    "deleted_original_label": 22,
+    "projective_dimensions": [
+      3,
+      12,
+      10
+    ],
+    "terminates": true,
+    "betti_computed": [
+      1,
+      0,
+      1
+    ],
+    "torsion_computed": {
+      "0": [],
+      "1": []
+    },
+    "last_betti_is_provisional": false
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "chunk": "969459",
+  "failure": "FileNotFoundError: the seven old cup payloads are .json.gz, not .json; no arithmetic/mathematical failure. No review receipt was written.",
+  "observed_exit_code": 1,
+  "source": {
+    "bytes": 8201,
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/profile251_nerve_001/check_profile251_prior_gates.py",
+    "sha256": "a3a41a449c5344d567930a3ac47eee2163f53ad4f63920744daa83532ee83323"
+  }
+}

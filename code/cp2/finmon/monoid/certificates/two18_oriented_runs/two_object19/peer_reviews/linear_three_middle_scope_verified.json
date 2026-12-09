@@ -1,0 +1,86 @@
+{
+  "status": "PASS_INDEPENDENT_FULL_THREE_MIDDLE_TRIANGLE_SCOPE_REPLAY",
+  "utc": "2026-11-26T01:05:58.862652+00:00",
+  "program": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/code/check_linear_three_middle_scope_peer.py",
+    "bytes": 5237,
+    "sha256": "c177d69889f75359c2eca050bf0a85bccb082a38d47c4b3803444ec96efd7bf1"
+  },
+  "producer_receipt": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_three_middle_supplement.json",
+    "bytes": 328570,
+    "sha256": "e8b82aa9b17c640d5dd24f8d82e1a3cfced294d2ee9151cc1da1da519dc0525f"
+  },
+  "bindings": [
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_three_middle_supplement.py",
+      "bytes": 5757,
+      "sha256": "bc496f9d3fd86447c4609d5c19bae15a8249e5059eb654e8d4f7870664916c29"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear_three_middle_small_initial_stalk.tex",
+      "bytes": 7243,
+      "sha256": "39a2562551ffdfd8766216db2beff8261fee78ecb1a43ef208b639d56c1a3c5a"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear_three_middle_small_initial_literal.json",
+      "bytes": 295833,
+      "sha256": "7c8f5e87220d3cffed23345b44a64f9da8a26b85cf4c05ae7deb8fc26cad62f2"
+    },
+    {
+      "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/peer_reviews/linear_three_middle_verified.json",
+      "bytes": 7697,
+      "sha256": "0ffcb120eeb12f00707b219148f488f1fe5dd37ba364212effae48180ea2235b"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_small_extreme_supplement.json",
+      "bytes": 927929,
+      "sha256": "a37134c08bb66d638ff13bdeda0f28e3ea9f3c4887cfb4f7de57e11f011160bc"
+    },
+    {
+      "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/peer_reviews/linear_small_extreme_scope_verified.json",
+      "bytes": 4385,
+      "sha256": "b490e89cc5acb3c56de82b6acc56875b568a40a875b8db6b326cc5617d9e634a"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/outputs/linear_small_extreme_root_review.json",
+      "bytes": 11212,
+      "sha256": "cb579ff04b844bb6f64aee52c26a96a3b29889e11efff936818469611e570f02"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_residual_profiles_small_extreme.tsv",
+      "bytes": 9720,
+      "sha256": "b4cf531c889be3d493df86ccaa5da55ef8e485078731fbdf793672c425c665a9"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/three_object19_capacity_partition.json",
+      "bytes": 359997,
+      "sha256": "4512ee244e3db07d1a2b4ec6bda299cba1c10b4556a04d88a72ad2c96ce04bd0"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_residual_profiles_three_middle.tsv",
+      "bytes": 9648,
+      "sha256": "f239edea3a725d757d17348b9232d1490484b1830081b2383a27f73c942a344c"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear19_engine_profiles.tsv",
+      "bytes": 11106,
+      "sha256": "6077ad62b067962ba4df619ea3a7ba3439ca9918d955b7ce122bd4f1c8a32711"
+    }
+  ],
+  "old_profiles": 540,
+  "predicate_bits": 1080,
+  "removed": [
+    48,
+    64,
+    74,
+    79
+  ],
+  "remaining": 536,
+  "numerical": 535,
+  "large": [
+    251
+  ],
+  "exact_test_serialization_sha256": "b0a9c66f181f7974fada1e6c57e549fda83a8c7b92646afaf416dbccae0645f4",
+  "scope": "All old-row/opposite predicates and witnesses, exact raw retained ledger bytes and unchanged617 numerical correspondences independently rebuilt. No finite-search completion or input change is claimed."
+}

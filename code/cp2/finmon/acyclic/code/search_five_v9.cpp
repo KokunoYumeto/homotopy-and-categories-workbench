@@ -1,0 +1,238 @@
+// FINMON_CP2, independent five-object acyclic-category search, 2026-11-25.
+// Multiplication comp[a][b] means a followed by b; identities are 0,...,4.
+// V9: collapse-longest-hom-set gate forces BOTH h03 and h14 >= 2.
+// V8: compress the top-boundary row coordinates to internal faces only.
+// V7: canonicalize successive adjacent product maps using projected stabilizers.
+// V6: normalize new output labels in every nonadjacent hom-set by first use.
+// Target intervals are processed by increasing length. Adjacent arrows remain labelled.
+// V5: the checked objectwise binary-act-cone lemma also prunes profiles.
+// V4: proved short-composite, long-composite and two-double profile gates.
+// Composition-level pruning uses A7:short-composite-gates.
+// V3: compressed literal table output; aborts on output errors.
+// V2: top-H4 kernel pruning and proved four-double-hom rational-cup theorem.
+// No isomorphism, opposition, or cache pruning is used.
+// Every unassigned typed composition branches over used labels and the least
+// unused output label, by the proved first-use relabelling normalization.
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <set>
+#include <zlib.h>
+#include <streambuf>
+using namespace std;
+using Mask=__uint128_t;
+int n; vector<pair<int,int>> hp;
+vector<int> src,dst; vector<vector<int>> hom,domains;
+vector<array<int,3>> assoc;
+vector<vector<vector<int>>> simplex;
+vector<int> pair_index, triple_index;
+unsigned long long top_pruned=0,double_profiles=0,short_profiles=0,long_profiles=0,graph_profiles=0,cup_pruned=0,binary_profiles=0,adjacent_orbit_pruned=0;
+vector<int> variables;
+unsigned long long profiles=0, nodes=0, tables=0, h1pass=0,h2pass=0,retained=0;
+class GzipBuffer:public streambuf{
+ gzFile fp=nullptr; char bytes[65536];
+ bool flush_buffer(){auto len=pptr()-pbase();if(len&&gzwrite(fp,pbase(),unsigned(len))!=len)return false;setp(bytes,bytes+sizeof(bytes));return true;}
+ protected:int_type overflow(int_type c)override{if(!flush_buffer())return traits_type::eof();if(!traits_type::eq_int_type(c,traits_type::eof())){*pptr()=traits_type::to_char_type(c);pbump(1);}return traits_type::not_eof(c);}
+ int sync()override{return flush_buffer()?0:-1;}
+ public:void open(const string&path){fp=gzopen(path.c_str(),"wb6");if(!fp)throw runtime_error("cannot open gzip output");setp(bytes,bytes+sizeof(bytes));}
+ void close(){if(fp){if(!flush_buffer())throw runtime_error("gzip write failed");int code=gzclose(fp);fp=nullptr;if(code!=Z_OK)throw runtime_error("gzip close failed");}}
+ ~GzipBuffer(){if(fp){flush_buffer();gzclose(fp);}}
+};
+class GzipOutput:public ostream{GzipBuffer buf;public:GzipOutput():ostream(&buf){exceptions(ios::badbit|ios::failbit);}void open(const string&p){buf.open(p);}void close(){flush();buf.close();}};
+GzipOutput cert;ofstream profilelog;
+
+int bit(Mask v){return (v>>64)?127-__builtin_clzll((uint64_t)(v>>64)):63-__builtin_clzll((uint64_t)v);}
+int rank2(const vector<Mask>&vs){array<Mask,128>p{};int rank=0;for(Mask v:vs)while(v){int b=bit(v);if(p[b])v^=p[b];else{p[b]=v;rank++;break;}}return rank;}
+vector<Mask> boundary(const vector<int>& comp,int degree){
+ vector<Mask>res;
+ for(const auto& s:simplex[degree]){
+  Mask v=0;
+  if(degree==2){v=(Mask(1)<<(s[0]-5))^(Mask(1)<<(s[1]-5))^(Mask(1)<<(comp[s[0]*n+s[1]]-5));}
+  else if(degree==3){
+   int a=s[0],b=s[1],c=s[2];
+   v=(Mask(1)<<pair_index[b*n+c])^(Mask(1)<<pair_index[comp[a*n+b]*n+c])^(Mask(1)<<pair_index[a*n+comp[b*n+c]])^(Mask(1)<<pair_index[a*n+b]);
+  } else throw runtime_error("unexpected boundary degree");
+  res.push_back(v);
+ }
+ return res;
+}
+// -1 if a length-two composition has not yet been assigned.
+// Otherwise exact H4 dimension, using ker(d0) intersection ker(d4).
+int top_betti(const vector<int>&comp){
+ const auto&A=hom[1];const auto&B=hom[7];const auto&C=hom[13];const auto&D=hom[19];
+ for(int a:A)for(int b:B)if(comp[a*n+b]<0)return -1;
+ for(int b:B)for(int c:C)if(comp[b*n+c]<0)return -1;
+ for(int c:C)for(int d:D)if(comp[c*n+d]<0)return -1;
+ vector<Mask>columns;
+ for(size_t i=1;i<A.size();i++)for(int b:B)for(int c:C)for(size_t j=1;j<D.size();j++){
+  Mask v=0;
+  for(int a:{A[0],A[i]})for(int d:{D[0],D[j]}){
+   v^=Mask(1)<<triple_index[(comp[a*n+b]*n+c)*n+d];
+   v^=Mask(1)<<triple_index[(a*n+comp[b*n+c])*n+d];
+   v^=Mask(1)<<triple_index[(a*n+b)*n+comp[c*n+d]];
+  }
+  columns.push_back(v);
+ }
+ return int(columns.size())-rank2(columns);
+}
+void assess(const vector<int>&comp,const vector<int>&h){
+ tables++;
+ // Every profile has connected total-chain support, so rank(d1)=4.
+ int r2=rank2(boundary(comp,2));
+ if(int(simplex[1].size())-4-r2!=0)return;h1pass++;
+ int r3=rank2(boundary(comp,3));
+ if(int(simplex[2].size())-r2-r3!=1)return;h2pass++;
+ int r4=int(simplex[4].size())-1;
+ if(int(simplex[3].size())-r3-r4!=0)throw runtime_error("Euler consistency failed");
+ retained++;
+ cert<<"{\"profile\":[";for(int i=0;i<10;i++){if(i)cert<<',';cert<<h[i];}
+ cert<<"],\"products\":[";bool first=true;
+ for(int a=5;a<n;a++)for(int b=5;b<n;b++)if(dst[a]==src[b]){if(!first)cert<<',';first=false;cert<<comp[a*n+b];}
+ cert<<"]}\n";
+}
+bool close_associativity(vector<int>&comp){
+ bool changed=true;
+ while(changed){changed=false;
+  for(auto q:assoc){int a=q[0],b=q[1],c=q[2];int ab=comp[a*n+b],bc=comp[b*n+c];if(ab<0||bc<0)continue;
+   int i=ab*n+c,j=a*n+bc;
+   if(comp[i]>=0&&comp[j]>=0){if(comp[i]!=comp[j])return false;}
+   else if(comp[i]>=0){comp[j]=comp[i];changed=true;}
+   else if(comp[j]>=0){comp[i]=comp[j];changed=true;}
+  }
+ }
+ return true;
+}
+bool short_composition_zero(const vector<int>&comp){
+ const auto&A=hom[1];const auto&B=hom[7];const auto&C=hom[13];const auto&D=hom[19];
+ bool collapse=true;
+ for(int b:B){int v=comp[A[0]*n+b];if(v<0){collapse=false;break;}for(int a:A)if(comp[a*n+b]!=v){collapse=false;break;}}
+ if(collapse)return true;
+ collapse=true;
+ for(int c:C){int v=comp[c*n+D[0]];if(v<0){collapse=false;break;}for(int d:D)if(comp[c*n+d]!=v){collapse=false;break;}}
+ if(collapse)return true;
+ for(int c:C){int v=comp[B[0]*n+c];if(v<0)continue;bool same=true;for(int b:B)if(comp[b*n+c]!=v){same=false;break;}if(same)return true;}
+ for(int b:B){int v=comp[b*n+C[0]];if(v<0)continue;bool same=true;for(int c:C)if(comp[b*n+c]!=v){same=false;break;}if(same)return true;}
+ return false;
+}
+
+struct PrefixOrbit { bool keep; vector<vector<int>> next; };
+unordered_map<string,PrefixOrbit> cacheU,cacheV;
+unordered_map<string,bool> cacheW;
+vector<vector<int>> perA,perB,perC,perD;
+vector<vector<int>> perms(int d){vector<vector<int>> out;vector<int> p(d);iota(p.begin(),p.end(),0);do{out.push_back(p);}while(next_permutation(p.begin(),p.end()));return out;}
+string transformed_map(const string&code,int rows,int cols,const vector<int>&p,const vector<int>&q){
+ array<int,256>rename;rename.fill(-1);int used=0;string out;
+ for(int i:p)for(int j:q){unsigned char z=code[i*cols+j];if(rename[z]<0)rename[z]=used++;out.push_back(char(rename[z]));}
+ return out;
+}
+PrefixOrbit prefix_orbit(const string&code,int rows,int cols,const vector<vector<int>>&left,const vector<vector<int>>&right){
+ PrefixOrbit out{true,{}};
+ for(const auto&q:right){bool fixes=false;
+  for(const auto&p:left){string t=transformed_map(code,rows,cols,p,q);if(t<code)return {false,{}};if(t==code)fixes=true;}
+  if(fixes)out.next.push_back(q);
+ }
+ if(out.next.empty())throw runtime_error("identity missing from projected stabilizer");
+ return out;
+}
+bool map_code(const vector<int>&comp,int lhs,int rhs,string&code){
+ const auto&A=hom[lhs];const auto&B=hom[rhs];int offset=hom[src[A[0]]*5+dst[B[0]]][0];
+ for(int a:A)for(int b:B){int z=comp[a*n+b];if(z<0)return false;code.push_back(char(z-offset));}
+ return true;
+}
+bool canonical_adjacent_prefix(const vector<int>&comp){
+ string u,v,w;if(!map_code(comp,1,7,u))return true;
+ auto cu=cacheU.find(u);if(cu==cacheU.end())cu=cacheU.emplace(u,prefix_orbit(u,hom[1].size(),hom[7].size(),perA,perB)).first;
+ if(!cu->second.keep)return false;
+ if(!map_code(comp,7,13,v))return true;
+ string uv=u+char(127)+v;auto cv=cacheV.find(uv);if(cv==cacheV.end())cv=cacheV.emplace(uv,prefix_orbit(v,hom[7].size(),hom[13].size(),cu->second.next,perC)).first;
+ if(!cv->second.keep)return false;
+ if(!map_code(comp,13,19,w))return true;
+ string uvw=uv+char(127)+w;auto cw=cacheW.find(uvw);
+ if(cw==cacheW.end())cw=cacheW.emplace(uvw,prefix_orbit(w,hom[13].size(),hom[19].size(),cv->second.next,perD).keep).first;
+ return cw->second;
+}
+void dfs(vector<int>comp,const vector<int>&h,bool top_checked=false){
+ nodes++;if(!close_associativity(comp))return;
+ if(short_composition_zero(comp)){cup_pruned++;return;}
+ if(!canonical_adjacent_prefix(comp)){adjacent_orbit_pruned++;return;}
+ if(!top_checked){int top=top_betti(comp);if(top>=0){if(top!=1){top_pruned++;return;}top_checked=true;}}
+ int v=-1;for(int at:variables)if(comp[at]<0){
+  int len=dst[at%n]-src[at/n];int oldlen=v<0?100:dst[v%n]-src[v/n];
+  int target=src[at/n]*5+dst[at%n],oldtarget=v<0?100:src[v/n]*5+dst[v%n];
+  if(v<0||len<oldlen||(len==oldlen&&target<oldtarget))v=at;
+ }
+ if(v<0){assess(comp,h);return;}
+ vector<bool> used(n,false);
+ int source=src[v/n],target=dst[v%n];
+ for(int a=5;a<n;a++)for(int b=5;b<n;b++)if(src[a]==source&&dst[b]==target&&dst[a]==src[b]&&comp[a*n+b]>=0)used[comp[a*n+b]]=true;
+ int fresh=-1;for(int val:domains[v])if(!used[val]){fresh=val;break;}
+ for(int val:domains[v])if(used[val]||val==fresh){auto next=comp;next[v]=val;dfs(move(next),h,top_checked);}
+}
+void run_profile(const vector<int>&h){
+ vector<vector<int>>g(5,vector<int>(5));for(int z=0;z<10;z++)g[hp[z].first][hp[z].second]=h[z];
+ int f[5]={5,0,0,0,0};
+ for(int i=0;i<5;i++)for(int j=i+1;j<5;j++){
+  f[1]+=g[i][j];
+  for(int k=j+1;k<5;k++){f[2]+=g[i][j]*g[j][k];
+   for(int l=k+1;l<5;l++){f[3]+=g[i][j]*g[j][k]*g[k][l];
+    for(int m=l+1;m<5;m++)f[4]+=g[i][j]*g[j][k]*g[k][l]*g[l][m];
+   }
+  }
+ }
+ if(f[0]-f[1]+f[2]-f[3]+f[4]!=3)return;
+ 
+ profiles++;
+ auto before=array<unsigned long long,8>{nodes,tables,h1pass,h2pass,retained,top_pruned,cup_pruned,adjacent_orbit_pruned};
+ bool doubles=(h[0]==2&&h[4]==2&&h[7]==2&&h[9]==2);
+ if(doubles)double_profiles++;
+ bool short_skip=(h[1]==1||h[5]==1||h[8]==1);
+ bool long_skip=(h[2]==1||h[6]==1);
+ bool graph_skip=(h[0]==2&&h[4]==2&&(h[7]<4||h[5]<4))||(h[7]==2&&h[9]==2&&(h[4]<4||h[5]<4));
+ short_profiles+=short_skip;long_profiles+=long_skip;graph_profiles+=graph_skip;
+ bool binary_skip=(h[0]<=2&&h[1]<=2&&h[2]<=2&&h[3]<=2)||(h[3]<=2&&h[6]<=2&&h[8]<=2&&h[9]<=2);
+ binary_profiles+=binary_skip;
+ bool skip=doubles||short_skip||long_skip||graph_skip||binary_skip;
+ int internal_rows=h[1]*h[7]*h[9]+h[0]*h[5]*h[9]+h[0]*h[4]*h[8];
+ if(!skip&&(f[1]>128||f[2]>128||internal_rows>128))throw runtime_error("128-bit row capacity exceeded; no truncation performed");
+ src.clear();dst.clear();hom.assign(25,{});
+ for(int i=0;i<5;i++){src.push_back(i);dst.push_back(i);hom[i*5+i].push_back(i);}
+ for(int z=0;z<10;z++)for(int j=0;j<h[z];j++){int id=src.size();src.push_back(hp[z].first);dst.push_back(hp[z].second);hom[hp[z].first*5+hp[z].second].push_back(id);}
+ vector<int>comp(n*n,-2);domains.assign(n*n,{});variables.clear();assoc.clear();
+ for(int a=0;a<n;a++)for(int b=0;b<n;b++)if(dst[a]==src[b]){
+  auto&dom=domains[a*n+b];dom=hom[src[a]*5+dst[b]];
+  if(a<5)comp[a*n+b]=b;else if(b<5)comp[a*n+b]=a;
+  else if(dom.size()==1)comp[a*n+b]=dom[0];else{comp[a*n+b]=-1;variables.push_back(a*n+b);}
+ }
+ for(int a=5;a<n;a++)for(int b=5;b<n;b++)if(dst[a]==src[b])for(int c=5;c<n;c++)if(dst[b]==src[c])assoc.push_back({a,b,c});
+ simplex.assign(5,{});for(int a=5;a<n;a++)simplex[1].push_back({a});
+ for(int d=2;d<=4;d++)for(const auto&s:simplex[d-1])for(int b=5;b<n;b++)if(dst[s.back()]==src[b]){auto v=s;v.push_back(b);simplex[d].push_back(move(v));}
+ for(int d=1;d<=4;d++)sort(simplex[d].begin(),simplex[d].end());
+ pair_index.assign(n*n,-1);triple_index.assign(n*n*n,-1);
+ for(size_t j=0;j<simplex[2].size();j++){auto&q=simplex[2][j];pair_index[q[0]*n+q[1]]=j;}
+ int internal_index=0;for(const auto&q:simplex[3])if(src[q.front()]==0&&dst[q.back()]==4)triple_index[(q[0]*n+q[1])*n+q[2]]=internal_index++;
+ if(internal_index!=internal_rows)throw runtime_error("internal top-face count mismatch");
+ cacheU.clear();cacheV.clear();cacheW.clear();
+ if(!skip){perA=perms(h[0]);perB=perms(h[4]);perC=perms(h[7]);perD=perms(h[9]);dfs(comp,h);}
+ profilelog<<"{\"profile\":[";for(int i=0;i<10;i++){if(i)profilelog<<',';profilelog<<h[i];}
+ profilelog<<"],\"f_vector\":[";for(int i=0;i<5;i++){if(i)profilelog<<',';profilelog<<f[i];}
+ profilelog<<"],\"nodes\":"<<nodes-before[0]<<",\"tables\":"<<tables-before[1]<<",\"h1pass\":"<<h1pass-before[2]<<",\"h2pass\":"<<h2pass-before[3]<<",\"retained\":"<<retained-before[4]<<",\"top_pruned_branches\":"<<top_pruned-before[5]<<",\"cup_pruned_branches\":"<<cup_pruned-before[6]<<",\"adjacent_orbit_pruned_branches\":"<<adjacent_orbit_pruned-before[7]<<",\"binary_act_skip\":"<<(binary_skip?"true":"false")<<",\"short_composite_skip\":"<<(short_skip?"true":"false")<<",\"long_composite_skip\":"<<(long_skip?"true":"false")<<",\"two_double_graph_skip\":"<<(graph_skip?"true":"false")<<",\"four_double_skip\":"<<(doubles?"true":"false")<<"}\n";profilelog.flush();cert.flush();
+}
+void compositions(int at,int rem,vector<int>&h){
+ int lower=(hp[at].second==hp[at].first+1)?2:1;
+ if(at==9){if(rem>=lower){h[at]=rem;run_profile(h);}return;}
+ int tail=0;for(int j=at+1;j<10;j++)tail+=(hp[j].second==hp[j].first+1)?2:1;
+ for(int v=lower;v<=rem-tail;v++){h[at]=v;compositions(at+1,rem-v,h);}
+}
+int main(int argc,char**argv){if(argc!=3)return 2;n=stoi(argv[1]);if(n<19||n>40)return 2;
+ auto start=chrono::steady_clock::now();string stem=argv[2];cert.open(stem+".tables.jsonl.gz");profilelog.open(stem+".profiles.jsonl");
+ for(int i=0;i<5;i++)for(int j=i+1;j<5;j++)hp.push_back({i,j});vector<int>h(10);compositions(0,n-5,h);
+ cert.close();profilelog.close();
+ double sec=chrono::duration<double>(chrono::steady_clock::now()-start).count();
+ cout<<"{\"status\":\"COMPLETE\",\"arrows\":"<<n<<",\"profiles\":"<<profiles<<",\"nodes\":"<<nodes<<",\"normalized_associative_tables\":"<<tables<<",\"h1pass\":"<<h1pass<<",\"h2pass\":"<<h2pass<<",\"retained\":"<<retained<<",\"top_pruned_branches\":"<<top_pruned<<",\"four_double_profiles\":"<<double_profiles<<",\"binary_act_profiles\":"<<binary_profiles<<",\"short_composite_profiles\":"<<short_profiles<<",\"long_composite_profiles\":"<<long_profiles<<",\"two_double_graph_profiles\":"<<graph_profiles<<",\"cup_pruned_branches\":"<<cup_pruned<<",\"adjacent_orbit_pruned_branches\":"<<adjacent_orbit_pruned<<",\"seconds\":"<<sec<<"}\n";
+}

@@ -1,0 +1,3520 @@
+{
+  "surviving_labelled_cases": 69,
+  "ordinary_isomorphism_classes": 23,
+  "cases": [
+    {
+      "class": 0,
+      "candidate_index": 39,
+      "size": 18,
+      "p": 3,
+      "q": 3,
+      "labelled_occurrences": 3,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 12,
+          "group_elements": [
+            12,
+            16
+          ],
+          "group_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "character": [
+            "0",
+            "1/2"
+          ]
+        }
+      }
+    },
+    {
+      "class": 1,
+      "candidate_index": 40,
+      "size": 20,
+      "p": 3,
+      "q": 3,
+      "labelled_occurrences": 3,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 11,
+          "group_elements": [
+            11,
+            18
+          ],
+          "group_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "1/2"
+          ]
+        }
+      }
+    },
+    {
+      "class": 2,
+      "candidate_index": 44,
+      "size": 18,
+      "p": 3,
+      "q": 3,
+      "labelled_occurrences": 3,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 11,
+          "group_elements": [
+            11,
+            16
+          ],
+          "group_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "1/2"
+          ]
+        }
+      }
+    },
+    {
+      "class": 3,
+      "candidate_index": 354,
+      "size": 23,
+      "p": 3,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "zero_rational_H2",
+      "witness": {
+        "row_indices": [
+          80,
+          81,
+          82,
+          92,
+          98,
+          108
+        ],
+        "determinant": -3,
+        "matrix": [
+          [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            -2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "class": 4,
+      "candidate_index": 356,
+      "size": 23,
+      "p": 3,
+      "q": 4,
+      "labelled_occurrences": 2,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 13,
+          "group_elements": [
+            13,
+            19
+          ],
+          "group_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "1/2"
+          ]
+        }
+      }
+    },
+    {
+      "class": 5,
+      "candidate_index": 410,
+      "size": 23,
+      "p": 3,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "zero_rational_H2",
+      "witness": {
+        "row_indices": [
+          80,
+          81,
+          82,
+          92,
+          98,
+          108
+        ],
+        "determinant": -3,
+        "matrix": [
+          [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            -2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "class": 6,
+      "candidate_index": 462,
+      "size": 21,
+      "p": 3,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "integral_square_divisible_by_two",
+      "certificate_class": 6
+    },
+    {
+      "class": 7,
+      "candidate_index": 463,
+      "size": 23,
+      "p": 3,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "integral_square_divisible_by_two",
+      "certificate_class": 7
+    },
+    {
+      "class": 8,
+      "candidate_index": 2158,
+      "size": 23,
+      "p": 3,
+      "q": 5,
+      "labelled_occurrences": 2,
+      "reason": "literal_attained_class",
+      "element_map_to_literal_M1": [
+        0,
+        1,
+        5,
+        4,
+        3,
+        2,
+        6,
+        10,
+        9,
+        8,
+        7,
+        11,
+        15,
+        14,
+        13,
+        12,
+        16,
+        17,
+        18,
+        19,
+        21,
+        20,
+        22
+      ]
+    },
+    {
+      "class": 9,
+      "candidate_index": 157355,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 10,
+      "candidate_index": 158563,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 11,
+      "candidate_index": 163870,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 12,
+      "candidate_index": 165855,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 1,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 17,
+          "group_elements": [
+            17,
+            19,
+            21
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 13,
+      "candidate_index": 171629,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 2,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 14,
+      "candidate_index": 174139,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 2,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 15,
+      "candidate_index": 174395,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 2,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 16,
+      "candidate_index": 189280,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 2,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 17,
+          "group_elements": [
+            17,
+            19,
+            21
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 17,
+      "candidate_index": 211758,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 8,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "1/3",
+            "2/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 18,
+      "candidate_index": 211903,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 8,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              -1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ],
+          "character": [
+            "0",
+            "1/3",
+            "2/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 19,
+      "candidate_index": 216261,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 8,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 18,
+          "group_elements": [
+            18,
+            20,
+            22
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 20,
+      "candidate_index": 217996,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 8,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 22,
+          "group_elements": [
+            19,
+            21,
+            22
+          ],
+          "group_table": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "character": [
+            "2/3",
+            "1/3",
+            "0"
+          ]
+        }
+      }
+    },
+    {
+      "class": 21,
+      "candidate_index": 254794,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 4,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 17,
+          "group_elements": [
+            17,
+            19,
+            21
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    },
+    {
+      "class": 22,
+      "candidate_index": 256508,
+      "size": 23,
+      "p": 4,
+      "q": 4,
+      "labelled_occurrences": 4,
+      "reason": "finite_subgroup_character",
+      "witness": {
+        "phi": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "subgroup": {
+          "idempotent": 17,
+          "group_elements": [
+            17,
+            18,
+            19
+          ],
+          "group_table": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "normalized_cocycle": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "character": [
+            "0",
+            "2/3",
+            "1/3"
+          ]
+        }
+      }
+    }
+  ],
+  "isomorphisms": [
+    {
+      "candidate_index": 39,
+      "representative_candidate_index": 39,
+      "class": 0,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "candidate_index": 40,
+      "representative_candidate_index": 40,
+      "class": 1,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "candidate_index": 44,
+      "representative_candidate_index": 44,
+      "class": 2,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "candidate_index": 108,
+      "representative_candidate_index": 44,
+      "class": 2,
+      "element_map": [
+        0,
+        1,
+        3,
+        2,
+        7,
+        9,
+        8,
+        4,
+        6,
+        5,
+        12,
+        11,
+        10,
+        13,
+        16,
+        14,
+        17,
+        15
+      ]
+    },
+    {
+      "candidate_index": 109,
+      "representative_candidate_index": 40,
+      "class": 1,
+      "element_map": [
+        0,
+        1,
+        3,
+        2,
+        7,
+        9,
+        8,
+        4,
+        6,
+        5,
+        12,
+        11,
+        10,
+        13,
+        18,
+        15,
+        19,
+        17,
+        14,
+        16
+      ]
+    },
+    {
+      "candidate_index": 112,
+      "representative_candidate_index": 39,
+      "class": 0,
+      "element_map": [
+        0,
+        1,
+        3,
+        2,
+        7,
+        9,
+        8,
+        4,
+        6,
+        5,
+        12,
+        11,
+        10,
+        13,
+        14,
+        16,
+        15,
+        17
+      ]
+    },
+    {
+      "candidate_index": 196,
+      "representative_candidate_index": 40,
+      "class": 1,
+      "element_map": [
+        0,
+        8,
+        9,
+        7,
+        2,
+        3,
+        1,
+        5,
+        6,
+        4,
+        11,
+        17,
+        18,
+        19,
+        12,
+        15,
+        10,
+        14,
+        16,
+        13
+      ]
+    },
+    {
+      "candidate_index": 197,
+      "representative_candidate_index": 44,
+      "class": 2,
+      "element_map": [
+        0,
+        8,
+        9,
+        7,
+        2,
+        3,
+        1,
+        5,
+        6,
+        4,
+        11,
+        15,
+        16,
+        17,
+        12,
+        14,
+        10,
+        13
+      ]
+    },
+    {
+      "candidate_index": 203,
+      "representative_candidate_index": 39,
+      "class": 0,
+      "element_map": [
+        0,
+        8,
+        9,
+        7,
+        2,
+        3,
+        1,
+        5,
+        6,
+        4,
+        11,
+        17,
+        12,
+        15,
+        14,
+        16,
+        10,
+        13
+      ]
+    },
+    {
+      "candidate_index": 354,
+      "representative_candidate_index": 354,
+      "class": 3,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 356,
+      "representative_candidate_index": 356,
+      "class": 4,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 410,
+      "representative_candidate_index": 410,
+      "class": 5,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 412,
+      "representative_candidate_index": 356,
+      "class": 4,
+      "element_map": [
+        0,
+        11,
+        10,
+        9,
+        12,
+        7,
+        6,
+        5,
+        8,
+        3,
+        2,
+        1,
+        4,
+        17,
+        22,
+        21,
+        20,
+        13,
+        19,
+        18,
+        16,
+        15,
+        14
+      ]
+    },
+    {
+      "candidate_index": 462,
+      "representative_candidate_index": 462,
+      "class": 6,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "candidate_index": 463,
+      "representative_candidate_index": 463,
+      "class": 7,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 2158,
+      "representative_candidate_index": 2158,
+      "class": 8,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 5138,
+      "representative_candidate_index": 2158,
+      "class": 8,
+      "element_map": [
+        0,
+        11,
+        13,
+        12,
+        15,
+        14,
+        6,
+        8,
+        7,
+        10,
+        9,
+        1,
+        3,
+        2,
+        5,
+        4,
+        22,
+        19,
+        20,
+        21,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "candidate_index": 157355,
+      "representative_candidate_index": 157355,
+      "class": 9,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 158563,
+      "representative_candidate_index": 158563,
+      "class": 10,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 163870,
+      "representative_candidate_index": 163870,
+      "class": 11,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 165855,
+      "representative_candidate_index": 165855,
+      "class": 12,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 171629,
+      "representative_candidate_index": 171629,
+      "class": 13,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 174139,
+      "representative_candidate_index": 174139,
+      "class": 14,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 174395,
+      "representative_candidate_index": 174395,
+      "class": 15,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 181506,
+      "representative_candidate_index": 171629,
+      "class": 13,
+      "element_map": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7,
+        13,
+        14,
+        16,
+        15,
+        9,
+        10,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 185604,
+      "representative_candidate_index": 174395,
+      "class": 15,
+      "element_map": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7,
+        13,
+        14,
+        16,
+        15,
+        9,
+        10,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 185911,
+      "representative_candidate_index": 174139,
+      "class": 14,
+      "element_map": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7,
+        13,
+        14,
+        16,
+        15,
+        9,
+        10,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 189280,
+      "representative_candidate_index": 189280,
+      "class": 16,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 191005,
+      "representative_candidate_index": 189280,
+      "class": 16,
+      "element_map": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7,
+        13,
+        14,
+        16,
+        15,
+        9,
+        10,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 211758,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 211903,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 216261,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 216749,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        12,
+        11,
+        10,
+        9,
+        16,
+        15,
+        14,
+        13,
+        19,
+        18,
+        17,
+        22,
+        21,
+        20
+      ]
+    },
+    {
+      "candidate_index": 217128,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        12,
+        11,
+        10,
+        9,
+        16,
+        15,
+        14,
+        13,
+        19,
+        18,
+        17,
+        22,
+        21,
+        20
+      ]
+    },
+    {
+      "candidate_index": 217996,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 233664,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 234492,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 243623,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        7,
+        8,
+        5,
+        6,
+        3,
+        4,
+        1,
+        2,
+        15,
+        16,
+        13,
+        14,
+        11,
+        12,
+        9,
+        10,
+        19,
+        18,
+        17,
+        22,
+        21,
+        20
+      ]
+    },
+    {
+      "candidate_index": 244371,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        7,
+        8,
+        5,
+        6,
+        3,
+        4,
+        1,
+        2,
+        15,
+        16,
+        13,
+        14,
+        11,
+        12,
+        9,
+        10,
+        19,
+        18,
+        17,
+        22,
+        21,
+        20
+      ]
+    },
+    {
+      "candidate_index": 244634,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 245685,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 254794,
+      "representative_candidate_index": 254794,
+      "class": 21,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 255487,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        9,
+        12,
+        11,
+        10,
+        13,
+        16,
+        15,
+        14,
+        1,
+        4,
+        3,
+        2,
+        5,
+        8,
+        7,
+        6,
+        22,
+        20,
+        21,
+        18,
+        19,
+        17
+      ]
+    },
+    {
+      "candidate_index": 256508,
+      "representative_candidate_index": 256508,
+      "class": 22,
+      "element_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 265296,
+      "representative_candidate_index": 256508,
+      "class": 22,
+      "element_map": [
+        0,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        12,
+        11,
+        10,
+        9,
+        16,
+        15,
+        14,
+        13,
+        17,
+        22,
+        19,
+        21,
+        18,
+        20
+      ]
+    },
+    {
+      "candidate_index": 266631,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        12,
+        11,
+        10,
+        9,
+        16,
+        15,
+        14,
+        13,
+        18,
+        17,
+        21,
+        22,
+        19,
+        20
+      ]
+    },
+    {
+      "candidate_index": 267611,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        14,
+        15,
+        16,
+        13,
+        10,
+        11,
+        12,
+        9,
+        2,
+        3,
+        4,
+        1,
+        6,
+        7,
+        8,
+        5,
+        22,
+        17,
+        19,
+        18,
+        21,
+        20
+      ]
+    },
+    {
+      "candidate_index": 268034,
+      "representative_candidate_index": 254794,
+      "class": 21,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 269342,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        12,
+        9,
+        10,
+        11,
+        16,
+        13,
+        14,
+        15,
+        8,
+        5,
+        6,
+        7,
+        4,
+        1,
+        2,
+        3,
+        22,
+        20,
+        21,
+        18,
+        19,
+        17
+      ]
+    },
+    {
+      "candidate_index": 269748,
+      "representative_candidate_index": 256508,
+      "class": 22,
+      "element_map": [
+        0,
+        2,
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        14,
+        13,
+        16,
+        15,
+        10,
+        9,
+        12,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "candidate_index": 270964,
+      "representative_candidate_index": 256508,
+      "class": 22,
+      "element_map": [
+        0,
+        7,
+        8,
+        5,
+        6,
+        3,
+        4,
+        1,
+        2,
+        15,
+        16,
+        13,
+        14,
+        11,
+        12,
+        9,
+        10,
+        17,
+        22,
+        19,
+        21,
+        18,
+        20
+      ]
+    },
+    {
+      "candidate_index": 272165,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        7,
+        8,
+        5,
+        6,
+        3,
+        4,
+        1,
+        2,
+        15,
+        16,
+        13,
+        14,
+        11,
+        12,
+        9,
+        10,
+        18,
+        17,
+        22,
+        21,
+        20,
+        19
+      ]
+    },
+    {
+      "candidate_index": 272286,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        15,
+        14,
+        13,
+        16,
+        11,
+        10,
+        9,
+        12,
+        7,
+        6,
+        5,
+        8,
+        3,
+        2,
+        1,
+        4,
+        22,
+        19,
+        21,
+        17,
+        18,
+        20
+      ]
+    },
+    {
+      "candidate_index": 275062,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        9,
+        12,
+        11,
+        10,
+        13,
+        16,
+        15,
+        14,
+        1,
+        4,
+        3,
+        2,
+        5,
+        8,
+        7,
+        6,
+        21,
+        18,
+        17,
+        20,
+        19,
+        22
+      ]
+    },
+    {
+      "candidate_index": 275796,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        9,
+        12,
+        11,
+        10,
+        13,
+        16,
+        15,
+        14,
+        1,
+        4,
+        3,
+        2,
+        5,
+        8,
+        7,
+        6,
+        21,
+        18,
+        20,
+        17,
+        22,
+        19
+      ]
+    },
+    {
+      "candidate_index": 277934,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        9,
+        12,
+        11,
+        10,
+        13,
+        16,
+        15,
+        14,
+        1,
+        4,
+        3,
+        2,
+        5,
+        8,
+        7,
+        6,
+        21,
+        22,
+        19,
+        20,
+        17,
+        18
+      ]
+    },
+    {
+      "candidate_index": 285604,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        12,
+        9,
+        10,
+        11,
+        16,
+        13,
+        14,
+        15,
+        8,
+        5,
+        6,
+        7,
+        4,
+        1,
+        2,
+        3,
+        18,
+        21,
+        19,
+        22,
+        17,
+        20
+      ]
+    },
+    {
+      "candidate_index": 285844,
+      "representative_candidate_index": 254794,
+      "class": 21,
+      "element_map": [
+        0,
+        14,
+        15,
+        16,
+        13,
+        10,
+        11,
+        12,
+        9,
+        2,
+        3,
+        4,
+        1,
+        6,
+        7,
+        8,
+        5,
+        17,
+        18,
+        20,
+        19,
+        22,
+        21
+      ]
+    },
+    {
+      "candidate_index": 286610,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        12,
+        11,
+        10,
+        9,
+        16,
+        15,
+        14,
+        13,
+        22,
+        17,
+        20,
+        18,
+        21,
+        19
+      ]
+    },
+    {
+      "candidate_index": 287302,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        14,
+        15,
+        16,
+        13,
+        10,
+        11,
+        12,
+        9,
+        2,
+        3,
+        4,
+        1,
+        6,
+        7,
+        8,
+        5,
+        18,
+        17,
+        21,
+        19,
+        20,
+        22
+      ]
+    },
+    {
+      "candidate_index": 288803,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        12,
+        9,
+        10,
+        11,
+        16,
+        13,
+        14,
+        15,
+        8,
+        5,
+        6,
+        7,
+        4,
+        1,
+        2,
+        3,
+        21,
+        18,
+        19,
+        22,
+        17,
+        20
+      ]
+    },
+    {
+      "candidate_index": 292809,
+      "representative_candidate_index": 217996,
+      "class": 20,
+      "element_map": [
+        0,
+        7,
+        8,
+        5,
+        6,
+        3,
+        4,
+        1,
+        2,
+        15,
+        16,
+        13,
+        14,
+        11,
+        12,
+        9,
+        10,
+        22,
+        17,
+        20,
+        19,
+        18,
+        21
+      ]
+    },
+    {
+      "candidate_index": 293340,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        15,
+        14,
+        13,
+        16,
+        11,
+        10,
+        9,
+        12,
+        7,
+        6,
+        5,
+        8,
+        3,
+        2,
+        1,
+        4,
+        18,
+        17,
+        22,
+        21,
+        20,
+        19
+      ]
+    },
+    {
+      "candidate_index": 294827,
+      "representative_candidate_index": 216261,
+      "class": 19,
+      "element_map": [
+        0,
+        12,
+        9,
+        10,
+        11,
+        16,
+        13,
+        14,
+        15,
+        8,
+        5,
+        6,
+        7,
+        4,
+        1,
+        2,
+        3,
+        21,
+        22,
+        19,
+        20,
+        17,
+        18
+      ]
+    },
+    {
+      "candidate_index": 305486,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        15,
+        14,
+        13,
+        16,
+        11,
+        10,
+        9,
+        12,
+        7,
+        6,
+        5,
+        8,
+        3,
+        2,
+        1,
+        4,
+        19,
+        22,
+        17,
+        20,
+        21,
+        18
+      ]
+    },
+    {
+      "candidate_index": 305489,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        15,
+        14,
+        13,
+        16,
+        11,
+        10,
+        9,
+        12,
+        7,
+        6,
+        5,
+        8,
+        3,
+        2,
+        1,
+        4,
+        19,
+        20,
+        21,
+        22,
+        17,
+        18
+      ]
+    },
+    {
+      "candidate_index": 306471,
+      "representative_candidate_index": 254794,
+      "class": 21,
+      "element_map": [
+        0,
+        9,
+        12,
+        11,
+        10,
+        13,
+        16,
+        15,
+        14,
+        1,
+        4,
+        3,
+        2,
+        5,
+        8,
+        7,
+        6,
+        20,
+        22,
+        18,
+        21,
+        17,
+        19
+      ]
+    },
+    {
+      "candidate_index": 306472,
+      "representative_candidate_index": 211903,
+      "class": 18,
+      "element_map": [
+        0,
+        14,
+        15,
+        16,
+        13,
+        10,
+        11,
+        12,
+        9,
+        2,
+        3,
+        4,
+        1,
+        6,
+        7,
+        8,
+        5,
+        20,
+        22,
+        18,
+        19,
+        21,
+        17
+      ]
+    },
+    {
+      "candidate_index": 306514,
+      "representative_candidate_index": 211758,
+      "class": 17,
+      "element_map": [
+        0,
+        14,
+        15,
+        16,
+        13,
+        10,
+        11,
+        12,
+        9,
+        2,
+        3,
+        4,
+        1,
+        6,
+        7,
+        8,
+        5,
+        22,
+        20,
+        18,
+        19,
+        17,
+        21
+      ]
+    }
+  ],
+  "must_fail_controls": [
+    {
+      "name": "zeroed_subgroup_character",
+      "rejected": true,
+      "reason": "false/nonzero subgroup character"
+    },
+    {
+      "name": "forged_subgroup_cocycle",
+      "rejected": true,
+      "reason": "altered subgroup cocycle"
+    },
+    {
+      "name": "forged_even_square_coboundary",
+      "rejected": true,
+      "reason": "false integral square cochain identity"
+    },
+    {
+      "name": "singular_rank_claim",
+      "rejected": true,
+      "reason": "singular rank minor"
+    },
+    {
+      "name": "false_identity_isomorphism",
+      "rejected": true,
+      "reason": "invalid identity/bijection"
+    }
+  ]
+}

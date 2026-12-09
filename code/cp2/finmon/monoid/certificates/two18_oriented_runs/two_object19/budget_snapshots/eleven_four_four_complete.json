@@ -1,0 +1,38 @@
+{
+  "status": "PASS_COMPLETE_NINETEEN_BUDGET_ELEVEN_FOUR_FOUR",
+  "utc": "2026-11-26T01:00:54.546480+00:00",
+  "program": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/code/finalize_eleven_four_four_nineteen.py",
+    "bytes": 6694,
+    "sha256": "e59807545b00fc77359135ef29eb8aee52017ff986716a2623d3d839522edd7d"
+  },
+  "profiles": [
+    [
+      11,
+      4,
+      4
+    ]
+  ],
+  "proof": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_eleven_four_four.tex",
+    "bytes": 10607,
+    "sha256": "5f3b5989a989e5ee8fdf6f02c7090e7febbeb7b9bee668d75714335ab5a1ceb8"
+  },
+  "proof_label": "CP2:A-oriented-nineteen-eleven-four-four",
+  "small_action_control": {
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/eleven_four_four/left_actions_verified.json",
+    "bytes": 6039,
+    "sha256": "915a98e16c7444a35059ab3930f59d3b999fa60ba0123a1801e7086414d42791"
+  },
+  "root_review": {
+    "path": "/workspace/library-files/FINMON_CP2_work/root_checked_records/eleven_four_four_root_review.json",
+    "bytes": 3644,
+    "sha256": "d92c297a66607c4b852696c7913a5c13dfa4a33d8a0dbff52c4779acad9ff798"
+  },
+  "peer_review": {
+    "path": "/workspace/library-files/FINMON_CP2_work/acyclic_reviews/eleven_four_four_converse_independent_review_001.json",
+    "bytes": 12404,
+    "sha256": "43c6efd99c132014d940388c546a4d46fe1be60e39955ca858e831f87ddd8844"
+  },
+  "scope": "One entire analytic budget, from the six small-target action cases and projective-target orbit comparison. No order-eleven source census or global nineteen-arrow completion is asserted."
+}

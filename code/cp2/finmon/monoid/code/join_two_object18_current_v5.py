@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Publish an exact partial coverage join; unfinished runs are never exclusions."""
+from pathlib import Path
+import argparse,datetime,hashlib,json
+ROOT=Path(__file__).resolve().parents[2]
+BASE=Path('/workspace/library-files/FINMON_CP2_work')
+OUT=BASE/'monoid_two18_oriented';INPUTS=BASE/'monoid_two18_inputs'
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);args=p.parse_args()
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1048576),b''):h.update(b)
+ return h.hexdigest()
+def info(p):return {'path':str(p),'bytes':p.stat().st_size,'sha256':sha(p)}
+def read(p):return json.loads(p.read_text())
+bound={}
+def verify(x):
+ if isinstance(x,dict):
+  if 'path' in x and 'sha256' in x:
+   q=Path(x['path'])
+   if str(q) not in bound:bound[str(q)]=info(q)
+   d=bound[str(q)]
+   assert d['sha256']==x['sha256'],str(q)
+   if 'bytes' in x:assert d['bytes']==x['bytes'],str(q)
+  for v in x.values():verify(v)
+ elif isinstance(x,list):
+  for v in x:verify(v)
+inventory_path=INPUTS/'oriented18_cost_inventory.json';inventory=read(inventory_path)
+expected={(5,4,9),(5,5,8),(5,6,7),(5,7,6),(6,4,8),(6,5,7),(6,6,6),(6,7,5),
+ (7,3,8),(7,4,7),(7,5,6),(7,6,5),(7,7,4),(8,3,7),(8,4,6),(8,5,5),(8,6,4),
+ (9,3,6),(9,4,5),(9,5,4),(10,3,5),(10,4,4)}
+assert {tuple(x['profile']) for x in inventory['profiles']}==expected
+assert len(inventory['profiles'])==22
+c2path=BASE/'monoid_two18_c2/complete_scope_independent_review_bindings.json';c2=read(c2path)
+assert c2['status']=='PASS_C2_SOURCE18_COMPLETE_JOIN_AND_INDEPENDENT_REFEREE_BINDINGS';verify(c2)
+c2full=read(Path(c2['own_complete_scope']['path']));verify(c2full)
+c2profiles={tuple(x['profile']):x for x in c2full['profiles']}
+rootbuildpath=ROOT/'outputs/oriented18_root_reproducible_builds.json';rootbuild=read(rootbuildpath);verify(rootbuild)
+firstpath=OUT/'first_two_v1_runs_binding_verified.json';first=read(firstpath);verify(first)
+mixedpath=BASE/'monoid_two18_p5/p5_mixed_s8.row_complete_verified.json';mixed=read(mixedpath);verify(mixed)
+doublepath=BASE/'monoid_two18_p5/p5_p5_s8.complete_verified.json';double=read(doublepath);verify(double)
+assert str(mixed['status']).startswith('PASS') and str(double['status']).startswith('PASS')
+rootjoinpath=ROOT/'outputs/post12_two_object_root_joins.json';rootjoin=read(rootjoinpath);verify(rootjoin)
+assert str(rootjoin['status']).startswith('PASS')
+rows=[]
+for source in inventory['profiles']:
+ profile=tuple(source['profile']);m,n,s=profile
+ row={'profile':list(profile),'band_source_classes':source['band_sources'],
+      'nontrivial_group_source_classes':source['separate_C2_sources'],
+      'required_opposite_classes':source['required_opposite_monoids']}
+ if source['separate_C2_sources']:
+  assert profile in c2profiles and c2profiles[profile]['source_classes']==source['separate_C2_sources']
+  row['nontrivial_group_piece']={'status':'COMPLETE_VERIFIED','receipt':info(c2path),'counts':c2profiles[profile]}
+ else:row['nontrivial_group_piece']={'status':'NOT_REQUIRED'}
+ if profile==(5,5,8):
+  row['band_piece']={'status':'COMPLETE_VERIFIED_UNRESTRICTED_PROFILE',
+   'receipts':[info(mixedpath),info(doublepath),info(rootjoinpath)]}
+ elif profile==(5,4,9):
+  q=OUT/'p5_n4_s9.complete_verified.json'
+  if q.exists():
+   d=read(q);assert str(d['status']).startswith('PASS');verify(d)
+   row['band_piece']={'status':'COMPLETE_VERIFIED_ORIENTED_PIECE','receipt':info(q),'counts':d['producer']}
+  else:
+   q=OUT/'nilpotent_four_corner/p5_n4_s9_nilpotent.forced_complete_verified.json'
+   if q.exists():
+    d=read(q);verify(d)
+    assert d['status']=='PASS_COMPLETE_JOINTLY_ORIENTED_P5_NINE_STATE_WITH_GRAPH_CHAIN_GATE'
+    assert tuple(d['profile'])==profile and source['band_sources']==1 and source['required_opposite_monoids']==6
+    a=d['producer'];b=d['independent_checks']['scope']['result']
+    lit=d['independent_checks']['literal']['result'];link=d['independent_checks']['stream_join']['result']
+    assert a['status']=='COMPLETE' and b['status']==lit['status']==link['status']=='PASS'
+    assert a['all_target_monoids']==b['complete_ordinary_target_catalog']==35
+    assert a['nonprojective_targets']==6 and a['right_normal_forms']==b['right_normal_forms']==62
+    assert b['enumerated_scopes']==54
+    gates={'acyclic_target_single_double_core':6,'four_corner_graph_chains':270,'row_independent_core':42}
+    assert a['analytic_scope_gates']==b['analytic_scope_gates']==gates
+    assert b['enumerated_scopes']+sum(gates.values())==62*6
+    for k in ['raw_actions','state_orbits','wrong_H1','wrong_H2']:assert a[k]==b[k]
+    assert a['raw_actions']==1003537 and a['state_orbits']==189281
+    assert a['state_orbits']==a['wrong_H1']+a['wrong_H2']+a['retained']
+    assert a['retained']==a['square_zero']+a['positive_H3']==lit['records']==link['retained_literal_categories_matched']==71601
+    assert a['square_zero']==b['retained_zero_square']==lit['square_zero']==71601
+    assert a['positive_H3']==b['retained_positive_H3']==lit['positive_H3']==0
+    assert a['state_orbits']==link['action_orbits_read'] and a['unexcluded']==lit['unexcluded_records']==0
+    assert d['producer_execution']['observed_exit_code']==0
+    for checked in d['independent_checks'].values():assert checked['execution']['observed_exit_code']==0
+    reviews=[ROOT/'outputs/p5_nilpotent_root_closed_nine.json',
+             ROOT/'acyclic/outputs/p5_nilpotent_engines_independent_review_forced_nine.json']
+    for rp in reviews:
+     review=read(rp);assert str(review['status']).startswith('PASS');verify(review)
+    assert str(q) in bound and bound[str(q)]['sha256']==sha(q)
+    row['band_piece']={'status':'COMPLETE_VERIFIED_ORIENTED_PIECE_WITH_GRAPH_CHAIN_GATE',
+     'receipt':info(q),'independent_final_reviews':[info(rp) for rp in reviews],
+     'finite_counts':a,'finite_opposite_classes':1,'proved_graph_opposite_classes':5,
+     'right_opposite_scope_partition':{'total':372,'finite':54,**gates},
+     'scope_note':'Complete catalog of six required opposite monoids: the five graph-chain cases are excluded by proof; the unique nilpotent case is independently enumerated. Earlier incomplete scalar scope attempts are unused.'}
+   else:row['band_piece']={'status':'PENDING_SEPARATE_NINE_STATE_ENGINE','closed_receipt_exists':False}
+ elif profile==(6,4,8):
+  q=OUT/'combined_small_corners/m6_n4_s8_combined.digit_complete_verified.json'
+  d=read(q);verify(d)
+  assert d['status']=='PASS_COMPLETE_ORIENTED_BAND_PIECE_WITH_COMBINED_SMALL_CORNER_PARTITION' and tuple(d['profile'])==profile
+  a=d['producer'];b=d['independent_checks']['scope'];lit=d['independent_checks']['literal'];link=d['independent_checks']['stream_join']
+  assert a['status']=='COMPLETE' and b['status']==lit['status']==link['status']=='PASS'
+  assert a['source_monoids']==source['band_sources']==5 and a['nonprojective_targets_including_P5']==source['required_opposite_monoids']==6
+  assert source['separate_C2_sources']==d['separate_C2_source_classes_still_required_for_profile']==0
+  assert d['source_class_partition']['all']==5 and d['source_class_partition']['semicentral_after_graph']==1
+  assert d['source_class_partition']['integral_pair_after_previous']==1 and d['source_class_partition']['finite_source_classes']==3
+  for k in ['raw_right_actions_over_band_forms','right_action_state_orbits','left_action_scopes','raw_left_actions','biset_state_orbits','proper_biset_retracts','wrong_H1','wrong_H2','square_zero','positive_H3','analytic_scope_gates']:assert a[k]==b[k],(profile,k)
+  assert a['biset_state_orbits']==sum(a[k] for k in ['proper_biset_retracts','wrong_H1','wrong_H2','retained'])==70824
+  assert a['retained']==a['square_zero']+a['positive_H3']==lit['records']==link['retained_literal_categories_matched']==3676
+  assert a['square_zero']==lit['square_zero']==3674 and a['positive_H3']==lit['positive_H3']==2
+  assert a['biset_state_orbits']==link['action_orbits_read']==b['full_left_stream_records']
+  assert a['right_action_state_orbits']==link['right_action_orbits_read']==394
+  assert a['unexcluded']==lit['unexcluded_records']==0
+  assert b['analytically_omitted_left_records']==b['analytically_omitted_left_scopes']==b['omitted_reported_raw_weights']==0
+  assert len(d['executions'])==4 and all(x['observed_exit_code']==0 for x in d['executions'].values())
+  row['band_piece']={'status':'COMPLETE_VERIFIED_ORIENTED_PIECE_WITH_COMBINED_SOURCE_CUTS','receipt':info(q),'counts':a,
+   'source_class_partition':d['source_class_partition'],'digit_control':d['digit_control'],
+   'scope_note':'All six opposite classes are covered by the proved graph and nilpotent-action reductions plus independently complete residual scopes. Both failed lookup-based scope attempts are preserved and unused.'}
+ else:
+  q=OUT/f'm{m}_n{n}_s{s}_band.complete_verified.json'
+  refined=OUT/f'm{m}_n{n}_s{s}_band.rowsign_complete_verified.json'
+  if not refined.exists():refined=OUT/f'm{m}_n{n}_s{s}_band.rowsign_mask_complete_verified.json'
+  if not q.exists() and refined.exists():
+   d=read(refined);assert d['status']=='PASS_COMPLETE_ORIENTED_BAND_PIECE_WITH_PROVED_ROW_SIGN_SUBSET'
+   verify(d);assert tuple(d['profile'])==profile
+   a=d['producer'];b=d['independent_checks']['scope'];lit=d['independent_checks']['literal'];link=d['independent_checks']['stream_join']
+   assert a['status']=='COMPLETE' and b['status']==lit['status']==link['status']=='PASS'
+   assert a['source_monoids']==source['band_sources'] and a['nonprojective_targets_including_P5']==source['required_opposite_monoids']
+   for k in ['raw_right_actions_over_band_forms','right_action_state_orbits']:assert a[k]==b[k]
+   assert b['left_action_scopes']+b['analytically_omitted_left_scopes']==a['left_action_scopes']
+   assert b['biset_state_orbits']+b['analytically_omitted_left_records']==a['biset_state_orbits']==b['full_left_stream_records']
+   assert b['raw_left_actions']+b['omitted_reported_raw_weights']==a['raw_left_actions']
+   for reason,k in [(-1,'proper_biset_retracts'),(0,'wrong_H1'),(1,'wrong_H2'),(2,'square_zero'),(3,'positive_H3')]:
+    assert b[k]+b['analytically_omitted_reasons'].get(str(reason),0)==a[k]
+   assert a['biset_state_orbits']==sum(a[k] for k in ['proper_biset_retracts','wrong_H1','wrong_H2','retained'])
+   assert a['retained']==a['square_zero']+a['positive_H3']==lit['records']==link['retained_literal_categories_matched']
+   assert a['biset_state_orbits']==link['action_orbits_read'] and a['unexcluded']==lit['unexcluded_records']==0
+   assert d['scope_execution']['observed_exit_code']==0
+   row['band_piece']={'status':'COMPLETE_VERIFIED_ORIENTED_PIECE_WITH_PROVED_SUBSET','receipt':info(refined),
+    'full_original_counts':a,'independent_finite_counts':d['finite_left_partition'],
+    'proved_omitted_counts':d['proved_omitted_left_partition']}
+  elif q.exists():
+   d=read(q);assert d['status']=='PASS_COMPLETE_JOINTLY_ORIENTED_BAND_SOURCE_PROFILE_PIECE'
+   verify(d);assert tuple(d['profile'])==profile
+   a=d['producer'];b=d['independent_checks']['scope'];lit=d['independent_checks']['literal'];link=d['independent_checks']['stream_join']
+   assert a['status']=='COMPLETE' and b['status']==lit['status']==link['status']=='PASS'
+   assert a['source_monoids']==source['band_sources'] and a['nonprojective_targets_including_P5']==source['required_opposite_monoids']
+   for k in ['raw_right_actions_over_band_forms','right_action_state_orbits','left_action_scopes',
+      'raw_left_actions','biset_state_orbits','proper_biset_retracts','wrong_H1','wrong_H2',
+      'square_zero','positive_H3','analytic_scope_gates']:assert a[k]==b[k],(profile,k)
+   assert a['biset_state_orbits']==sum(a[k] for k in ['proper_biset_retracts','wrong_H1','wrong_H2','retained'])
+   assert a['retained']==a['square_zero']+a['positive_H3']==lit['records']==link['retained_literal_categories_matched']
+   assert a['biset_state_orbits']==link['action_orbits_read']
+   assert a['unexcluded']==lit['unexcluded_records']==0
+   for k in ['square_zero','positive_H3']:assert a[k]==lit[k]
+   row['band_piece']={'status':'COMPLETE_VERIFIED_ORIENTED_PIECE','receipt':info(q),'counts':a}
+  else:
+   pre=OUT/f'm{m}_n{n}_s{s}_band.prelaunch_verified.json'
+   row['band_piece']={'status':'STARTED_NOT_CLOSED' if pre.exists() else 'NOT_STARTED',
+                      'closed_receipt_exists':False}
+   if pre.exists():row['band_piece']['prelaunch_snapshot']=info(pre)
+ row['whole_oriented_budget_complete']=row['band_piece']['status'].startswith('COMPLETE_')
+ rows.append(row)
+closed=[x['profile'] for x in rows if x['whole_oriented_budget_complete']]
+pending=[x['profile'] for x in rows if not x['whole_oriented_budget_complete']]
+result={'status':'PASS_EXACT_PARTIAL_JOIN_NO_GLOBAL_EIGHTEEN_CLOSURE',
+ 'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'program':info(Path(__file__)),
+ 'profile_inventory':info(inventory_path),'required_oriented_budgets':22,
+ 'complete_oriented_budgets':len(closed),'remaining_oriented_budgets':len(pending),
+ 'closed_profiles':closed,'pending_profiles':pending,'profiles':rows,
+ 'complete_C2_source_pieces':34,'C2_complete_scope':info(c2path),
+ 'root_reproducible_builds':info(rootbuildpath),'first_two_v1_bindings':info(firstpath),
+ 'root_mixed_and_first_two_join':info(rootjoinpath),'distinct_file_bindings_rehashed':len(bound),
+ 'scope_note':'Closure is conditional on the proved joint orientation and verified <=17 baseline. A completed oriented budget is not an isolated unrestricted ordered-profile exclusion. No global two-object18 theorem is claimed until all22 budgets are closed.'}
+args.out.parent.mkdir(parents=True,exist_ok=True)
+args.out.write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:result[k] for k in ['status','complete_oriented_budgets','remaining_oriented_budgets','closed_profiles']}),flush=True)

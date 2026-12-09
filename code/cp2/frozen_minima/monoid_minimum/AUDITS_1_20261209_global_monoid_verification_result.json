@@ -1,0 +1,56 @@
+{
+  "ambient_count": 141,
+  "closed_submonoids": 465294,
+  "dimension_one_candidates": 314449,
+  "explicit_square_primitives_verified": 267336,
+  "remaining_labelled_cases": 69,
+  "remaining_isomorphism_classes": 23,
+  "input_roundtrip_verified": true,
+  "independent_breadth_first_coverage_verified": true,
+  "positive_literal_class_verified": true,
+  "must_fail_controls": [
+    {
+      "name": "omitted_affine_ambient",
+      "rejected": true,
+      "return_code": 1,
+      "diagnostic": "AssertionError: missing affine point-set orbit"
+    },
+    {
+      "name": "omitted_degree_two_candidate",
+      "rejected": true,
+      "return_code": -6,
+      "diagnostic": "AUDITS_1_20261209_verify_pair_coverage: /workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_verify_pair_coverage.cpp:31: void Ambient::verify(std::ostream&): Assertion `it!=expected.end()' failed."
+    },
+    {
+      "name": "forged_square_primitive",
+      "rejected": true,
+      "return_code": -6,
+      "diagnostic": "AUDITS_1_20261209_verify_square_primitives: /workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_verify_square_primitives.cpp:21: int main(int, char**): Assertion `check_primitive(z,labels,x)' failed."
+    },
+    {
+      "name": "zeroed_subgroup_character",
+      "rejected": true,
+      "reason": "false/nonzero subgroup character"
+    },
+    {
+      "name": "forged_subgroup_cocycle",
+      "rejected": true,
+      "reason": "altered subgroup cocycle"
+    },
+    {
+      "name": "forged_even_square_coboundary",
+      "rejected": true,
+      "reason": "false integral square cochain identity"
+    },
+    {
+      "name": "singular_rank_claim",
+      "rejected": true,
+      "reason": "singular rank minor"
+    },
+    {
+      "name": "false_identity_isomorphism",
+      "rejected": true,
+      "reason": "invalid identity/bijection"
+    }
+  ]
+}

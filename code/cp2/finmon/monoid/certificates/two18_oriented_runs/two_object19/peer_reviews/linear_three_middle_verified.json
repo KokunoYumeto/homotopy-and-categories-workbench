@@ -1,0 +1,365 @@
+{
+  "status": "PASS_FULL_THREE_MIDDLE_SMALL_INITIAL_STALK_PROOF_AND_INDEPENDENT_CONTROL",
+  "utc": "2026-11-26T01:03:29.768608+00:00",
+  "program": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/code/check_linear_three_middle_peer.py",
+    "bytes": 9280,
+    "sha256": "3fd520245abbf9802f4f759f3f0f2a5149a563801b63b89601660e96d2895ba5"
+  },
+  "proof": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear_three_middle_small_initial_stalk.tex",
+    "bytes": 7243,
+    "sha256": "39a2562551ffdfd8766216db2beff8261fee78ecb1a43ef208b639d56c1a3c5a"
+  },
+  "dependencies": [
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/sections/cut_retracts.tex",
+      "bytes": 4003,
+      "sha256": "055527b6edf1793edf696ebb5206369302263bfe9bcd7cca8433c07fa2f43bd2"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope18/global_eighteen_complete.tex",
+      "bytes": 4635,
+      "sha256": "a8e77f55cd8965a57b0cbdb3f7931ec3aede2a423f7b0d6f786be26d376f52ff"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/high_objects/local_lemmas.tex",
+      "bytes": 27707,
+      "sha256": "062a2115545af631bc3f96c713f87ba2e0d4040f74d802134ef161edb912cd96"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear_trivial_middle_action.tex",
+      "bytes": 6847,
+      "sha256": "70dfc958ae4bb440935f846fb032d3773d00d0d6ddc65d91c6e535b660d6aba7"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope18/linear18_large_corners.tex",
+      "bytes": 16203,
+      "sha256": "a3336bf57e92c79dd1c6c61776107af97aafea11172798f495e89c41eed298c0"
+    }
+  ],
+  "author_literal": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/converse/scope19/linear_three_middle_small_initial_literal.json",
+    "bytes": 295833,
+    "sha256": "7c8f5e87220d3cffed23345b44a64f9da8a26b85cf4c05ae7deb8fc26cad62f2"
+  },
+  "full_mathematical_read": true,
+  "monoid_counts": {
+    "1": 1,
+    "2": 2,
+    "3": 11
+  },
+  "classifications": {
+    "group": 3,
+    "proper_group_minimal_ideal": 9,
+    "left_zero_two_plus_identity": 1,
+    "right_zero_two_plus_identity": 1
+  },
+  "labelled_left_actions": 273,
+  "labelled_right_actions": 273,
+  "action_equations": 12792,
+  "unique_comma_factor_checks": 165,
+  "comma_contraction_checks": 777,
+  "right_zero_cases": {
+    "trivial": 3,
+    "proper_cut": 11,
+    "regular_left_act": 6
+  },
+  "tables": [
+    {
+      "table": [
+        [
+          0
+        ]
+      ],
+      "classification": "group",
+      "central_idempotents": []
+    },
+    {
+      "table": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "classification": "group",
+      "central_idempotents": []
+    },
+    {
+      "table": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        2
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1,
+        2
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classification": "left_zero_two_plus_identity",
+      "central_idempotents": []
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "classification": "right_zero_two_plus_identity",
+      "central_idempotents": []
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        1,
+        2
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "classification": "group",
+      "central_idempotents": []
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        2
+      ]
+    },
+    {
+      "table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "classification": "proper_group_minimal_ideal",
+      "central_idempotents": [
+        2
+      ]
+    }
+  ],
+  "findings": [
+    "For a central e and Ye=Y, eB=eBe and e is genuinely initial in the omitted-middle comma; all factors are unique. The old-to-Karoubi inclusion has the stated natural contraction, requiring fe=f but not that its component at (1,e) be the identity.",
+    "The Y-projector is a natural cut endomorphism because centrality gives right-B equivariance and the long set is a singleton. Both strict reductions use the completed global eighteen-arrow bound.",
+    "The last-corner restriction is null by the unique long arrow. In the L3 branch the fixed outgoing y supplies a natural transformation on the first two-object block, so no N-fixedness of y is required.",
+    "The R3 common-projector proper cut, trivial incoming-action H2 quotient, and regular-left-action comma have the correct functor directions. The latter makes the first block contractible. No target boundedness is inferred from an H2 comparison."
+  ],
+  "scope": "The entire typed theorem and its invoked dependencies were read. All identity-fixed monoids through3 and left/right actions through3 states are independently rebuilt without author imports. No linear ledger or numerical input is changed."
+}

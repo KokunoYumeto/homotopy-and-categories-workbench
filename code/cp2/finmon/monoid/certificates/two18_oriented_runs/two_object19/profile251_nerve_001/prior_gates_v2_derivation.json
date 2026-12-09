@@ -1,0 +1,28 @@
+{
+  "failed_attempt": {
+    "bytes": 467,
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/profile251_nerve_001/prior_gates_attempt001.json",
+    "sha256": "a3314cac8599299c8dbddd6a68cdd8c79cb180e9c4faea80782a1dce547eb4bf"
+  },
+  "parent": {
+    "bytes": 8201,
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/profile251_nerve_001/check_profile251_prior_gates.py",
+    "sha256": "a3a41a449c5344d567930a3ac47eee2163f53ad4f63920744daa83532ee83323"
+  },
+  "replacements": [
+    {
+      "new": "p = C/f'hull_4x4_{i}_cup.json.gz'",
+      "old": "p = C/f'hull_4x4_{i}_cup.json'"
+    },
+    {
+      "new": "p = OUT/'prior_gates_review_v2.json'",
+      "old": "p = OUT/'prior_gates_review.json'"
+    }
+  ],
+  "status": "EXACT_TWO_PATH_CORRECTIONS",
+  "successor": {
+    "bytes": 8207,
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/profile251_nerve_001/check_profile251_prior_gates_v2.py",
+    "sha256": "71128073ae174c88c38d3199d4b2807b4439aa02ac36e0f34c21f0f0557c614c"
+  }
+}

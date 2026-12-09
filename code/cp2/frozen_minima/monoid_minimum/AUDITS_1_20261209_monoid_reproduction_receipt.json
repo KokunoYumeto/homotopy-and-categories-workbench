@@ -1,0 +1,304 @@
+{
+  "all_commands_succeeded": true,
+  "comparisons": [
+    {
+      "file": "AUDITS_1_20261209_mod3_ambient_pairs_result.json",
+      "sha256": "67c87569cf7ab925e7eb9d6ccf12c6064190ddd5cdf94442a2dda54b37348280",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_ambient_verification_result.json",
+      "sha256": "d459f32ce17646e14eea9c33629e11847f53c9002172a8c935b048780d2ab64c",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_input.txt",
+      "sha256": "cceea540b351a59daabe644cd27b7f263729183e4c9bc1fd3ba0c2b7dd173326",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_maps.json",
+      "sha256": "357b6dd50a254378306593cfe70b6e952fb2c201223ad9547f59eef02eaf4929",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_candidates.jsonl",
+      "sha256": "1bb681e189c5c5160b89c38dd6ba14fa03df15223416c59bc4b2e70f885a72c8",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_census_counts.jsonl",
+      "sha256": "d5cdfc46795f2bcb146524fa4903325434f0d15f6599135431c9824a2d8f557d",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_input.txt",
+      "sha256": "342b5084c897a817cead3a579ca11f169a79dbb0b5b01af9489547c78346398b",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_ambient_square_result.jsonl",
+      "sha256": "1d22e5ddda4553b84db85a11cfe0e0479c1b6588b7fcfaaf53446ff1830b899d",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_all_candidates_input.txt",
+      "sha256": "b4188f7a09358163435443300fcd11033dae68741bef777e07b27cb39aac0812",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_census_input.txt",
+      "sha256": "18687e1434071363cd80e624b6e2982ea8c7588b05f3f6c791991e0017c40a70",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_census_result.jsonl",
+      "sha256": "b3e2c20c536af0843af57c08d879dde7f77c1ba5a40644018dc70a9b98bfbe02",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_square_primitive_certificates.txt",
+      "sha256": "33cb51f5c7d91493f9bf666e141b957ac757b51aeb4b07c3d8230d19afd3084f",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_square_survivors.json",
+      "sha256": "1be54eb76813773eb79e25b9ac33409c1f51cbc25369f46c41ace04be76c6b6a",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_coverage_verification.jsonl",
+      "sha256": "80118a993c5f9b3556ef553ef0acf920abd6e01bdb1d1ca50bdc0c730142f44c",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_square_primitive_verification.json",
+      "sha256": "c8bf049cd0815cd2bd2c92645924992c7b0193e4c66ac9314eefff1adc55dd81",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_survivor_analysis_result.json",
+      "sha256": "e8799654f4ce6c317d7e7eaca953f4900d5c09192a3faa2b4433e3c1f81abd49",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_subgroup_obstructions_result.json",
+      "sha256": "74192e55cbfa0072eccb5d3d94df113ef2abc20eaeb9fa26095a01d9cc17c7c7",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_even_square_certificate_result.json",
+      "sha256": "486715340d55a97e2f102d7497104a47f86d7622056c90f4f91cfc212eaab6a6",
+      "matched_existing": true
+    },
+    {
+      "file": "AUDITS_1_20261209_pair_classification_certificate.json",
+      "sha256": "7ee138e673ac9d12b79e33f357717cd06ab86db2839c1ec15b9bfb689eb19eb7",
+      "matched_existing": true
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_mod3_ambient_pairs.py",
+        "--output",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_mod3_ambient_pairs_result.json"
+      ],
+      "seconds": 26.568
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_verify_pair_ambients.py"
+      ],
+      "seconds": 6.178
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_prepare_pair_census.py",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_mod3_ambient_pairs_result.json",
+        "--output",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_census_input.txt",
+        "--map",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_census_maps.json"
+      ],
+      "seconds": 1.042
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_submonoids.cpp",
+        "-o",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_submonoids"
+      ],
+      "seconds": 1.114
+    },
+    {
+      "command": [
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_submonoids",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_census_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_census_candidates.jsonl"
+      ],
+      "seconds": 0.431
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_prepare_pair_square.py",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_mod3_ambient_pairs_result.json",
+        "--output",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_input.txt"
+      ],
+      "seconds": 0.539
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square.cpp",
+        "-o",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_square"
+      ],
+      "seconds": 1.333
+    },
+    {
+      "command": [
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_square",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_ambient_square_result.jsonl"
+      ],
+      "seconds": 0.67
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_prepare_global_certificates.py",
+        "square_inputs"
+      ],
+      "seconds": 2.536
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_census.cpp",
+        "-o",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_square_census"
+      ],
+      "seconds": 1.566
+    },
+    {
+      "command": [
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_pair_square_census",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_census_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_census_result.jsonl"
+      ],
+      "seconds": 9.921
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_prepare_global_certificates.py",
+        "primitive_input"
+      ],
+      "seconds": 3.766
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_verify_pair_coverage.cpp",
+        "-o",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_verify_pair_coverage"
+      ],
+      "seconds": 3.692
+    },
+    {
+      "command": [
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_verify_pair_coverage",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_census_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_all_candidates_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_coverage_verification.jsonl"
+      ],
+      "seconds": 4.008
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_verify_square_primitives.cpp",
+        "-o",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_verify_square_primitives"
+      ],
+      "seconds": 1.086
+    },
+    {
+      "command": [
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_runtime/AUDITS_1_20261209_verify_square_primitives",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_square_input.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_square_primitive_certificates.txt",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_square_primitive_verification.json"
+      ],
+      "seconds": 1.015
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_pair_survivor_analysis.py"
+      ],
+      "seconds": 3.734
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_subgroup_obstructions.py"
+      ],
+      "seconds": 0.476
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_even_square_certificate.py"
+      ],
+      "seconds": 1.676
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_classify_pair_survivors.py"
+      ],
+      "seconds": 3.329
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_global_monoid_controls.py"
+      ],
+      "seconds": 2.663
+    }
+  ]
+}

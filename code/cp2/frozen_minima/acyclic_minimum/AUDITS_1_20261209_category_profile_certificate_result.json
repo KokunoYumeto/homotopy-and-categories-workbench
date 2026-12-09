@@ -1,0 +1,285 @@
+{
+  "profile_order": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
+  ],
+  "weak_composition_profiles_tested": 3003,
+  "retained_profiles": 16,
+  "records": [
+    {
+      "profile": [
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        5,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_two_sources_at_most_three_edges"
+    },
+    {
+      "profile": [
+        2,
+        3,
+        2,
+        2,
+        5,
+        2,
+        5,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_two_sources_at_most_three_edges"
+    },
+    {
+      "profile": [
+        2,
+        4,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        2,
+        4,
+        2,
+        4,
+        4,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        2,
+        4,
+        4,
+        2,
+        3,
+        2,
+        4,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_connected_three_vertex_graph"
+    },
+    {
+      "profile": [
+        2,
+        4,
+        4,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_connected_three_vertex_graph"
+    },
+    {
+      "profile": [
+        2,
+        5,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        2,
+        3,
+        3,
+        4,
+        2,
+        3,
+        2,
+        3,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        2,
+        3,
+        3,
+        4,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        2,
+        4,
+        2,
+        4,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        2,
+        4,
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        2,
+        5,
+        2,
+        4,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        3,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        4,
+        3,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        3,
+        4,
+        2,
+        3,
+        3,
+        2,
+        4,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "back_certified_small_prefix"
+    },
+    {
+      "profile": [
+        4,
+        2,
+        4,
+        2,
+        3,
+        2,
+        4,
+        2,
+        2,
+        1
+      ],
+      "total_morphisms": 31,
+      "obstruction": "front_certified_small_prefix"
+    }
+  ],
+  "positive_control": "literal 32-morphism cardinalities satisfy all necessary inequalities and evade the lower-bound eliminations",
+  "must_fail_controls": [
+    [
+      "omitted_profile",
+      "cardinality-profile coverage"
+    ],
+    [
+      "forged_elimination",
+      "unproved profile elimination"
+    ]
+  ]
+}

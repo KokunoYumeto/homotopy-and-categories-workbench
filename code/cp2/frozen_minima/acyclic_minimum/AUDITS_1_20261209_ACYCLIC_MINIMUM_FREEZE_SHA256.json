@@ -1,0 +1,17 @@
+{
+  "scope": "Independent proof of the sharp five-object acyclic-category minimum 32; monoid lower bound and exhaustive equality classification remain open.",
+  "date": "2026-12-09",
+  "files": {
+    "AUDITS_1_20261209_ACYCLIC_MINIMUM_PROOF.md": "7a7ba174ad125e2fb7ae61573762ff5cb25719cc77740361d933a33f66a066b7",
+    "AUDITS_1_20261209_prefix_obstruction.py": "87129421942457e6d08fd08a5fc774f82b8a77d7e92ce4731e3020e98e957f81",
+    "AUDITS_1_20261209_prefix_obstruction_result.json": "3dcbc889358fe9b98cbaecd4471596ca2c10041d3e5412883863452de0bca7bc",
+    "AUDITS_1_20261209_category_profile_certificate.py": "14a46d95a2b094d876cf938c9d2cc2fd8f82f977d3c6397fd916a3fc25b649f6",
+    "AUDITS_1_20261209_category_profile_certificate_result.json": "4e10eda1e8bae34ce6ab82b9d5430c3b8500c849555e80cb5da917c7bb003876",
+    "AUDITS_1_20261209_category_arithmetic.py": "bfbbeca6ff00ed025fefccf7e0cd8e68153314f5c0a757cc4e25238cac77642d",
+    "AUDITS_1_20261209_category_arithmetic_result.json": "69b4f56366739d11d92abb964eaa3a0f0b0ee2d4474d48dd8f5a968d851e28e3",
+    "AUDITS_1_20261209_STRUCTURAL_REDUCTIONS.md": "30a68a4a3ba255f6738fc70ae783c1cc4b7e3c54d434dc3f98033ed440da6fdb",
+    "AUDITS_1_20261209_ATTEMPTS.md": "05cef51ff14411fd1dd3bcd1d6d43867befc098607ac35f05a989646dfca8f25",
+    "AUDITS_1_20261209_EXPOSURES.md": "965a2058712349fc9dd16dfee14365c128d00ea26684bb991bc9266b066a14b0",
+    "CHECK_EVENTS.tsv": "51956262f989a944d9e1ad51f6225ebc1518430ef91c7d199984324662c7d0ee"
+  }
+}

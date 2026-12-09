@@ -1,0 +1,116 @@
+// Five-object adaptation; no producer code is imported.
+// Independent check of literal finite-category and cup certificates.
+// No code is imported from the search engine or its cup producer.
+// Chronological chains [a,b,...] have composite b after a = T[b*n+a].
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <zlib.h>
+using U128=__uint128_t;
+void check(bool b,const std::string&msg){if(!b)throw std::runtime_error(msg);}
+int leading(U128 x){uint64_t hi=x>>64;return hi?127-__builtin_clzll(hi):63-__builtin_clzll(uint64_t(x));}
+struct Span {
+    std::array<U128,128> p{};int rank=0;
+    bool add(U128 v){while(v){int i=leading(v);if(!p[i]){p[i]=v;++rank;return true;}v^=p[i];}return false;}
+    bool contains(U128 v)const{while(v){int i=leading(v);if(!p[i])return false;v^=p[i];}return true;}
+};
+struct LargeSpan {
+    int rank=0,words;std::vector<std::vector<uint64_t>> p;
+    explicit LargeSpan(int n):words((n+63)/64),p(n){}
+    void add(std::vector<uint64_t> row){
+        for(int w=words-1;w>=0;--w)while(row[w]){
+            int b=64*w+63-__builtin_clzll(row[w]);
+            if(p[b].empty()){p[b]=std::move(row);++rank;return;}
+            for(int i=0;i<=w;++i)row[i]^=p[b][i];
+        }
+    }
+};
+std::vector<uint64_t> decode(const std::string&s,int n){
+    check(s.size()>=3&&s.substr(0,2)=="0x","hex prefix");
+    std::vector<uint64_t> v((n+63)/64,0);int bit=0;
+    for(size_t i=s.size();i-->2;){
+        char c=s[i];int x=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:-1;check(x>=0,"hex digit");
+        for(int j=0;j<4;++j,++bit)if((x>>j)&1){check(bit<n,"hex overflow");v[bit/64]|=1ull<<(bit%64);}
+    }
+    return v;
+}
+int get(const std::vector<uint64_t>&v,int i){check(i>=0&&size_t(i/64)<v.size(),"cochain index");return (v[i/64]>>(i%64))&1;}
+std::vector<std::string> fields(const std::string&line){std::vector<std::string> a;std::stringstream in(line);std::string s;while(std::getline(in,s,'\t'))a.push_back(s);return a;}
+
+int main(int argc,char**argv){
+    if(argc!=2){std::cerr<<"usage: check_acyclic_cpp CERTIFICATES.tsv.gz\n";return 2;}
+    gzFile file=gzopen(argv[1],"rb");check(file!=nullptr,"gzip open");
+    std::array<char,16384> buffer{};check(gzgets(file,buffer.data(),buffer.size())!=nullptr,"header");
+    check(std::string(buffer.data())=="source\ttarget\tcomposition\treason\talpha\tprimitive\n","header format");
+    uint64_t records=0,associativity=0,cocycle_checks=0,primitive_checks=0,zero=0,positive3=0,survivors=0;
+    while(gzgets(file,buffer.data(),buffer.size())){
+        std::string line(buffer.data());check(!line.empty()&&line.back()=='\n',"truncated/oversize record");line.pop_back();
+        auto f=fields(line);check(f.size()==6,"field count");
+        int n=f[0].size(),k=5;check(n>=19&&n<=32&&f[1].size()==size_t(n)&&f[2].size()==size_t(n*n),"table dimensions");
+        std::vector<int> s(n),t(n),T(n*n),par(k);std::iota(par.begin(),par.end(),0);
+        auto find=[&](int a){while(par[a]!=a)a=par[a];return a;};
+        for(int a=0;a<n;++a){s[a]=f[0][a]-'0';t[a]=f[1][a]-'0';check(s[a]>=0&&s[a]<k&&t[a]>=0&&t[a]<k,"objects");if(a<k)check(s[a]==a&&t[a]==a,"identities first");par[find(s[a])]=find(t[a]);}
+        for(int p=0;p<n*n;++p)T[p]=f[2][p]=='.'?-1:f[2][p]-'0';
+        for(int a=0;a<n;++a)for(int b=0;b<n;++b){
+            int c=T[a*n+b];check((c>=0)==(s[a]==t[b]),"typed domain");
+            if(c>=0)check(c<n&&s[c]==s[b]&&t[c]==t[a],"typed output");
+        }
+        for(int a=0;a<n;++a){
+            check(T[a*n+s[a]]==a&&T[t[a]*n+a]==a,"identity laws");
+            for(int b=0;b<n;++b)if(s[a]==t[b])for(int c=0;c<n;++c)if(s[b]==t[c]){
+                check(T[T[a*n+b]*n+c]==T[a*n+T[b*n+c]],"associativity");++associativity;
+            }
+        }
+        for(int obj=1;obj<k;obj++)check(find(0)==find(obj),"connectedness");
+        std::vector<std::array<int,2>> pairs;std::vector<std::array<int,3>> triples;
+        std::vector<int> ix2(n*n,-1),ix3(n*n*n,-1);
+        for(int a=k;a<n;++a)for(int b=k;b<n;++b)if(t[a]==s[b]){ix2[a*n+b]=pairs.size();pairs.push_back({a,b});}
+        check(pairs.size()<=128,"pair bound");
+        Span d2,d3,delta1;std::vector<U128> coboundaries(n-k,0);
+        for(size_t j=0;j<pairs.size();++j){auto [a,b]=pairs[j];int c=T[b*n+a];U128 v=(U128(1)<<(a-k))^(U128(1)<<(b-k));if(c>=k)v^=U128(1)<<(c-k);d2.add(v);
+            for(int i=0;i<n-k;++i)if((v>>i)&1)coboundaries[i]^=U128(1)<<j;
+        }
+        for(U128 v:coboundaries)delta1.add(v);
+        check(n-2*k+1-d2.rank==0,"H1=0");
+        auto alpha=decode(f[4],pairs.size());
+        U128 alpha_word=alpha.empty()?0:alpha[0];if(alpha.size()>1)alpha_word|=U128(alpha[1])<<64;
+        for(auto [a,b]:pairs)for(int c=k;c<n;++c)if(t[b]==s[c]){
+            int ab=T[b*n+a],bc=T[c*n+b];U128 boundary=(U128(1)<<ix2[b*n+c])^(U128(1)<<ix2[a*n+b]);
+            if(ab>=k)boundary^=U128(1)<<ix2[ab*n+c];if(bc>=k)boundary^=U128(1)<<ix2[a*n+bc];
+            d3.add(boundary);check((__builtin_parityll(uint64_t(boundary&alpha_word))^__builtin_parityll(uint64_t((boundary&alpha_word)>>64)))==0,"alpha cocycle");++cocycle_checks;
+            ix3[(a*n+b)*n+c]=triples.size();triples.push_back({a,b,c});
+        }
+        check(int(pairs.size())-d2.rank-d3.rank==1,"H2=1");
+        check(!delta1.contains(alpha_word),"nonboundary generator");
+        int reason=std::stoi(f[3]);check(reason>=2&&reason<=4,"reason");
+        std::vector<uint64_t> primitive;
+        if(reason==2)primitive=decode(f[5],triples.size());else check(f[5]=="-","no primitive");
+        LargeSpan d4(triples.size());
+        for(auto [a,b,c]:triples)for(int d=k;d<n;++d)if(t[c]==s[d]){
+            std::vector<int> face{ix3[(b*n+c)*n+d],ix3[(a*n+b)*n+c]};
+            int ab=T[b*n+a],bc=T[c*n+b],cd=T[d*n+c];
+            if(ab>=k)face.push_back(ix3[(ab*n+c)*n+d]);
+            if(bc>=k)face.push_back(ix3[(a*n+bc)*n+d]);
+            if(cd>=k)face.push_back(ix3[(a*n+b)*n+cd]);
+            for(int j:face)check(j>=0&&size_t(j)<triples.size(),"boundary face");
+            if(reason==2){int v=0;for(int j:face)v^=get(primitive,j);check(v==(get(alpha,ix2[a*n+b])&get(alpha,ix2[c*n+d])),"literal square primitive");++primitive_checks;}
+            else{std::vector<uint64_t> row(d4.words,0);for(int j:face)row[j/64]^=1ull<<(j%64);d4.add(std::move(row));}
+        }
+        if(reason==2)++zero;
+        else if(reason==3){check(int(triples.size())-d3.rank-d4.rank>0,"positive H3");++positive3;}
+        else ++survivors;
+        ++records;
+    }
+    int error=0;gzerror(file,&error);check(error==Z_OK||error==Z_STREAM_END,"gzip CRC/end error");check(gzeof(file),"gzip EOF");check(gzclose(file)==Z_OK,"gzip close");
+    std::cout<<"{\"status\":\"PASS\",\"records\":"<<records<<",\"square_zero\":"<<zero
+             <<",\"positive_H3\":"<<positive3<<",\"unexcluded_records\":"<<survivors
+             <<",\"associativity_equations\":"<<associativity<<",\"cocycle_equations\":"<<cocycle_checks
+             <<",\"primitive_equations\":"<<primitive_checks<<"}\n";
+}

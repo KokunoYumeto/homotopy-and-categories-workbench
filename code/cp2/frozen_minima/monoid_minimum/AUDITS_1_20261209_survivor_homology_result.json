@@ -1,0 +1,538 @@
+[
+  {
+    "class": 0,
+    "candidate_index": 39,
+    "size": 18,
+    "status": "wrong_integral_homology",
+    "known_through": 5,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        2
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 1,
+    "candidate_index": 40,
+    "size": 20,
+    "status": "wrong_integral_homology",
+    "known_through": 5,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        2
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 2,
+    "candidate_index": 44,
+    "size": 18,
+    "status": "wrong_integral_homology",
+    "known_through": 5,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        2
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 3,
+    "candidate_index": 354,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 2,
+    "betti": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 4,
+    "candidate_index": 356,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 5,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        2
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 5,
+    "candidate_index": 410,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 2,
+    "betti": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 6,
+    "candidate_index": 462,
+    "size": 21,
+    "status": "unresolved_length",
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": []
+    }
+  },
+  {
+    "class": 7,
+    "candidate_index": 463,
+    "size": 23,
+    "status": "unresolved_length",
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": []
+    }
+  },
+  {
+    "class": 8,
+    "candidate_index": 2158,
+    "size": 23,
+    "status": "CP2",
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "square": -1
+  },
+  {
+    "class": 9,
+    "candidate_index": 157355,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 10,
+    "candidate_index": 158563,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 11,
+    "candidate_index": 163870,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 12,
+    "candidate_index": 165855,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 13,
+    "candidate_index": 171629,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 14,
+    "candidate_index": 174139,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 15,
+    "candidate_index": 174395,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 16,
+    "candidate_index": 189280,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 17,
+    "candidate_index": 211758,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 18,
+    "candidate_index": 211903,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 19,
+    "candidate_index": 216261,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 20,
+    "candidate_index": 217996,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 21,
+    "candidate_index": 254794,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  },
+  {
+    "class": 22,
+    "candidate_index": 256508,
+    "size": 23,
+    "status": "wrong_integral_homology",
+    "known_through": 3,
+    "betti": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "torsion": {
+      "0": [],
+      "1": [],
+      "2": [],
+      "3": [
+        3
+      ]
+    },
+    "terminates": false
+  }
+]

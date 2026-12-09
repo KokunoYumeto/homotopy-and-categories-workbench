@@ -1,0 +1,47 @@
+{
+  "scope": "POSTFREEZE packaging supplement only; exact pre-existing classifier restored as a separate immutable package; original protected freeze unchanged",
+  "who": "GPT-6 Astra (OpenAI), ChatGPT Pro mode, run AUDITS_1_20261209, worker w18_protected_minima",
+  "created_utc": "2026-12-09T03:52:38.917676+00:00",
+  "original_freeze_manifest_sha256": "70c214eeedba1c82219a8ff07d4f8ccda3e8970e4b2eaa8971d79110f6152a0f",
+  "original_freeze_zip_sha256": "168df73c3be2124b9480784a9a38b348ae37a8fd5ca1d898458cbb85edaff9ec",
+  "omission": "AUDITS_1_20261209_classify_pair_survivors.py",
+  "missing_driver_sources": [
+    "AUDITS_1_20261209_classify_pair_survivors.py"
+  ],
+  "source_sha256": "46c1eb99f178cc55dfa64a9786a90b548effb6c058d925896c0c4c6c1851e05d",
+  "source_bytes": 7647,
+  "identical_existing_copies": [
+    {
+      "path": "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_classify_pair_survivors.py",
+      "sha256": "46c1eb99f178cc55dfa64a9786a90b548effb6c058d925896c0c4c6c1851e05d",
+      "mtime_utc": "2026-12-09T03:36:22.439112+00:00"
+    },
+    {
+      "path": "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_classify_pair_survivors.py",
+      "sha256": "46c1eb99f178cc55dfa64a9786a90b548effb6c058d925896c0c4c6c1851e05d",
+      "mtime_utc": "2026-12-09T03:36:22.439112+00:00"
+    }
+  ],
+  "prefreeze_provenance": {
+    "frozen_receipt": "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_minimum_freeze/AUDITS_1_20261209_monoid_reproduction_receipt.json",
+    "receipt_sha256": "5317b2c2c8345fb48361009f2427516a2ee1943691881bd5b5e5f6f0eb1a8b22",
+    "receipt_mtime_utc": "2026-12-09T03:39:03.845339+00:00",
+    "all_commands_succeeded": true,
+    "classifier_command": [
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/workspace/scratch/5deb5e3cdb4f/AUDITS_1_20261209_WORK/items/W18/protected_minima/AUDITS_1_20261209_monoid_reproduction_check/AUDITS_1_20261209_classify_pair_survivors.py"
+        ],
+        "seconds": 3.329
+      }
+    ],
+    "classifier_output": {
+      "file": "AUDITS_1_20261209_pair_classification_certificate.json",
+      "sha256": "7ee138e673ac9d12b79e33f357717cd06ab86db2839c1ec15b9bfb689eb19eb7",
+      "matched_existing": true
+    },
+    "qualification": "The prefreeze frozen receipt records the classifier command and exact output hash; it did not itself hash this omitted source. The two surviving source copies are byte-identical and retain the same prefreeze modification time. No source edit was made for this supplement."
+  },
+  "comparison_exposure_at_creation": "Manuscript title, author and section headings only; first semantic exposure 2026-12-09T03:46:41.104010+00:00. No manuscript proof body read before supplement creation."
+}

@@ -1,0 +1,1420 @@
+{
+  "status": "PASS_EXACT_PARTIAL_NINETEEN_BUDGET_JOIN",
+  "utc": "2026-11-26T01:00:54.546480+00:00",
+  "program": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/code/finalize_eleven_four_four_nineteen.py",
+    "bytes": 6694,
+    "sha256": "e59807545b00fc77359135ef29eb8aee52017ff986716a2623d3d839522edd7d"
+  },
+  "initial_inventory": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/two_object19_initial_inventory.json",
+    "bytes": 31185,
+    "sha256": "93078fe181704edbf140c12393f7ed3b8da6f162eebfcb6b370fddddcc848156"
+  },
+  "previous_snapshot": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/two_object19_7_complete_snapshot.json",
+    "bytes": 37027,
+    "sha256": "caab49761ce212dd3de70f24a51d6bb1136f0f9b875137afdc5e310d67c0ffd3"
+  },
+  "initial_residual_budget_count": 32,
+  "complete_budget_count": 8,
+  "pending_profile_count": 24,
+  "complete_profiles": [
+    [
+      9,
+      3,
+      7
+    ],
+    [
+      10,
+      3,
+      6
+    ],
+    [
+      11,
+      3,
+      5
+    ],
+    [
+      12,
+      1,
+      6
+    ],
+    [
+      12,
+      2,
+      5
+    ],
+    [
+      13,
+      1,
+      5
+    ],
+    [
+      13,
+      2,
+      4
+    ],
+    [
+      11,
+      4,
+      4
+    ]
+  ],
+  "pending_profiles": [
+    [
+      5,
+      4,
+      10
+    ],
+    [
+      5,
+      5,
+      9
+    ],
+    [
+      5,
+      6,
+      8
+    ],
+    [
+      5,
+      7,
+      7
+    ],
+    [
+      5,
+      8,
+      6
+    ],
+    [
+      6,
+      4,
+      9
+    ],
+    [
+      6,
+      5,
+      8
+    ],
+    [
+      6,
+      6,
+      7
+    ],
+    [
+      6,
+      7,
+      6
+    ],
+    [
+      6,
+      8,
+      5
+    ],
+    [
+      7,
+      4,
+      8
+    ],
+    [
+      7,
+      5,
+      7
+    ],
+    [
+      7,
+      6,
+      6
+    ],
+    [
+      7,
+      7,
+      5
+    ],
+    [
+      7,
+      8,
+      4
+    ],
+    [
+      8,
+      4,
+      7
+    ],
+    [
+      8,
+      5,
+      6
+    ],
+    [
+      8,
+      6,
+      5
+    ],
+    [
+      8,
+      7,
+      4
+    ],
+    [
+      9,
+      4,
+      6
+    ],
+    [
+      9,
+      5,
+      5
+    ],
+    [
+      9,
+      6,
+      4
+    ],
+    [
+      10,
+      4,
+      5
+    ],
+    [
+      10,
+      5,
+      4
+    ]
+  ],
+  "profiles": [
+    {
+      "profile": [
+        5,
+        1,
+        13
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        2,
+        12
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        3,
+        11
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-eight-source-right-zero-all-states",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        4,
+        10
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        5,
+        9
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        6,
+        8
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        7,
+        7
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        8,
+        6
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        9,
+        5
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-P5-oriented-five",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        10,
+        4
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-P5-oriented-five",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        11,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        12,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        5,
+        13,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        1,
+        12
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        2,
+        11
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        3,
+        10
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-eight-source-right-zero-all-states",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        4,
+        9
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        5,
+        8
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        6,
+        7
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        7,
+        6
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        8,
+        5
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        9,
+        4
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-six-oriented-four",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        10,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        11,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        6,
+        12,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        1,
+        11
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        2,
+        10
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        3,
+        9
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-eight-source-right-zero-all-states",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        4,
+        8
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        5,
+        7
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        6,
+        6
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        7,
+        5
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        8,
+        4
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        9,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        10,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        7,
+        11,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        1,
+        10
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        2,
+        9
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        3,
+        8
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-eight-source-right-zero-all-states",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        4,
+        7
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        5,
+        6
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        6,
+        5
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        7,
+        4
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        8,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        9,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        8,
+        10,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        1,
+        9
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        2,
+        8
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        3,
+        7
+      ],
+      "status": "PROVED_COMPLETE_SOURCE_AND_FINITE_JOIN",
+      "proof": "CP2:A-oriented-nineteen-nine-three-seven",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": {
+        "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/nine_three_seven_complete.json",
+        "bytes": 74878,
+        "sha256": "f02f098b76a24ac95f90b409d998b496344acf8505e1eb06f5bfec13abb21bed"
+      }
+    },
+    {
+      "profile": [
+        9,
+        4,
+        6
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        5,
+        5
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        6,
+        4
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        7,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        8,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        9,
+        9,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        1,
+        8
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        2,
+        7
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        3,
+        6
+      ],
+      "status": "PROVED_COMPLETE_SOURCE_AND_FINITE_JOIN",
+      "proof": "CP2:A-oriented-nineteen-ten-three-six",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": {
+        "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/ten_three_six_complete.json",
+        "bytes": 130543,
+        "sha256": "b78b6e620b902226d264d01aca14745c3b4b055e1c583dc1f21cbd561042c0e4"
+      }
+    },
+    {
+      "profile": [
+        10,
+        4,
+        5
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        5,
+        4
+      ],
+      "status": "PENDING_ORIENTED_COLLAGE",
+      "proof": null,
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        6,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        7,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        10,
+        8,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        11,
+        1,
+        7
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        11,
+        2,
+        6
+      ],
+      "status": "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS",
+      "proof": "CP2:A-bounded-eleven-acts",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        11,
+        3,
+        5
+      ],
+      "status": "PROVED_COMPLETE_SOURCE_AND_FINITE_JOIN",
+      "proof": "CP2:A-oriented-nineteen-eleven-three-five",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": {
+        "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/eleven_three_five_complete.json",
+        "bytes": 324981,
+        "sha256": "a5d74fd6634d4c719d6bfbfb4ede85f0e75408c40b417c392d704f4e0f47ee57"
+      }
+    },
+    {
+      "profile": [
+        11,
+        4,
+        4
+      ],
+      "status": "PROVED_COMPLETE_ANALYTIC_BUDGET",
+      "proof": "CP2:A-oriented-nineteen-eleven-four-four",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null,
+      "analytic_completion_receipt": {
+        "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/eleven_four_four_complete.json",
+        "bytes": 1627,
+        "sha256": "24c030790bed330996e8c4cd8a818f611d2c1b98e028b8ad601093c29dc78f8e"
+      }
+    },
+    {
+      "profile": [
+        11,
+        5,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        11,
+        6,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        11,
+        7,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        12,
+        1,
+        6
+      ],
+      "status": "PROVED_COMPLETE_ANALYTIC_BUDGET",
+      "proof": "CP2:A-nineteen-twelve-small-opposite",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null,
+      "analytic_completion_receipt": {
+        "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/bounded_twelve_two_budgets_complete.json",
+        "bytes": 1733,
+        "sha256": "f90d79361e366dd3f56f076b2f9ac9bc37f1e89486e208347dcfe4be3fc0ed00"
+      }
+    },
+    {
+      "profile": [
+        12,
+        2,
+        5
+      ],
+      "status": "PROVED_COMPLETE_ANALYTIC_BUDGET",
+      "proof": "CP2:A-nineteen-twelve-small-opposite",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null,
+      "analytic_completion_receipt": {
+        "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/bounded_twelve_two_budgets_complete.json",
+        "bytes": 1733,
+        "sha256": "f90d79361e366dd3f56f076b2f9ac9bc37f1e89486e208347dcfe4be3fc0ed00"
+      }
+    },
+    {
+      "profile": [
+        12,
+        3,
+        4
+      ],
+      "status": "PROVED_STRUCTURAL_PROFILE",
+      "proof": "CP2:A-twelve-three-four-nineteen",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        12,
+        4,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        12,
+        5,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        12,
+        6,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        13,
+        1,
+        5
+      ],
+      "status": "PROVED_COMPLETE_ANALYTIC_BUDGET",
+      "proof": "CP2:A-oriented-nineteen-thirteen-one-five",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null,
+      "analytic_completion_receipt": {
+        "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/thirteen_two_budgets_complete.json",
+        "bytes": 3513,
+        "sha256": "2c1a23ba11b0712c4e170ab1804914b8efddd5baa5430f7d567bb05ec234e7bc"
+      }
+    },
+    {
+      "profile": [
+        13,
+        2,
+        4
+      ],
+      "status": "PROVED_COMPLETE_ANALYTIC_BUDGET",
+      "proof": "CP2:A-oriented-nineteen-thirteen-two-four",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null,
+      "analytic_completion_receipt": {
+        "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/thirteen_two_budgets_complete.json",
+        "bytes": 3513,
+        "sha256": "2c1a23ba11b0712c4e170ab1804914b8efddd5baa5430f7d567bb05ec234e7bc"
+      }
+    },
+    {
+      "profile": [
+        13,
+        3,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        13,
+        4,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        13,
+        5,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        14,
+        1,
+        4
+      ],
+      "status": "PROVED_FOUR_STATE_ORDINARY",
+      "proof": "CP2:A-four-state-fourteen",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        14,
+        2,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        14,
+        3,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        14,
+        4,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        15,
+        1,
+        3
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        15,
+        2,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        15,
+        3,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        16,
+        1,
+        2
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        16,
+        2,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    },
+    {
+      "profile": [
+        17,
+        1,
+        1
+      ],
+      "status": "PROVED_CROSS_AT_MOST_THREE",
+      "proof": "CP2:A-three-cross-reduction and one/two-cross lemmas",
+      "requires_positive_rational_source_H2": true,
+      "right_act_has_no_global_fixed_state": true,
+      "finite_completion_receipt": null
+    }
+  ],
+  "status_counts": {
+    "PROVED_BOUNDED_ELEVEN_EXACT_ORBITS": 14,
+    "PROVED_STRUCTURAL_PROFILE": 8,
+    "PENDING_ORIENTED_COLLAGE": 24,
+    "PROVED_CROSS_AT_MOST_THREE": 36,
+    "PROVED_COMPLETE_SOURCE_AND_FINITE_JOIN": 3,
+    "PROVED_COMPLETE_ANALYTIC_BUDGET": 5,
+    "PROVED_FOUR_STATE_ORDINARY": 1
+  },
+  "complete_receipts": [
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/nine_three_seven_complete.json",
+      "bytes": 74878,
+      "sha256": "f02f098b76a24ac95f90b409d998b496344acf8505e1eb06f5bfec13abb21bed"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/ten_three_six_complete.json",
+      "bytes": 130543,
+      "sha256": "b78b6e620b902226d264d01aca14745c3b4b055e1c583dc1f21cbd561042c0e4"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/eleven_three_five_complete.json",
+      "bytes": 324981,
+      "sha256": "a5d74fd6634d4c719d6bfbfb4ede85f0e75408c40b417c392d704f4e0f47ee57"
+    },
+    {
+      "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/bounded_twelve_two_budgets_complete.json",
+      "bytes": 1733,
+      "sha256": "f90d79361e366dd3f56f076b2f9ac9bc37f1e89486e208347dcfe4be3fc0ed00"
+    },
+    {
+      "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/thirteen_two_budgets_complete.json",
+      "bytes": 3513,
+      "sha256": "2c1a23ba11b0712c4e170ab1804914b8efddd5baa5430f7d567bb05ec234e7bc"
+    },
+    {
+      "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/eleven_four_four_complete.json",
+      "bytes": 1627,
+      "sha256": "24c030790bed330996e8c4cd8a818f611d2c1b98e028b8ad601093c29dc78f8e"
+    }
+  ],
+  "changed_previous_row_indices": [
+    66
+  ],
+  "closure_proofs": [
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_oriented19_nine_three_seven.tex",
+      "bytes": 5177,
+      "sha256": "a26201d88af33d5e7113383faf523f69becc826dc94ee137992d04d2be3da7d3"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_oriented19_ten_three_six.tex",
+      "bytes": 3295,
+      "sha256": "b8791c72630a0f875026a6a4ebc95e7b7d02cad0a70bfa0b84e1f1b756ebc474"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_oriented19_eleven_three_five.tex",
+      "bytes": 8383,
+      "sha256": "7b37844019caad7af46b3af9dd621139f7fd691e02cddccdd27d456826a9b1c7"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_bounded_twelve_acts.tex",
+      "bytes": 9154,
+      "sha256": "a7273796c7f41cb4a52febf7d903889d6a3c42fa8a90fa569e6fa9557c973672"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_thirteen_five_state_reductions.tex",
+      "bytes": 6667,
+      "sha256": "7b332ef32f408a807ffd4c61ae5cbb1e223d896b2c6839ba4a2a647757866a10"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_thirteen_five_state_complete.tex",
+      "bytes": 8756,
+      "sha256": "5a0637db3176a98c1c41617c9e09d2818e32ac36db90211e624805c597c402f4"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_thirteen_three_state_rational.tex",
+      "bytes": 8313,
+      "sha256": "f9ed12cb4b41ee1ce92a950adb82414d881b4ad5b0f0c46c5956518017a2683f"
+    },
+    {
+      "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_eleven_four_four.tex",
+      "bytes": 10607,
+      "sha256": "5f3b5989a989e5ee8fdf6f02c7090e7febbeb7b9bee668d75714335ab5a1ceb8"
+    }
+  ],
+  "new_source_scope_proof": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/sections_nineteen_ten_three_six_source_scope_v2.tex",
+    "bytes": 5492,
+    "sha256": "f3e7f4925f2f54714b5855d5298c0e31cc1f64eb5ab04b70939dba77e3bd4123"
+  },
+  "source_scope_reference_correction": {
+    "path": "/workspace/scratch/6c8d362e23d7/FINMON_CP2/monoid/certificates/ten_three_six_source_scope_v2_derivation.json",
+    "bytes": 926,
+    "sha256": "8c58d94ea2d58e4588f68446c65f094d517e046d1cd14935959f9651750c5ff0"
+  },
+  "unrestricted_proved_lower_bound": 19,
+  "scope": "Exactly8 of the32 initial two-object nineteen-arrow budgets are complete;24 remain pending. Only row66 changes here, and all90 other rows and all historical snapshots remain unchanged. The unrestricted proved lower bound remains19.",
+  "new_complete_join": {
+    "path": "/workspace/library-files/FINMON_CP2_work/monoid_two18_oriented/two_object19/budget_snapshots/eleven_four_four_complete.json",
+    "bytes": 1627,
+    "sha256": "24c030790bed330996e8c4cd8a818f611d2c1b98e028b8ad601093c29dc78f8e"
+  }
+}

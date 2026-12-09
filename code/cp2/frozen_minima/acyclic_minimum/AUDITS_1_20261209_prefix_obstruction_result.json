@@ -1,0 +1,4165 @@
+{
+  "regimes": [
+    {
+      "a": 2,
+      "b": 2,
+      "e": 3,
+      "literal_functions": 81,
+      "orbit_count": 8,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 3,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 24,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 6,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-2"
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "e": 4,
+      "literal_functions": 256,
+      "orbit_count": 9,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 4,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 12,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "orbit_size": 24,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 1,
+          "full_column_rank_rows": [
+            0
+          ],
+          "determinant": "-1"
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "e": 3,
+      "literal_functions": 729,
+      "orbit_count": 22,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 3,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            0,
+            2,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "2"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            2,
+            0,
+            2,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "-1",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "3"
+        }
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "e": 3,
+      "literal_functions": 729,
+      "orbit_count": 22,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 3,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "orbit_size": 12,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "3"
+        }
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "e": 4,
+      "literal_functions": 4096,
+      "orbit_count": 33,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 4,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 288,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "orbit_size": 288,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            3
+          ],
+          "orbit_size": 288,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "-1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 24,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            3
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            3
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 12,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            2,
+            3
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "orbit_size": 288,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            3
+          ],
+          "orbit_size": 288,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            3,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            2
+          ],
+          "determinant": "1"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            0,
+            2,
+            3
+          ],
+          "orbit_size": 72,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "2"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "orbit_size": 48,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "3"
+        },
+        {
+          "table": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "orbit_size": 144,
+          "reason": "ordinary_H2_zero",
+          "ordinary_rank": 2,
+          "full_column_rank_rows": [
+            0,
+            1
+          ],
+          "determinant": "3"
+        }
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "e": 3,
+      "literal_functions": 6561,
+      "orbit_count": 58,
+      "records": [
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "orbit_size": 3,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 3,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "orbit_size": 48,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 24,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 3,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 24,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 3,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 3,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 48,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            1
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 288,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 24,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "orbit_size": 6,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 3,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "orbit_size": 48,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "orbit_size": 24,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "orbit_size": 48,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            1
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "orbit_size": 18,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2,
+            1,
+            2
+          ],
+          "orbit_size": 36,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 2,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "-1",
+            "-1",
+            "-1",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            2,
+            2,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "-2/3",
+            "0",
+            "0",
+            "-2/3",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "-1/3",
+            "1/3",
+            "0",
+            "-1/3",
+            "-2/3",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            1,
+            2
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "orbit_size": 72,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "table": [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0,
+            2,
+            1
+          ],
+          "orbit_size": 144,
+          "reason": "exterior_square_exact",
+          "ordinary_H2_rank": 1,
+          "primitive": [
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  ],
+  "positive_control": "both obstructions survive at (2,4,3)",
+  "must_fail_controls": [
+    [
+      "omitted_orbit",
+      "orbit coverage"
+    ],
+    [
+      "altered_primitive",
+      "false exterior-square primitive"
+    ]
+  ]
+}
