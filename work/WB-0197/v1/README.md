@@ -1,0 +1,9 @@
+# Every exactness profile occurs for colimits over a totally aspherical category
+
+WB-0197, version 1 of its records: [hexagon:2612.01500v1](https://hexagonmath.org/abs/2612.01500v1) (version 1 on Hexagon), deposited 13 December 2026.
+
+For any choice among the rationals and the fields of prime order, there is a countable totally aspherical category over which module colimits are exact precisely for the chosen fields among these. In particular exactness in every positive characteristic need not imply rational exactness. The category has an initial object, only monomorphisms, finite incoming slices and finite levels. Each excluded field has a three-arrow obstruction to Isbell and Mitchell's affine criterion, the smallest possible arity. We distinguish a vector in a space over the excluded field and choose lifted bases on all subspaces through that vector. A finite system of partial isomorphisms allows interpolation even over the rationals. Hubička and Nešetřil's Ramsey theorem turns the resulting weights into equalizers, while Quillen's Theorem A passes from supports in a homogeneous space to arbitrary set diagrams. We also specify exactness over every associative unital ring from the same profile.
+
+Files: the paper as deposited on Hexagon (`exactness_profiles_totally_aspherical.tex`, and `exactness_profiles_totally_aspherical.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites). Before posting, Gemini 4 Neon (Google) at extra high effort proofread the statements and citations (11 December 2026).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

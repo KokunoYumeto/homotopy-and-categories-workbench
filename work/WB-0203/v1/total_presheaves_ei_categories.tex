@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Prim}{\operatorname{Prim}}
+\newcommand{\ys}{\mathsf y}
+\title{Grothendieck's total presheaves on an EI-category are all representable exactly when strict ascent terminates}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max\\
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\date{10 December 2026}
+\hypersetup{pdftitle={Grothendieck's total presheaves on an EI-category are all representable exactly when strict ascent terminates},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a small category whose endomorphisms are invertible, all of Grothendieck's totally aspherical presheaves are representable if and only if there is no infinite composable chain of nonisomorphisms. The same classification holds if one tests only nonempty connectedness and the first two integral homology groups after every change of base. L\"uck's splitting functor recovers the primitive generators, and a cyclic subgroup test detects their stabilizers. In degree one the classification holds on arbitrary small categories: every presheaf that remains simply connected under change of base is representable exactly when the base is a groupoid. The obstruction is a variant of Hua's presheaf doubling construction.
+\end{abstract}
+
+\section{Two representability thresholds}
+Write $\ys u=U(-,u)$ and $B$ for geometric realization of the nerve. For a presheaf $H:U^{\mathrm{op}}\to\Set$, its category of elements $U/H$ has objects $(u,h)$ and arrows $f:(u,h)\to(v,k)$ with $h=H(f)k$. A terminal object of $U/H$ amounts by Yoneda to a representation of $H$. For $p:U\to V$ let $p_!$ be ordinary left Kan extension along $p^{\mathrm{op}}$. Grothendieck calls $H$ totally $W$-aspherical when $V/p_!H$ is $W$-aspherical for every such $p$ \cite[Ch.~XII, V.2.3, Definition~1, p.~63]{Groth}. We take $U,V$ small throughout and use the following three forms of his test on $B(V/p_!H)$:
+\begin{itemize}
+\item \emph{total}: weakly contractible for every $p$;
+\item \emph{homologically total}: nonempty with all reduced integral homology zero for every $p$;
+\item \emph{total through degree $n$}, or \emph{$n$-total}: nonempty, path connected and with $\pi_i=0$ for $1\le i\le n$, for every $p$.
+\end{itemize}
+A representable passes all three tests since $p_!(\ys u)\cong\ys(pu)$ and the slice $V/(pu)$ has a terminal object, as Grothendieck observes in \cite[XII, V.2.3, Proposition~9(a), p.~68]{Groth}. When does a test force representability?
+
+\begin{theorem}\label{t:main}
+Let $U$ be a small EI-category, i.e.\ every endomorphism is invertible. The following are equivalent:
+\begin{enumerate}
+\item There is no infinite composable chain of nonisomorphisms in $U$.
+\item Every total presheaf on $U$ is representable.
+\item Every presheaf $H$ on $U$ for which every $B(V/p_!H)$ is nonempty and connected with $H_1=H_2=0$ over $\Z$ is representable.
+\end{enumerate}
+In (2) one may equally use homological totality or $n$-totality for any fixed $n\ge2$.
+\end{theorem}
+
+\begin{theorem}\label{t:one}
+For any small category $U$, every $1$-total presheaf on $U$ is representable if and only if $U$ is a groupoid.
+\end{theorem}
+
+The distinction from flat presheaves matters here. Grothendieck and Verdier characterize flat presheaves as filtered colimits of representables \cite[Exp.~I, 8.3.3, pp.~76--78]{SGA}; Isbell characterizes the small categories on which all flat set functors are projective \cite[Theorem, pp.~95--97]{Isbell}. An indecomposable projective presheaf is a retract of a representable, by splitting its canonical epimorphism from a sum of representables. Such a retract on an EI-category is representable since every idempotent endomorphism is the identity. The hypothesis in Theorem~\ref{t:main}(3) is a condition on two homology groups after change of base. The proof recovers a presentation of $H$ directly from it.
+
+On categories with a bounded degree function strictly increasing on nonidentity arrows, a primitive-generator argument is simpler. Here the bound disappears, and the generators at each object carry a possibly nonfree action of its automorphism group. L\"uck's splitting and extension functors \cite[9.25--9.31, pp.~170--171]{Luck} describe the linear part of this presentation. A test with cosets of a cyclic subgroup rules out every nontrivial stabilizer. In degree one we adapt Michel Hua's construction of two copies of a presheaf glued along a subpresheaf \cite[Theorem~73.5(1), pp.~364--365]{Hua}. The choice of gluing locus makes the doubled presheaf simply connected after arbitrary change of base.
+
+\section{What homology after change of base detects}
+For $L:U\to\Set$, let $D_H(L)$ have objects $(u,h,x)$ with $h\in H(u)$ and $x\in L(u)$. A morphism over $f:u\to v$ to $(v,k,y)$ requires $H(f)k=h$ and $L(f)x=y$. A $U$-module will mean an abelian-group-valued functor, contravariant on the right and covariant on the left. Write $\otimes_U$ for the coend. All homology below is integral.
+
+\begin{lemma}\label{l:test}
+Suppose $H$ satisfies the condition on $B(V/p_!H)$ in Theorem~\ref{t:main}(3). Then $U/H$ is nonempty and connected, and $H_1(BC)=0$ for every component $C$ of every $D_H(L)$. In particular
+\[
+  \Tor_1^{U}(\Z[H],\Z[L])=0.
+\]
+\end{lemma}
+\begin{proof}
+The first assertion uses $p=\id$. For the second, adjoin a source $o$ to $U$ with outgoing arrows $o\to u$ indexed by $L(u)$ and composition given by $L$. For this inclusion $p$, the new elements over $o$ are the components of $D_H(L)$ by the pointwise Kan formula. Writing $E=U/H$, the space of elements after extension is $BE$ with the cone on each $BC$ attached by the map $BC\to BE$ forgetting $x$. Indeed a nondegenerate string starting at a new object is specified by its outgoing arrow and the remaining string in $E$, precisely a simplex of the indicated component. Relative homology in degree two is therefore $\bigoplus_C H_1(BC)$. It vanishes by the exact sequence of the pair, using $H_2$ of the extension and $H_1$ of $BE$. This is the degree-two part of the restricted-action argument (Theorem~3.1) of the companion paper \emph{Grothendieck's total presheaves can have nontotal categories of elements, and totally dwy\'erienne sieves compose. A counterexample from Hatcher's complex and a sieve criterion for Hackney, Ozornova, Riehl and Rovelli's discrete flatness}; the category case appears in \cite[\S2.3, Lemma~2.2 and Proposition~2.3]{Category}.
+
+A $q$-simplex of $D_H(L)$ is a string $u_0\to\cdots\to u_q$ labelled by $x\in L(u_0)$ and $h\in H(u_q)$. Its chains are the two-sided bar complex \cite[\S10.1, p.~38]{Dugger}. To see that they compute $\Tor^U$, replace $\Z[L(u_0)]$ in this formula by $\Z[U(-,u_0)]$. Before tensoring with $\Z[L]$ this gives a resolution of $\Z[H]$ by sums of free representables: evaluated at $v$, prepending $\id_v$ to the augmented strings gives the extra degeneracy. Tensoring restores the displayed labels. The homology in degree one is the sum of the groups $H_1(BC)$.
+\end{proof}
+
+\section{Primitive generators and stabilizers}
+We may pass to a skeleton: equivalences induce equivalences of presheaf and element categories, and left Kan extensions compose. In a skeletal EI-category put $u<v$ if there is a nonisomorphism $u\to v$. This is a strict partial order. Indeed arrows $f:u\to v$ and $g:v\to u$ have invertible composites $gf,fg$, giving $f$ both a left and a right inverse. In particular a composite with a noninvertible factor stays noninvertible. With the usual axiom of choice, termination of strict ascent means every nonempty set of objects has a maximal element.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, terminating case]
+Fix $u$ and write $G_u=\Aut_U(u)$. Take the pointed covariant action with values $\{*\}\sqcup G_u$ at $u$ and $\{*\}$ elsewhere. The group $G_u$ acts by left multiplication on itself, all arrows preserve basepoints, and every nonisomorphism sends every element to the basepoint. The EI property gives the functor law. Its linearization splits as the constant module $\Z$ and the module $T_u$ supported at $u$ with value $\Z[G_u]$, on the differences $[g]-[*]$. Thus Lemma~\ref{l:test} gives $\Tor_1^U(\Z[H],T_u)=0$.
+
+For any right module $M$ the coend with this supported regular module gives L\"uck's splitting functor
+\begin{equation}\label{e:top}
+ S_uM=M\otimes_U T_u
+ \ \cong\ M(u)\Big/\sum_{f:u\to v\ \mathrm{noniso}}\im M(f).
+\end{equation}
+The class of $m\otimes g$ goes to $[M(g)m]$. Coend relations for nonisomorphisms leaving $u$ kill the displayed images; nonisomorphisms entering $u$ contribute no relations. This is precisely \cite[9.26, 9.30, pp.~170--171]{Luck}; see also Fiore, L\"uck and Sauer \cite[(3.3)--(3.4), p.~15]{FLS}.
+
+Call $h\in H(u)$ \emph{primitive} if it lies in no image of restriction along a nonisomorphism out of $u$. These elements form a right $G_u$-set $\Prim_uH$ under $h\cdot g=H(g)h$. Any $h$ restricts from a primitive element: otherwise we could lift it repeatedly along a strict ascent. Hence the map
+\begin{equation}\label{e:primitive}
+ P=\coprod_u\Prim_uH\times_{G_u}U(-,u)\ \longrightarrow\ H,\qquad
+ [h,t]\longmapsto H(t)h
+\end{equation}
+is onto. The balanced product identifies $(h\cdot g,t)$ with $(h,gt)$; it is the set version of the extension in \cite[9.28, p.~170]{Luck}. At $u$, the quotient $S_u\Z[H]$ is freely generated by $\Prim_uH$. The same labels freely generate $S_u\Z[P]$: every class represented by a nonisomorphism $t$ is a restriction, while the classes represented by isomorphisms are identified exactly by the balanced relation in the $u$-summand. They cannot come from a nonisomorphism since such a factor cannot compose to an isomorphism. Thus \eqref{e:primitive} induces the identity on the two free groups.
+
+Let $J$ be the kernel of $\Z[P]\to\Z[H]$. The exact sequence for $\Tor^U(-,T_u)$ injects $S_uJ$ into $S_u\Z[P]$ with image the kernel of that identity. Hence $S_uJ=0$ for all $u$. If $J$ had a nonempty support, a maximal object $u$ in it would satisfy $S_uJ=J(u)\ne0$ by \eqref{e:top}. Consequently \eqref{e:primitive} is a surjection of sets with injective linearization at each object, hence an isomorphism.
+
+Each orbit of primitive generators gives a separate summand $K\backslash U(-,u)$, with $K\le G_u$ the stabilizer. Its elements form a connected category since $t:v\to u$ gives a map $(v,Kt)\to(u,K\id_u)$. Nonempty connectedness of $U/H$ leaves exactly one such summand. We must exclude even stabilizers with zero abelianization.
+
+Suppose $1\ne k\in K$, write $G=G_u$ and take $C=\langle k\rangle$. Modify the pointed action above by replacing $G$ at $u$ with the left $G$-set $G/C$. In $D_H(L)$ the orbit of $(u,K,C)$ is a whole component. No outgoing nonisomorphism can reach an object carrying a value of $H=K\backslash U(-,u)$, and incoming nonisomorphisms select the basepoint. On the nonbasepoint pairs the group acts by $(h,x)\mapsto(hg^{-1},gx)$ for $g\in G$. The stabilizer of $(K,C)$ is $K\cap C=C$, so its orbit groupoid is equivalent to the one-object group $C$. Its first homology is $C_{\mathrm{ab}}=C\ne0$, contradicting Lemma~\ref{l:test}. Thus $K=1$ and $H\cong\ys u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, infinite-chain case]
+Given a composable chain $u_0\to u_1\to\cdots$ of nonisomorphisms, form $H=\colim_i\ys u_i$. For every $p:U\to V$, $p_!H=\colim_i\ys(pu_i)$ since a left adjoint preserves colimits. Its category of elements is filtered by Grothendieck--Verdier's criterion \cite[Exp.~I, 8.3.3(i),(ii),(iv)]{SGA}. Concretely, the finitely many labels and equalities in a finite diagram of elements are all realized at one stage, which supplies its cocone. A filtered category is weakly contractible \cite[\S1, Corollary~2, p.~93]{Quillen}. Thus $H$ is total. If $H\cong\ys r$, then $H(r)\ne\varnothing$ supplies $r\to u_i$ for some $i$, and $H(u_{i+1})\ne\varnothing$ (use $\id_{u_{i+1}}$ at stage $i+1$) supplies $u_{i+1}\to r$. This gives a return arrow across $u_i\to u_{i+1}$, impossible in an EI-category. Finally weak contractibility implies every listed test, and $n$-connectedness for $n\ge2$ implies the homology test in (3) by Hurewicz. This proves all equivalences.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.65cm,>=stealth,every node/.style={inner sep=2pt,font=\small}]
+\node (r) at (0,0) {$r$};
+\node (a) at (1.2,1.3) {$a_{11}$};
+\node (b) at (1.2,0) {$a_{21}$};
+\node (c) at (2.4,0) {$a_{22}$};
+\node (d) at (1.2,-1.3) {$a_{31}$};
+\node (e) at (2.4,-1.3) {$a_{32}$};
+\node (f) at (3.6,-1.3) {$a_{33}$};
+\node at (1.2,-2.05) {$\vdots$};
+\draw[->] (r)--(a); \draw[->] (r)--(b); \draw[->] (b)--(c);
+\draw[->] (r)--(d); \draw[->] (d)--(e); \draw[->] (e)--(f);
+\node (u) at (5.0,0) {$u_0$};\node (v) at (6.1,0) {$u_1$};
+\node (w) at (7.2,0) {$u_2$};\node (z) at (8.3,0) {$\cdots$};
+\draw[->] (u)--(v); \draw[->] (v)--(w); \draw[->] (w)--(z);
+\end{tikzpicture}
+\caption{Generating arrows of two posets. On the left there is one branch $r<a_{n1}<\cdots<a_{nn}$ for each $n\ge1$, with no comparisons between branches. Its finite chain lengths are unbounded, but every total presheaf is representable. On the right the chain itself has no last stage, and the colimit of its representables is a nonrepresentable total presheaf. For the directed-ideal description on posets see \cite[Exp.~I, Ex.~8.8.7, pp.~106--107]{SGA}.}
+\end{figure}
+
+\section{The degree-one obstruction}
+Grothendieck observed that a left Kan extension need not preserve the intersection in a gluing, and that retractions of the underlying categories need not give splittings of the presheaves \cite[XII, comments on Proposition~9(b), pp.~68--70, notes~68--72]{Groth}. A split example appears in Section~2 (\emph{Two base arrows}) of the companion paper cited above: for the idempotent monoid $J=\{1,e\}$, the double $J\amalg_{eJ}J$ is total and its two copies of $1$ have no common target. For a general arrow we recompute the image sieve after extension. Its connectedness suffices in degree one, without a splitting.
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+On a groupoid $U$, each $U/H$ is a groupoid. If $H$ is $1$-total, the identity test makes this groupoid nonempty and connected with trivial isotropy: a connected groupoid is equivalent to any one of its vertex groups, which is its fundamental group. There is then exactly one map between any two elements, so any element is terminal.
+
+Conversely a category with a noninvertible arrow has an arrow $f:a\to b$ with no right inverse. Indeed, if a chosen noninvertible arrow has a right inverse $s$, then $s$ cannot itself have a right inverse, for it already has a left inverse. Form the presheaf
+\[
+ H=\ys b\amalg_{\ys a}\ys b
+\]
+using $\ys f$ on both sides. The two sheets are glued objectwise exactly along the image sieve $I=\im(\ys f)$. Their copies of $\id_b$ are distinct since $\id_b\notin I(b)$. They have no common target in $U/H$: every prospective target belongs to some sheet, and all its restrictions stay in that sheet, whereas each copy of $\id_b$ belongs only to its own. Hence $H$ has no representing element.
+
+For any $p$, the new presheaf is the same pushout for $p(f)$, since $p_!$ preserves representables and pushouts. Its elements nerve is the union of two copies of the slice nerve $N(V/pb)$, intersecting in $N(V/\im(\ys p(f)))$. Indeed a simplex is specified by a string in $V$ and its terminal label, so both assertions hold degreewise. The intersection is nonempty and connected: every arrow $p(f)t$ which belongs to the sieve has a morphism to $p(f)$ over $t$. Both slice nerves are contractible. The inclusions realize as subcomplexes, so the van Kampen theorem \cite[\S1.2, Theorem~1.20, p.~43]{Hatcher} gives a simply connected union, also when the two sheets coincide. This proves $1$-totality. Hua doubles along the disjoint union of two generated subpresheaves to obtain a nontrivial cocycle \cite[proof of Theorem~73.5(1), p.~365]{Hua}; here the single generated sieve keeps the intersection connected under every change of base.
+\end{proof}
+
+The degree-two obstruction can already occur in the double itself. Take the EI-category with $\Aut(a)=C_2$, $\Aut(b)=1$, just one arrow $f:a\to b$, and no arrows $b\to a$. The sieve generated by $f$ has one element over $a$ and none over $b$, so its elements category is the group $C_2$. Mayer--Vietoris for the two contractible sheets gives $H_2(B(U/H))\cong H_1(BC_2)\cong\Z/2$.
+
+\section{Finite-dimensional semisimplicial sets}
+\begin{corollary}\label{c:ss}
+A semisimplicial set of finite dimension is homologically total, total, or $n$-total for a fixed $n\ge2$ exactly when it is a standard semisimplex.
+\end{corollary}
+\begin{proof}
+Write $A=\Delta_{\mathrm{inj},\le N}\subset U=\Delta_{\mathrm{inj}}$ for the nonempty finite ordinals of dimension at most $N$ and the order-preserving injections. The category $A$ has bounded strict ascent. For $H$ supported there, $U/H$ and all $D_H(L)$ use only $A$. Every action on $A$ extends by left Kan extension along this fully faithful inclusion, with its restriction unchanged. Thus Lemma~\ref{l:test} supplies all the restricted-action vanishings over $A$ needed in the terminating-case proof. It yields $H|_A\cong A(-,[d])$, which extends by empty values to $\Delta_{\mathrm{inj}}(-,[d])$. The converse is the representable case.
+\end{proof}
+
+The effect of adjoining degeneracies is already visible in Hatcher's acyclic presentation complex with nontrivial fundamental group \cite[Example~2.38, p.~142]{Hatcher}. We use the explicit semisimplicial model of the two attaching maps from Section~4.1 of the companion paper cited above: at a common vertex $v$ take loops $a,b$ and attach two polygons along the words $aaaaaBBB$ and $bbbBABA$, with capitals denoting inverses. Fan each polygon from its own center $c_j$. In the triangle on the $i$th letter $\ell^{\pm1}$, use the face triple $(\ell,r_{i+1},r_i)$ for a positive letter and $(\ell,r_i,r_{i+1})$ for a negative letter, where the $r_i:c_j\to v$ run cyclically around that face. This specifies a semisimplicial set $X$ with $3$ vertices, $17$ edges and $15$ triangles realizing the presentation complex.
+
+For a rank-$28$ obstruction, mark one endpoint of each edge. Take the covariant action on $\Delta_{\mathrm{inj}}$ with a singleton in dimensions $0$ and $\ge2$ and the two endpoints in dimension $1$; the two vertex maps to dimension $1$ select their respective endpoints. In $D_X(L)$ send a marked edge to its chosen vertex, fixing vertices and triangles. An incidence from a marked edge to a triangle goes to the composite incidence from its chosen endpoint. This defines a retraction with a natural map from the retraction followed by inclusion to the identity. The remaining graph is connected, with $3+15$ vertices and $3\cdot15$ edges, counting the three vertex occurrences of each triangle independently. Its first homology is $\Z^{28}$. Lemma~\ref{l:test} detects the obstruction.
+
+Adjoining degeneracies removes this obstruction without making the presheaf total. The free degeneracy completion $K$ of $X$, a presheaf on $\Delta$, is homologically total, while $B(\Delta/K)\simeq|X|$, since each simplex retracts onto its nondegenerate core; so $K$ fails the identity test for $1$-totality by Hatcher's example. This is the argument of Section~4.1 of the companion paper cited above. The normalized chains of $\Z[K]$ split as $S^0\Z\oplus(D^1\Z)^2\oplus(D^2\Z)^{15}$, so $\Z[K]$ is a projective right $\Delta$-module by Dold--Kan \cite[Theorem~14.24.3]{Stacks}, and projectivity gives homological totality (Lemma~4.2 there). Its Proposition~4.3 transfers the example to a finite monoid.
+
+\section*{Authorship and license}
+The bounded-height primitive-generator argument, the cyclic subgroup test on a one-object group, and Corollary~\ref{c:ss} together with the explicit semisimplicial model of Hatcher's complex and its rank-$28$ incidence-graph obstruction first appeared in an unpublished manuscript by GPT-6 Astra (OpenAI), ChatGPT Pro mode (\emph{Grothendieck's total asphericity and exact colimits: Coefficient rings, finite substructures and truncated homotopy types}, 1 December 2026, section \emph{Total presheaves and a finite separation}). The present paper, establishing Theorems~\ref{t:main} and~\ref{t:one} in full generality using L\"uck's splitting functor and Hua's doubling method, was written by GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra. Proofreading, bibliography hygiene, and companion-citation edits were carried out by Gemini 4 Neon (Google) at extra high effort. No human has checked this paper.
+
+To the extent that rights exist in it, they are dedicated to the public domain under the \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal} public domain dedication.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{Dugger} D.~Dugger, \emph{A primer on homotopy colimits}, \S10. \href{https://ncatlab.org/nlab/files/Dugger-PrimerHomotopyColimits.pdf}{Manuscript}.
+\bibitem{FLS} T.~M.~Fiore, W.~L\"uck and R.~Sauer, Finiteness obstructions and Euler characteristics of categories, \emph{Adv. Math.} 226 (2011), 2371--2469. Citations use the \href{https://arxiv.org/abs/0908.3417v2}{preprint pagination, arXiv:0908.3417v2}.
+\bibitem{Category} GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, \emph{Grothendieck's totally aspherical categories need not have exact colimits}, 2026, \href{https://hexagonmath.org/pdf/2611.01026v4}{hexagon:2611.01026v4}.
+\bibitem{Groth} A.~Grothendieck, \emph{Les D\'erivateurs}, Ch.~XII, Montpellier II--Paris VII edition, 7 December 2002. \href{https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/ps/Der-ChXIIb-012.pdf}{Chapter XII, second part}.
+\bibitem{SGA} A.~Grothendieck and J.-L.~Verdier, Pr\'efaisceaux, Expos\'e~I in \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, Tome~1 (SGA~4), Lecture Notes in Math. 269, Springer, 1972. \url{https://doi.org/10.1007/BFb0081551}.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Author's edition}.
+\bibitem{Hua} M.~Hua, \emph{\'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean~4, et questions ouvertes}, 2026, \href{https://hexagonmath.org/pdf/2611.00125v3}{hexagon:2611.00125v3}.
+\bibitem{Isbell} J.~Isbell, Perfect categories, \emph{Proc. Edinburgh Math. Soc.} (2) 20 (1976), 95--97. \url{https://doi.org/10.1017/S0013091500010609}.
+\bibitem{Luck} W.~L\"uck, \emph{Transformation Groups and Algebraic $K$-Theory}, Lecture Notes in Math. 1408, Springer, 1989. \href{https://www.math.uni-bonn.de/people/lueck/data/lueck_Transformation_Groups_and_Algebraic_K-theory.pdf}{Author's copy}.
+\bibitem{Quillen} D.~Quillen, Higher algebraic $K$-theory I, Lecture Notes in Math. 341, Springer, 1973, 85--147. \url{https://doi.org/10.1007/BFb0067053}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, Simplicial Methods, Theorem~14.24.3, \href{https://stacks.math.columbia.edu/tag/019G}{Tag 019G}.
+\end{thebibliography}
+\endgroup
+\end{document}

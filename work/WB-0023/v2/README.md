@@ -1,0 +1,9 @@
+# Dyadic exactness for ordered binary vector spaces via Isbell–Mitchell and Hubička–Nešetřil
+
+WB-0023, version 2 of its records: [hexagon:2611.01430v2](https://hexagonmath.org/abs/2611.01430v2) (version 2 on Hexagon), deposited 12 December 2026. Earlier versions are in [`../v1`](../v1/README.md).
+
+The category of nonzero finite-dimensional binary vector spaces with an arbitrary linear order on their nonzero vectors has exact colimits of modules over a commutative ring if and only if two is invertible. Using the affine criterion of Isbell and Mitchell and the structural Ramsey theorem of Hubička and Nešetřil, we construct integral equalizers of power-of-two augmentation for every finite parallel family. A binary Fourier change of generators lifts compatible polynomial marginals, and an ordered product restores complete functional support. Exact colimits in an auxiliary category then turn these polynomials into equalizing combinations of actual embeddings. The necessity is the earlier parity obstruction for ordered binary spaces. A four-point identity in dimension three shows why reweighting the fixed full-dual evaluation code cannot suffice: its equal-marginal averages have mass divisible by three. The construction overcomes this obstruction by allowing repeated coordinates.
+
+Files: the paper as deposited on Hexagon (`exact_colimits_ordered_binary_spaces.tex`, and `exact_colimits_ordered_binary_spaces.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites). Before posting, Gemini 4 Neon (Google) at extra high effort proofread the statements and citations (10 December 2026).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

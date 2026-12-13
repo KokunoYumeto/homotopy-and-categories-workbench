@@ -1,0 +1,864 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[margin=29mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\El}{\operatorname{El}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\title{Every exactness profile occurs for colimits over a totally aspherical category}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\hypersetup{pdftitle={Every exactness profile occurs for colimits over a totally aspherical category},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode}}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any choice among the rationals and the fields of prime order,
+there is a countable totally aspherical category over which module
+colimits are exact precisely for the chosen fields among these.
+In particular exactness in every positive characteristic need not
+imply rational exactness. The category has an initial object, only
+monomorphisms, finite incoming slices and finite levels. Each
+excluded field has a three-arrow obstruction to Isbell and Mitchell's
+affine criterion, the smallest possible arity. We distinguish a vector
+in a space over the excluded field and choose lifted bases on all
+subspaces through that vector. A finite system of partial isomorphisms
+allows interpolation even over the rationals. Hubi\v{c}ka and Ne\v{s}et\v{r}il's
+Ramsey theorem turns the resulting weights into equalizers, while
+Quillen's Theorem A passes from supports in a homogeneous space to
+arbitrary set diagrams. We also specify exactness over every
+associative unital ring from the same profile.
+\end{abstract}
+
+\section{Which fields detect failure of exactness?}
+
+Every subset of the prime spectrum of the integers occurs as the
+exactness profile of a totally aspherical category. In particular,
+even testing every finite prime field can miss a rational failure.
+
+Call a small category \(A\) \emph{\(R\)-exact} if colimit on covariant
+diagrams of left \(R\)-modules is exact. Put \(k_0=\Q\) and
+\(k_p=\F_p\) for primes \(p\). Write
+\[
+ E(A)=\{(p)\in\Spec\Z:A\text{ is }k_p\text{-exact}\}.
+\]
+We call \(A\) \emph{total} (totally aspherical) if for every covariant \(L:A\to\Set\) each component
+of its category of elements \(\El_A L\) has weakly contractible
+nerve. An arrow from \((a,x)\) to \((b,y)\) here is an arrow
+\(f:a\to b\) with \(L(f)x=y\).
+
+Can a total category have exact colimits in every finite prime
+characteristic but fail over \(\Q\)? This is the remaining arithmetic
+question of the AI-authored paper \cite[\S12, p.~24]{Binary}. The answer
+is yes, even if every object has only finitely many predecessors.
+In fact there are no restrictions on the set of good fields.
+
+\begin{theorem}\label{thm:all}
+For every \(E\subseteq\Spec\Z\) there is a countable connected total category
+\(A\) with \(E(A)=E\), an initial object and all arrows monic.
+There is a degree in \(\mathbb N\) with finite levels, strictly
+increasing on nonidentity arrows. Every such arrow factors into
+steps of degree one. Only finitely many steps leave any object,
+and every slice \(A/a\) is finite.
+
+For each \((p)\notin E\), three parallel arrows in \(A\) admit no
+affine equalizer over \(k_p\). Every pair admits one over \(\Z\).
+\end{theorem}
+
+Here an \emph{affine equalizer} of \(a_0,\ldots,a_s:P\to V\)
+is a finitely supported sum \(t=\sum_h c_h[h]\) of arrows
+\(h:V\to W\) into one target, with augmentation
+\(\eps(t)=\sum c_h=1\) and \(ta_i=ta_0\) in the free module on
+\(A(P,W)\), where \(ta=\sum c_h[ha]\).
+The arity is sharp by the pair theorem for total categories
+\cite[Proposition~2.7, (QF2), pp.~5--6]{Total}. The distinction
+between pairs and families is essential even for the generic point
+\((0)\).
+
+\begin{corollary}\label{cor:torsion}
+There is such a category exact over every nonzero ring of positive
+characteristic and over no nonzero ring of characteristic zero.
+For one pair of differences
+\[
+ D:\Z[A(V,-)]\longrightarrow\Z[A(P,-)]^2,\qquad
+ t\longmapsto(ta_1-ta_0,ta_2-ta_0),
+\]
+we have \(\colim_A\bigl((\operatorname{coker} D)_{\rm tor}\bigr)\cong\Q/\Z\).
+\end{corollary}
+
+Indeed take \(E\) to be the closed points. The ring assertion follows
+from Proposition~\ref{prop:center} below. For the obstructed triple
+the augmentation of the integral kernel vanishes at every target:
+a nonzero mass could be normalized over \(\Q\). The saturation
+calculation of \cite[Proposition~6.4, pp.~13--14]{Binary} applies since there
+are common successors. It gives the displayed group although
+each individual torsion group is finite.
+
+\paragraph{Idea and antecedents.}
+To exclude a field \(K\), work in vector spaces over \(K\) with a
+fixed vector \(e\ne0\). Three embeddings encode a linear relation
+whose error is \(e\). This detects mass in the very field we want
+to exclude. Over each other prime field we need to erase \emph{all}
+differences of restrictions. Isbell and Mitchell's criterion reduces
+this to finite families. A family generates only finitely many
+relevant subspaces, even over \(\Q\), because each subspace through
+\(e\) carries its own lifted basis. A torsor supplies the coordinate
+along \(e\); a word of linear functionals supplies the other
+coordinates. Joint interpolation works because multiplication by
+the coefficient characteristic is invertible on the underlying
+additive groups, or because these groups have invertible order.
+
+The word construction develops the binary support argument of
+\cite[\S\S4--5]{Binary}. Here one must also control affine
+coordinates and intersections through infinitely many potential
+subspaces. Hubi\v{c}ka and Ne\v{s}et\v{r}il's theorem applies only after a
+change of objects: one colour records an entire decoration at a
+given coordinate support. Section~\ref{sec:total} then adapts the
+action comparison of \cite[Proposition~3.2]{Total} using Quillen's
+Theorem A. In the rational case the supports are infinite sets;
+the construction by Fra\"iss\'e's method and the calculation of open
+subgroups are given for finite \emph{rank}. Finally products
+intersect profiles and a modification of \cite[\S8]{Binary}
+retains the initial object. Neither earlier AI paper gives the
+all-characteristics example.
+
+\paragraph{Where the methods enter.}
+Affine equalization tests the obstruction on p.~\pageref{lem:three}
+and the coordinate construction on p.~\pageref{prop:good}.
+Simultaneous lifting (p.~\pageref{lem:lift}) supplies both the
+affine coordinate there and the words on p.~\pageref{lem:words}.
+Quillen's comma test compares actions on p.~\pageref{act:compare}
+and transfers them to finite levels on p.~\pageref{proof:levels}.
+
+\section{The category omitting a field}\label{sec:exclude}
+
+We use the following form of Isbell and Mitchell's criterion
+\cite[\S1, pp.~569--571]{Isbell}, \cite{IM}. In a nonempty category with common successors,
+exactness over a field is equivalent to affine equalization of
+every finite nonempty parallel family. For the integral formulation
+see Ad\'amek, Koubek and Reiterman \cite[p.~369]{AKR};
+for the reference to the coefficient version in \cite[p.~296]{IM} see Sweet and Cheng
+\cite[pp.~137, 141]{SC}. To specify exactly the reduction used
+here, in the finite-quiver formulation \cite[\S7.1, p.~15]{Binary}
+choose arrows \(r_v\) from its vertices to a common target.
+For each edge \(f:v\to w\) equalize \(r_v,r_w f\) while preserving every previous equation.
+ More explicitly, start with the identity at the common
+target. Given a current weight \(t\), for the next edge take one
+affine equalizer of
+\[
+ \{h r_v,\ h r_w f : h\in\supp t\}.
+\]
+Multiplying \(t\) on the left by this weight solves the new equation
+term by term and preserves the old ones. At the end \(t r_v\) is
+the required affine cocone. Conversely the quiver of the parallel
+family itself suffices: move its finitely many cocone targets to a
+common successor and add. This argument also works over \(\Z\).
+
+Fix \(K=\Q\) or \(\F_q\) for \(q\) prime. Let \(\C_K\) consist of
+finite-dimensional \(K\)-spaces \(V\) with specified \(e\ne0\)
+and, for \emph{each} subspace \(U\) containing \(e\), a tuple
+\(b_U\) such that \((e,b_U)\) is an ordered basis of \(U\).
+These choices are independent. Arrows are linear injections fixing
+\(e\) and taking every tuple to the tuple on the image subspace.
+Use standard ambient spaces to keep this category small. In what
+follows subspaces as objects always contain \(e\), and
+\(d(U)=\dim_K U-1\).
+
+The line \(Ke\) is initial. Decorated spaces are rigid by their
+top tuple. Two embeddings with common source can be amalgamated:
+use the linear pushout, keep all choices inside either piece, and
+complete arbitrarily. The two pieces meet in the specified source,
+where the choices agree. This is an amalgam, with no universal
+property asserted for embeddings.
+
+\begin{lemma}\label{lem:three}
+In \(\C_K\) a triple with source of rank two and target of rank four
+has no affine equalizer over \(K\), even after allowing arbitrary
+linear injections preserving \(e\) as postmaps.
+\end{lemma}
+\begin{proof}
+Take bases \((e,u,v)\) of \(P\) and \((e,x,y,z_1,z_2)\) of \(V\).
+With \(z=z_1+z_2\), specify three maps \(a,b,c\) by the respective
+images of \((u,v)\):
+\[
+ (x,z_1),\qquad (z_2,y),\qquad (z,x+y-e-z).
+\]
+Modulo \(Ke\) the first two planes are complementary and the third
+is the graph of an isomorphism between them. Thus we can transport
+any decoration on \(P\) to all three images and complete on \(V\).
+If \(ta=tb=tc\), evaluate the three restrictions at \(u,v,-u-v\)
+and add. Their common value as a formal sum gives zero by linearity,
+whereas \(a(u)+b(v)-c(u+v)=e\) gives \(\eps(t)e\). This argument
+includes characteristic two.
+\end{proof}
+
+\section{Simultaneous interpolation}\label{sec:lift}
+
+For the rest of the construction \(k\) denotes a prime field
+\emph{different} from \(K\), with \(\Q\) allowed on either side.
+Fix a finite nonempty family \(a_i:P\to V\) in \(\C_K\), indexed
+from zero. We will build a \(k\)-affine equalizer. A weight on a set
+\(X\) means an element of \(k[X]\) of augmentation one. Maps of
+sets act by pushforward, adding coefficients on each fibre. Nothing
+in this construction requires positivity.
+
+\subsection{Why only finitely many intersections matter}
+
+Let \(S\) be the inverse monoid of partial linear isomorphisms of
+\(V\) generated by the identity, the partial identity on \(Ke\),
+the maps \(a_i a_0^{-1}:a_0P\to a_iP\) (including \(i=0\)) and
+their inverses. Compose on the largest domain where defined.
+Every element is a decorated isomorphism of subspaces.
+
+\begin{lemma}\label{lem:finite}
+The monoid \(S\) is finite. Its domains \(\LL\) are closed under
+intersections, and for \(U\in\LL\) contained in \(\dom s\),
+\(sU\in\LL\) and \(s|_U\in S\).
+\end{lemma}
+\begin{proof}
+Only the identity has full rank. Suppose there are only finitely
+many elements of ranks \(>d\). Read a word of rank \(d\) in order
+of application, stopping as soon as its rank drops to \(d\).
+This prefix is one generator applied after one of those higher
+rank elements. The rest of the word cannot change the domain:
+it can only shrink it, and the dimension stays fixed. There are
+therefore only finitely many domains of rank \(d\), and by inversion
+only finitely many ranges. Each domain and range admit at most
+one decorated isomorphism. This proves the induction. The partial
+identity on \(\dom s\) is \(s^{-1}s\). Multiplying partial identities
+gives intersections, and composing with them gives restrictions,
+whose ranges are again domains.
+\end{proof}
+
+\subsection{Affine and linear coordinates}
+
+Write
+\[
+ T(U)=\{\lambda\in U^\vee:\lambda(e)=1\},
+ \qquad H(U)=(U/Ke)^\vee .
+\]
+We use the affine space \(T(U)\) under \(H(U)\) and, separately,
+the additive groups of words \(H(U)^l\) of a fixed length \(l\).
+Their restriction maps are surjective. Words restrict position by
+position, \emph{retaining zero letters}.
+
+\begin{lemma}\label{lem:lift}
+For either functor \(X=T\) or \(X=H^l\), weights on
+\(X(W_i)\) for a finite nonempty list of subspaces \(W_i\subseteq U\)
+lift to one weight on \(X(U)\) if and only if they agree on all
+pairwise intersections.
+\end{lemma}
+
+The obstacle is that the subspaces need not be coordinate subspaces
+for any one basis. We use the group algebra of the dual to make the
+restriction ideals distributive. Frobenius handles the infinite
+groups, and averaging handles characteristic-zero coefficients.
+
+\begin{proof}
+Choose an origin of \(T(U)\) and its restrictions in the affine
+case. We work in \(k[D]\), where \(D\) is the additive group of
+\(H(U)\) or \(H(U)^l\). The kernel \(J_i\) of pushforward to
+\(W_i\) is generated by \([v]-[0]\) for \(v\) in the additive
+kernel \(N_i\). Duality gives
+\(N_i+N_j=N_{W_i\cap W_j}\), also positionwise. Thus
+\(J_i+J_j=J_{W_i\cap W_j}\), by expanding \([v+w]-[0]\).
+
+For \(k=\F_p\), multiplication by \(p\) is an automorphism of
+\(D\) and of each \(N_i\). Frobenius is consequently an
+automorphism of \(k[D]\) taking \(J_i\) onto itself. The same holds
+for every finite sum and intersection of these ideals, so each is
+radical: if a power of \(x\) belongs to it, take a higher power
+\(x^{p^r}\) and invert Frobenius. Hence for \(j>1\)
+\begin{equation}\label{eq:dist}
+ \bigcap_{i<j}(J_i+J_j)=\left(\bigcap_{i<j}J_i\right)+J_j .
+\end{equation}
+Indeed the product of the ideals on the left lies in the radical
+ideal on the right, and the other inclusion is immediate.
+
+For \(k=\Q\), \(K\) is finite. The elements
+\[
+ e_i=|N_i|^{-1}\sum_{v\in N_i}[v]
+\]
+are commuting idempotents and \(J_i=(1-e_i)k[D]\), since
+multiplication by \(e_i\) averages on cosets of \(N_i\).
+Decomposing by the products of the choices \(e_i,1-e_i\)
+makes each ideal a sum of summands and gives \eqref{eq:dist}.
+
+Now apply the generalized Chinese remainder argument for distributive
+lattices (Maszczyk \cite[Corollary~5, p.~8]{Mas}; see also the
+historical remark on p.~9). If \(x\) realizes the first \(j-1\) residues and \(y\) the last,
+compatibility puts \(x-y\) in the left side of \eqref{eq:dist}.
+Subtract from \(x\) the component of \(x-y\) in \(\bigcap_{i<j}J_i\)
+in a decomposition on the right. This solves all \(j\) conditions.
+Surjectivity starts the induction. A prescribed residue fixes the
+augmentation, and necessity follows by restriction.
+\end{proof}
+
+Choose weights \(\ell_U\) on \(T(U)\) for all \(U\in\LL\),
+compatible under restriction and transport by \(S\). Start at
+the singleton \(T(Ke)\). At each positive rank choose one
+representative of each isomorphism class under \(S\), use
+Lemma~\ref{lem:lift} on all proper members inside it, and transport.
+This is unambiguous by rigidity. Lemma~\ref{lem:finite} ensures
+that the isomorphisms transport all lower conditions with them.
+
+\subsection{Words with prescribed letters}
+
+Choose a finite \(D_U\subset H(U)\) for each \(U\in\LL\),
+containing zero and a spanning set of the annihilator of each
+\(W\in\LL\) inside \(U\). Require restriction to take \(D_U\)
+into \(D_W\) and transport by \(S\) to preserve the sets.
+Start with the listed letters and close under pullback along
+inclusions and isomorphisms from \(S\). Only finitely many maps
+arise: each composite is an element of \(S\) restricted to a
+member of \(\LL\), followed by inclusion.
+
+\begin{lemma}\label{lem:words}
+There are a common length \(l\) and weights \(t_U\) on \(H(U)^l\),
+compatible under restriction and transport by \(S\), such that
+every word in \(\supp t_U\) contains every letter of \(D_U\).
+\end{lemma}
+
+A simultaneous lift need not have enough letters to give an
+embedding. Conversely a lift satisfying one marginal at a time
+can be made to contain all the letters. We use the ordered product
+of kernel elements of \cite[\S5, Lemma~5.3, pp.~9--10]{Binary} to combine
+these two types of lift, powering the lower marginals together.
+
+\begin{proof}
+Products now denote \emph{concatenation}, extended bilinearly,
+with the empty word as unit. Restriction commutes with this
+product. Start with the one-letter word \((0)\) at \(Ke\).
+Suppose all lower ranks have been treated at length \(l\).
+For one representative \(U\) at the next rank let
+\(W_1,\ldots,W_h\) be all its proper members of \(\LL\);
+they include \(Ke\). Choose integers \(m\ge |D_U|\) and \(b\ge h\)
+large enough for every representative at this rank.
+
+Use Lemma~\ref{lem:lift} to obtain \(z\) of length \(l\) lifting all
+\(t_{W_i}\). For each \(i\) there is a weight \(j_i\) of length
+\(ml\), lifting just \(t_{W_i}^{\,m}\), whose words contain \(D_U\).
+Indeed each concatenation of \(m\) supported words downstairs has at
+least \(m\) occurrences of each required restricted letter, including
+zero. Assign a distinct occurrence to each letter of \(D_U\) above
+it, lift all other positions arbitrarily, and extend linearly.
+
+Set
+\[
+ t_U=z^{mb}-(z^m-j_1)\cdots(z^m-j_h)\,z^{m(b-h)}.
+\]
+The term with no \(j_i\) cancels. Every surviving word thus
+contains a complete block from some \(j_i\). At \(W_i\) the
+second product vanishes by its \(i\)-th factor, leaving precisely
+\(t_{W_i}^{\,mb}\). In particular the augmentation is one.
+Replace \emph{all} old weights by their \(mb\)-th powers; they
+stay compatible and retain their required letters. Transport the
+new weights as before and continue at length \(mbl\).
+\end{proof}
+
+\section{From coordinates to embeddings}\label{sec:transport}
+
+Let \(\B\) have as objects finite ordered coordinate sets \(I\)
+(including the empty set) with arbitrary decorations as above on
+\(Ke\oplus K^I\). Its arrows are increasing injections inducing
+decorated embeddings by insertion of zero coordinates. Take a
+skeleton of the ordered sets. Write \(u:\B\to\C_K\) for the
+forgetful functor.
+
+\begin{lemma}\label{lem:palette}
+The category \(\B\) has common successors and is integrally exact.
+\end{lemma}
+
+The point is to colour supports rather than the subspaces
+individually. There may be infinitely much information at a
+single support, but a finite Ramsey problem uses only finitely
+many such colours.
+
+\begin{proof}
+Ordered juxtaposition with arbitrary mixed choices gives common
+successors. Every subspace through \(e\) is of the form
+\(Ke\oplus W\). For each nonempty \(J\subseteq I\) record as one
+colour all tuples on the subspaces for which the union of the
+coordinate supports of vectors of \(W\) is exactly \(J\), in
+increasing coordinates on \(J\). The possible colours depend only
+on \(|J|\), the assignments are independent, and the empty
+support has a unique choice. Arrows are exactly order embeddings
+preserving these colours.
+
+Fix two test objects. Up to their maximum size, retain in each
+arity just the colours used by either, together with a default
+colour. Encode each nondefault colour by a symmetric irreflexive
+relation, disjoint from the others of that arity. These finite
+ordered structures form the order expansion of a free amalgamation
+class: on crossing subsets use the default. By Hubi\v{c}ka and
+Ne\v{s}et\v{r}il \cite[Corollary~4.2, pp.~50--51]{HN} there is a Ramsey
+witness for every finite number of colours of embeddings. Expand
+it at larger arities arbitrarily; no embedding of either test
+object sees them. This proves the Ramsey property for \(\B\).
+Its Hom sets are finite, so the Ramsey equalizer lemma
+\cite[Lemma~4.1, pp.~6--7]{Binary} gives integral affine
+equalizers and hence exactness.
+\end{proof}
+
+\begin{proposition}\label{prop:good}
+For every prime field \(k\ne K\) the category \(\C_K\) is \(k\)-exact.
+\end{proposition}
+
+We use the colimit construction of \cite[\S5, p.~10]{Binary}.
+The new issue is whether deleting the inactive coordinates can
+reveal any decoration from outside the source. This is the reason
+for putting annihilators, and not just a dual basis, in \(D_V\).
+
+\begin{proof}
+For \(\lambda\in\supp\ell_V\) and
+\(c=(\eta_1,\ldots,\eta_l)\in\supp t_V\), take
+\[
+ j_{\lambda,c}: V\longrightarrow Ke\oplus K^l,\qquad
+ v\longmapsto\lambda(v)e+\sum_{r=1}^l\eta_r(v)E_r ,
+\]
+where \(E_r\) are the coordinate vectors. The \(\eta_r\) span
+\(H(V)\), by the condition for \(Ke\); thus their common kernel
+is \(Ke\), on which the first coordinate is faithful.
+Write \(j=j_{\lambda,c}\). Decorate all subspaces in \(jV\)
+by transport. On every other \(Ke\oplus W\) take the nonzero
+rows of the reduced row-echelon matrix of \(W\), in pivot order
+and with \(e\)-coordinate zero. This rule is natural for increasing
+insertions of zero columns. We have an arrow \(j\) to the
+underlying space of a specified object of \(\B\).
+
+For \(a_i\) put \(I_i=\{r:\eta_r a_i\ne0\}\). Then
+\[
+ jV\cap(Ke\oplus K^{I_i})=ja_iP.
+\]
+Indeed the inactive \(\eta_r\) contain a spanning set of the
+annihilator of \(a_iP\), so vanishing on all of them forces
+membership in \(a_iP\). Thus the decoration induced on the active
+coordinates comes from \(P\) on \(ja_iP\) and from the fixed
+row rule everywhere else. After increasing reindexing, the active
+object together with its marked map from \(P\) is determined solely
+by \(\lambda a_i\) and the word \((\eta_r a_i)_r\) with zero
+letters now deleted. This also covers \(I_i=\varnothing\).
+
+Put \(X_Y(I)=k[\C_K(Y,uI)]\) and form the map of diagrams on
+\(\B\)
+\[
+ D:X_V\longrightarrow\bigoplus_{i=1}^s X_P,\qquad
+ [j]\longmapsto([ja_i]-[ja_0])_{i=1}^s.
+\]
+In \(\colim_\B X_V\) take the sum of the marked classes with
+coefficients \(\ell_V(\lambda)t_V(c)\). Its augmentation is one.
+Each restricted class agrees in the colimit with the corresponding
+active class, by coordinate inclusion. The joint weights of
+\(\lambda a_i,(\eta_r a_i)_r\) are independent of \(i\):
+we took a product and both marginals are compatible with the
+isomorphisms \(a_i a_0^{-1}\) in \(S\). Deleting zero letters and
+passing to active classes are pushforwards of the same weights.
+Consequently the sum lies in \(\ker(\colim_\B D)\).
+
+By Lemma~\ref{lem:palette}, also after restriction of scalars to
+\(\Z\), this class lifts to \(\colim_\B\ker D\). Move its finitely
+many representatives to a common successor and add. There the
+sum is an actual kernel element of augmentation one. Forgetting
+coordinates gives the desired affine equalizer in \(\C_K\).
+\end{proof}
+
+\section{A countable category and all its set actions}\label{sec:total}
+
+The proof so far works in the full decorated category. Over the
+rationals there can be uncountably many decorations even at one
+rank. We need only countably many, but must retain enough of them
+to control the components of \emph{arbitrary} categories of
+elements.
+
+\begin{proposition}\label{prop:block}
+There is a countable full subcategory \(\A_K\) of \(\C_K\) containing
+\(Ke\) and the triple of Lemma~\ref{lem:three}, total and exact
+over every prime field other than \(K\).
+\end{proposition}
+
+The three requirements on the selection are different. We keep
+equalizers for the arithmetic, amalgams functorial in one argument
+to contract cosieves, and completions on overlapping subspaces
+to identify the smooth orbits of the limit group. For a finite
+field one may simply take a skeleton.
+
+\subsection{Choosing the objects}
+
+Start with the indicated objects. Close in countably many rounds,
+up to isomorphism, under the following operations on data already
+present.
+\begin{enumerate}[leftmargin=*,label=\textup{(\alph*)}]
+\item Include all induced subspaces and, for each finite parallel
+family and each good prime field, one target of an equalizer from
+Proposition~\ref{prop:good}.
+\item Include the amalgams prescribed below for every span.
+\item In each standard ambient space, prescribe decorations from
+finitely many chosen objects on subspaces by linear embeddings
+fixing \(e\). If the prescriptions agree on every pairwise
+intersection, include one completion. The empty prescription is
+allowed.
+\end{enumerate}
+There are only countably many requests per round, since \(K\)
+is countable and all spaces have finite dimension. A completion
+in (c) exists by independence of choices. The full subcategory
+on the resulting representatives contains all required arrows,
+and each finite request in the union occurs at some stage. This
+gives the asserted exactness and retains the obstruction.
+
+\subsection{A functorial choice on mixed subspaces}
+
+Fix \(A\hookrightarrow Z\) and write \(Z=A\oplus Z_0\). For each
+\(N\le Z_0\) choose a basis of \(N\) and a linear section of
+\(Z_0\to Z_0/N\). For variable \(A\hookrightarrow X\), use
+\(X\oplus Z_0\) as the linear amalgam. Retain the decorations
+of \(X,Z\). For a subspace \(U\) in neither, set
+\[
+ T=\operatorname{pr}_X U,\qquad N=U\cap Z_0.
+\]
+The fibres above \(T\) are prescribed by a linear map
+\(T\to Z_0/N\) vanishing at \(e\). Lift \(b_T\) using the fixed
+section and append the basis of \(N\). Together with \(e\) these
+vectors form a basis of \(U\).
+
+An embedding \(X\to X'\) over \(A\) extends by the identity on
+\(Z_0\). It reflects membership in either original side, since
+the preimage of \(A\) is \(A\). On the mixed subspaces it transports
+the projected tuple, preserves \(N\) and the cosets, and therefore
+preserves the chosen lifts. This is functorial in \(X\); transfer
+to representatives is unambiguous by rigidity. In the undercategory
+\(A/\A_K\) we obtain natural arrows from the identity and from the
+constant \(A\hookrightarrow Z\) to this functor. On any nonempty
+full cosieve (a full subcategory closed under successors) choose
+\(A\hookrightarrow Z\) in the cosieve. All the values then remain
+in it, giving a contraction of its nerve.
+
+\subsection{The group of the limit}
+
+Use Fra\"iss\'e's extension method \cite[\S8, Theorem~VI, pp.~383--385]{Fraisse},
+with finite bases in place of finite underlying sets.
+Build a countable union \(M\) of the chosen spaces realizing every
+extension \(B\hookrightarrow D\) over every copy of \(B\) in a
+stage. Enumerate requests as each stage is created, and in round
+\(n\) meet the first \(n\) requests from each of the first \(n\)
+available stages by successive amalgams. Every finite-dimensional
+subspace lies in a stage, by a finite basis. Thus we get compatible
+decorations on all finite-dimensional subspaces through \(e\).
+Every chosen object embeds by extension from \(Ke\), and
+back-and-forth on the points, adjoining one vector at a time,
+extends each isomorphism of decorated finite-dimensional subspaces
+to an automorphism.
+
+We may now use the equivalent category of actual finite-dimensional
+subspaces of \(M\) through \(e\), with all decorated embeddings.
+Equivalences transport set actions and their categories of elements.
+For \(G=\Aut(M)\) in the topology of pointwise convergence, the
+pointwise stabilizers \(G_B\) form an open subgroup basis at the
+identity: fixing a basis suffices, and every finite set is contained
+in such a \(B\). The fixed point set of \(G_B\) is exactly \(B\).
+Indeed, for \(x\notin B\) amalgamate two copies of \(B+Kx\)
+over \(B\) and realize the result over the original copy.
+Homogeneity moves \(x\) to the second copy while fixing \(B\).
+
+\begin{lemma}\label{lem:open}
+For \(F=B\cap C\), \(\langle G_B,G_C\rangle=G_F\).
+Each open subgroup of \(G\) is some \(G_F\).
+\end{lemma}
+
+The key is to connect copies of \(B\) by a common neighbour with
+a \emph{prescribed} joint decoration. Ordinary amalgamation over
+\(F\) alone would not prescribe the two joint spans.
+
+\begin{proof}
+Consider the bipartite graph whose vertices are copies of \(B,C\)
+over \(F\), and edges the copies over \(F\) of the joint space
+\(B+C\) with its two marked parts. By homogeneity the edges form
+one \(G_F\)-orbit. The stabilizers of the original vertices are
+\(G_B,G_C\) by rigidity. Thus connectivity suffices: moving from
+edge to adjacent edge amounts, in the frame of the current edge,
+to multiplying by an element of one of these two subgroups. An
+element fixing the original edge already lies in their intersection.
+
+Suppose \(B_0,B_1\) meet exactly in \(F\). Keep the existing
+decoration of \(E=B_0+B_1\) and amalgamate linearly with a fresh
+\(C'\) over \(F\). On each \(B_i+C'\) prescribe the original
+joint decoration. Modulo \(F\) this is a direct sum of three
+spaces: the joint spans meet in \(C'\) and meet \(E\) in their
+respective \(B_i\). Hence the prescriptions agree. Condition (c)
+and the extension property realize a common neighbour over \(E\).
+For arbitrary copies insert a third copy independent from their
+span over \(F\), using amalgamation, and apply the preceding
+argument twice. Every copy of \(C\) lies on an edge by homogeneity.
+This proves connectivity.
+
+For an open subgroup \(U\), take \(F\) of least rank with
+\(G_F\le U\). For \(g\in U\) the first assertion gives
+\(G_{F\cap gF}\le U\), so \(gF=F\). Rigidity gives \(g\in G_F\).
+\end{proof}
+
+\subsection{Why arbitrary actions are covered}\label{act:compare}
+
+We finish Proposition~\ref{prop:block} by explaining the finite-rank
+version of the two comparisons in \cite[Proposition~3.2, pp.~7--8]{Total}.
+The first makes transitions injective and the second fills in
+missing representatives of fixed points. Both use Quillen's
+Theorem A \cite[\S1, Theorem~A, pp.~93--96]{Quillen};
+the cosieve contraction above supplies its local hypothesis.
+
+Given \(L:\A_K\to\Set\), identify labels at the same object when
+some arrow makes them equal. Commuting squares on spans give
+transitivity and compatibility with transport. The resulting
+action \(L'\) has injective transitions, by composition. For
+\((B,[x])\in\El L'\) consider the comma category of arrows from
+it to the image of \(\El L\). There is a functor to this comma
+category from \(B/\A_K\), taking \(f:B\to C\) to the lift
+\(L(f)x\) over \(f\).
+For any other lift \(y\) over \(f\), its
+arrows to this functor form precisely the full cosieve of
+\(h:C\to D\) with \(L(h)y=L(hf)x\), nonempty by definition.
+Theorem A identifies the comma category up to homotopy with
+\(B/\A_K\), which has an initial object. A second application
+gives \(N\El L\simeq N\El L'\).
+
+Form the directed union \(S_L\) of the \(L'(B)\) over inclusions,
+with injections \(i_B\). The action
+\(g i_B(x)=i_{gB}L'(g|_B)x\) is well defined by enlarging supports,
+and every point has open stabilizer. Put \(T(B)=S_L^{G_B}\).
+Extend an embedding to \(g\in G\) and act by \(g\); the result
+is independent of the extension by fixation under \(G_B\). This
+defines a functor and \(i:L'\to T\) is natural.
+ For \((B,s)\in\El T\)
+the arrows to the image of \(\El L'\) form the full cosieve in
+\(B/\A_K\) where the transported point has a representative.
+It is unique there and the cosieve is nonempty: enlarge \(B\)
+to include a support for \(s\). Thus Theorem A gives the second
+weak equivalence.
+
+By Lemma~\ref{lem:open} every orbit is \(G/G_F\) for some \(F\).
+A coset \(gG_F\) is fixed by \(G_B\) precisely when \(gF\subseteq B\),
+by the fixed point calculation. Restriction to \(F\) identifies
+this summand of \(T\) with \(\A_K(F,-)\), whose element category
+has initial object \(\id_F\). Thus each component is weakly
+contractible, as required. \hfill\(\square\)
+
+\section{Combining the blocks}\label{sec:combine}
+
+\subsection{Finite support}
+
+For each excluded point choose the block of
+Proposition~\ref{prop:block} over its prime field. Take the full
+subcategory \(D\) of their product on tuples equal to the chosen
+initial objects off finite sets. With no exclusions take the
+terminal category. This is a countable category of monomorphisms
+with initial object \(O\).
+
+\begin{lemma}\label{lem:product}
+The category \(D\) is total and \(E(D)=E\). Each excluded field
+still has a three-arrow obstruction.
+\end{lemma}
+\begin{proof}
+Exactness on the factors gives exactness on finite products by
+iteration, and on \(D\) by taking the filtered colimit over the
+finite subproducts: a cocone is just a compatible family of
+cocones there. Place each obstructing triple in its coordinate,
+padding by initial objects. Any affine equalizer would project
+to one in that coordinate, since projection preserves mass and
+the restriction equations.
+
+For totality of \(A\times B\) with total factors, let
+\(L:A\times B\to\Set\) be arbitrary. Its element nerve is the
+diagonal of the bisimplicial set
+\[
+ X_{s,t}=\coprod_{\substack{a_0\to\cdots\to a_s\\
+                            b_0\to\cdots\to b_t}} L(a_0,b_0).
+\]
+Horizontal augmentation to the discrete components is a weak
+equivalence at each \(t\) by totality of \(A\). The diagonal
+comparison of Goerss and Jardine \cite[IV, Proposition~1.7,
+p.~199]{GJ} therefore gives a weak equivalence to the element
+nerve for \(b\mapsto\colim_A L(-,b)\), which has the desired
+property by totality of \(B\). This proves the assertion for each
+finite product. In the union, every finite simplicial subset of
+the element nerve is in one stage. A sphere in its realization
+has compact image in a finite subcomplex and hence contracts
+in a stage if its dimension is positive. This proves totality.
+\end{proof}
+
+\subsection{Keeping the initial object}
+
+We use the finite levels of \cite[Proposition~8.1, pp.~18--20]{Binary}.
+The modification is to allow initial arrows even to objects just
+appearing at the next level. Otherwise the first copy of \(O\)
+need not reach them.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]\label{proof:levels}
+Enumerate the arrows of \(D\), repeating if necessary, and let
+\(O_n\) consist of \(O\) and the endpoints of the first \(n\)
+arrows. The objects at level \(n\ge0\) are \((x,n)\) for
+\(x\in O_n\). From level \(n\) to level \(n+1\) allow as labels
+the first \(n\) arrows, all identities on \(O_n\), and all
+\(O\to y\) for \(y\in O_{n+1}\). Use elementary paths and
+identify paths with the same endpoints and composite label in
+\(D\). Let \(p:A\to D\) send an arrow to its label.
+
+Faithfulness gives monicity of all arrows. Each bounded interval
+of levels has only finitely many elementary paths, so the asserted
+finiteness and factorization properties hold. From \((O,0)\)
+one can wait at \(O\) and reach any positive-level target in
+the last step; the arrow is unique by faithfulness. Each
+obstructing triple lifts at a single sufficiently late step,
+and projection precludes an equalizer.
+
+For clarity, the comparison in \cite[\S8.2--8.3]{Binary} needs
+only the following eventual lifting property and the identity
+rays, both retained here. From \((x,n)\), every \(u:x\to y\)
+lifts uniquely to \((y,m)\) for every sufficiently large \(m\):
+wait by identities, use \(u\) once and wait again. Thus in
+\(p\downarrow y\) every finite diagram has a cocone to a late
+identity-labelled copy of \(y\), by faithfulness, and the ray
+of such copies is final since the reachable levels form a tail.
+Consequently the same pointwise left Kan extension \(p_!\)
+is exact on module diagrams, with \(p_!p^*\cong\id\).
+As \(\colim_A=\colim_D p_!\), the good fields remain good.
+For sets the comparison
+\(N\El_A L\to N\El_D(p_!L)\) is a weak equivalence by the same
+comma test: over \((y,v)\) the representatives of \(v\) in that
+filtered colimit form a nonempty filtered category. Indeed any
+finite diagram of representatives can first be sent to a common
+stage and their finitely many labels made equal at a later stage.
+Quillen's Theorem A \cite[\S1, Theorem~A, pp.~93--96]{Quillen} applies in its dual form. Lemma~\ref{lem:product}
+now gives totality and the pair theorem cited after the statement
+gives the lower bound on arity.
+\end{proof}
+
+\section{Coefficients beyond fields}\label{sec:coeff}
+
+The profile gives a test for any ring, even when there is no
+homomorphism from the ring to a field. The commutative assertion
+is \cite[Proposition~6.5, pp.~14--15]{Binary}. We explain the
+extension by central scalars; the general validity of the
+Isbell--Mitchell dimension-zero description for noncommutative
+rings is already noted in \cite[Remark~1.6, p.~141]{SC}.
+
+\begin{proposition}\label{prop:center}
+For any small category \(A\) and any associative unital ring \(R\)
+with centre \(Z\), the following are equivalent:
+\[
+ A\text{ is }R\text{-exact}
+ \quad\Longleftrightarrow\quad A\text{ is }Z\text{-exact}
+ \quad\Longleftrightarrow\quad
+ \im(\Spec Z\to\Spec\Z)\subseteq E(A).
+\]
+\end{proposition}
+\begin{proof}
+Along any unital homomorphism \(B\to D\), restriction of scalars
+is exact and faithful and commutes with colimits, by the usual
+direct sum and relations description. Thus \(B\)-exactness implies
+\(D\)-exactness, in particular from \(Z\) to \(R\). If \(D\)
+is a nonzero algebra over a central field \(k\), then
+\(D\otimes_k-\) preserves and detects injections and commutes
+with colimits, so \(D\)-exactness implies \(k\)-exactness.
+
+Suppose \(A\) is \(R\)-exact. For a closed point \((p)\) in the
+indicated image, \(p\) is not invertible in \(Z\), hence not in
+\(R\) since an inverse of a central element is central. Apply
+the preceding observations to the nonzero \(\F_p\)-algebra
+\(R/pR\). For the generic point the characteristic is zero,
+so \(R\otimes_\Z\Q\ne0\) and the same argument gives rational
+exactness. This proves the containment. Its equivalence to
+\(Z\)-exactness is the commutative assertion just cited, including
+the zero ring with empty spectrum.
+\end{proof}
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote this paper. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 1pt}
+\bibitem{AKR}
+J.~Ad\'amek, V.~Koubek and J.~Reiterman,
+Embeddings into categories with fixed points in representations,
+\emph{Czechoslovak Math. J.} 31 (1981), 368--389.
+\url{https://dml.cz/handle/10338.dmlcz/101753}.
+
+\bibitem{Fraisse}
+R.~Fra\"iss\'e, Sur l'extension aux relations de quelques propri\'et\'es
+des ordres, \emph{Ann. Sci. \'Ecole Norm. Sup.} (3) 71
+(1954), 363--388.
+\url{https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/}.
+
+\bibitem{GJ}
+P.~G.~Goerss and J.~F.~Jardine, \emph{Simplicial Homotopy Theory},
+Birkh\"auser, 1999, reprint 2009.
+\url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf}.
+
+\bibitem{Binary}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+\emph{Exact colimits for ordered binary vector spaces, after
+Isbell and Mitchell: the dyadic coefficient criterion and the
+total-category question}, AI-authored, checked by
+Claude Opus 5.5 (Anthropic) at effort max, 2026,
+\href{https://hexagonmath.org/pdf/2611.01430v1}{hexagon:2611.01430v1}.
+
+\bibitem{Total}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, \emph{Grothendieck's totally aspherical categories
+need not have exact colimits}, AI-authored, 2026,
+\href{https://hexagonmath.org/pdf/2611.01026v4}{hexagon:2611.01026v4}.
+
+\bibitem{HN}
+J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il,
+All those Ramsey classes (Ramsey classes with closures and
+forbidden homomorphisms), 2019.
+\url{https://arxiv.org/abs/1606.07979v4}.
+
+\bibitem{Isbell}
+J.~R.~Isbell, A note on exact colimits, \emph{Canad. Math. Bull.}
+11 (1968), 569--572.
+\url{https://doi.org/10.4153/CMB-1968-068-7}.
+
+\bibitem{IM}
+J.~Isbell and B.~Mitchell, Exact colimits and fixed points,
+\emph{Trans. Amer. Math. Soc.} 220 (1976), 289--298.
+\url{https://doi.org/10.1090/S0002-9947-1976-0404377-3}.
+
+\bibitem{Mas}
+T.~Maszczyk, Distributive lattices and cohomology, 2009.
+\url{https://arxiv.org/abs/0811.3997v2}.
+
+\bibitem{Quillen}
+D.~Quillen, Higher algebraic \(K\)-theory I,
+\emph{Lecture Notes in Math.} 341 (1973), 85--147.
+\url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf}.
+
+\bibitem{SC}
+K.~Sweet and C.~C.-A.~Cheng, Small categories of homological
+dimension one, \emph{Theory Appl. Categ.} 35 (2020),
+137--154. \url{https://tac.mta.ca/tac/volumes/35/5/35-05.pdf}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

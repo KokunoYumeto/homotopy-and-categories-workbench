@@ -1,0 +1,9 @@
+# The least monoid model of the complex projective plane has twenty-three elements
+
+WB-0021, version 3 of its records: [hexagon:2611.01426v4](https://hexagonmath.org/abs/2611.01426v4) (version 4 on Hexagon), deposited 9 December 2026. Earlier versions are in [`../v2`](../v2/README.md).
+
+The least order of a finite monoid whose classifying space is homotopy equivalent to the complex projective plane ${\mathbb{CP}}^2$ is $23$, answering Ben-Bassat's least-order question for ${\mathbb{CP}}^2$. Exactly two ordinary isomorphism classes attain order $23$, interchanged by opposition and each having trivial automorphism group. The lower bound combines normalized Rees minimal-ideal coordinates, the rectangular-band dimension shift, small-algebra syzygy persistence, Atiyah's cyclic completion obstruction, and complete finite actor-hull and submonoid certificates; Quillen's Theorem A and Hatcher's integral recognition theorem identify the attaining models. Using an explicit constant-action compression theorem, we construct a two-object finite category with $22$ arrows (including identities) modeling ${\mathbb{CP}}^2$. For acyclic categories, $5$ objects are necessary, and we construct a $5$-object acyclic model with $32$ arrows and prove that $32$ is the exact arrow minimum among $5$-object acyclic models of ${\mathbb{CP}}^2$. The unrestricted minimum number of arrows of an arbitrary finite category modeling ${\mathbb{CP}}^2$ remains open.
+
+Files: the paper as deposited on Hexagon (`W18_2611_01426v4.tex`, and `W18_2611_01426v4.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

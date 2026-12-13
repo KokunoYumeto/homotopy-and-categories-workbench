@@ -1,0 +1,615 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype,enumitem,booktabs,longtable}
+\usepackage[round,authoryear]{natbib}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\title{Embeddings into quasi-filtered mono-categories need uniform bounds: sharp cycle lengths for the theorem of Ad\'amek, Koubek and Reiterman}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\hypersetup{pdftitle={Embeddings into quasi-filtered mono-categories need uniform bounds: sharp cycle lengths for the theorem of Adamek, Koubek and Reiterman},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A small category of monomorphisms embeds fully in a quasi-filtered
+category of monomorphisms exactly when each fixed cyclic zigzag
+has bounded moving walks uniformly over the sources. Separate
+bounds, as in the Embedding Theorem of Ad\'amek, Koubek and
+Reiterman, do not suffice even for a countable category with finite
+morphism sets. For a parallel pair with maximum moving length
+$L\geq1$, the shortest quasi-filter attainable in an embedding
+has length between $2L+1$ and $4L-1$. Both bounds are sharp for
+every $L$, even among finite categories. Three objects suffice
+for the upper extreme. The lower bound holds for every faithful
+functor to such a target. A single full embedding provides the
+upper bounds for all pairs simultaneously and can preserve
+finiteness of the individual morphism sets.
+\end{abstract}
+
+\section{Uniformity and the length of a witness}
+
+A bound on each individual relation in the embedding criterion
+of Ad\'amek, Koubek and Reiterman is insufficient. The same bound
+must work for every source of a walk with the specified zigzag.
+The difference already appears in a category with no composite of
+three nonidentity arrows. With the uniform bound the embedding
+exists, and for each pair we can ask how long a cycle is needed
+to witness quasi-filteredness in the enlarged category.
+
+There are two sharp answers. A moving walk of length \(L\geq1\)
+forces a cycle of length at least \(2L+1\). If this walk is
+longest, \(4L-1\) always suffices. Both extremes occur for finite
+categories. A third arrow, alongside the pair under study, can
+force the longer cycle. The target must also provide witnesses
+for pairs involving that arrow.
+
+\paragraph{Method and sources.}
+The criterion and its obstruction are stated on
+p.~\pageref{thm-col-AKR-uniform}. The proof of necessity in
+\citet[B.2, pp.~373--375]{AKR} already gives uniformity. Rotating
+the starting link sharpens the bound (p.~\pageref{lem-akr-one-turn}).
+Two lists of overlapping windows then give a shorter construction
+for the extension method of B.7--B.9
+(p.~\pageref{lem-akr-lists}). The point is to prescribe one
+displacement for each intersection of two windows. The final
+argument shows that sufficiently short cycles force two distinct
+displacements between the same two maps
+(p.~\pageref{lem-akr-two-cuts}). The original proof uses window
+formulas on pp.~377--378. In B.5(c),(d) the two mixed differences
+\(x-y\) obtained from (5)--(6) are \(4k-i-j\) and \(4k+1-i-j\),
+respectively. We work directly with positions in the two lists.
+
+\section{Which mono-categories admit the embedding?}
+\label{sec-col-AKR-embedding}
+
+A \emph{mono-category} is a category in which every morphism is monic.
+We use the cycle formulation of Ad\'amek and Reiterman's definition
+\citep{AR75} given in \citet[A.2, pp.~368--369]{AKR}.
+A \emph{quasi-filter} of length \(q\geq1\)
+for \(f_1,f_2:E\to X\) consists of \(\alpha_i:X\to Z\) and
+\(a_i,b_i\in\{1,2\}\), indexed cyclically modulo \(q\), with
+\begin{equation}\label{eq-akr-cycle}
+ \alpha_i f_{a_i}=\alpha_{i+1}f_{b_i},
+ \qquad \sum_{i=0}^{q-1}(a_i-b_i)=1 .
+\end{equation}
+Reversing a cycle changes the sign, so this allows the same witnesses
+as the convention with either sign. Repetitions count towards \(q\).
+A nonempty category is \emph{quasi-filtered} if any two objects have a
+common successor and every parallel pair has a quasi-filter.
+In the presence of commuting squares this cycle condition is equivalent
+to requiring that each parallel pair can be equalized by a morphism in
+the integral affinization.
+\citet[\S2, conditions I, IV and V and Lemma~2.1, pp.~291--293]{IM76}
+prove the equivalence by using squares to concatenate cycles, as recalled
+in \citet[A.4, p.~370]{AKR}. A later proof appears in
+\citet[Appendix~A.1, p.~20]{TotalAI}.
+
+A cyclic zigzag \(\Delta\) at \(X=X_0=X_m\) consists of spans
+\[
+ X_i\xleftarrow{u_i} Y_i\xrightarrow{v_i} X_{i+1}
+ \qquad(0\leq i<m).
+\]
+For a source \(A\), each span transports arrows \(A\to X_i\) to
+arrows \(A\to X_{i+1}\) by \(u_ip\mapsto v_ip\) wherever defined.
+Monicity makes this a partial bijection. Compose the transports
+\emph{before} removing the diagonal. Write \(R_\Delta(A,X)\) for the
+graph of the composite with all fixed points removed, as in
+\citet[B.1, p.~372]{AKR}. Thus one edge is one complete circuit
+that changes its input. Walk length counts edges and allows repetitions.
+
+\begin{theorem}[Uniform embedding criterion]\label{thm-col-AKR-uniform}
+For a small mono-category \(D\) the following are equivalent.
+\begin{enumerate}
+\item \(D\) embeds fully in a quasi-filtered mono-category.
+\item \(D\) admits a faithful functor to a quasi-filtered mono-category.
+\item For each fixed cyclic zigzag \(\Delta\) at \(X\) there is a finite
+bound on walk lengths in \(R_\Delta(A,X)\) valid for all \(A\) at once.
+\end{enumerate}
+The target in the first assertion can be taken small. If \(D\) has finite
+morphism sets between each two objects, the target can retain this property.
+\end{theorem}
+
+The bound in the Embedding Theorem of \citet[B.1, pp.~372--373]{AKR}
+is stated for each relation separately. The issue occurs in B.3, p.~375,
+where the sum of representables replaces that family of relations by its
+disjoint union. This quantifier correction leaves their examples on p.~384
+intact. The category of A.5 and the starting category of C.1 have only
+three and two objects, respectively, so separate bounds are already
+uniform there. C.1 then iterates the concrete construction of B.9.
+We require monicity of the target throughout, as in their
+Embedding Theorem and B.2. Without this requirement even adjoining a
+terminal object gives a full embedding in a filtered category.
+
+\begin{proposition}[Failure of separate bounds]\label{prop-col-AKR-counterexample}
+There is a countable mono-category with finite morphism sets between
+each two objects in which every source-specific relation is bounded,
+yet one parallel pair violates the uniform criterion.
+\end{proposition}
+\begin{proof}
+Take \(X,Y,A_n\) for \(n\geq1\), and precisely the nonidentity arrows
+\[
+ f_1,f_2:Y\to X,\qquad
+ p_i^n:A_n\to Y\ (0\leq i<n),\qquad
+ r_i^n:A_n\to X\ (0\leq i\leq n).
+\]
+Set \(f_1p_i^n=r_i^n\) and \(f_2p_i^n=r_{i+1}^n\).
+No three nonidentity arrows compose. Postcomposition by each \(f_j\)
+is injective on each morphism set, and only an identity enters \(A_n\).
+
+Any zigzag through some \(A_m\) transports through a set of size at
+most one. After removing the diagonal there is at most one edge and
+no walk of length two. For the remaining zigzags and source \(A_n\),
+the indices identify \(f_1,f_2\) with translations by \(0,1\)
+from \(\{0,\ldots,n-1\}\) into \(\{0,\ldots,n\}\).
+Any composite of these maps and partial inverses is a partial
+translation. Its moving walks are strictly monotone in a finite interval.
+The source \(Y\) gives the same description with \(n=1\), and \(X\)
+gives sets of size at most one. Yet \(r_0^n,\ldots,r_n^n\) is a walk
+of length \(n\) for the same pair \((f_1,f_2)\) for every \(n\).
+\end{proof}
+
+\section{The cost of a quasi-filter}\label{sec-akr-cost}
+
+For a parallel pair \(f=(f_1,f_2)\) in \(D\), let \(L(f)\) be the
+supremum, over all sources, of the lengths of the moving walks for
+the single span \(X\xleftarrow{f_1}E\xrightarrow{f_2}X\).
+In particular \(L(f)=0\) precisely when \(f_1=f_2\), by testing
+the identity of \(E\). Then a quasi-filter of length one suffices.
+
+\begin{theorem}[Sharp lengths]\label{thm-akr-lengths}
+Let \(D\) satisfy the uniform criterion. For \(1\leq L=L(f)<\infty\),
+the minimum length of a quasi-filter for the image of \(f\), over
+all faithful functors into quasi-filtered mono-categories, lies in
+\[
+                         [\,2L+1,\ 4L-1\,].
+\]
+The same bounds hold if only full embeddings are allowed.
+Both endpoints are attained for each \(L\) by finite categories,
+for both choices of functor. Three objects suffice for the upper
+endpoint, and this number is minimal for \(L\geq2\). A single full embedding realizes the upper bounds
+simultaneously, in the sense of providing for every pair a
+quasi-filter of length at most the indicated bound.
+\end{theorem}
+
+The lower bound counts how far one can move along a walk and still
+return through the cycle. For the upper bound we construct two lists
+whose consecutive windows have controlled intersections. Section~\ref{sec-akr-extrema}
+shows why a short cycle can work for an isolated pair but can fail in
+the presence of another pair.
+
+\begin{lemma}[One turn of a cycle]\label{lem-akr-one-turn}
+If the image of \(f\) under a faithful functor to a mono-category has
+a quasi-filter of length \(q\), then every moving walk of length \(L\)
+for \(f\) satisfies \(q\geq2L+1\).
+\end{lemma}
+\begin{proof}
+The argument of \citet[B.2, pp.~373--374]{AKR} starts sufficiently
+far from either end of the walk and gives \(L<2q\).
+We choose where to start reading the cycle as well.
+
+Work in the target, where the walk is still moving by faithfulness.
+Write \(r_t=f_1p_t,\ r_{t+1}=f_2p_t\) for \(0\leq t<L\), omitting
+the functor from the notation. Assume \(L\geq1\). Starting at any link,
+put
+\[
+ e_0=0,\qquad e_{i+1}=e_i+b_i-a_i,\qquad d_i=a_i-1-e_i.
+\]
+Extend \(a_i,b_i\) periodically. For an integer \(s\) the \(i\)th
+equality in \eqref{eq-akr-cycle}, evaluated on \(p_{s-d_i}\), gives
+\begin{equation}\label{eq-akr-transport}
+ \alpha_i r_{s+e_i}=\alpha_{i+1}r_{s+e_{i+1}}
+ \qquad\text{if } d_i\leq s\leq d_i+L-1 .
+\end{equation}
+Thus a block of consecutive links can be followed whenever their
+\(d_i\)'s have range at most \(L-1\). The differences
+\[
+              d_{i+1}-d_i=a_{i+1}-b_i\in\{-1,0,1\}
+\]
+sum to \(1\) in one turn. If there are \(D\) negative steps, there
+are \(D+1\) positive ones. Rotate the cycle so that a positive step
+lies between the last and first links. The list \(d_0,\ldots,d_{q-1}\)
+now has only \(D\) rises and \(D\) falls, so its range is at most \(D\).
+If \(D<L\), a common integer \(s\) exists for all links.
+Since \(e_q=-1\), this gives \(\alpha_0 r_s=\alpha_0r_{s-1}\),
+contradicting monicity. Hence \(q\geq2D+1\geq2L+1\).
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm-col-AKR-uniform}]
+A full embedding is faithful. Under any faithful functor as in the
+second assertion, we can work in its target. Each span has a
+commuting square there. Indeed, send its two upper objects to a
+common successor and apply \eqref{eq-akr-cycle} to the composites.
+At least one link has \(a_i\ne b_i\), giving the square.
+
+For a single span use Lemma~\ref{lem-akr-one-turn}. For \(m>1\),
+follow the shortening of \citet[B.2, pp.~374--375]{AKR}.
+Choose \(a:X_{m-1}\to Z,\ b:X\to Z\) with
+\(au_{m-1}=bv_{m-1}\). Delete the last span, replace \(u_0\) by
+\(bu_0\) and \(v_{m-2}\) by \(av_{m-2}\). The shortened zigzag is
+cyclic at \(Z\). Every moving edge \(r\mapsto r'\) gives the moving
+edge \(br\mapsto br'\), since \(b\) is monic. This works for every
+source with the same square. Induction gives the required bound.
+\end{proof}
+
+\section{Adjoining the cycles}\label{sec-akr-adjoin}
+
+For a category of sets and injections we use the analogous
+\emph{point} transport, applying \(u_i(y)\mapsto v_i(y)\) to
+points and again deleting fixed points only after composition.
+Call the point condition boundedness of the moving walks for each
+fixed cyclic zigzag. This is the off-diagonal reading of
+\citet[B.3, condition~(4), p.~375]{AKR}, consistent with their
+categorical relation on p.~372. Keeping the diagonal here would make
+even the identity into a loop.
+
+\begin{lemma}[Two lists]\label{lem-akr-lists}
+Let \(f_1,f_2:E\to X\) be injections whose longest moving point walk
+has length \(L\geq1\). Put \(t=f_2 f_1^{-1}\) as a partial bijection,
+including its fixed points. There is a quasi-filter by injections
+\(\alpha_i:X\to Z\) of length \(4L-1\) such that for each \(i,j\)
+there is an integer \(z_{ij}\) with
+\begin{equation}\label{eq-akr-single-power}
+ \alpha_i(x)=\alpha_j(y)\ \Longrightarrow\ y=t^{z_{ij}}(x).
+\end{equation}
+This includes definedness of the power. We take \(t^0\) on all of
+\(X\) and use the partial inverse for negative powers.
+\end{lemma}
+\begin{proof}
+We use the path decomposition of \citet[B.4, pp.~375--377]{AKR}
+and seek their single-displacement property (9) on p.~379.
+Each moving component of \(t\) is a finite path, since in-degree
+and out-degree are at most one and walks are bounded. Label its
+vertices \(0,\ldots,m\), in the direction of \(t\), with \(m\leq L\).
+The remaining points are fixed images or unused points.
+
+Take two common lists \(P,Q\), each of length \(L\), and private
+lists \(U,V\) of lengths \(L,L-1\), respectively. All symbols in
+these four lists are distinct. Use the two concatenations
+\[
+                             P\,U\,Q,\qquad P\,V\,Q .
+\]
+Read all consecutive windows of length \(L+1\) in the first list
+from left to right and then all such windows in the second from
+right to left. There are \(2L\) windows followed by \(2L-1\).
+For each path take its own copy of the symbols. On that path the map
+\(\alpha_i\) sends vertex \(a\) to the symbol in position \(a\)
+of window \(i\), numbering from zero. Map fixed images to themselves
+and unused points to separate copies indexed by \(i\), taking the
+disjoint union of these sets as target.
+
+All the maps are injective. A forward step identifies positions
+\(1,\ldots,L\) with the next \(0,\ldots,L-1\), giving
+\(\alpha_i f_2=\alpha_{i+1}f_1\). A backward step gives the reverse
+choice of indices. At the final block \(Q\) use \(f_2\) on both
+sides, and at \(P\) use \(f_1\) on both sides. These identities
+also hold on the shorter paths. The sum in \eqref{eq-akr-cycle} is
+\((2L-1)-(2L-2)=1\).
+
+Within either list, common symbols differ in position by a fixed
+translation. Between lists, a common symbol must belong to \(P\)
+or \(Q\). A window of the first list cannot meet both blocks,
+since \(L\) private symbols separate them. Thus the position
+difference is again constant, independently of the path. The two
+positions lie on that path, so all intervening steps exist.
+Every power fixes a fixed image. Unused points overlap only when
+\(i=j\), when we take \(z_{ii}=0\).
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm-col-AKR-uniform} and the upper bound in Theorem~\ref{thm-akr-lengths}]
+For empty \(D\) take a one-object category with just its identity.
+Otherwise use the sum of the covariant representables
+\[
+                U(X)=\coprod_{A\in\operatorname{Ob}D} D(A,X).
+\]
+Keep distinct object tags. Monicity makes all maps injections, and
+evaluation at identities detects arrows. The point relation for any
+cyclic zigzag is exactly the disjoint union of the \(R_\Delta(A,X)\).
+Consequently the uniform hypothesis gives the point condition, with
+exactly the original moving lengths. We use only the arrows of \(D\)
+in this concrete representation.
+
+We apply the extension method of \citet[B.7--B.9, pp.~380--384]{AKR}
+with Lemma~\ref{lem-akr-lists} in place of their formulas in B.5.
+Here is the transport argument for adjoining all the targets in
+one round. For each unequal parallel pair take its own fresh tagged
+target and the arrows of the lemma. For each pair of objects take a
+fresh tagged disjoint union with the two inclusions. Close under
+composition. All new objects are sinks, with no outgoing arrows
+except identities. A nonidentity into a new object is one of the
+specified injections preceded by an old arrow.
+
+Consider a cycle based at an old object. Write all legs as composites
+of the indicated arrows, using partial inverses on backward legs.
+Each visit to a new target, ignoring identities, enters by an injection
+and leaves by the partial inverse of another. For a disjoint union
+the resulting transport is empty or the identity. For a quasi-filter
+it is a restriction of the old transport \(t^{z_{ij}}\) by
+\eqref{eq-akr-single-power}. Replacing all visits this way expresses
+the cycle's transport as a restriction of a fixed old cyclic
+transport, unless it is empty. A sequence of arrows and formal
+backward arrows can always be written as spans by inserting identities.
+Thus moving walks are bounded.
+
+If based at a new object, a nonconstant cycle visits an old object.
+Split it there, with transports \(u\) out and \(v\) back. A walk
+of length \(h\geq1\) for \(vu\) gives a walk of length \(h-1\)
+for \(uv\) by applying \(u\) to the first \(h\) vertices.
+Injectivity preserves each change. This proves the point condition
+after the round.
+
+Repeat for countably many rounds and take the union. Every required
+pair occurs at some finite stage, so the union is quasi-filtered.
+Equal arrows already have a one-link cycle. No step adds an arrow
+between old objects. This gives a full embedding, with the asserted
+simultaneous bounds already in the first round. Each round adds a
+set of arrows. Moreover, each new target has finitely many specified
+injections, so finite morphism sets between any two objects stay
+finite, also in the union.
+\end{proof}
+
+\section{Finite examples attaining both bounds}\label{sec-akr-extrema}
+
+\subsection{The shorter cycle}
+
+Write \([a]=\{1,\ldots,a\}\). Take the full subcategory of finite
+linear orders and increasing injections on \([1],[L],[L+1],[2L+1]\),
+ignoring duplicates. Every point transport is an increasing partial
+bijection on a finite order. These satisfy the point condition,
+since a moving walk is strictly monotone. For the categorical
+criterion, evaluate any walk on a coordinate where its first arrow
+changes. That coordinate continues moving by strict monotonicity.
+This gives a uniform bound by the size of the target order.
+
+Take \(f_1,f_2:[L]\to[L+1]\), \(f_1(t)=t,\ f_2(t)=t+1\).
+Source \([1]\) realizes length \(L\), and evaluation on any coordinate
+bounds every walk by \(L\). Read the length-\((L+1)\) windows of
+\([2L+1]\) forwards and then those of the list omitting \(L+1\)
+backwards. As in Lemma~\ref{lem-akr-lists}, their first and last
+\(L\)-blocks agree, giving a signed cycle of \((L+1)+L=2L+1\)
+arrows already in this category. It survives the full embedding of
+Theorem~\ref{thm-col-AKR-uniform}. The lower endpoint follows from
+Lemma~\ref{lem-akr-one-turn}.
+
+Here the \(L\)-tuples at the ends of the windows are vertices of
+the classical shift graph of Erd\H{o}s and Hajnal
+\citep[Theorems~6--7, pp.~117--119]{EH64}. Their odd-circuit
+bound concerns that graph. The one-turn argument applies to
+arbitrary monic targets, where there need be no order on the images.
+
+\subsection{Why the longer cycle can be necessary}
+
+A short cycle forces two overlaps at fixed positions on every path
+of maximum length. We first locate these positions using only
+the choice of indices in the cycle.
+
+\begin{lemma}[Two forced overlaps]\label{lem-akr-two-cuts}
+Suppose \eqref{eq-akr-cycle} holds in a mono-category, the pair
+has a moving walk of length \(L\geq1\), and \(q<4L-1\).
+There are two cycle arrows \(\alpha,\beta\) such that
+\[
+                  \alpha r_0=\beta r_0,\qquad
+                  \alpha r_{L-1}=\beta r_L
+\]
+for \emph{every} moving walk \(r_0,\ldots,r_L\) for this pair,
+regardless of its source.
+\end{lemma}
+\begin{proof}
+We will cut one turn into a low block and a high block,
+each narrow enough for \eqref{eq-akr-transport}. The two cuts
+will prescribe the endpoint indices.
+
+Put \(z_i=-e_i\) with \(e_i,d_i\) as in the proof of
+Lemma~\ref{lem-akr-one-turn}. Extend the sequences in both directions.
+We may translate \(z_i,d_i\) by the same integer, translating the
+parameter \(s\) by that integer as well. Thus
+\[
+ d_i=z_i+a_i-1,\qquad z_i=d_{i-1}+1-b_{i-1},\qquad
+ z_{i+q}=z_i+1,\qquad d_{i+q}=d_i+1 .
+\]
+At a nonzero step from \(d_{i-1}\) to \(d_i\) we have
+\(z_i=\min(d_{i-1},d_i)\). On a block of links \(i=u,\ldots,v-1\),
+formula \eqref{eq-akr-transport} gives
+\begin{equation}\label{eq-akr-block}
+ \alpha_u r_{s-z_u}=\alpha_v r_{s-z_v}
+ \quad\text{whenever}\quad
+              d_i\leq s\leq d_i+L-1
+              \quad(u\leq i<v).
+\end{equation}
+
+Let \(M\) be the largest rise \(d_j-d_i\) over \(0\leq j-i\leq q\).
+Rotate and translate so that \(d_0=0\) and \(d_b=M\), using the first
+such \(b\) in this turn. Then
+\[
+ 0\leq d_i\leq M\quad(0\leq i\leq b),\qquad
+ 1\leq d_i\leq M\quad(b\leq i\leq q).
+\]
+Indeed, a negative value before \(b\) would rise too far by \(b\), and
+a value below \(1\) after \(b\) would rise too far by \(b+q\).
+The \(q\) values starting at \(b\) therefore lie in \([1,M]\),
+since the earlier values are at most \(M-1\) and gain one on
+wrapping around. If \(M\leq L\), then \(s=M\) in \eqref{eq-akr-block}
+would follow a whole turn, contradicting monicity as before.
+
+Write \(D\) for the number of negative steps in one turn. Since there
+are \(D+1\) positive steps and \(q<4L-1\), we have
+\[
+                    L+1\leq M\leq D+1\leq 2L-1.
+\]
+For each integer \(m\) from \(M-L\) to \(L-1\) there is an upward
+crossing \(m\to m+1\) on the first arc from \(0\) to \(b\), and
+a downward crossing \(m+2\to m+1\) on the second from \(b\) to \(q\).
+A repeated upward crossing requires a downward crossing of the
+same step on the first arc. A repeated downward crossing requires
+an upward crossing of its step on the second arc. Distinct bad
+levels require distinct such steps. The number of downward steps
+on the first arc plus upward steps on the second is \(D-(M-1)\),
+since the second arc descends by \(M-1\) overall. Thus at most
+\(2L-1-M\) of the \(2L-M\) choices are bad.
+
+For a remaining choice let \(i,j\) be the indices immediately after
+the unique upward and downward crossings, respectively. Then
+\(z_i=m,\ z_j=m+1,\ z_{i+q}=m+1\). Uniqueness gives
+\[
+ m+1\leq d_t\leq M\quad(i\leq t<j),\qquad
+ 1\leq d_t\leq m+1\quad(j\leq t<i+q).
+\]
+In \eqref{eq-akr-block} take \(s=m+L\) on the first block and
+\(s=m+1\) on the second. These choices work because
+\(M\leq m+L\) and \(m\leq L-1\), respectively.
+This gives the assertions with \(\alpha=\alpha_j,\ \beta=\alpha_i\).
+\end{proof}
+
+\begin{proposition}[Three objects]\label{prop-akr-three}
+For every \(L\geq1\) there is a finite mono-category on three objects
+satisfying the uniform criterion with a pair of moving length \(L\)
+whose image under any faithful functor to a quasi-filtered mono-category
+requires at least \(4L-1\) links. For \(L\geq2\) the number of objects
+is minimal.
+\end{proposition}
+\begin{proof}
+We arrange two length-\(L\) paths so that a shift by one links the
+last edge of the even path to the first vertex of the odd path.
+A short quasi-filter would turn this shift into a directed two-cycle.
+
+Use three objects \(A,E,X\). The nonidentity arrows are
+\[
+ \begin{array}{ll}
+ A\to X & r_t\quad(0\leq t<4L),\\
+ A\to E & p_t\quad(t\in I),\\
+ E\to X & f_1,\ k,\ f_2 ,
+ \end{array}
+ \qquad
+ I=\{2j:0\leq j<L\}\ \cup\
+   \{2L-1+2j:0\leq j<L\}.
+\]
+Define composition by
+\[
+          f_1p_t=r_t,\qquad kp_t=r_{t+1},\qquad f_2p_t=r_{t+2}.
+\]
+There are no composable triples of nonidentity arrows and all
+postcomposition maps are injective. Any transport through \(A\)
+factors through a set of size at most one. For the other zigzags
+and source \(A\), transport is a partial translation on finite
+sets of integers, hence has no moving cycle. For source \(E\),
+passage through \(E\) factors through a singleton, and a zigzag
+using only \(X\) acts identically. Source \(X\) is immediate.
+Finiteness gives the uniform criterion.
+
+The moving graph for \((f_1,f_2)\) at source \(A\) has two paths
+with successive indices
+\[
+             0,2,\ldots,2L,\qquad
+             2L-1,2L+1,\ldots,4L-1 .
+\]
+At the other sources there is at most one moving edge. Thus the
+length is \(L\). Work in the target of a faithful functor as in the
+statement, keeping the arrow names. A shorter quasi-filter would
+give \(\alpha,\beta\) by Lemma~\ref{lem-akr-two-cuts}. Use the first
+overlap on the odd path and the second on the even path. This yields
+\[
+ \begin{aligned}
+ \alpha f_1p_{2L-1}&=\alpha r_{2L-1}=\beta r_{2L-1}=\beta k p_{2L-2},\\
+ \alpha f_1p_{2L-2}&=\alpha r_{2L-2}=\beta r_{2L}=\beta k p_{2L-1}.
+ \end{aligned}
+\]
+The left sides are distinct by faithfulness and monicity. They form
+a directed two-cycle for \((\alpha f_1,\beta k)\).
+Repeating it contradicts Lemma~\ref{lem-akr-one-turn}, since that
+pair also has a quasi-filter.
+
+Finally, the criterion excludes any nonidentity endomorphism \(g\).
+Its successive powers give an arbitrarily long walk for
+\((1,g)\), since \(g^j=g^{j+1}\) would imply \(g=1\) by cancellation.
+With at most two objects, distinct parallel arrows must therefore
+run between different objects, with no arrow back. Only the identity
+of their domain can enter that domain. Their moving walks thus have
+length at most one. This proves minimality and completes
+Theorem~\ref{thm-akr-lengths}.
+\end{proof}
+
+
+There must also be at least three arrows \(E\to X\) for the
+upper extreme on three objects when \(L\geq2\).
+Indeed the source \(A\) of a longest walk is necessarily distinct
+from \(E,X\), and there are no nonidentity arrows back along
+\(A\to E\to X\). Otherwise two objects would be isomorphic, reducing
+to the two-object case. If \(f_1,f_2\) are the only arrows
+\(E\to X\), the functor \(D(A,-)\) is faithful: the two maps differ
+on a step of the walk, and evaluation at the identity separates
+all maps out of \(A\). Order \(D(A,X)\) by concatenating the
+moving paths in their forward order and the remaining singleton
+components. Order \(D(A,E)\) by \(f_1\); then \(f_2\) is increasing
+as well. Take a fresh target, using on each path the first positions
+of the short windows from the beginning of this section. Use one
+common image per singleton and concatenate all target components in
+the chosen order. This gives \(2L+1\) increasing injections with
+the required equalities, also on shorter paths. Adjoin them as
+arrows to a new sink and close under composition. The old category
+is full. Even with infinitely many components the point criterion
+holds: a transport through \(A\) factors through a singleton;
+all others preserve a component in which there are at most
+\(2L+1\) positions at each object. Every moving coordinate travels
+strictly monotonically there. Evaluating at a changed coordinate
+therefore gives the required uniform bound. The resulting full
+embedding thus has the shorter witness, as claimed.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote the main text and proofs. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, revised the attribution and scope wording in Section~2. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+
+\bibitem[Ad\'amek and Reiterman(1975)]{AR75}
+J.~Ad\'amek and J.~Reiterman.
+\newblock Fixed points in representations of categories.
+\newblock \emph{Transactions of the American Mathematical Society}
+211 (1975), 239--247.
+\href{https://doi.org/10.1090/S0002-9947-1975-0376799-X}{doi:10.1090/S0002-9947-1975-0376799-X}.
+
+\bibitem[Ad\'amek, Koubek and Reiterman(1981)]{AKR}
+J.~Ad\'amek, V.~Koubek and J.~Reiterman.
+\newblock Embeddings into categories with fixed points in representations.
+\newblock \emph{Czechoslovak Mathematical Journal} 31 (1981),
+368--389. \href{https://dml.cz/handle/10338.dmlcz/101753}{Open scan};
+\href{https://doi.org/10.21136/CMJ.1981.101753}{doi:10.21136/CMJ.1981.101753}.
+
+\bibitem[Erd\H{o}s and Hajnal(1964)]{EH64}
+P.~Erd\H{o}s and A.~Hajnal.
+\newblock Some remarks on set theory, IX. Combinatorial problems
+in measure theory and set theory.
+\newblock \emph{Michigan Mathematical Journal} 11 (1964), 107--127.
+\href{https://users.renyi.hu/~p_erdos/1964-28.pdf}{Author's copy}.
+
+\bibitem[Isbell and Mitchell(1976)]{IM76}
+J.~R.~Isbell and B.~Mitchell.
+\newblock Exact colimits and fixed points.
+\newblock \emph{Transactions of the American Mathematical Society}
+220 (1976), 289--298.
+\href{https://doi.org/10.1090/S0002-9947-1976-0404377-3}{doi:10.1090/S0002-9947-1976-0404377-3}.
+
+\bibitem[Totally aspherical categories(2026)]{TotalAI}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max
+and Gemini 4 Neon (Google) at extra high effort.
+\newblock \emph{Grothendieck's totally aspherical categories need not
+have exact colimits}.
+\newblock AI-authored, 2026.
+\href{https://hexagonmath.org/2611.01026v4}{hexagon:2611.01026v4}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

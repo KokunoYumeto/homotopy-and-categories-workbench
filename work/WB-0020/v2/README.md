@@ -1,0 +1,9 @@
+# Weak fundamental localizers are fundamental exactly when gluing and filtered colimits hold
+
+WB-0020, version 2 of its records: [hexagon:2611.01424v2](https://hexagonmath.org/abs/2611.01424v2) (version 2 on Hexagon), deposited 12 December 2026. Earlier versions are in [`../v1`](../v1/README.md).
+
+A weak fundamental localizer of small categories is a fundamental localizer if and only if it is stable under gluing along Mayer–Vietoris squares and under small filtered colimits. Gluing alone implies strong saturation. Our proof combines Cisinski's correspondence between fundamental localizers and simplicial localizers with Rădulescu-Banu's saturation theorem for precofibration categories. Both stability hypotheses are necessary, even for strongly saturated accessible classes: we give one such class satisfying filtered-colimit stability but not gluing, and another satisfying gluing but not sequential-colimit stability. A further example shows that sequential-colimit stability cannot replace filtered-colimit stability in the characterization. This answers Maltsiniotis's question separating weak from fundamental localizers and shows that Grothendieck's Corollaire 7.7.2 holds without its accessibility hypothesis, while weak fundamental localizers need not be fundamental even when their aspherical categories are exactly the weakly contractible ones.
+
+Files: the paper as deposited on Hexagon (`weak_fundamental_localizers.tex`, and `weak_fundamental_localizers.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites). Before posting, Gemini 4 Neon (Google) at extra high effort proofread the statements and citations (10 December 2026).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

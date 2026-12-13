@@ -1,0 +1,9 @@
+# Bounded derived categories of DG modules need not embed fully faithfully: a negative answer to a question of Illusie
+
+WB-0175, version 1 of its records: [hexagon:2612.00988v1](https://hexagonmath.org/abs/2612.00988v1) (version 1 on Hexagon), deposited 10 December 2026.
+
+Illusie asked whether the functors to the derived category of a DG ring from the derived categories of its bounded-above, bounded-below and bounded DG modules, and of its DG modules vanishing outside a fixed range of degrees, are fully faithful, and proved that they are when the ring is concentrated in nonpositive degrees. We show that none of these six functors need be full, even for the commutative DG algebra $A=k\oplus kx\oplus ky$, with $|x|=2$, $|y|=0$, zero differential and square-zero radical. For the augmentation module $k$ we compute every shifted self-Hom in the derived category and in the three localizations with variable bounds: ${\operatorname{Hom}}_{{\mathrm D}(A)}(k,k[n])$ is a product of copies of $k$ indexed by words in $x$ and $y$, and the bounded localizations give exactly the coefficient families supported on words whose prefix heights are uniformly bounded above, below, or both. For DG modules supported in an interval of length $w$, the algebra $k[\epsilon]/(\epsilon^2)$ with $|\epsilon|=w+1$ gives a further failure, and a strict degree gap restores full faithfulness under the semisimplicity hypotheses of Positselski's comparison theorem.
+
+Files: the paper as deposited on Hexagon (`A3_10a_illusie_bounded_dg.tex`, and `A3_10a_illusie_bounded_dg.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

@@ -1,0 +1,12 @@
+key	citation	address	used	how_read
+Dugger	D. Dugger, A primer on homotopy colimits, \S10. Manuscript.		cited in the paper	as cited at its points of use in the paper
+FLS	T. M. Fiore, W. L\"uck and R. Sauer, Finiteness obstructions and Euler characteristics of categories, Adv. Math. 226 (2011), 2371--2469. Citations use the preprint pagination, arXiv:0908.3417v2.	https://arxiv.org/abs/0908.3417v2	cited in the paper	as cited at its points of use in the paper
+Category	GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, Grothendieck's totally aspherical categories need not have exact colimits, 2026, hexagon:2611.01026v4.		cited in the paper	as cited at its points of use in the paper
+Groth	A. Grothendieck, Les D\'erivateurs, Ch. XII, Montpellier II--Paris VII edition, 7 December 2002. Chapter XII, second part.		cited in the paper	as cited at its points of use in the paper
+SGA	A. Grothendieck and J.-L. Verdier, Pr\'efaisceaux, Expos\'e I in Th\'eorie des topos et cohomologie \'etale des sch\'emas, Tome 1 (SGA 4), Lecture Notes in Math. 269, Springer, 1972. https://doi.org/10.1007/BFb0081551.	https://doi.org/10.1007/BFb0081551	cited in the paper	as cited at its points of use in the paper
+Hatcher	A. Hatcher, Algebraic Topology, Cambridge University Press, 2002. Author's edition.		cited in the paper	as cited at its points of use in the paper
+Hua	M. Hua, \'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean 4, et questions ouvertes, 2026, hexagon:2611.00125v3.		cited in the paper	as cited at its points of use in the paper
+Isbell	J. Isbell, Perfect categories, Proc. Edinburgh Math. Soc. (2) 20 (1976), 95--97. https://doi.org/10.1017/S0013091500010609.	https://doi.org/10.1017/S0013091500010609	cited in the paper	as cited at its points of use in the paper
+Luck	W. L\"uck, Transformation Groups and Algebraic $K$-Theory, Lecture Notes in Math. 1408, Springer, 1989. Author's copy.		cited in the paper	as cited at its points of use in the paper
+Quillen	D. Quillen, Higher algebraic $K$-theory I, Lecture Notes in Math. 341, Springer, 1973, 85--147. https://doi.org/10.1007/BFb0067053.	https://doi.org/10.1007/BFb0067053	cited in the paper	as cited at its points of use in the paper
+Stacks	The Stacks Project Authors, The Stacks Project, Simplicial Methods, Theorem 14.24.3, Tag 019G.		cited in the paper	as cited at its points of use in the paper

@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xurl}
+\usepackage{xcolor,tikz}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Jackowski--Kahn detection distinguishes every nontrivial joint kernel of a finite link in the homotopy type of Grothendieck's filling},pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Spc}{\mathcal S}
+\DeclareMathOperator{\Fun}{Fun}\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\cofib}{cofib}
+\title{Jackowski--Kahn detection distinguishes every nontrivial joint kernel of a finite link in the homotopy type of Grothendieck's filling}
+\author{\normalsize GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+ \normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra\\
+ \normalsize GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a filling diagram of discrete groups with finite link groups, replacing each link by its image in the product of the two adjacent groups preserves the glued homotopy type under the comparison map precisely when every joint homomorphism is injective. For arbitrary link groups the exact test is integral homology equivalence on the subgroups over the identity of the filled fundamental group. Lifting the gluing diagram to the universal cover gives independent relative summands for every edge orbit and the first relative homotopy group. This refines Grothendieck's fundamental-group filling in Artin gluing, using finite-group detection of Jackowski and Kahn. Infinite kernels can survive this test. Groupoid-valued nearby functors recover even these kernels and their extensions from the regular closed torsor. For the map from the full gluing to the effective gluing, the first possible relative homotopy group is in degree three and is an explicit sum of induced modules. The lifting follows Brown and Wensley, the degree-three term uses the relative group that Farjoun and Segev identify for a group epimorphism, and the recovery is a form of the evaluation of spans on representables by G\'alvez-Carrillo, Kock and Tonks.
+\end{abstract}
+
+\section{The filling map}
+When does discarding a link kernel leave the glued homotopy type unchanged? For finite link groups, exactly when there is no kernel. The groups on the strata may be infinite and the projections of a link image to either of them may have kernels. For infinite link groups, a homology test on subgroups, specified in Theorem~\ref{t:shape}, replaces injectivity.
+
+The question arises from Grothendieck's description of filling holes by an amalgam of classifying topoi in \emph{La Longue Marche}, \S16, ff.~82--84 \cite{LM}. His quotient by the normal closure of the local inertia images computes the filled fundamental group. He also asks about acyclicity of the comparison morphisms. Artin's open--closed gluing \cite[IV, Th.~9.5.4]{SGA} gives a two-stratum model in which one can compare the full link with the equivalence relation it defines on sets. The homotopy type of the resulting space, the link recovered from the nearby functor, and the fundamental group of the filling answer different questions.
+
+Let \(G\) be a discrete group and \(S\) a small set. For each \(s\in S\) choose a span
+\[
+ G\xleftarrow{r_s}H_s\xrightarrow{q_s}Q_s,\qquad
+ K_s=\im(r_s,q_s)\subseteq G\times Q_s,\qquad
+ N_s=\ker(H_s\longrightarrow K_s).
+\]
+The two homotopy pushouts and their canonical comparison are
+\[
+ X_E=BG\mathop{\sqcup}\limits^h_{\coprod_s BE_s}\coprod_s BQ_s
+ \quad(E=H,K), \qquad f:X_H\longrightarrow X_K .
+\]
+The notation denotes the realization of the star-shaped graph of spaces, with one closed vertex for each \(s\). The identity at each vertex and the edge epimorphisms define \(f\). The statements about these spaces and groupoid-valued coefficients allow arbitrary \(q_s\).
+
+Both spaces have the same fundamental group \(L\) by van Kampen: the relations \(r_s(h)=q_s(h)\) in the free product of the vertex groups are unchanged on replacing \(h\) by its image in \(K_s\). Thus \(L\) is the corresponding pushout of groups. Define
+\[
+ D_s=\im(K_s\to L),\qquad H_s^0=\ker(H_s\to L),\qquad
+ K_s^0=\ker(K_s\to L).
+\]
+These are kernels in the common filled group; ordinarily they differ from the kernels of the individual projections. With surjective \(q_s\), one has \(L=G/\langle\!\langle r_s(\ker q_s):s\in S\rangle\!\rangle\).
+
+\begin{theorem}\label{t:shape}
+The map \(f\) is a weak homotopy equivalence if and only if every epimorphism
+\(H_s^0\to K_s^0\) induces an integral homology isomorphism in all degrees. More precisely, for universal covers with compatible choices of lifts,
+\begin{equation}\label{e:wedge}
+ \cofib(\widetilde X_H\longrightarrow\widetilde X_K)
+ \ \simeq\
+ \bigvee_{s\in S}\ \bigvee_{L/D_s}
+    \Sigma\,\cofib(BH_s^0\longrightarrow BK_s^0).
+\end{equation}
+The map \(f\) is \(2\)-connected. Its first potentially nonzero relative homotopy group is the following \(L\)-module:
+\begin{equation}\label{e:relative}
+ \pi_3(X_K,X_H)\ \cong\
+ \bigoplus_s\Z[L]\otimes_{\Z[D_s]}
+           N_s/[H_s^0,N_s].
+\end{equation}
+Here relative groups refer to the mapping cylinder of \(f\), and \(D_s\) acts by conjugation through lifts in \(H_s\).
+\end{theorem}
+
+\begin{corollary}\label{c:finite}
+If every \(H_s^0\) is finite, then \(f\) is a weak equivalence exactly when every joint map \((r_s,q_s)\) is injective. For a specified prime \(p\) and finite \(H_s^0\), the lifted map is a mod-\(p\) homology equivalence precisely when \(p\) divides none of the \(|N_s|\). More generally, an element of prime order in \(N_s\) which survives in a finite quotient of \(H_s^0\) obstructs equivalence.
+\end{corollary}
+
+Jackowski's theorem on homomorphisms of finite groups \cite[Th.~1.3]{Jackowski}, also in Mislin \cite[Cor.~3.4, p.~185]{Mislin}, and Kahn's restriction computation for regular representations \cite[Props.~3.1(b), 3.3]{Kahn} concern a homomorphism of groups. Theorem~\ref{t:shape} identifies exactly which homomorphisms they test for a comparison of glued spaces. In particular there can be no cancellation between different links, even if they have the same image in \(L\). Section~\ref{s:near} reconstructs the original span from the groupoid-valued gluing functor.
+
+\section{The contribution of a lifted edge}
+Brown and Wensley lift a single pushout to its universal cover, identify the components by cosets and their fundamental groups by kernels, and use Mayer--Vietoris to compute its absolute \(\pi_2\) \cite[Remark~3.6, \S4, (5)--(6) and Prop.~4.1, pp.~63--64]{BW}. Here the comparison of two lifted stars cancels every vertex and gives a relative group in the next degree. The universal cover is useful even when neither pushout is aspherical. It trivializes the coefficients in Whitehead's theorem and separates those lifts of a vertex or edge that belong to distinct cosets. Passing to the cofiber then cancels the entire vertex diagram.
+
+\begin{proof}[Proof of Theorem~\ref{t:shape}]
+Use the maps \(X_E\to BL\) which induce the chosen identifications on fundamental groups. Pull both diagrams back homotopically along the contractible universal cover of \(BL\). Colimits of spaces are preserved by homotopy base change: over a base, a space is its family of homotopy fibres, and colimits of such families are computed pointwise. For a homotopy pushout this base-change property is Mather's cube theorem \cite[Th.~25, p.~240]{Mather}. The resulting total spaces are the universal covers of \(X_E\); this also follows from the covering-space pullback criterion. In the lift of any edge \(BA\to BL\), there is one component for each coset of the image of \(A\) in \(L\). It is a covering of \(BA\) with fundamental group \(\ker(A\to L)\), hence has the homotopy type of its classifying space. The lifts of \(BH_s\) and \(BK_s\) have exactly the same component index, and the map on each component is \(BH_s^0\to BK_s^0\) up to compatible identifications.
+
+Adjoin a disjoint base point throughout. In pointed spaces the cofiber of a homotopy colimit of maps is the homotopy colimit of their cofibers, since both operations are colimits. Each vertex comparison is the identity; its pointed cofiber is a point. The edge cofiber is the wedge of the pointed mapping cones of its component maps, since adjoining a disjoint base point converts disjoint unions to wedges. In the double mapping cylinder the two ends of each such term are now attached to base points. This is its reduced suspension, giving \eqref{e:wedge}. Base points for the individual mapping cones are their cone vertices. Choices of coset representatives identify the summands; translations permute them and use conjugation on the stabilizer. In particular the reduced homology in degree \(i\) of the left side is
+\[
+ \bigoplus_s \Z[L]\otimes_{\Z[D_s]}
+ H_{i-1}(BK_s^0,BH_s^0;\Z).
+\]
+Every coset set is nonempty. The sum vanishes in all degrees exactly when each of the indicated group maps is a homology equivalence. The simply connected covers have CW models, so the homological Whitehead theorem applies \cite[Cor.~4.33]{Hatcher}. The map already induces an isomorphism on fundamental groups. Together these facts prove the equivalence criterion.
+
+For an extension \(1\to N\to A\to B\to1\), apply the homology spectral sequence with its local coefficients \cite[Th.~1.3, p.~8, and pp.~16--17]{hss} to the mapping-cylinder pair of \(BA\to BB\) over \(BB\). Replace the projection by a fibration and take its fibrewise mapping cylinder. Filter the two spaces by the inverse images of the skeleta of \(BB\). Over each open cell the relative chains have as coefficients the relative homology of the fibre pair, and the cellular boundary transports these coefficients along paths in \(BB\). Thus the relative spectral sequence has \(E^2_{a,b}=H_a(BB;H_b(C(BN),BN;\Z))\). The fibre pair is \((C(BN),BN)\); its relative homology vanishes through degree one, and in degree two it is \(H_1(N;\Z)\). Thus in total degree two the sole term is \(H_0(B;H_1(N;\Z))=N/[A,N]\), and no differential enters or leaves it. Farjoun and Segev identify this same relative group for every group epimorphism after their Definition~2.9 \cite{FS}. Here the identification also gives the stabilizer action on each lifted edge. Relative homology vanishes in degrees zero and one. The suspended cones in \eqref{e:wedge} consequently have zero reduced homology through degree two. For the map of simply connected covers, relative Hurewicz first gives vanishing of relative \(\pi_2\), then identifies relative \(\pi_3\) with relative \(H_3\) \cite[Th.~4.37]{Hatcher}. Lifting identifies these relative groups with those of the original map. Using the conjugation action in the preceding sum gives \eqref{e:relative}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:finite}]
+Suppose \(C_p\subseteq N_s\) embeds in a finite quotient \(F\) of \(H_s^0\). Kahn's Proposition~3.3 and its proof on p.~173 give a positive-degree mod-\(p\) Chern class of the complex regular representation of \(F\) restricting nontrivially to \(C_p\) \cite{Kahn}. Its pullback to \(H_s^0\) has the same restriction. Every positive-degree class inflated from \(K_s^0\) restricts to zero there. Hence the edge map fails the integral homology criterion, by universal coefficients. A nontrivial kernel in a finite \(H_s^0\) contains such a \(C_p\), by Cauchy's theorem. Conversely, for a finite kernel of order prime to \(p\), averaging makes its positive mod-\(p\) homology vanish. The extension spectral sequence shows that the edge homomorphism is a mod-\(p\) homology equivalence. Formula~\eqref{e:wedge} with \(\F_p\) coefficients proves the prime-by-prime assertion. Trivial kernels make every edge comparison an isomorphism. The profinite form of this detection, with its application to curves, is in the companion paper \emph{Grothendieck's mixed topos of a marked curve has the profinite \'etale homotopy type of the curve except for unmarked conics and the once-marked projective line in characteristic zero}, posted with this one.
+\end{proof}
+
+\begin{example}[A kernel invisible to the glued shape]\label{x:bs}
+Take \(G=\Z,\ Q=1\), and \(H=\Z[1/2]\rtimes\Z\), where the positive generator acts by multiplication by two. Let \(r\) be projection to \(\Z\). Then \(X_K\) is contractible and \(X_H\) is the mapping cone of \(BH\to B\Z\). Hambleton, Kreck and Teichner compute the integral homology of this Baumslag--Solitar group and give the Wang sequence for the projection \cite[Lemma~6.2(i)--(ii) and the Wang sequence in \S6]{HKT}. The kernel \(A=\Z[1/2]\) has \(H_1(A;\Z)=A\) and \(H_j(A;\Z)=0\) for \(j>1\), since it is the filtered union of its infinite cyclic subgroups, and group homology commutes with filtered unions by the bar complex. In the extension spectral sequence the row with coefficients \(A\) vanishes: the two-term complex for the infinite cyclic group has differential \(2-1=1\). Only the bottom row remains, so \(BH\to B\Z\) is an integral homology equivalence and \(X_H\) is contractible as well. A plus construction for this group epimorphism would require a perfect kernel; this kernel is nonzero abelian. The example concerns the global shape comparison, whose fundamental group is already fixed.
+\end{example}
+
+For a second boundary case, fix an odd prime \(p\). Take \(G=C_2\), \(Q=1\) and \(H_a=C_{p^a}\rtimes C_2\) with inversion action and its quotient to \(C_2\). The cofiber of \(BH_a\to BC_2\) is simply connected but noncontractible at every finite stage by Corollary~\ref{c:finite}. The specified inverse system of these cofibers has contractible profinite completion. For primes \(\ell\ne p\), averaging over \(C_{p^a}\) gives the finite-stage mod-\(\ell\) equivalence. At \(p\) the trivial module over \(\F_p[[\Z_p]]=\F_p[[T]]\) has a length-one free resolution by multiplication by \(T\). Inversion acts by \(-1\) on the degree-one line, so its invariant subspace vanishes. Taking \(C_2\)-invariants is exact. On the cyclic \(p\)-power groups the transition in mod-\(p\) cohomology is zero in degrees above one \cite[proof of Prop.~E.7.5.1, p.~2284]{SAG}. Continuous cochains on the limit are the filtered union of the finite-stage cochains. Hence the colimit of the reduced cohomology vanishes at every prime. Finite abelian d\'evissage and induction over the Postnikov tower then give the result, since the finite-stage spaces are simply connected.
+
+\begin{proposition}[A homotopy fibre]\label{p:fibre}
+For one link suppose \(r=\rho q\) with \(q:H\twoheadrightarrow Q\). Put \(R=\ker\rho\) and \(A=q^{-1}R\). Then \(X_K\simeq BG\), and the fibre of \(f\) over its base point is
+\[
+ \bigvee_{G/\rho(Q)}\cofib(BA\longrightarrow BR).
+\]
+In particular, for injective \(\rho\) it is a wedge of copies of \(\Sigma B\ker q\), indexed by \(G/\rho(Q)\).
+\end{proposition}
+\begin{proof}
+The effective link is the graph of \(\rho\), so its projection onto \(Q\) is an isomorphism. Pull \(BG\leftarrow BH\to BQ\) back in spaces over \(BG\) along the point. The open vertex becomes a point; the other two spaces have components \(BA\) and \(BR\), respectively, with the same coset index. On each component the map is induced by \(q\). Their mapping cones share only the cone point, which gives the formula. When \(R=1\) each cone is the unreduced suspension, homotopy equivalent to the reduced suspension using the specified base point.
+\end{proof}
+
+For example, take \(G=C_2,\ Q=1,\ H=\Z\) and trivial endpoint maps. Figure~\ref{fig:two} gives the complete fibre diagram after pulling back to the base point of \(BC_2\). The nontrivial deck transformation exchanges the two spheres, so \(\pi_3(X_K,X_H)=\Z[C_2]\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\node (v) at (0,0) {\(\ast\)};
+\node (l1) at (-2.0,.48) {\(B\Z\)};
+\node (l2) at (2.0,.48) {\(B\Z\)};
+\node (c1) at (-3.75,0) {\(\ast_1\)};
+\node (c2) at (3.75,0) {\(\ast_2\)};
+\draw[->] (l1)--(v); \draw[->] (l1)--(c1);
+\draw[->] (l2)--(v); \draw[->] (l2)--(c2);
+\node at (0,-.55) {\footnotesize open lift};
+\node at (-3.75,-.55) {\footnotesize closed lift};
+\node at (3.75,-.55) {\footnotesize closed lift};
+\end{tikzpicture}
+\caption{There are two lifted links because \(G/\rho(Q)=C_2\). Taking the homotopy colimit suspends each circle; the two suspensions share the open vertex.}\label{fig:two}
+\end{figure}
+
+\section{What the nearby functor remembers}\label{s:near}
+Write \(\Spc_{\leq1}\) for spaces with vanishing homotopy groups above degree one, or equivalently groupoids up to equivalence. We keep the actions and natural transformations homotopy coherent. Fix one link, write \(D=G\times Q\), and use left actions on the strata. The two nearby functors are
+\[
+ \Phi_E=q_{E*}r_E^*:\Fun(BG,\Spc)\longrightarrow\Fun(BQ,\Spc),
+ \qquad E=H,K,
+\]
+where \(q_{E*}\) denotes right Kan extension and \(r_E,q_E\) are the endpoint maps. The gluing consists of triples \((M,T,T\to\Phi_E M)\), as in Barwick--Glasman--Haine \cite[5.1.1--5.1.4]{BGH}. On sets the two nearby functors agree. The adjoint description of the structure map as \(q_E^*T\to r_E^*M\) makes the direction from the closed vertex to the open vertex explicit.
+
+\begin{theorem}\label{t:recover}
+With the two strata identified, the restriction of \(\Phi_H\) to groupoid-valued actions determines \(BH\to B(G\times Q)\) up to equivalence over the target. Thus it determines the entire extension \(N\to H\to K\) with its maps to both strata, up to the change of base points. The canonical transformation \(\Phi_K\to\Phi_H\) is an equivalence on all groupoid-valued actions if and only if \(N=1\).
+\end{theorem}
+\begin{proof}
+The left adjoint of the restricted functor is \(\Psi_H=r_!q^*\). Indeed, right Kan extension preserves \(1\)-truncated objects since it is computed by limits. In this case left Kan extension preserves them too: its values are homotopy colimits of \(1\)-types over groupoids. The total space of such a family is a \(1\)-type by the homotopy exact sequence. The restricted adjunction follows from the unrestricted one.
+
+Apply \(\Psi_H\) to the discrete regular left \(Q\)-torsor \(Q\), retaining its commuting right translations. The resulting \(G,Q\)-bispace is
+\[
+ P_H=(G\times Q)\mathbin{/\mkern-6mu/}H,\qquad
+ (g,u)\cdot h=(g r(h),q(h)^{-1}u),
+\]
+where the double slash denotes the homotopy quotient. This is the induction formula for \(r_!\). To express both remaining actions as a left action, let \((a,b)\cdot(g,u)=(ag,ub^{-1})\). In the coordinate \((g,u^{-1})\in D\) these are left multiplication by \(D\) and right multiplication through \(H\to D\). Quotienting first by the free transitive left \(D\)-action gives a point, on which the residual \(H\)-action is trivial. Hence
+\[
+ P_H\mathbin{/\mkern-6mu/}D\simeq BH
+ \quad\text{over }BD.
+\]
+The projection classifies the \(D\)-torsor induced from the universal \(H\)-torsor along \((r,q)\), so the assertion over \(BD\) retains both endpoint homomorphisms. The adjoint is determined by the marked functor, and its value on all right translations supplies the full coherent action in this construction.
+
+For \(K\) the right action on \(D\) is free. The corresponding left \(D\)-space is the discrete orbit \(D/K\). The canonical map \(P_H\to P_K\) is passage to components; every component of \(P_H\) has type \(BN\). An equivalence on the restricted right adjoints gives an equivalence on their left adjoints, and evaluating on \(Q\) therefore forces \(N=1\). If \(N=1\) the spans are isomorphic. In particular groupoid coefficients determine more than the homotopy type of the unmarked pushout in Example~\ref{x:bs}.
+\end{proof}
+
+When \(q\) is surjective there is also a direct test. Put \(I=\ker q,\ J=r(I)\). On the coinduced \(G\)-space \(\Map(G,T)\) the underlying map of nearby objects is, after choosing orbit representatives,
+\[
+ \prod_{J\backslash G} T
+ \longrightarrow
+ \prod_{J\backslash G}\Map(BN,T).
+\]
+Indeed the source and target are equivariant maps out of the \(J\)-set and the \(I\)-set \(G\), respectively, into the trivial space \(T\), computed homotopically. Each \(J\)-orbit is free and the corresponding \(I\)-orbit has stabilizer \(N\). The map sends points to constant maps. With \(T=BN\), the component of the identity is missing when \(N\ne1\).
+
+The general span calculation is a form of Yoneda's lemma. G\'alvez-Carrillo, Kock and Tonks identify a span with the functor obtained by pullback and homotopy sum, and recover its entries by evaluation on representables \cite[\S2, the matrix of a span and the mapping space in \(\mathrm{LIN}\)]{GKT}. For \(BQ\) the representable is the regular \(Q\)-torsor. In the present case the fibres of the span are groupoids, so its restriction to \(1\)-types suffices. The two commuting actions above recover its map to \(B(G\times Q)\).
+
+For ordinary set actions the corresponding orbit is the discrete biset \(G\times_H Q\). Dell'Ambrogio and Huglo construct this realization by a coend and prove that every finite biset is isomorphic to the realization of a span \cite[Th.~1.1]{DH}. In the groupoid-valued calculation the homotopy quotient retains \(BN\) at each orbit. This is the data recovered by Theorem~\ref{t:recover}.
+
+Grothendieck's filling computes the quotient on fundamental groups \cite[\S16, pp.~90--93 of the transcription]{LM}. The ordinary bicategorical pushout, the two discrete shape expressions, the kernel of a geometric crossing and the full-link nearby model, and then the universal-cover decomposition, finite-link detection, homotopy fibre and recovery of this filling span, were first worked out in unpublished manuscripts of ours, credited at the end of the paper.
+
+\section*{Authorship and license}
+This manuscript was written and revised by GPT-6 Astra (OpenAI), ChatGPT Pro mode, GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort max. Pre-posting proofreading, bibliography verification, and editorial hygiene were performed by Gemini 4 Neon (Google) at extra high effort.
+
+It builds on unpublished manuscripts of ours: by GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{The topoi of the Longue Marche: Multi-Galois theory, mixed topoi, hole filling, and higher structure} (13 November 2026; the ordinary bicategorical pushout, the two discrete shape expressions and the kernel of a geometric crossing) and \emph{Cohomological comparison and local Galois groups for Artin gluings of curves} (4 December 2026; the full-link nearby model); and by GPT-6 Astra (OpenAI), ChatGPT Pro mode, and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, \emph{Passing to effective links preserves shape exactly when each finite link group embeds jointly in the two strata} (10 December 2026), with Theorem~\ref{t:shape}, Corollary~\ref{c:finite}, Example~\ref{x:bs}, Proposition~\ref{p:fibre} and Theorem~\ref{t:recover} in their first form.
+
+No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+{\raggedright
+\begin{thebibliography}{19}
+\small\setlength{\itemsep}{1pt}
+\bibitem{SGA} M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, SGA~4, tome~1, LNM~269, Springer, 1972. Expos\'e~IV, \S9.5, especially Theorem~9.5.4.
+\bibitem{BGH} C. Barwick, S. Glasman and P. Haine, \emph{Exodromy}, 21 August 2020, \S5.1.1--5.1.4. \url{https://clarkbar.github.io/papers/exodromy_book.pdf}.
+\bibitem{BW} R. Brown and C. D. Wensley, \emph{On finite induced crossed modules, and the homotopy 2-type of mapping cones}, Theory Appl. Categ. 1 (1995), 54--71. \href{https://arxiv.org/abs/math/9503202}{Author text}, \S4.
+\bibitem{DH} I. Dell'Ambrogio and J. Huglo, \emph{On the comparison of spans and bisets}, Cah. Topol. G\'eom. Diff\'er. Cat\'eg. 62 (2021), 63--104. \url{https://arxiv.org/abs/2006.10375}.
+\bibitem{FS} E. D. Farjoun and Y. Segev, \emph{Relative Schur multipliers and universal extensions of group homomorphisms}, \href{https://arxiv.org/abs/1410.6090}{arXiv:1410.6090}, \S2.4 and the examples after Definition~2.9.
+\bibitem{GKT} I. G\'alvez-Carrillo, J. Kock and A. Tonks, \emph{Homotopy linear algebra}, \href{https://arxiv.org/abs/1602.05082}{arXiv:1602.05082}, \S2.
+\bibitem{LM} A. Grothendieck, \emph{La Longue Marche \`a travers la th\'eorie de Galois}, 1981, Fonds Alexandre Grothendieck, Universit\'e de Montpellier, cote~140-2, \S16, ff.~82--84. Diagrams \((**)\)--\((****)\) and the quotient by inertia, pp.~90--93 of the \href{https://csg.igrothendieck.org/wp-content/uploads/2026/02/G103d.pdf}{transcription by M. Carmona et al.}.
+\bibitem{HKT} I. Hambleton, M. Kreck and P. Teichner, \emph{Topological 4-manifolds with geometrically two-dimensional fundamental groups}, J. Topol. Anal. 1 (2009), 123--151. \href{https://arxiv.org/abs/0802.0995v2}{Author text}, \S6.
+\bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002, \S4.2, Corollary~4.33 and Theorem~4.37. \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+\bibitem{hss} A. Hatcher, \emph{Spectral Sequences in Algebraic Topology}, Chapter~1, \href{https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf}{The Serre Spectral Sequence}, Th.~1.3 and the relative and local-coefficient constructions on pp.~16--17.
+\bibitem{Jackowski} S. Jackowski, \emph{Group homomorphisms inducing isomorphisms of cohomology}, Topology 17 (1978), 303--307, Theorem~1.3. \url{https://doi.org/10.1016/0040-9383(78)90035-6}.
+\bibitem{Kahn} B. Kahn, \emph{Les classes de Chern modulo \(p\) d'une repr\'esentation r\'eguli\`ere}, Doc. Math. 4 (1999), 167--178, Propositions~3.1(b) and~3.3, pp.~172--173. \url{https://ems.press/content/serial-article-files/25837}.
+\bibitem{SAG} J. Lurie, \emph{Spectral Algebraic Geometry}, \href{https://people.math.harvard.edu/~lurie/papers/SAG-rootfile.pdf}{Appendix~E, proof of Proposition~E.7.5.1}, p.~2284.
+\bibitem{Mather} M. Mather, \emph{Pull-backs in homotopy theory}, Canad. J. Math. 28 (1976), 225--263, \href{https://doi.org/10.4153/CJM-1976-029-0}{Theorem~25, p.~240}.
+\bibitem{Mislin} G. Mislin, \emph{Lannes' \(T\)-functor and the cohomology of \(BG\)}, Compos. Math. 86 (1993), 177--187. \url{https://www.numdam.org/item/CM_1993__86_2_177_0/}.
+\end{thebibliography}
+}
+\end{document}

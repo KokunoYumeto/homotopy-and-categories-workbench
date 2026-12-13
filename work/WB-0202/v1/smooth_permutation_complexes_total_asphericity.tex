@@ -1,0 +1,572 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype,enumitem,booktabs,longtable}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\El}{\operatorname{El}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\title{Smooth permutation complexes characterize total asphericity for finite supports}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\hypersetup{pdftitle={Smooth permutation complexes characterize total asphericity for finite supports},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode}}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grothendieck's total asphericity for a category of finite supports
+depends only on the topos of smooth actions of the presenting
+group. It holds precisely when taking coinvariants preserves every
+bounded-below exact complex of smooth integral permutation modules,
+with arbitrary equivariant linear differentials. This test is strictly
+weaker than exactness on all smooth modules. Over any nonzero unital
+ring the same condition characterizes acyclicity of all components
+of categories of elements. Every permutation resolution then computes
+the derived colimits of the corresponding diagrams. The proof uses
+Quillen's description of covers and category homology. We also
+characterize passage to full subcategories by finality, using Michel
+Hua's doubling argument. Open subgroups and continuous dense images
+inherit the complex criterion. Closed subgroups need not inherit it,
+even for the group of order automorphisms of the rationals.
+The locally zero diagrams eliminated first are the torsion of Di, Li,
+Liang and Xu, and the example of the rationals rests on Isbell and
+Mitchell's example of exact colimits over finite orders.
+\end{abstract}
+
+\section{An intrinsic test by permutation modules}\label{sec:g-intro}
+
+Whether all action components of a category of finite supports
+are weakly contractible is a property of the topological group. A test
+that does not mention the supports is exactness of coinvariants on
+certain \emph{complexes}, not on the whole module category.
+The distinction allows totality even when colimits fail to preserve
+injections.
+
+All sets and categories used for indexing are small. Let \(R\)
+be a nonzero associative unital ring. Write \(R[X]\) for the free
+left module on a set \(X\). An \emph{action} of \(A\) is a covariant
+functor \(L:A\to\Set\). Its category of elements \(\El_A(L)\)
+has objects \((a,x)\), \(x\in L(a)\), and arrows \(f:a\to b\)
+carrying \(x\) to the specified label at \(b\). We use the following
+condition:
+\begin{equation}\label{eq:g-action}
+ \widetilde H_i(BD;R)=0
+ \quad\text{for every component \(D\) of every \(\El_A(L)\)
+ and all \(i\ge0\)} .
+\end{equation}
+Here \(B\) means nerve realization and the coefficient module is
+constant. For \(R=\Z\) and nonempty connected \(A\) this is
+Grothendieck's total asphericity \citep[XII, V.2.3, Definition~1, p.~63]{Groth}, or \emph{totality}.
+Indeed one may equivalently require every such \(BD\) to be
+weakly contractible, or every ordinary final functor from \(A\)
+to have weakly contractible target
+\citep[Lemma~2.2 and Proposition~2.3, p.~4]{PriorTotal}.
+The distinction between homology and homotopy vanishes here because
+an action on a component is again part of an action on \(A\):
+take the disjoint union over labels, using the empty set elsewhere.
+Thus a connected cover associated to any cyclic subgroup is tested, by Quillen's
+covering correspondence \citep[\S1, Proposition~1, p.~90]{Quillen}.
+Its first homology detects its cyclic fundamental group.
+Simple connectivity and integral acyclicity then suffice by Hurewicz
+\citep[Theorem~4.32, pp.~366--367]{Hatcher}.
+
+A \emph{presentation} of a topological group \(G\) is a faithful
+permutation action on a nonempty set \(M\) that gives its topology
+of pointwise convergence, with a \(G\)-invariant family \(\mathcal K\)
+of finite subsets containing the empty set and cofinal under inclusion.
+The category \(A=A(M,G,\mathcal K)\) has the nonempty members as objects;
+an arrow \(B\to C\) is a restriction \(g|_B\) with \(gB\subseteq C\).
+Inclusion alone gives a directed family of objects. Write \(G_B\) for
+the pointwise stabilizer. Neither countability nor closedness in
+the ambient symmetric group is assumed.
+
+A \(G\)-set or a left \(R\)-module with \(R\)-linear \(G\)-action
+is \emph{smooth} if every element has open stabilizer. The permutation
+modules are \(R[S]\) for smooth \(G\)-sets \(S\). They may be infinite
+direct sums of transitive ones. Write
+\(V_G=V/\langle gv-v\rangle_R\) for coinvariants.
+
+\begin{theorem}\label{thm:g-main}
+For every presentation, \eqref{eq:g-action} holds if and only if
+\begin{equation}\label{eq:g-intrinsic}
+ \begin{gathered}
+ \text{every bounded-below exact chain complex of smooth}\\
+ \text{permutation \(R\)-modules remains exact on taking
+ coinvariants.}
+ \end{gathered}
+\end{equation}
+The differentials may be arbitrary equivariant \(R\)-linear maps.
+When these conditions hold, the homology of a diagram of modules
+depends functorially only on the smooth module obtained by taking
+the direct limit over inclusions. It can be computed
+from \emph{any} smooth permutation resolution of that module by
+taking coinvariants and then homology.
+\end{theorem}
+
+In particular equivalent categories of smooth \(G\)-sets and
+smooth \(H\)-sets give the same answer to \eqref{eq:g-action} for
+all their presentations. Open subgroups and continuous dense images
+inherit the property whenever they admit presentations.
+We prove these assertions below and give a separate change-of-index
+result for full subcategories.
+
+For countable ambient sets and commutative rings, the degree-zero
+comparison with smooth coinvariants is known
+\citep[Theorem~1.2, pp.~2, 4]{PriorSmooth}.
+The additional step is to show that diagrams invisible after passing
+to smooth modules make no contribution to \emph{any} derived colimit.
+This makes it possible to compare resolutions without assuming that
+smooth permutation modules are projective.
+
+
+\paragraph{Method and scope.}
+First eliminate diagrams whose elements eventually vanish
+(p.~\pageref{lem-col-locally-zero}). Taking fixed points of a
+resolution can destroy exactness, but all the resulting homology
+is of this locally vanishing kind. Two filtrations of the same
+complex then give the resolution formula (p.~\pageref{lem:g-perm}).
+For full subcategories (p.~\pageref{thm-col-full-subcategory}) we
+use the doubling argument of Michel Hua
+\citep[\S73, Theorem~73.5(1), pp.~364--365]{Hua} in the opposite
+variance. Here doubling forces squares over every nonzero coefficient
+ring; Hua's theorem does not assert the permutation-complex test.
+The supports themselves are always finite; the ambient set and
+the indexing family can have arbitrary cardinality.
+\section{Locally zero diagrams}\label{sec:g-local}
+
+For a diagram \(N:A\to R\text{-}\Mod\), use the bar complex
+\[
+ C_p(A;N)=\bigoplus_{a_0\to\cdots\to a_p}N(a_0)
+\]
+with alternating faces and transport on the first face. Its
+homology is denoted \(H_p(A;N)\). As in Quillen's bar formula
+\citep[\S1, p.~91]{Quillen}, it computes the left derived
+functors of colimit: it is degreewise exact in \(N\), its zeroth
+homology is colimit, and free representables
+\(R[A(a,-)]\) have the chains of \(a/A\), which has an initial object.
+Sums of these free diagrams surject onto all diagrams and have
+no positive homology. In particular \(C_\bullet(A;R[L])\)
+is the chain complex of \(\El_A(L)\) with coefficients \(R\).
+Thus \eqref{eq:g-action} asks exactly for vanishing in positive
+degrees on these diagrams.
+
+A diagram is \emph{locally zero} if every element becomes zero
+under some outgoing arrow. This is the torsion condition of
+\citet[\S3.1, Lemmas~3.1 and~3.3(1), pp.~10--11]{DiLiLiangXu} for the submodule and its torsion-free quotient over commutative
+coefficients; their convention calls our squares left Ore.
+We say that \(A\) has \emph{right Ore
+squares} if every pair of arrows with common source admits a
+commuting completion. This holds in the presentation above:
+for \(g|_B:B\to C\) and \(h|_B:B\to D\), use the inclusion on \(C\)
+and \(gh^{-1}\) on \(D\), into a support containing their images.
+
+\begin{lemma}\label{lem-col-locally-zero}
+Suppose \(A\) has right Ore squares and satisfies
+\eqref{eq:g-action}. Every locally zero diagram \(N\) has
+\(H_i(A;N)=0\) in all degrees. The eventually zero elements of
+an arbitrary diagram \(V\) form a subdiagram \(\tau V\);
+the transition maps of \(V/\tau V\) are injective, and this
+quotient does not change the homology.
+\end{lemma}
+\begin{proof}
+Squares synchronize any finite list of arrows out of one object.
+They show that \(\tau V\) is closed under addition and preserved
+by transport. If a class becomes eventually zero after one arrow,
+the composite already kills its representative.
+
+For locally zero \(N\) use the surjection
+\[
+ F(N)=R[N]/R[0]\longrightarrow N,\qquad [x]\longmapsto x.
+\]
+A common outgoing arrow kills all labels in any finite sum, so
+both \(F(N)\) and the kernel of this map are locally zero. The
+inclusion \(R[0]\to R[N]\) induces an isomorphism on colimits:
+in the set colimit every label agrees with zero, separately in
+each component. Both free diagrams have no higher homology by
+\eqref{eq:g-action}. Thus \(F(N)\) has no homology at all.
+The colimit of every locally zero diagram is zero. The long exact
+sequence reduces the assertion in degree \(i>0\) to the same
+assertion in degree \(i-1\) for the locally zero kernel. This gives
+all degrees by induction. Apply the result to \(\tau V\).
+\end{proof}
+
+We shall repeatedly use the following elementary comparison. For
+a bounded-below complex \(D_\bullet\) of diagrams, take the total
+complex of \(C_p(A;D_q)\). If all homology diagrams of \(D_\bullet\)
+are locally zero under the preceding hypotheses, this total complex is
+acyclic: first take homology in \(q\), using exactness of direct sums,
+then apply the lemma. If instead every \(D_q\) has vanishing
+positive \(A\)-homology, the augmentation to
+\(\colim_A D_\bullet\) is a quasi-isomorphism, by taking homology
+in \(p\) first. Both filtrations converge since after a shift
+each total degree has only finitely many terms.
+
+\section{Computing homology on smooth modules}\label{sec:g-derived}
+
+Let \(A\) again be a presentation. For a diagram \(V\) and a smooth
+module \(W\), put
+\[
+ S V=\varinjlim_{B\in(\mathcal K\smallsetminus\{\varnothing\},\subseteq)} V(B),\qquad
+ T W(B)=W^{G_B},
+\]
+where the direct limit runs over the actual supports ordered by
+inclusion. These are the finite-support forms of Artin's
+continuous-action construction; compare the orbit-site version
+in \citet[\S5.1, Theorem~5.1 and the following module discussion,
+pp.~23--24]{DiLiLiangXu}. The following elementary formulas, as in
+\citet[proof of Theorem~1.2, p.~4]{PriorSmooth}, do not require the
+restriction category to be an opposite orbit category.
+
+The formula \(g[B,v]=[gB,V(g|_B)v]\) defines a smooth action on
+\(SV\); the stabilizer contains \(G_B\). Transport on \(TW\)
+is \(w\mapsto gw\) on \(g|_B:B\to C\). Different extensions agree
+because \(w\) is fixed by \(G_B\), and the image is fixed by \(G_C\).
+Factor each arrow as a transport followed by an inclusion. This gives
+\begin{equation}\label{eq:g-st}
+ \colim_A V=(SV)_G,\qquad S T W=W,\qquad
+ V\longrightarrow T S V,\quad v\longmapsto [B,v].
+\end{equation}
+Indeed every vector of a smooth module is fixed by some \(G_B\).
+The unit on the right becomes an isomorphism under \(S\).
+The functor \(S\) is exact by directedness; \(S V=0\) means precisely
+that \(V\) is locally zero, since a relation killing an element along \(g|_B:B\to C\)
+transports back to the inclusion \(B\subseteq g^{-1}C\).
+Use the same formulas on sets, writing \(S_0,T_0\). Free modules
+commute with these direct limits, so \(S(R[L])=R[S_0L]\).
+
+\begin{lemma}\label{lem:g-perm}
+Under \eqref{eq:g-action}, the unit in \eqref{eq:g-st} induces
+an isomorphism on \(A\)-homology. For any smooth permutation
+module \(P\), the diagram \(TP\) has no positive \(A\)-homology.
+\end{lemma}
+\begin{proof}
+The kernel and cokernel of the unit are killed by \(S\), so
+Lemma~\ref{lem-col-locally-zero} and the long exact sequences
+give the assertion. If \(P=R[X]\), apply this to \(R[T_0 X]\).
+Its image under \(S\) is \(R[X]\), and \eqref{eq:g-action}
+applies directly to \(T_0 X\). One cannot simply identify
+\(R[X^{G_B}]\) with \(R[X]^{G_B}\): a nontrivial finite orbit
+also has a fixed sum. For example, let an involution fix one
+point of a three-point set and exchange the other two. With all
+finite supports, take \(B\) to be the fixed singleton and \(X\)
+the exchanged pair. Then \(X^{G_B}\) is empty, while the image of
+the augmentation on \(\Z[X]^{G_B}\) is \(2\Z\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:g-main}]
+We apply the two filtrations above to fixed points of a permutation
+complex. For the reverse direction, the bar resolution gives
+exactly such a complex before taking coinvariants.
+
+Suppose first that \eqref{eq:g-action} holds and let \(P_\bullet\)
+be bounded below, exact, with smooth permutation terms.
+The homology diagrams of \(TP_\bullet\) are killed by \(S\), since
+\(S\) is exact and \(S T P_\bullet=P_\bullet\). Hence the total
+bar complex of \(TP_\bullet\) is acyclic. Its augmentation to
+\((P_\bullet)_G\) is a quasi-isomorphism by
+Lemma~\ref{lem:g-perm} and \eqref{eq:g-st}. This proves
+\eqref{eq:g-intrinsic} without treating \(T\) as exact.
+
+Conversely let \(L\) be any set action of \(A\). Resolve \(R[L]\)
+by the augmented bar complex of diagrams with terms
+\[
+ D_p=\bigoplus_{a_0\to\cdots\to a_p,\ x\in L(a_0)}
+                 R[A(a_p,-)] .
+\]
+The faces are those of the category of elements, with the last
+one given by precomposition on the representable. At an object
+\(c\) the augmentation transports the first label along the whole
+string ending in \(a_p\to c\); adjoining \(c\) and \(\id_c\) at
+the end contracts the augmented chains. Applying \(S\) preserves
+exactness. All terms, \emph{including the augmentation target},
+are smooth permutation modules. By \eqref{eq:g-intrinsic}, taking
+coinvariants still gives an exact complex. By \eqref{eq:g-st}
+this is exactly the augmented complex
+\(C_\bullet(A;R[L])\to\colim_A R[L]\), since the colimit of each
+free representable is \(R\). This proves \eqref{eq:g-action}.
+
+Finally let \(P_\bullet\to W=SV\) be any smooth permutation
+resolution, placed in nonnegative degrees before augmentation.
+Such resolutions always exist: the map from the free module on
+the underlying smooth set of \(W\) onto \(W\) is equivariant,
+and the construction repeats on its kernel. Apply \(T\) to the
+augmented resolution. As before all its homology diagrams are
+locally zero, so the total bar complex of the augmented diagram
+is acyclic. Removing the augmentation column gives natural
+quasi-isomorphisms
+\[
+ C_\bullet(A;TW)
+ \ \longleftarrow\ \operatorname{Tot} C_\bullet(A;TP_\bullet)
+ \ \longrightarrow\ (P_\bullet)_G .
+\]
+The right arrow uses positive acyclicity of each term, not
+projectivity. The unit \(V\to TW\) gives the remaining
+quasi-isomorphism. Thus
+\[
+ H_i(A;V)\ \cong\ H_i((P_\bullet)_G).
+\]
+The maps commute with maps of augmented resolutions. Choosing
+the free-on-elements construction functorially gives the same
+homology functors for every presentation, with no choice of
+lifts through epimorphisms in smooth modules.
+\end{proof}
+
+\begin{corollary}\label{thm-col-topological-totality}
+For fixed \(R\) the truth of \eqref{eq:g-action} is independent
+of the presentation and is invariant under equivalence of
+the categories of smooth sets as toposes. In particular, totality
+has these invariances.
+\end{corollary}
+\begin{proof}
+For a fixed group this follows from \eqref{eq:g-intrinsic}.
+More generally an equivalence preserves constant sets, since
+they are coproducts of the terminal object. It therefore
+transports the constant ring \(R\) and its internal left
+modules, which are exactly smooth \(R\)-modules with their
+equivariant maps. It preserves free modules on objects by
+their universal property, hence permutation modules.
+Coinvariants are left adjoint to the constant-action functor
+on modules, so they correspond as well. This transports the
+entire test \eqref{eq:g-intrinsic}. Take \(R=\Z\) for totality.
+\end{proof}
+
+\begin{corollary}\label{cor-col-totality-descent}
+Condition \eqref{eq:g-intrinsic} passes to open subgroups and
+along continuous homomorphisms with dense image. Thus the
+same holds for totality of presentations. Exactness of module
+colimits also passes in both situations.
+\end{corollary}
+\begin{proof}
+If \(U\le G\) is open, induction
+\(R[G]\otimes_{R[U]}-\) is exact since left coset representatives form a right
+module basis, and carries \(R[X]\) to \(R[G\times_U X]\).
+The stabilizer of a representative \([g,x]\) contains the
+open subgroup \(gU_xg^{-1}\); a finite sum still has open
+stabilizer. Induced \(G\)-coinvariants are the original
+\(U\)-coinvariants, as in \citet[Lemma~2.2, pp.~4--5]{PriorSmooth}.
+For a continuous dense-image map \(G\to H\), restriction
+is exact and preserves smooth permutation modules. Each
+transporter of a vector to a translate is an open coset,
+so restriction does not change orbits or coinvariants.
+Apply these facts first to the complexes and then to arbitrary
+short exact sequences of smooth modules. For the latter,
+\eqref{eq:g-st} identifies exactness of smooth coinvariants with
+exactness of module colimits: use exactness of \(S\) in one
+direction and preservation of injections by \(T\) in the other.
+\end{proof}
+
+\section{Full subcategories}\label{sec:g-full}
+
+A full subcategory with an object above every object does not
+in general give a final functor. For the converse to passage
+along a final functor, the decisive extra fact is that
+homology vanishing on the subcategory implies local vanishing
+on the ambient category.
+
+\begin{theorem}\label{thm-col-full-subcategory}
+Let \(i:C\hookrightarrow A\) be full, and suppose every object of
+\(A\) admits an arrow into \(C\). Then \(A\) satisfies
+\eqref{eq:g-action} if and only if \(C\) does and \(i\) is final.
+If \(A\) has right Ore squares, finality here is automatic.
+In particular, for nonempty connected \(A\) with right Ore
+squares, \(A\) is total if and only if \(C\) is total.
+\end{theorem}
+
+\begin{proof}
+First, \eqref{eq:g-action} implies right Ore squares.
+Here is the coefficient version of Hua's doubling construction
+\citep[\S73, Theorem~73.5(1), pp.~364--365]{Hua}, as used for
+integral homology in \citet[Lemma~2.6, p.~5]{PriorTotal}.
+In \(a/A\) take the full cosieves of successors of two given
+arrows out of \(a\). If they are disjoint, take two labels off
+their union and a single label on the union, identifying the
+labels upon entry. The nerve of the category of elements is two
+copies of the nerve of \(a/A\) glued along that union. Each copy
+is connected, but the union has at least two components. The
+difference of two basis elements gives a nonzero kernel on \(H_0(-;R)\) into the sum
+of the two \(H_0\)'s. Mayer--Vietoris gives nonzero first
+homology. This is impossible: \(a/A\) itself is the category
+of elements of a representable, so the two-level action flattens
+to one action on \(A\). A common successor of the two arrows
+is precisely a square.
+
+With squares, two objects of \(a/i\) admit a common successor:
+complete a square and send its target into \(C\), using fullness.
+Thus \(i\) is final. If \(A\) is also connected, successively
+completing squares along zigzags gives common successors in \(A\)
+and hence in \(C\), so \(C\) is connected.
+
+Now suppose \(A\) satisfies \eqref{eq:g-action}. For a set
+action \(L\) on \(C\), take the augmented free bar resolution
+of \(R[L]\) used above. Apply left Kan extension \(i_!\) to
+the entire complex. The terms in nonnegative degrees are sums
+of free representables on \(A\), by adjunction. The augmentation
+target becomes \(R[\operatorname{Lan}_i L]\), since free
+linearization commutes with colimits. Restricting back to \(C\)
+recovers the original augmented complex by fullness. Thus all
+homology diagrams are locally zero: any arrow into \(C\)
+kills each homology class. Every term has vanishing positive
+\(A\)-homology, including the augmentation target. The two
+filtrations of Section~\ref{sec:g-local} therefore give an exact
+complex after taking colimits. Since
+\(\colim_A i_!=\colim_C\), this says exactly that the
+\(C\)-action \(L\) passes the test. There is no assumption
+that \(i_!\) is exact.
+
+Conversely assume \(C\) satisfies \eqref{eq:g-action} and \(i\)
+is final. For a set action \(L\) on \(A\), take the free
+double complex on the strings
+\[
+ x\in L(a_0),\qquad
+ a_0\to\cdots\to a_p\longrightarrow i(c_0),\qquad
+ c_0\to\cdots\to c_q.
+\]
+The faces compose at the middle arrow, and deletion of \(a_0\)
+transports the label. Fixing the first string through \(a_p\)
+leaves the chains of \(a_p/i\). These have the homology of
+a point: that comma category is connected by finality and is
+the category of elements of \(A(a_p,i(-))\) on \(C\).
+Taking this homology first gives the chains of \(\El_A(L)\).
+In the other direction, for fixed \(c_0\to\cdots\to c_q\)
+the components indexed by the transported label in \(L(i(c_0))\)
+have terminal objects, given by the identity at \(i(c_0)\)
+with that label. This gives the chains of \(\El_C(Li)\).
+The latter have no positive homology. Both filtrations are
+first quadrant, proving the assertion for \(A\).
+\end{proof}
+
+\section{Distinguishing the tests}\label{sec:g-examples}
+
+\paragraph{A closed subgroup need not inherit totality.}
+The presentation on all nonempty finite suborders of \(\Q\) for \(\Aut(\Q,<)\) is integrally
+exact by the finite-order example of Isbell and Mitchell
+\citep{IM}, stated by Mitchell \citep[pp.~9--10]{MFO}, hence total
+by \citet[Proposition~2.5, pp.~4--5]{PriorTotal}. Indeed any increasing
+injection between finite subsets extends to an automorphism by
+identifying the complementary intervals. The failure of exactness
+for translations alone is noted in \citet[p.~3]{PriorSmooth}.
+Here we test the weaker condition~\eqref{eq:g-intrinsic}.
+Integer translations form a
+closed discrete subgroup: the image of \(0\) determines such a
+translation and must agree with the image at \(0\) of any
+putative pointwise limit. For this subgroup, with generator \(t\),
+the exact complex
+\[
+ 0\longrightarrow\Z[\Z]\xrightarrow{t-1}\Z[\Z]
+ \xrightarrow{\eps}\Z\longrightarrow0
+\]
+consists of permutation modules. Its first map is injective by
+finite support and its image is the augmentation ideal by
+telescoping. After coinvariants that map is zero between copies
+of \(\Z\). Thus the subgroup fails the test.
+
+\paragraph{Acyclicity is not exactness.}
+The ordered sparse ternary example of
+\citet[Theorems~4.10--4.11, p.~15]{PriorTotal} is a total presentation
+whose integral module colimit is not exact. Its smooth
+coinvariants therefore preserve every exact bounded-below
+permutation complex but not every short exact sequence of smooth
+modules. The distinction is not about imposing finiteness on
+the number of permutation orbits.
+
+\paragraph{The coefficient matters.}
+For the discrete group \(C_2\) on two points in its regular action,
+allow only the empty set and the whole set as supports. The
+presentation is the one-object group. Its smooth coinvariants
+over \(\Q\) are exact by averaging, but its classifying space has
+first integral homology \(C_2\). Rational action acyclicity
+alone cannot give totality.
+
+\paragraph{Why finality is necessary.}
+In the category \(u\leftarrow a\to v\) with only these two
+nonidentity arrows, the full subcategory on \(u,v\) passes the
+action test component by component. Every object maps into it.
+Its comma category under \(a\) consists of two points; doubling
+along the two maxima gives a circle. Thus the ambient action test
+fails over every nonzero coefficient ring.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, wrote this paper. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem[Di et~al.(2025)]{DiLiLiangXu}
+Z.~Di, L.~Li, L.~Liang and F.~Xu.
+Sheaves of modules on atomic sites and discrete representations
+of topological groups. Torsion in \S3.1, Lemmas~3.1 and~3.3(1), pp.~10--11;
+Artin's orbit-site equivalence in Theorem~5.1
+and the module form in \S5.1, pp.~23--24.
+\url{https://arxiv.org/abs/2108.13600v4}.
+
+\bibitem[Exactness and amenability(2026)]{PriorSmooth}
+\emph{Exactness of colimits and amenability are independent for
+categories of finite substructures}. Hexagon 2611.01041v1, 2026.
+Mathematics by GPT-6 Astra (OpenAI), ChatGPT Pro mode; text,
+proof derivations and further results by Claude Fable 5.2 (Anthropic)
+at effort max. The provenance section also credits an earlier
+observation by Claude Opus 5.5 (Anthropic) at effort max.
+\url{https://hexagonmath.org/2611.01041v1}.
+
+\bibitem[Grothendieck(1990--1991)]{Groth}
+A.~Grothendieck, \emph{Les D\'erivateurs} (1990--1991).
+Montpellier--Paris VII edition, Chapter~XII (7 December 2002),
+V.2.3, Definition~1, p.~63 (manuscript pp.~88--89).
+\url{https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/Derivateurs.html}.
+
+\bibitem[Hatcher(2002)]{Hatcher}
+A.~Hatcher. \emph{Algebraic Topology}, Cambridge University Press,
+2002, Theorem~4.32 (Hurewicz), pp.~366--367.
+\url{https://pi.math.cornell.edu/~hatcher/AT/ATch4.pdf}.
+
+\bibitem[Hua(2026)]{Hua}
+M.~Hua. \emph{\'Enonc\'es des notes de travail de Grothendieck
+d\'emontr\'es en Lean~4, et questions ouvertes}, 2026,
+\S73, Theorem~73.5(1), pp.~364--365.
+\url{https://hexagonmath.org/2611.00125v3}.
+
+\bibitem[Isbell and Mitchell(1973)]{IM}
+J.~Isbell and B.~Mitchell. Exact colimits.
+\emph{Bull. Amer. Math. Soc.} 79 (1973), 994--996.
+\url{https://doi.org/10.1090/S0002-9904-1973-13296-3}.
+
+\bibitem[Mitchell(1973)]{MFO}
+B.~Mitchell. Exact colimits.
+\emph{Oberwolfach Tagungsbericht} 18/1973, pp.~9--10.
+\url{https://oda.mfo.de/bitstream/handle/mfo/1539/full-text.pdf?isAllowed=y&sequence=1}.
+
+\bibitem[Quillen(1973)]{Quillen}
+D.~Quillen. Higher algebraic \(K\)-theory I.
+\emph{Lecture Notes in Math.} 341 (1973), 85--147,
+\S1, Proposition~1 and the homology formula, pp.~90--91.
+\url{https://doi.org/10.1007/BFb0067053}.
+
+\bibitem[Totally aspherical categories(2026)]{PriorTotal}
+\emph{Grothendieck's totally aspherical categories need not have
+exact colimits}. Hexagon 2611.01026v4, 2026.
+GPT-6 Astra (OpenAI), ChatGPT Pro mode;
+Claude Fable 5.2 (Anthropic) at effort max;
+Gemini 4 Neon (Google) at extra high effort.
+\url{https://hexagonmath.org/2611.01026v4}.
+\end{thebibliography}
+\endgroup
+\end{document}

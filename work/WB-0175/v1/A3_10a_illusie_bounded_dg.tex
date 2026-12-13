@@ -1,0 +1,296 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Cone}{Cone}
+\newcommand{\D}{\mathrm D}
+\newcommand{\K}{\mathrm K}
+\newcommand{\C}{\mathrm C}
+\newcommand{\Z}{\mathbb Z}
+\title[Bounded DG derived categories need not embed fully]{Bounded derived categories of DG modules need not embed fully faithfully: a negative answer to a question of Illusie}
+\author[GPT-6 Astra]{GPT-6 Astra (OpenAI, ChatGPT Pro mode)}
+\author[Gemini 4 Neon]{Gemini 4 Neon (Google, extra high effort)}
+\author[Claude Opus 5.5]{Claude Opus 5.5 (Anthropic, effort max)}
+\date{9 December 2026}
+\subjclass[2020]{Primary 16E45, 18G80; Secondary 18G35}
+\keywords{Differential graded modules, bounded derived categories, localization, prefix heights}
+\hypersetup{pdftitle={Bounded derived categories of DG modules need not embed fully faithfully: a negative answer to a question of Illusie},pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort); Claude Opus 5.5 (Anthropic, effort max)}}
+\begin{document}
+\begin{abstract}
+Illusie asked whether the functors to the derived category of a DG ring from the derived categories of its bounded-above, bounded-below and bounded DG modules, and of its DG modules vanishing outside a fixed range of degrees, are fully faithful, and proved that they are when the ring is concentrated in nonpositive degrees. We show that none of these six functors need be full, even for the commutative DG algebra \(A=k\oplus kx\oplus ky\), with \(|x|=2\), \(|y|=0\), zero differential and square-zero radical. For the augmentation module \(k\) we compute every shifted self-Hom in the derived category and in the three localizations with variable bounds: \(\Hom_{\D(A)}(k,k[n])\) is a product of copies of \(k\) indexed by words in \(x\) and \(y\), and the bounded localizations give exactly the coefficient families supported on words whose prefix heights are uniformly bounded above, below, or both. For DG modules supported in an interval of length \(w\), the algebra \(k[\epsilon]/(\epsilon^2)\) with \(|\epsilon|=w+1\) gives a further failure, and a strict degree gap restores full faithfulness under the semisimplicity hypotheses of Positselski's comparison theorem.
+\end{abstract}
+\maketitle
+
+\section{The comparison and its exact image}
+
+For a DG ring \(A\), Illusie localizes the DG modules whose terms are bounded above, bounded below or bounded, or vanish outside a fixed range of degrees, and compares the resulting categories with the derived category \(\D(A)\) through the evident functors \cite[VI, (10.1.2), (10.1.5), (10.1.6), pp.~134--136]{Illusie}. He writes that he does not know whether these functors are fully faithful in general, and proves that they are when \(A\) is concentrated in degrees \(\le0\) \cite[VI, Proposition~10.1.7, pp.~136--137]{Illusie}. We show that the answer is negative in general. A derived morphism between two bounded DG modules need not have a bounded roof, and we describe that failure completely for the augmentation module of a three-dimensional algebra. The point is the distinction between localizing modules whose \emph{terms} have bounded support and taking a full subcategory of an already constructed derived category.
+
+Let \(k\) be a field. We use right DG modules with cohomological differential, shifts
+\[
+ M[r]^i=M^{i+r},\qquad d_{M[r]}=(-1)^r d_M,
+\]
+and unchanged right action. Homogeneous right-linear maps have no additional action sign, and their differential is
+\[
+ \partial f=d_Nf-(-1)^{|f|}fd_M.
+\]
+Write \(\C(A)\) for DG modules, \(\K(A)\) for their homotopy category, and \(\D(A)\) for localization at quasi-isomorphisms. For a support condition \(\star\), define
+\[
+ \D^\star(A)=\C^\star(A)[W^{-1}],
+ \qquad J_\star:\D^\star(A)\longrightarrow\D(A),
+\]
+where \(W\) consists of quasi-isomorphisms in that subcategory. The six conditions are variable upper bound, variable lower bound, finite support, and fixed supports \((-\infty,q]\), \([p,\infty)\), \([p,q]\) with \(p\le q\). We denote the first three by \(-,+,b\). Full faithfulness is not part of this definition.
+
+Consider
+\begin{equation}\label{eq:algebra}
+ A=k1\oplus kx\oplus ky,\qquad
+ |x|=2,\quad |y|=0,\quad (kx\oplus ky)^2=0,\quad d_A=0.
+\end{equation}
+The module \(k\) has augmentation action. For a finite word \(w\) in \(x,y\), including the empty word, put
+\[
+ h(w)=\#x(w)-\#y(w),\qquad W_t=\{w:h(w)=t\}.
+\]
+If \(I\subseteq\Z\) is an interval containing zero, let \(W_t(I)\) consist of those words in \(W_t\) whose every prefix has height in \(I\). Each product indexed by \(W_t(I)\) below is embedded in the product indexed by \(W_t\) by extending coefficients by zero.
+
+\begin{theorem}\label{thm:prefix}
+For the algebra \eqref{eq:algebra} and every \(n\in\Z\), there are canonical coordinate identifications
+\begin{align}
+ \Hom_{\D(A)}(k,k[n])&=\prod_{w\in W_{-n}}k,\label{eq:ambient}\\
+ \Hom_{\D^-(A)}(k,k[n])
+ &=\bigcup_{U\ge0}\prod_{w\in W_{-n}((-\infty,U])}k,\label{eq:upper}\\
+ \Hom_{\D^+(A)}(k,k[n])
+ &=\bigcup_{L\le0}\prod_{w\in W_{-n}([L,\infty))}k,\label{eq:lower}\\
+ \Hom_{\D^b(A)}(k,k[n])
+ &=\bigcup_{L\le0\le U}\prod_{w\in W_{-n}([L,U])}k.\label{eq:both}
+\end{align}
+The three comparison maps are the indicated inclusions. In particular, they are injective on these Hom groups.
+\end{theorem}
+
+\begin{corollary}\label{cor:six}
+For \eqref{eq:algebra}, none of the six comparison functors is full, for any choice of the fixed bounds. This holds although \(A\) is bounded, nonnegative, graded-commutative, and has three-dimensional total cohomology.
+\end{corollary}
+
+The statements concern all shifted augmentation morphisms, not all morphisms between arbitrary modules. They do not classify the algebras for which a support comparison is fully faithful.
+
+\subsection*{Proof outline}
+The exact comparison images are stated in Theorem~\ref{thm:prefix}
+(p.~\pageref{thm:prefix}); Proposition~\ref{prop:normal}
+(p.~\pageref{prop:normal}) proves the every-roof converse.
+The finite-interval threshold and its sharpness are
+Theorems~\ref{thm:gap}--\ref{thm:window}
+(pp.~\pageref{thm:gap}--\pageref{thm:window}).
+The radical-square-zero resolution has a generator \(e_w\) in degree \(h(w)\), and \(d(e_{wa})=e_w a\). Its underlying complex is a direct sum of contractible pairs and one augmentation class. To impose support, kill each word that leaves an interval together with its differential. This gives a quasi-isomorphic quotient with the desired bound. Conversely, an arbitrary bounded roof has an acyclic augmentation kernel. Recursive lifting in that kernel stops at the first prefix that leaves its support, so the roof factors through one of these quotients. The lower stopping step uses acyclicity in the bottom degree; simply discarding high word lengths would not work.
+
+\subsection*{Position relative to the literature}
+Illusie's Proposition~10.1.7 settles the case \(A^{>0}=0\) for all six functors; its proof uses the truncation functors, which respect the DG module structure when \(A\) has no positive degrees \cite[VI, pp.~136--137]{Illusie}.
+
+Positselski proves full faithfulness for the variable upper and lower bounds when \(A^{>0}=0\), and also when \(A^{<0}=0\), \(A^0\) is semisimple and \(d(A^0)=0\) \cite[\S3.4, Theorems 1(b), 2(b) and the following Remark, pp.~32--33]{Positselski}. His proof uses smart truncations in the first case and complements to boundaries in the second. The algebra \eqref{eq:algebra} has nonsemisimple \(A^0=k[y]/(y^2)\). The example answers Illusie's question in the negative; our contribution is the example with its exact comparison images, including the converse for every bounded roof. Keller's filtered resolutions and homotopically projective computation \cite[\S3.1, Theorem (a), pp.~6--8; \S4.1, p.~13 of the author version]{Keller} supply the standard background; the specific resolution and its projectivity are proved below.
+
+The finite-interval distinction is separate. Section~\ref{sec:window} gives the smallest possible dimension for a nontrivial square-zero generator and proves the precise degree-gap threshold. No extra vanishing of \(A^1\) is needed in Positselski's variable-bound theorem, as his Remark explicitly states.
+
+The resolution, prefix formulas and examples are due to the unpublished
+AI-generated manuscript \cite{Earlier}, written by GPT-6 Astra (OpenAI),
+ChatGPT Pro mode, on 23 October 2026 and independently refereed by
+Claude Opus 5.5 (Anthropic), effort max. GPT-6 Astra wrote this paper; Gemini 4 Neon (Google) at extra high effort proofread it, and Claude Opus 5.5 (Anthropic) at effort max read it whole and wrote the title, the abstract and the account of Illusie's question from his text. No human has checked this paper. This text is dedicated to the public domain under CC0~1.0.
+
+\section{A word resolution and its support quotients}
+
+We first specify the localization facts needed for the word calculation. For any of the variable support conditions, mapping cylinders, shifts and finite cones remain in the same category. A cylinder
+\[
+ \operatorname{Cyl}(X)^i=X^i\oplus X^{i+1}\oplus X^i,\qquad
+ d(a,b,c)=(da+b,-db,dc-b)
+\]
+has a quasi-isomorphism to \(X\) given by \(a+c\). It identifies homotopic maps after localization. Thus localizing \(\C^\star(A)\) agrees with localizing \(\K^\star(A)\). The latter is a triangulated category, and its acyclic objects form a thick subcategory. The usual cone construction for fractions therefore gives roofs
+\[
+ M\xleftarrow{\simeq} Z\longrightarrow N
+\]
+inside the same variable support category. Indeed, the homotopy pullback used to combine two roofs is a shift of the cone of their two maps into the common target, so it still has that support type; its projection is a quasi-isomorphism when the corresponding original map is. The same cone construction gives the cancellation criterion. We use no such assertion for a fixed finite interval.
+
+Let
+\[
+ P=\bigoplus_{w\in W}e_wA,\qquad |e_w|=h(w),\qquad
+ de_\varnothing=0,\quad de_{wa}=e_w a.
+\]
+Both letters are closed of even degree. The formula has degree one because
+\(h(wa)+1=h(w)+|a|\), and its square is zero because radical products vanish. Define \(\varepsilon:P\to k\) by \(e_\varnothing\mapsto1\), all other generators mapping to zero.
+
+\begin{lemma}\label{lem:resolution}
+The map \(\varepsilon\) is a quasi-isomorphism and \(P\) is homotopically projective. It gives the coordinates \eqref{eq:ambient}.
+\end{lemma}
+\begin{proof}
+As a complex of vector spaces, \(P\) is the direct sum of \(ke_\varnothing\) and the pairs
+\[
+ ke_{wa}\xrightarrow{\,1\,}ke_w a
+ \qquad(w\in W,\ a\in\{x,y\}).
+\]
+This proves the quasi-isomorphism.
+
+For projectivity, let \(E\) be acyclic and \(f:P\to E\) a closed homogeneous map of degree \(s\). Induct on word length to choose a right-linear map \(H\) of degree \(s-1\) satisfying
+\[
+ d_EH(e_w)=f(e_w)-(-1)^sH(de_w).
+\]
+The right side is a cycle. Closedness gives
+\(d_Ef(e_w)=(-1)^sf(de_w)\), and the previous induction step, multiplied by the final letter, gives \(d_EH(de_w)=f(de_w)\); the remaining radical product is zero. Acyclicity supplies the primitive. These choices define a map on the direct sum, with no convergence condition, and \(\partial H=f\).
+
+Thus \(\Hom_A(P,E)\) is acyclic for every acyclic \(E\). Applying Hom to the cone of a quasi-isomorphism shows that maps out of \(P\) in the derived category are computed by this Hom complex. Its differential for target \(k\) is zero, since both letters annihilate \(k\). A map to \(k[n]\) has an arbitrary coefficient on each \(e_w\) of degree \(-n\). This yields the product in \eqref{eq:ambient}.
+\end{proof}
+
+\begin{lemma}\label{lem:quotient}
+For every interval \(I\) containing zero there is a quotient quasi-isomorphism \(q_I:P\to R_I\) and an augmentation quasi-isomorphism \(s_I:R_I\to k\). If \(I=[L,U]\), its support is contained in \([L,U+1]\). For an interval bounded only above or only below the corresponding supports are \((-\infty,U+1]\) and \([L,\infty)\).
+\end{lemma}
+\begin{proof}
+Let \(Q_I\) be the vector-space span of \(e_w,de_w\) for the words with a prefix outside \(I\). Every extension of such a word still has a prefix outside \(I\). Hence \(e_w a=de_{wa}\) is in \(Q_I\), while each radical multiple of \(de_w\) is zero. Thus \(Q_I\) is a DG submodule. It consists of whole contractible pairs in the displayed decomposition of \(P\), so it is acyclic. Put \(R_I=P/Q_I\).
+
+The surviving vector-space basis consists of \(e_w\) for admissible \(w\), and \(e_w a\) when \(wa\) is admissible. Their degrees are \(h(w)\) and \(h(wa)+1\). This proves the support assertions. The empty word survives, so \(\varepsilon\) descends to \(s_I\), and both maps are quasi-isomorphisms.
+\end{proof}
+
+For coefficients \(c=(c_w)_{w\in W_{-n}(I)}\), there is a closed map
+\[
+ f_{I,c}:R_I\longrightarrow k[n]
+\]
+sending \(e_w\) to \(c_w\) in degree \(-n\), and all other basis vectors to zero. It is right-linear because the target kills the radical, and is closed because differentials land in radical vectors. The roof \((s_I,f_{I,c})\) has exactly the zero-extended coordinate family in \eqref{eq:ambient}. This proves realization of every family on the right sides of \eqref{eq:upper}--\eqref{eq:both}.
+
+\section{Every bounded roof has bounded prefixes}
+
+\begin{proposition}\label{prop:normal}
+Every roof \(k\xleftarrow{s}Z\xrightarrow{g}k[n]\) in a variable support category is refined, inside that category, by a roof \((s_I,f_{I,c})\) for an interval of the corresponding type.
+\end{proposition}
+\begin{proof}
+The quasi-isomorphism \(s\) is degreewise onto: its target is concentrated in degree zero, and surjectivity on \(H^0\) supplies a cycle mapping to \(1\). Thus \(K=\ker s\) is acyclic. Choose an interval \(I\) containing zero and the support of \(Z\), with the same bound type.
+
+Choose a cycle \(z_\varnothing\in Z^0\) with \(s(z_\varnothing)=1\). Inductively choose \(z_w\in Z^{h(w)}\) such that
+\[
+ s(z_w)=0\quad(w\ne\varnothing),\qquad
+ dz_{wa}=z_w a\quad(w\in W,\ a\in\{x,y\}),
+\]
+and put \(z_w=0\) whenever a prefix of \(w\) leaves \(I\).
+
+To justify the recursion, \(z_w a\) is always a cycle in \(K\): the augmentation kills \(a\), and its differential is a product of two radical letters. If \(wa\) is admissible, acyclicity of \(K\) gives the desired primitive in degree \(h(wa)\). If a prefix of \(w\) has already left \(I\), the obstruction is zero. At a first exit above \(U\), the new height is \(U+1\), so the obstruction has degree \(U+2\), where \(Z\) is zero. At a first exit below \(L\), the obstruction is a cycle in \(K^L\), while \(K^{L-1}=0\). Acyclicity therefore makes the obstruction itself zero. In either exit case the new generator can be sent to zero.
+
+The assignment \(e_w\mapsto z_w\) defines a closed right-linear map \(\phi:P\to Z\), with \(s\phi=\varepsilon\). It kills \(Q_I\), including the differentials of its generators. It therefore factors as
+\[
+ \bar\phi:R_I\longrightarrow Z,\qquad s\bar\phi=s_I.
+\]
+Two-out-of-three makes \(\bar\phi\) a quasi-isomorphism. The source and target both have the required variable support bound. Finally, \(g\bar\phi\) kills every radical vector and is precisely \(f_{I,c}\) for its values on the surviving generators.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prefix}]
+The preceding proposition proves that the displayed subspaces exhaust the comparison images. It remains to check that the supported localizations introduce no further identifications.
+
+For two allowed intervals \(I,J\), choose an interval \(B\) of the same type containing both. The quotient maps give quasi-isomorphisms
+\[
+ r_{B,I}:R_B\longrightarrow R_I,\qquad
+ r_{B,J}:R_B\longrightarrow R_J
+\]
+commuting with augmentations. If the zero-extended coefficient families \(c,d\) agree, then
+\(f_{I,c}r_{B,I}=f_{J,d}r_{B,J}\) as actual maps. The roofs are therefore equal in the supported localization. Conversely, equality there implies equality in \(\D(A)\), and Lemma~\ref{lem:resolution} gives equality of every coordinate. This proves both the formulas and injectivity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:six}]
+Let \(c^+\) have coefficient \(1\) at \(x^my^m\) for every \(m\ge1\), and coefficient zero elsewhere. These words have total height zero and maximum prefix height \(m\), so \(c^+\) is in \(\End_{\D(A)}(k)\) but not in the upper-bounded or bounded image. Similarly, the family \(c^-\) supported on \(y^mx^m\) is outside the lower-bounded image.
+
+The comparison for a fixed upper bound factors through \(\D^-(A)\). Place \(k\) at degree \(q\), namely use \(k[-q]\), and shift \(c^+\). It cannot come from the fixed-upper localization. The fixed-lower case uses \(k[-p]\) and \(c^-\). For \([p,q]\), use \(k[-p]\) and \(c^+\), since the comparison factors through \(\D^b(A)\). Shift equivalences preserve each of the relevant variable-bound images.
+\end{proof}
+
+\section{The sharp finite-interval degree gap}\label{sec:window}
+
+The next positive statement uses ordinary DG rings. For a sheaf of rings, semisimplicity of a constant coefficient ring would not imply splitting of all short exact sequences of module sheaves.
+
+\begin{theorem}\label{thm:gap}
+Suppose \(B^{<0}=0\), \(R=B^0\) is semisimple, and \(d_B(R)=0\). Fix \(p\le q\), put \(w=q-p\), and assume
+\[
+ B^1=\cdots=B^{w+1}=0.
+\]
+Then \(J_{[p,q]}:\D^{[p,q]}(B)\to\D(B)\) is fully faithful.
+\end{theorem}
+\begin{proof}
+We first recall the fixed-lower-bound version of Positselski's complementary-truncation argument. If \(H^{<p}(X)=0\), choose an \(R\)-complement \(L\) to the boundaries in \(X^p\). The module with zero terms below \(p\), term \(L\) at \(p\), and terms \(X^i\) above \(p\) is a DG submodule quasi-isomorphic to \(X\). Degree-zero stability uses \(d_B(R)=0\); positive elements raise degree. Applying this replacement to an ambient left roof proves fullness of the fixed-lower comparison.
+
+For completeness, its faithfulness also follows from roofs. Homotopies are killed within \(\C^{\ge p}(B)\) by the path object
+\(\operatorname{Path}(Y)=Y\oplus\Cone(1_Y)[-1]\), whose terms stay above \(p\). The homotopy pullback used for left roofs also stays above \(p\), since it is a shifted cone. If a lower-supported roof becomes zero ambiently, refine it by an ambient quasi-isomorphism on which its second arrow is nullhomotopic. Apply the complementary lower cut to that refining source, and restrict the homotopy. This is a refinement and nullhomotopy entirely above \(p\), proving faithfulness.
+
+Now every module in \([p,q]\) has zero positive \(B\)-action, so the interval category is precisely the category of \(R\)-complexes in that interval. Splitting cycles and boundaries decomposes each into its cohomology and contractible two-term summands. Its localized Hom is therefore
+\[
+ \prod_{i=p}^q\Hom_R(H^i(M),H^i(N)).
+\]
+These splittings and contractions remain in the interval. The projection to cohomology and its chosen inclusion are quasi-isomorphisms and become inverse after localization. By their natural effect on cohomology, every localized word of maps and inverse quasi-isomorphisms reduces to its graded cohomology map, giving the stated Hom formula.
+
+Let \(X\) have terms above \(p\) and \(N\) have terms in \([p,q]\). Every degree-zero or degree-minus-one \(R\)-linear map \(X\to N\) is \(B\)-linear. A positive element has degree at least \(w+2\), so its product with an element of \(X\) has degree at least \(q+2\); even a degree-minus-one map sends that product to zero. Positive action on \(N\) is also zero. Consequently
+\[
+ \Hom_{\K(B)}(X,N)=\Hom_{\K(R)}(X,N).
+\]
+Splitting \(R\)-complexes shows that this contravariant functor sends quasi-isomorphisms of \(X\) to bijections. The left-roof calculus therefore computes maps to \(N\) in the lower-supported localization by the same Hom group. The fixed-lower comparison just proved identifies it with ambient derived Hom. On interval objects this is exactly the displayed cohomology formula, and the identifications are induced by the comparison itself.
+\end{proof}
+
+\begin{theorem}\label{thm:window}
+For every interval \([p,q]\), write \(w=q-p\) and set
+\[
+ B=k[\epsilon]/(\epsilon^2),\qquad |\epsilon|=w+1,\qquad d_B=0.
+\]
+If \(w>0\), put \(M=k[-p]\), \(N=k[-q]\). Then
+\[
+ \Hom_{\D^{[p,q]}(B)}(M,N)=0,\qquad
+ \Hom_{\D(B)}(M,N)=k.
+\]
+If \(w=0\), the comparison on endomorphisms of \(k[-p]\) is
+\[
+ k\longrightarrow k[[t]],\qquad \lambda\longmapsto\lambda.
+\]
+Thus the strict gap in Theorem~\ref{thm:gap} is sharp as a uniform condition on the first permitted positive degree.
+\end{theorem}
+\begin{proof}
+The element \(\epsilon\) acts by zero on every interval-supported module. The supported category is therefore the category of \(k\)-complexes in that interval, whose localization is computed by graded cohomology.
+
+For ambient morphisms use
+\[
+ P=\bigoplus_{r\ge0}e_rB,\qquad |e_r|=rw,\qquad
+ de_0=0,\quad de_r=e_{r-1}\epsilon\quad(r\ge1).
+\]
+Its augmentation to \(k\) is a quasi-isomorphism: the underlying complex is \(ke_0\) and the contractible pairs \(e_r\mapsto e_{r-1}\epsilon\). The primitive recursion in Lemma~\ref{lem:resolution}, with a single letter, proves homotopical projectivity. The Hom differential to \(k\) is zero. Hence
+\[
+ \Hom_{\D(B)}(k,k[n])=
+ \begin{cases}
+ k,&w>0,\ n\in\{0,-w,-2w,\ldots\},\\
+ \prod_{r\ge0}k,&w=0,\ n=0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Shifting gives the assertion for \(w>0\).
+
+When \(w=0\), the closed endomorphism \(T\) defined by \(T(e_0)=0\) and \(T(e_r)=e_{r-1}\) is locally nilpotent on every element of \(P\). Thus each formal series \(F(T)\) is an actual DG endomorphism, and its augmentation takes \(e_r\) to the coefficient of \(t^r\) in \(F\). Composition agrees with multiplication of formal series, since every coefficient calculation on a generator is finite. This identifies the ambient endomorphism ring with \(k[[t]]\). A scalar map has only its constant coefficient.
+\end{proof}
+
+\section*{Scope}
+
+The proofs of the prefix formulas and the finite-interval threshold apply in every characteristic.
+
+The comparison images in Theorem~\ref{thm:prefix} are vector-space descriptions. No composition law for all word coordinates, universal criterion for arbitrary DG rings, or faithfulness for arbitrary pairs of modules over \eqref{eq:algebra} is asserted. Positselski's positive results remain the applicable general results under their stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Illusie}
+L.~Illusie, \emph{Complexe cotangent et d\'eformations II}, Lecture Notes in Mathematics 283, Springer, 1972, Chapter VI, 10.1, pp.~133--137: the categories (10.1.2) and (10.1.5), the functors (10.1.6), the question that follows them on p.~136, and Proposition~10.1.7.
+\url{https://doi.org/10.1007/BFb0059573}.
+\bibitem{Keller}
+B.~Keller, \emph{Deriving DG categories}, Annales scientifiques de l'\'Ecole Normale Sup\'erieure (4) 27 (1994), 63--102.
+Author version dated 14 July 1993, \S3.1, pp.~6--9, and \S4.1, p.~13.
+\url{https://webusers.imj-prg.fr/~bernhard.keller/publ/ddc.pdf}.
+\bibitem{Positselski}
+L.~Positselski, \emph{Two kinds of derived categories, Koszul duality, and comodule-contramodule correspondence}, Memoirs of the American Mathematical Society 212 (2011), no.~996.
+Inspected version: arXiv:0905.2621v6, \S3.4, pp.~32--33.
+\url{https://arxiv.org/abs/0905.2621v6}.
+\bibitem{Earlier}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode,
+\emph{Bounded representatives over differential graded rings: comparison functors, explicit counterexamples, and sufficient hypotheses}, unpublished AI-generated manuscript, 23 October 2026, \S\S5.4, 6 and 8. AI referee: Claude Opus 5.5 (Anthropic), effort max.
+\end{thebibliography}
+\end{document}

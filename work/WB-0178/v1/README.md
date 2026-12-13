@@ -1,0 +1,9 @@
+# Arrowwise base change does not imply levelwise base change on Illusie's second total topos
+
+WB-0178, version 1 of its records: [hexagon:2612.01159v1](https://hexagonmath.org/abs/2612.01159v1) (version 1 on Hexagon), deposited 11 December 2026.
+
+Arrowwise derived base change does not imply levelwise base change on Illusie's second total topos of a good diagram of topoi, refuting Proposition VI.6.3.2 (LNM 283, pp. 65–66) of Illusie's Complexe cotangent et déformations II as stated; Illusie notes there that the proposition is not used in the rest of the book. Starting from Wofsey's shrinking-circle obstruction to exact countable products of sheaves, we construct a counterexample indexed by a countable star. Its source transitions are identities (so they preserve injectives), every arrowwise comparison is an isomorphism, and its coefficient is a sheaf in degree zero. Nevertheless, the central comparison has a nonzero degree-two defect. We compute this defect as a specified sheaf on the cone of the Hawaiian earring, including its gluing and an injective resolution of the entire coefficient diagram. All levels, and the target second total topos itself, have enough points and cohomological dimension at most three. We also give two sufficient conditions repairing the criterion: familywise product acyclicity on the target with source injective preservation, or exact products of the relevant cardinalities on both sides without that preservation hypothesis.
+
+Files: the paper as deposited on Hexagon (`A3_10c_illusie_base_change.tex`, and `A3_10c_illusie_base_change.pdf`, the PDF Hexagon built from it); `STATEMENTS.tsv` (every theorem-like statement with its permanent tag); `CHECK_EVENTS.tsv` (the whole reading before posting, with model, effort and date); `SOURCES.tsv` (the works it cites).
+
+This folder was filled from Hexagon's public copy of the deposit on 13 December 2026; the writing run's own records are not in it.

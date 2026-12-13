@@ -1,0 +1,577 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype,enumitem,booktabs,longtable}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}\newcommand{\V}{\mathcal V}\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}\newcommand{\K}{\mathcal K}
+\newcommand{\aug}{\operatorname{aug}}\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\im}{\operatorname{im}}
+
+\hypersetup{
+  pdftitle={Dyadic exactness for ordered binary vector spaces via Isbell--Mitchell and Hubi\v{c}ka--Ne\v{s}et\v{r}il},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode},
+  pdfsubject={Exact colimits, structural Ramsey theory, and ordered binary vector spaces}
+}
+\title{Dyadic exactness for ordered binary vector spaces via Isbell--Mitchell and Hubi\v{c}ka--Ne\v{s}et\v{r}il}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The category of nonzero finite-dimensional binary vector spaces with an
+arbitrary linear order on their nonzero vectors has exact colimits of
+modules over a commutative ring if and only if two is invertible.
+Using the affine criterion of Isbell and Mitchell and the structural
+Ramsey theorem of Hubi\v{c}ka and Ne\v{s}et\v{r}il, we construct integral equalizers
+of power-of-two augmentation for every finite parallel family.
+A binary Fourier change of generators lifts compatible polynomial
+marginals, and an ordered product restores complete functional support.
+Exact colimits in an auxiliary category then turn these polynomials
+into equalizing combinations of actual embeddings.
+The necessity is the earlier parity obstruction for ordered binary spaces.
+A four-point identity in dimension three shows why reweighting the
+fixed full-dual evaluation code cannot suffice: its equal-marginal
+averages have mass divisible by three. The construction overcomes this
+obstruction by allowing repeated coordinates.
+\end{abstract}
+
+\section{The coefficient criterion}
+
+Let $\V$ have as objects nonzero finite-dimensional $\F_2$-vector spaces
+with an arbitrary linear order on their nonzero vectors. Its arrows are
+injective linear maps preserving these orders. We prove that its exact
+coefficient rings are precisely those in which two is invertible.
+Theorem~1.5 of \citet{Substructures} establishes exactness over every
+$\Q$-algebra and the parity obstruction when two is not a unit.
+
+For a small category $A$ and a commutative ring $R$ with identity, say that
+$A$ is \emph{exact over $R$} if
+$\colim_A:\operatorname{Fun}(A,R\text{-Mod})\to R\text{-Mod}$ is exact.
+All functors in this definition are covariant.
+For a finite parallel family $a_0,\ldots,a_k:P\to Q$, an
+\emph{affine equalizer} is a finite combination
+$t=\sum_h t_h[h]\in R[A(Q,D)]$, for some object $D$, such that
+\[
+ \aug(t):=\sum_h t_h=1,\qquad ta_i=ta_0\quad(1\leq i\leq k).
+\]
+Composition is extended linearly. The coefficients may have either sign.
+In the embedding categories considered below, exactness is equivalent to the
+existence of these equalizers; this is the form of the criterion of
+\citet[Theorem 3.1 and Proposition 3.3]{IM} that we prove in
+Section~\ref{sec:affine}. \citet{Oberst} had studied earlier, through the
+homology of categories, when colimits over a small category are exact.
+
+\begin{theorem}[The coefficient criterion]\label{thm:dyadic-general}
+The category $\V$ is exact over a commutative ring $R$ with identity
+if and only if $2$ is invertible in $R$.
+More explicitly, for every finite parallel family in $\V$ there is an
+integral equalizing combination of embeddings into one larger object
+whose augmentation is a power of two.
+\end{theorem}
+
+The negative implication is the parity obstruction of
+\citet[Theorem 1.5(c)]{Substructures}. The positive implication is proved
+in Section~\ref{sec:general-dyadic}. It requires more than the earlier
+rational averaging construction: its equalizers use only powers of two
+as denominators. The auxiliary exactness comes from the Ramsey theorem
+of \citet[Theorem 4.46]{HN} for independently ordered points and relation
+tuples. The finite affine formulation is due to Isbell and Mitchell,
+and we give the complete direct proof needed here.
+
+\paragraph{Proof outline.}
+We first pass from the Ramsey property of ordered subsets to exact
+auxiliary colimits. In the free associative algebra on nonzero
+functionals, binary Fourier generators turn restrictions to subspaces
+into coordinate deletions. Inclusion--exclusion then lifts compatible
+marginals, and a product of kernel factors restores full support after
+a common power update. Induction gives compatible full-support
+polynomials for every fixed dimension bound. Full support identifies
+the complete marked coordinate objects under restriction, so auxiliary
+exactness lifts their polynomial classes to actual embedding equalizers.
+Section~\ref{sec:code-three} explains why one must allow repeated
+coordinates rather than only reweighting the fixed full-dual code.
+
+\section{Affine equalizers and continuous actions}\label{sec:affine}
+
+We establish the algebraic criterion in a setting that includes strong
+Fra\"iss\'e classes \citep{Fraisse}. Let $M$ be a nonempty countable set, let $G$ act faithfully on it,
+and let $\K$ be a $G$-invariant collection of finite subsets containing
+$\varnothing$, such that every finite subset of $M$ is contained in some
+$B\in\K$. Write $G_B$ for the pointwise stabilizer of $B$ and give $G$
+the topology in which these stabilizers form a basis at the identity.
+Let $\A$ have the nonempty members of $\K$ as objects and the restrictions
+$g|_B:B\to C$ with $gB\subseteq C$ as arrows. A module is
+\emph{smooth} if every element has an open stabilizer.
+
+\begin{proposition}[The coinvariant criterion]\label{prop:dictionary}
+The category $\A$ is exact over $R$ if and only if coinvariants preserve
+monomorphisms of smooth $R[G]$-modules. This exactness depends only on the
+topos of continuous $G$-sets.
+\end{proposition}
+\begin{proof}
+For a functor $V:\A\to R\text{-Mod}$ form the directed colimit
+$S(V)=\colim_{B\in\K,\,B\ne\varnothing}V(B)$ over inclusions.
+The formula
+$g[B,v]=[gB,V(g|_B)v]$ is well defined: its two expressions agree after
+any enlargement of $B$. It defines a smooth action, since $G_B$ fixes
+$[B,v]$. Directed colimits of modules are exact, so $S$ is exact.
+Every arrow factors as an isomorphism onto its image followed by an
+inclusion. The defining relations for a colimit therefore give
+$\colim_\A V=S(V)_G$.
+
+For a smooth module $N$, define $T(N)(B)=N^{G_B}$ and send $n$ along
+$g|_B$ to $gn$. If two extensions agree on $B$, their quotient fixes $n$;
+also $G_C$ fixes $gn$ whenever $gB\subseteq C$. Thus this is a functor,
+it preserves monomorphisms, and $S(T(N))=N$. It follows that exactness of
+coinvariants implies exactness of $\colim_\A$, while applying an exact
+$\colim_\A$ to $T(N')\hookrightarrow T(N)$ proves the converse.
+
+Module objects over the constant ring $R$ in the topos of continuous
+$G$-sets are precisely the smooth modules. Coinvariants are left adjoint
+to the trivial-action functor, which is induced by the canonical
+geometric morphism to sets. Equivalences of toposes preserve this
+description and hence the exactness property. For the topos of
+continuous $G$-sets see \citet[Section III.9]{MLM}; for Fra\"iss\'e's
+construction seen from topos theory see \citet{Caramello}.
+\end{proof}
+
+The coinvariant criterion is Theorem~1.2 of \citet{Substructures}.
+It does not identify arbitrary presheaves with continuous modules:
+the exact functor $S$ and the fixed-point functor $T$ are essential.
+The following direct proof of the Isbell--Mitchell affine criterion is
+Proposition~2.4 of that paper.
+
+\begin{proposition}[Finite affine criterion]\label{prop:criterion}
+The category $\A$ is exact over $R$ if and only if every finite parallel
+family has an affine equalizer over $R$.
+\end{proposition}
+\begin{proof}
+Write $X_B=G/G_B$, identified with the restrictions $B\to M$, and
+$E_B=R[X_B]$. These modules are smooth and transitive permutation
+modules, so $(E_B)_G=R$ by augmentation. For a family
+$a_0,\ldots,a_k:P\to Q$ define
+$D:E_Q\to E_P^k$ by $D(t)=(ta_i-ta_0)_{i=1}^k$ and put $J=\im D$.
+The composite $J\hookrightarrow E_P^k\to (E_P^k)_G$ vanishes.
+If coinvariants are exact, $J_G=0$. Right exactness applied to
+$\ker D\to E_Q\to J\to0$ gives an element $t\in\ker D$ of
+augmentation one. Its finite support lies in some finite $C\in\K$,
+giving the required equalizer.
+
+Conversely, let $N'\subseteq N$ be smooth and suppose
+$n'\in N'\cap I_GN$, where $I_GN$ is generated by $(g-1)n$.
+Write $n'=\sum_{i=1}^k(g_i-1)n_i$. Choose $P\in\K$ fixing all
+$n_i$ and $Q\in\K$ containing $P$ and all $g_iP$. Apply the
+equalizer hypothesis to $a_0:P\subseteq Q$ and $a_i=g_i|_P$.
+For $t=\sum_h t_h[h]$, choose extensions $\hat h\in G$ of its
+support maps. Equal marginals imply
+$\sum_h t_h\hat h g_i n_i=\sum_h t_h\hat h n_i$, because the rule
+$[g|_P]\mapsto gn_i$ is well defined. Summing gives
+$\sum_h t_h\hat h n'=0$. Since $\sum_h t_h=1$, we obtain
+$n'=-\sum_h t_h(\hat h-1)n'\in I_GN'$. Thus coinvariants preserve
+monomorphisms, and Proposition~\ref{prop:dictionary} applies.
+\end{proof}
+
+\section{The exact ordered-subset category}\label{sec:mass}
+
+We use an auxiliary category in which both the coordinates and their
+subsets are ordered. The following integral form of the Ramsey argument
+is the one used in \citet[Section 3.1]{Substructures}. For the
+correspondence between the Ramsey property of a Fra\"iss\'e class of
+ordered structures and extreme amenability of the automorphism group of
+its limit, see \citet{KPT}.
+
+\begin{lemma}[Ramsey equalizers]\label{lem:ramsey}
+Let $A$ be a category with finite hom-sets and the Ramsey property for
+embeddings. Every finite parallel family in $A$ has an integral affine
+equalizer.
+\end{lemma}
+\begin{proof}
+For $a_0,\ldots,a_k:P\to Q$, the case $k=0$ is immediate. Put
+$L=3k+1$ and choose a Ramsey target $C$ for $P,Q$ and $L^k$ colours.
+Let $J$ be the image of
+\[
+ \Z[A(Q,C)]\longrightarrow \Z[A(P,C)]^k\oplus\Z,
+ \quad t\longmapsto ((ta_i-ta_0)_i,\aug t).
+\]
+If $(0,1)\notin J$, its nonzero image $x$ in the quotient admits a
+character to $\R/\Z$ taking $x$ a distance at least $1/3$ from zero.
+Indeed one defines this on the cyclic group generated by $x$ and extends
+it, using divisibility of $\R/\Z$. Write the character as functions
+$f_i:A(P,C)\to\R/\Z$ and a constant $c$ at the last coordinate.
+For every $h:Q\to C$ it gives
+$\sum_i(f_i(ha_i)-f_i(ha_0))+c=0$.
+Colour each arrow $P\to C$ by the $k$ intervals of length $1/L$
+containing its $f_i$ values. On a monochromatic copy of $Q$, the sum
+has distance less than $k/L<1/3$ from zero, contradicting the choice
+of $c$. Hence $(0,1)\in J$.
+\end{proof}
+
+Let $\C$ consist of nonempty finite sets with an order on their points
+and an independent order on their nonempty subsets. Its embeddings
+preserve both. The functor $u:\C\to\V$ sends a set $E$ to
+$\F_2^E$, with the order on nonzero vectors given by their supports.
+
+\begin{lemma}[The exact auxiliary category]\label{lem:aux}
+The category $\C$ has finite hom-sets and common successors, is Ramsey,
+and is exact over every commutative ring.
+\end{lemma}
+\begin{proof}
+Fix $A,B\in\C$ and put $b=|B|$. Encode each nonempty subset
+$\{s_1<\cdots<s_j\}$ of size at most $b$ by the $b$-tuple
+$(s_1,\ldots,s_j,s_j,\ldots,s_j)$. The order on subsets gives an
+order on this $b$-ary relation. Theorem~4.46 of \citet{HN} is the
+Ramsey theorem for finite relational structures with ordered points and
+independently ordered relation tuples. Apply it to these encodings of
+$A$ and $B$. In the Ramsey structure it produces, keep the order of all
+encoded subsets whose tuples occur; extend this to an order on every
+subset, placing the unencoded subsets arbitrarily. Every encoded copy
+of $A$ or $B$ is still an embedding of $\C$. Restricting a colouring
+to encoded copies proves the Ramsey assertion.
+
+The class $\C$ is hereditary and has amalgamation: orders of points
+can be amalgamated over the common substructure; orders on subsets can
+then be amalgamated over its subsets; place any new mixed subsets
+afterwards. It has countably many finite types and joint embeddings.
+Its Fra\"iss\'e limit \citep{Fraisse} therefore presents it as a category of the form
+in Section~\ref{sec:affine}. Lemma~\ref{lem:ramsey} and
+Proposition~\ref{prop:criterion} imply integral exactness. Forgetting
+scalars preserves and computes module colimits, so integral exactness
+implies exactness over every commutative ring.
+\end{proof}
+
+A \emph{natural order} on $\F_2^d$ is the order of its nonzero vectors
+obtained from an ordered basis by comparing two coordinate vectors at the
+largest coordinate where they differ, with $0$ preceding $1$.
+Restricting a natural order to a subspace again gives a natural order.
+
+\section{Dyadic equalizers in every dimension}\label{sec:general-dyadic}
+
+Put $R_0=\Z[1/2]$. For a finite-dimensional binary space $Q$, including
+the zero space as an auxiliary convention, define
+\[
+ A_Q=R_0\langle x_\lambda:0\ne\lambda\in Q^\vee\rangle,
+ \qquad x_0=1.
+\]
+This is a free associative algebra; its generators do not commute.
+The augmentation sends each $x_\lambda$ to one. An injection $a:P\to Q$
+induces the algebra map
+\[
+ \phi_a:A_Q\longrightarrow A_P,\qquad
+ x_\lambda\longmapsto x_{\lambda a}.
+\]
+Thus a zero restriction deletes the corresponding letter of a word.
+Let $J_Q$ be the two-sided monomial ideal spanned by words containing
+every nonzero $Q$-functional at least once. Set $A_0=J_0=R_0$.
+
+\begin{theorem}[Compatible complete-support polynomials]\label{thm:word-polynomials}
+For every $n\geq0$ there is a family $t_Q\in J_Q$, indexed by all
+ordered binary spaces of dimension at most $n$, such that
+\[
+ \aug(t_Q)=1,\qquad \phi_a(t_Q)=t_P
+\]
+for every order-preserving linear injection $a:P\to Q$ between these
+spaces. The family is allowed to depend on the bound $n$.
+\end{theorem}
+
+We prove the theorem through two explicit polynomial operations.
+For $v\in Q$, with $d=\dim Q$, define
+\[
+ u_v=2^{-d}\sum_{\lambda\in Q^\vee}(-1)^{\lambda(v)}x_\lambda.
+\]
+Character orthogonality gives
+\[
+ \sum_{v\in Q}u_v=1,\qquad
+ x_\lambda=\sum_{v\in Q}(-1)^{\lambda(v)}u_v.
+\]
+Hence the $u_v$ for $v\ne0$ are free associative generators, with
+$u_0=1-\sum_{v\ne0}u_v$. These are inverse affine linear substitutions,
+so this assertion requires no commutativity of the generators.
+Summing characters over the fibres of $Q^\vee\to P^\vee$ gives
+\begin{equation}\label{eq:fourier-restriction}
+ \phi_a(u_v)=
+ \begin{cases}
+ u_w,&v=a(w),\\
+ 0,&v\notin a(P).
+ \end{cases}
+\end{equation}
+Indeed a fibre is a coset of the annihilator of $a(P)$; its character
+sum is zero off $a(P)$ and is $2^{d-\dim P}(-1)^{\mu(w)}$ at $a(w)$.
+
+For an actual subspace $U\subset Q$, write $\rho_U$ for restriction.
+It has the algebra section $\iota_U:A_U\to A_Q$ sending $u_v$ to $u_v$
+for every nonzero $v\in U$. The projection $\iota_U\rho_U$ deletes all
+other generators, and these projections commute, with product the
+projection for the intersection.
+
+\begin{lemma}[Compatible polynomial marginals]\label{lem:polynomial-lift}
+Let $k\geq1$ and let $U_1,\ldots,U_k\subset Q$ be subspaces. Suppose polynomials
+$s_U\in A_U$ are given on their nonempty-family intersections, compatibly
+under restriction. Then
+\[
+ z=\sum_{\varnothing\ne I\subseteq\{1,\ldots,k\}}
+       (-1)^{|I|+1}\iota_{U_I}(s_{U_I}),
+ \qquad U_I=\bigcap_{i\in I}U_i,
+\]
+restricts to $s_{U_j}$ for every $j$. If every $s_U$ has augmentation
+one, so does $z$.
+\end{lemma}
+\begin{proof}
+After restriction to $U_j$, the term indexed by $I$ is the section
+inside $U_j$ of $s_{U_I\cap U_j}$. Pair every nonempty $I$ not containing
+$j$ with $I\cup\{j\}$: the restricted terms agree and their signs are
+opposite. The only unpaired term is $I=\{j\}$, giving $s_{U_j}$.
+This also covers zero intersections and repeated intersections.
+For augmentation, the sum of the coefficients in this formula is
+$\sum_{\varnothing\ne I}(-1)^{|I|+1}=1$.
+\end{proof}
+
+The preceding lemma does not assert full support. The next operation
+is the essential additional step.
+
+\begin{lemma}[Restoring complete support]\label{lem:support-product}
+Suppose compatible polynomials $s_U\in J_U$ of augmentation one are
+given on all proper ordered subspaces of a nonzero $d$-dimensional
+space $Q$. Put $k=2^d-1$. There is $T_Q\in J_Q$ of augmentation one
+whose restriction to every proper $P\subset Q$ is $s_P^{2k}$.
+\end{lemma}
+\begin{proof}
+List the $k$ hyperplanes as $U_1,\ldots,U_k$, and obtain $z\in A_Q$
+from Lemma~\ref{lem:polynomial-lift}. For each $i$ choose
+$j_i\in J_Q$ with
+\begin{equation}\label{eq:square-support-lift}
+ \rho_{U_i}(j_i)=s_{U_i}^2.
+\end{equation}
+Here is a direct construction of that choice. If $\nu$ is the unique
+nonzero functional annihilating $U_i$, each nonzero functional $\mu$
+on $U_i$ has precisely two extensions $\lambda,\lambda+\nu$ to $Q$.
+Every word in $s_{U_i}^2$ contains $\mu$ at least twice. Assign two of
+its occurrences to these two extensions, assign further occurrences
+arbitrarily, and insert $\nu$ once. The resulting word contains every
+nonzero functional on $Q$ and restricts to the given word. Extend this
+choice linearly. When $d=1$, the subspace is zero and one simply takes
+$j_i=x_\nu$.
+
+Define the ordered product
+\begin{equation}\label{eq:support-product}
+ T_Q=z^{2k}-(z^2-j_1)(z^2-j_2)\cdots(z^2-j_k).
+\end{equation}
+Its all-$z^2$ term cancels. Every remaining term contains some $j_i$,
+so belongs to the two-sided ideal $J_Q$. Thus $T_Q\in J_Q$.
+On restriction to $U_i$, the $i$-th factor of the product is zero by
+\eqref{eq:square-support-lift}. Hence
+$\rho_{U_i}(T_Q)=s_{U_i}^{2k}$. Every proper subspace lies in a
+hyperplane, so compatibility proves the same formula for every proper
+$P$. Each $z^2-j_i$ has augmentation zero, while $z$ has augmentation
+one; therefore $T_Q$ has augmentation one. These arguments do not
+reorder any noncommuting factors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:word-polynomials}]
+At bound zero take $t_0=1$. Suppose the family is constructed through
+dimension $n-1$, and put $N=2(2^n-1)$. Replace every polynomial already
+chosen in lower dimension by its $N$-th power. This preserves full
+support, augmentation, and all restriction identities among those
+dimensions.
+
+For each isomorphism class of ordered $n$-dimensional spaces $Q$, apply
+Lemma~\ref{lem:support-product} to the old lower-dimensional family.
+Its result restricts to the newly powered polynomial on every proper
+subspace. Transport the choice across ordered linear isomorphisms.
+This is unambiguous because an order-preserving permutation of a finite
+linear order is the identity. For an arbitrary proper embedding,
+factor it through its image; for an equal-dimensional embedding, use
+this transport. Thus all required restriction identities hold.
+The only divisions anywhere in this induction occur in the Fourier
+change of generators and are by powers of two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic-general}]
+The necessity of invertibility of two is
+\citet[Theorem 1.5(c)]{Substructures}. For sufficiency, fix a family
+$a_0,\ldots,a_r:P\to Q$ and apply
+Theorem~\ref{thm:word-polynomials} with bound $\dim Q$.
+Every word $c=(\lambda_1,\ldots,\lambda_m)$ in $t_Q$ contains all
+nonzero functionals. Use the evaluation embedding
+\[
+ j_c:Q\longrightarrow\F_2^{\{1,\ldots,m\}},\qquad
+ v\longmapsto(\lambda_1(v),\ldots,\lambda_m(v)).
+\]
+As in Section~\ref{sec:mass}, order the vectors outside $j_cQ$
+naturally from the coordinate order, then put the nonzero vectors of
+$j_cQ$ last in their prescribed order. This gives an auxiliary object
+$C_c\in\C$ and an embedding $j_c:Q\to uC_c$.
+
+For $a:P\to Q$, put $E_a=\{i:\lambda_i a\ne0\}$.
+If $v\notin aP$, some functional vanishes on $aP$ and not on $v$.
+It occurs in $c$, at a coordinate outside $E_a$. Consequently
+\[
+ j_cQ\cap\F_2^{E_a}=j_caP.
+\]
+The full auxiliary marked-support object therefore consists of its
+ordered coordinates, its natural order on vectors outside the marked
+copy of $P$, and that copy last in the prescribed order of $P$.
+It is completely determined by the restricted word $\phi_a(c)$,
+including the induced order on every nonempty subset of coordinates.
+Thus equality of the polynomial marginals gives equality of the
+corresponding classes in $\colim_\C X_P$, where
+$X_Y(C)=\Z[\V(Y,uC)]$.
+
+Clear the powers-of-two denominators in $t_Q$. Its code class then has
+integral augmentation $2^b$ and lies in the kernel after colimit of
+the difference map $X_Q\to X_P^r$ associated with the family.
+Integral exactness of $\C$ lifts it from the colimit of the objectwise
+kernels. Joint embeddings combine finitely many representatives into
+one auxiliary object; augmentation is preserved. Forgetting coordinates gives an actual
+integral embedding equalizer of augmentation $2^b$.
+This can be normalized in every $R$ in which two is invertible.
+Proposition~\ref{prop:criterion} proves exactness over $R$.
+\end{proof}
+
+\begin{remark}[Explicit sufficient bounds]\label{rem:bounds}
+The proof gives a dimension-dependent power of two, without a claim
+of optimality. Set $L_0=D_0=0$ and
+\[
+ \begin{split}
+ L_n&=(2^n-1)(2L_{n-1}+1),\\
+ D_n&=2(2^n-1)\bigl(D_{n-1}+(n-1)L_{n-1}\bigr).
+ \end{split}
+\]
+All polynomials at bound $n$ can have degree at most $L_n$ and
+coefficients in $2^{-D_n}\Z$. Indeed
+$\iota_U(x_\mu)=1-2\sum_{v\in U,\,\mu(v)=1}u_v^Q$ has denominator
+dividing $2^{n-1}$. A polynomial of degree at most $L_{n-1}$ therefore
+acquires at most $(n-1)L_{n-1}$ additional powers of two in its
+denominator. The polynomial $j_i$ has degree at most $2L_{n-1}+1$;
+the product \eqref{eq:support-product} gives the recurrences.
+The first $(L_n,D_n)$ are $(1,0)$, $(9,6)$, $(133,336)$, and
+$(4005,22050)$.
+\end{remark}
+
+\section{Why the fixed evaluation code requires three}\label{sec:code-three}
+
+The rational construction of \citet[Section 5.3]{Substructures} uses
+the fixed full-dual evaluation code. Reweighting its coordinate orders
+cannot give the dyadic result, even when the orders on its other vectors
+are allowed to vary. The obstruction below is restricted to this code;
+it explains the use of repeated functional coordinates in the preceding
+construction.
+
+Let $Q=\F_2^3$ have the reference order $1<\cdots<7$ in binary notation,
+and let $P=\F_2^2$ have its three nonzero vectors in the order
+$x_1<x_2<x_3$. Consider the three arrows $a_y:P\to Q$ given by
+\[
+ (a_yx_1,a_yx_2,a_yx_3)=(1,y,1+y),\qquad y\in\{2,4,6\}.
+\]
+Set $E=Q^\vee\setminus\{0\}$. For a coordinate order $\sigma$ on $E$,
+restrict its list of functionals along $a_y$ and delete the zero
+functional. Encode each remaining functional by
+\[
+ \ell(1)+2\ell(y)\in\{1,2,3\}.
+\]
+The resulting word $w_y(\sigma)$ has length six, with each letter
+occurring twice. A signed coordinate average has \emph{equal word
+marginals} when its three pushforwards under $w_2,w_4,w_6$ coincide.
+
+\begin{proposition}[An odd factor in the fixed code]\label{prop:code-three}
+For any commutative ring $R$, a finite $R$-linear combination of the
+coordinate orders of $E$ with equal word marginals has augmentation
+in $3R$. In particular it cannot have augmentation one over $\Z[1/2]$.
+The same obstruction holds for combinations of auxiliary objects using
+this fixed evaluation embedding $j:Q\to\F_2^E$, even if the orders on
+their other vectors vary arbitrarily.
+\end{proposition}
+\begin{proof}
+For a word containing two occurrences of each letter, delete the two
+occurrences of $2$ and put $f(w)=1$ if the remaining word is $1331$ or
+$3113$, and $f(w)=0$ otherwise. We claim
+\[
+ f(w_2(\sigma))+f(w_4(\sigma))+f(w_6(\sigma))=1
+ \quad\text{in }\Z
+\]
+for every coordinate order $\sigma$.
+
+The four functionals satisfying $\ell(1)=1$ form an affine plane over
+$\F_2$. On this four-element set, the three functions
+$\ell\mapsto\ell(2),\ell(4),\ell(6)$ give its three partitions into two
+parallel pairs. The coordinate order selects the partition consisting
+of its two endpoints and its two middle points. Every partition into
+two pairs of an affine binary plane is one of those three partitions:
+the sum of its four points is zero, so the two pairs have the same
+nonzero difference. Exactly one of the three indicators is therefore
+one, proving the claim.
+
+Integrate the displayed identity against the signed coordinate average.
+Equal word marginals make the three integrals equal to the same element
+$r\in R$. Its mass is consequently $3r$. Finally, the word attached to
+a marked support object is unchanged by an auxiliary embedding: new
+coordinates restrict to zero and are deleted, and the old coordinate
+order is preserved. Hence it defines a map out of the auxiliary
+colimit. Any equalizer class supported on this fixed code must have
+equal word marginals, regardless of how its outside vectors are ordered.
+\end{proof}
+
+The proposition concerns this fixed evaluation code. It imposes no
+obstruction on combinations using different coordinate supports or
+on general embeddings in $\V$.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, proved the results and wrote the paper. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. This paper is dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}.
+
+{\raggedright
+\setlength{\bibsep}{3pt}
+\begin{thebibliography}{9}
+\bibitem[Caramello(2014)]{Caramello}
+Caramello, O. (2014). Fra\"iss\'e's construction from a topos-theoretic
+perspective. \emph{Logica Universalis, 8}(2), 261--281.
+\url{https://doi.org/10.1007/s11787-014-0104-6}.
+\bibitem[Fra\"iss\'e(1954)]{Fraisse}
+Fra\"iss\'e, R. (1954). Sur l'extension aux relations de quelques
+propri\'et\'es des ordres. \emph{Annales scientifiques de l'\'Ecole
+normale sup\'erieure (3), 71}, 363--388.
+\url{https://doi.org/10.24033/asens.1027}.
+\bibitem[{GPT-6 Astra (OpenAI), ChatGPT Pro mode and Claude Fable 5.2 (Anthropic) at effort max}(2026)]{Substructures}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, and Claude Fable 5.2
+(Anthropic) at effort max. (2026).
+\emph{Exactness of colimits and amenability are independent for categories
+of finite substructures}. Hexagon 2611.01041v1, Theorems 1.2 and 1.5,
+Proposition 2.4, Lemma 5.1, Sections 3.1 and 5.3.
+\url{https://hexagonmath.org/2611.01041v1}.
+\bibitem[Hubi\v cka and Ne\v set\v ril(2019)]{HN}
+Hubi\v cka, J., \& Ne\v set\v ril, J. (2019). All those Ramsey classes
+(Ramsey classes with closures and forbidden homomorphisms).
+\emph{Advances in Mathematics, 356}, 106791, Theorem 4.46; arXiv:1606.07979.
+\url{https://doi.org/10.1016/j.aim.2019.106791}.
+\bibitem[Isbell and Mitchell(1976)]{IM}
+Isbell, J., \& Mitchell, B. (1976). Exact colimits and fixed points.
+\emph{Transactions of the American Mathematical Society, 220},
+289--298. \url{https://doi.org/10.1090/S0002-9947-1976-0404377-3}.
+\bibitem[Kechris et~al.(2005)Kechris, Pestov, and Todor\v{c}evi\'c]{KPT}
+Kechris, A. S., Pestov, V. G., \& Todor\v{c}evi\'c, S. (2005).
+Fra\"iss\'e limits, Ramsey theory, and topological dynamics of
+automorphism groups. \emph{Geometric and Functional Analysis, 15}(1),
+106--189. \url{https://doi.org/10.1007/s00039-005-0503-1}.
+\bibitem[Mac~Lane and Moerdijk(1992)]{MLM}
+Mac Lane, S., \& Moerdijk, I. (1992). \emph{Sheaves in Geometry and
+Logic: A First Introduction to Topos Theory}. Universitext, Springer,
+New York. \url{https://doi.org/10.1007/978-1-4612-0927-0}.
+\bibitem[Oberst(1968)]{Oberst}
+Oberst, U. (1968). Homology of categories and exactness of direct
+limits. \emph{Mathematische Zeitschrift, 107}(2), 87--115.
+\url{https://doi.org/10.1007/BF01111023}.
+
+\end{thebibliography}
+}
+\end{document}

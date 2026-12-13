@@ -1,0 +1,1235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
+\usepackage[margin=29mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\El}{\operatorname{El}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\hpo}{\amalg^{h}}
+\newcommand{\Ob}{\operatorname{Ob}}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Spc}{\mathcal S}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Map}{\operatorname{Map}}
+\title{When colimits preserve truncated spaces, and when strict colimits of small categories are homotopy colimits}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\hypersetup{pdftitle={When colimits preserve truncated spaces, and when strict colimits of small categories are homotopy colimits},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single diagram of connected Eilenberg--Mac Lane spaces detects whether colimits over a small category preserve \(n\)-types for any fixed finite \(n\ge1\). Its coefficients are over \(\mathbf F_2\) and are finite-dimensional for a finite indexing category. The criterion in every positive degree is the Gabriel--Zisman calculus of left fractions. Lurie's colimit formula reduces it to filteredness of categorical universal covers. For set diagrams the connectivity conditions form a strict hierarchy. Fra\"iss\'e limits realize every connected cover of a connected Kan complex as a component of a set-action space and classify the other components. Full cosieves can consequently lose exactly one degree of connectivity under ordinary final functors. For strict diagrams of categories, the comparison from Thomason's homotopy colimit to the classifying space of the ordinary colimit induces isomorphisms through degree two for every diagram exactly when each indexing component is filtered. Restricting the values to categories with terminal objects detects total asphericity on each component. The same fraction condition, in the corresponding variance, is known to characterize the categories whose nerve becomes a Kan complex after one application of Kan's \(\operatorname{Ex}\) functor, by an observation of Fritsch and Latch proved by Meier and Ozornova. The connectedness in the cosieve result uses Michel Hua's doubling construction.
+\end{abstract}
+
+\section{A single test for preservation of truncation}
+
+For positive finite \(n\), one diagram of connected \(n\)-types
+suffices to decide whether colimits over a given ordinary category
+preserve all \(n\)-types. The criterion is the same for every
+such \(n\), and has a description in terms of ordinary fractions.
+
+Throughout, \(A\) is a small ordinary category, \(BA=|NA|\) and
+\(\Spc\) is the category of spaces in the sense of higher category
+theory. A diagram of spaces may be homotopy coherent, and its
+colimit is taken in \(\Spc\), with no truncation applied afterwards.
+An \(n\)-type has vanishing homotopy groups in degrees \(>n\)
+at every basepoint. It may be empty. We write \(T_n\) for the
+class of \(A\) for which every diagram of \(n\)-types has an
+\(n\)-type as colimit.
+
+Here is the diagram. Put \(k=\mathbf F_2\), and let \(R_a=A(a,-)\).
+For \(f:a\to x\) let \(P_f\subset R_a\) consist of arrows
+factoring through \(f\). For each span \(x\xleftarrow f a
+\xrightarrow g y\) define
+\[
+ Q_{f,g}=\frac{k[R_a]}{k[P_f\cup P_g]},\qquad
+ M_A=\bigoplus_{a\in A} k[R_a]^{\oplus2}
+       \ \oplus\!
+       \bigoplus_{(f,g)\ {\rm span}} Q_{f,g}.
+\]
+The union is taken before linearization. These functors are
+covariant. Write \(K(M_A,n)\) for the diagram obtained by applying
+the pointed Eilenberg--Mac Lane functor objectwise.
+
+Let \(q:A\to\Pi A\) invert all arrows. For \(b\in A\) let
+\[
+ C_b=\El_A\bigl(\Pi A(b,q(-))\bigr).
+\]
+Here \(\El_A(L)\) has objects \((a,u)\) with \(u\in L(a)\)
+and arrows \(h:(a,u)\to(a',u')\) with \(L(h)u=u'\).
+In particular the labels in \(C_b\) are paths in the groupoid,
+transported by postcomposition.
+
+\begin{theorem}\label{thm:one}
+For each integer \(n\geq1\) the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(A\in T_n\).
+\item \(\colim_A K(M_A,n)\) is an \(n\)-type.
+\item Every \(C_b\) is filtered.
+\item All arrows of \(A\) admit a Gabriel--Zisman calculus
+of left fractions. Explicitly:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every span \(x\xleftarrow f a\xrightarrow g y\) has
+a commuting completion \(uf=vg\);
+\item if \(f,g:x\to y\) and \(fs=gs\) for some \(s:w\to x\),
+then \(tf=tg\) for some \(t:y\to z\).
+\end{enumerate}
+\end{enumerate}
+Equivalently every undercategory \(a/A\) is filtered.
+If \(A\) is finite, the test in \textup{(ii)} has connected
+values with finite homotopy groups.
+\end{theorem}
+
+Gabriel and Zisman's fraction theorem
+\cite[I, \S\S2.2--2.3 and Proposition~2.4, pp.~12--14]{GZ}
+explains the equality criterion after localization. The same
+ordinary condition is known to characterize when
+\(\operatorname{Ex}NA\) is Kan, with the corresponding
+choice of variance: see the observation of Fritsch and Latch
+in \cite[Remark~5.8, p.~210]{LTW} and its proof in
+\cite[Theorem~2.1, pp.~55--60]{MO}. These results concern the
+nerve. Theorem~\ref{thm:one} detects the condition by a single
+colimit in spaces. The implication from filtered covers to
+preservation uses Lurie's description of the colimit over a
+groupoid \cite[Corollary~3.3.4.6, p.~221]{HTT} and preservation
+under filtered colimits \cite[Variant~9.1.9.3]{Kerodon}.
+
+\paragraph{Where the two obstructions occur.}
+Lurie's formula works in both directions (p.~\pageref{lem:cover}).
+On a cover the test splits into the same test with lifted
+indices. For a missing square, the ordinary colimit of the
+quotient \(Q_{f,g}\) is zero but its first derived colimit is
+not. A zero section keeps track of the base when passing to
+homology (p.~\pageref{lem:edge}). When squares exist we still
+need actual equalization, not equality after inverting arrows.
+The smash of the two copies of one representable detects it
+(p.~\pageref{prop:test}). The proof uses only the first two
+possible degrees of reduced homology.
+
+\paragraph{Why sets give a different answer.}
+For a set functor \(L\), the colimit in spaces is
+\(B\El_A(L)\). Requiring its components to be increasingly
+connected gives strict conditions, even though the positive
+classes \(T_n\) coincide. Theorem~\ref{thm:kan}
+(p.~\pageref{thm:kan}) explains this by realizing a connected
+Kan complex with control of \emph{all} set actions. The
+construction uses Fra\"iss\'e limits, ordered amalgams and finite supports
+(p.~\pageref{sec:amalgam}); passage to covers distinguishes
+a finite support from monodromy (p.~\pageref{sec:deck}).
+This yields a sharp loss of one degree for nonempty full cosieves
+when one tests connectivity after every ordinary final functor
+(Theorem~\ref{thm:loss}, p.~\pageref{thm:loss}).
+For necessity we use the doubling idea of Michel Hua
+\cite[\S73, Theorem~73.5(1), pp.~364--365]{Hua}.
+The converse construction realizes every allowed homotopy type.
+
+\paragraph{Comparisons with strict colimits.}
+When the values are ordinary categories one can also take their
+ordinary colimit and compare its classifying space with Thomason's
+homotopy colimit. Theorem~\ref{thm:target-comparisons}
+(p.~\pageref{thm:target-comparisons}) gives the exact indexing conditions
+for categories, groupoids, posets and abelian groups. A diagram of
+posets with three levels detects a missing post-equalizer in degree
+two. Restricting the values to categories with terminal objects
+instead tests every ordinary final image of the index.
+
+\section{Universal covers and fractions}
+
+We use Quillen's covering correspondence
+\cite[\S1, pp.~89--90]{Quillen} and Lurie's formula for a
+colimit of spaces as the total space of a left fibration.
+By the former, \(BC_b\) is the connected universal cover of
+the component of \(BA\) containing \(b\): an edge path from
+\(b\) lifts by transport of its label, and returns to the
+identity label just when its class in \(\Pi A\) is trivial.
+In particular \(BC_b\) is simply connected; we do not assume
+it contractible.
+
+\begin{lemma}\label{lem:cover}
+For \(n\geq1\) a diagram \(X:NA\to\Spc\) has \(n\)-truncated
+colimit if and only if \(\colim_{C_b}p_b^*X\) is \(n\)-truncated
+for every \(b\), where \(p_b:C_b\to A\) forgets the label.
+Moreover \(p_b^*M_A\cong M_{C_b}\).
+\end{lemma}
+
+\noindent\emph{Idea.}
+Extend along \(q\), so that the indexing space becomes a
+\(1\)-type. Going to a fiber then neither loses nor creates
+homotopy in degrees \(>n\). The coefficient formula requires
+backward as well as forward lifting of arrows.
+
+\begin{proof}
+Write \(Y=q_!X\). By the pointwise left Kan formula and
+its adjunction \cite[Variant~7.3.1.5]{Pointwise},
+\cite[Proposition~4.3.3.7, p.~288]{HTT},
+\[
+ Y(b)\simeq\colim_{q/b}X\simeq\colim_{C_b}p_b^*X,
+ \qquad
+ \colim_{\Pi A}Y\simeq\colim_A X .
+\]
+The middle identification inverts the arrow \(q(a)\to b\)
+of a comma object. The left fibration for \(Y\) is a Kan
+fibration because its base is the nerve of a groupoid
+\cite[Lemma~2.1.3.3, p.~66]{HTT}. Its total space computes the
+colimit \cite[Corollary~3.3.4.6, p.~221]{HTT}. In degrees
+at least two the homotopy exact sequence identifies the homotopy
+groups of each fiber at each of its points with those of the
+total space. Empty fibers require no test.
+
+At \((x,\gamma)\in C_b\), a basis element \(h:a\to x\) has
+unique lifted source \((a,q(h)^{-1}\gamma)\). This partitions
+\(p_b^*R_a\) naturally into the coproduct of representables of
+all lifts of \(a\). Factoring \(h\) through \(f\) is the same
+as factoring its lift through the unique lift of \(f\) from
+that source. Thus the partition respects \(P_f\cup P_g\).
+Taking free vector spaces, quotients and sums gives the asserted
+isomorphism, including summands supported on other components,
+which pull back to zero.
+\end{proof}
+
+\begin{proof}[Fractions and the easy implications of Theorem~\ref{thm:one}]
+If every \(C_b\) is filtered, filtered colimits preserve
+\(n\)-types \cite[Variant~9.1.9.3]{Kerodon}, so the lemma proves
+\textup{(iii)} implies \textup{(i)}. The test in \textup{(ii)}
+is a special case. The two fraction conditions are exactly the
+two filteredness tests in the undercategories: objects of \(a/A\)
+are arrows out of \(a\), and a parallel pair there expresses
+equality after precomposition. The undercategory has an initial
+object, so it is nonempty.
+
+Filteredness of the \(C_b\) gives squares by lifting the span
+from \((a,1)\). For \(fs=gs\) we have \(q(f)=q(g)\), so the
+two maps with source \((x,1)\) have a common lifted target
+in \(C_x\); equalizing them upstairs suffices. Conversely, the
+square condition lifts because the labels agree after a commuting
+square. In a connected category with this condition two objects
+have a common successor: follow a zigzag, completing a square
+at each forward step and composing at a backward one.
+Parallel arrows in \(C_b\) have equal images in \(\Pi A\),
+by cancellation of the common source label. By the
+Gabriel--Zisman equality criterion for fractions with identity
+denominators \cite[I, Fig.~3 and Proposition~2.4, pp.~13--14]{GZ},
+\cite[Lemma~4.27.6]{Fractions}, some postcomposition equalizes
+them. Lift that arrow from the common target. This proves
+\textup{(iii)} equivalent to \textup{(iv)}.
+\end{proof}
+
+\section{How the test forces filteredness}
+
+Our method is to compare a diagram with the constant diagram
+given by its ordinary group colimit. The zero sections must be
+kept: collapsing them removes the homology of the indexing
+space from the calculation.
+
+Let \(C\) be connected, with \(B=BC\) simply connected. For a
+pointed diagram \(X\), write \(E_X=\colim_C X\) for the colimit
+in unpointed spaces. There are natural maps
+\(B\to E_X\to B\) whose composite is the identity.
+Write \(H_*(E_X,B)\) for homology relative to this section.
+The homotopy cofiber of the section computes the pointed colimit:
+mapping it into a pointed space takes the fiber over the constant
+map of the restriction from \(E_X\) to \(B\), the required
+limit of pointed mapping spaces.
+
+
+\begin{lemma}\label{lem:edge}
+For a strict diagram of pointed simplicial sets whose reduced
+integral homology vanishes below degree \(d\geq1\), naturally
+\[
+ H_d(E_X,B;\Z)\cong\colim_C^{\Ab}\widetilde H_d(X;\Z).
+\]
+Moreover \(L_1\colim_C^{\Ab}\widetilde H_d(X;\Z)\) occurs
+as a subquotient of \(H_{d+1}(E_X,B;\Z)\).
+\end{lemma}
+\begin{proof}
+Use the simplicial replacement
+\cite[IV, Example~1.8, (1.9), Lemma~2.11 and Corollary~2.12,
+pp.~199, 210--211]{GJ}.
+Filter its realization by the length \(p\) of the indexing
+string, relative to the basepoint strings. The relative groups
+of successive skeleta are the sums over nondegenerate strings
+\(c_0\to\cdots\to c_p\) of \(\widetilde H_q(X(c_0);\Z)\)
+shifted by \(p\), by collapsing the boundary of the parameter
+simplex. The alternating faces give the normalized bar
+differential, hence
+\[
+ E^2_{p,q}=L_p\colim_C^{\Ab}\widetilde H_q(X;\Z)
+ \ \Longrightarrow\ H_{p+q}(E_X,B;\Z).
+\]
+Indeed before taking colimits the bar resolution appends a
+free representable on \(c_p\); the augmentation is split by
+appending the terminal arrow at the evaluation object.
+For arbitrary coefficients use free resolutions of the label
+groups: a representable tensored with such a resolution has no
+positive derived colimits since colimit returns the resolution
+itself. This justifies the computation without assuming that
+the homology groups are free.
+The spectral sequence is first-quadrant. Neither \((0,d)\)
+nor \((1,d)\) admits an outgoing differential from page two
+on, and any incoming one starts below the first nonzero row.
+Only \((0,d)\) contributes to total degree \(d\).
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Suppose \(B\) is an \(n\)-type, \(n\geq1\). Let
+\(M:C\to\Ab\), \(V=\colim_C^{\Ab}M\), and suppose that
+\(E=E_{K(M,n)}\) is an \(n\)-type. In degree \(n=1\) assume
+also that the ordinary colimit in groups maps isomorphically
+to \(V\). Then the canonical comparison
+\[
+ E\longrightarrow B\times K(V,n)
+\]
+is an equivalence over and under \(B\).
+\end{lemma}
+
+\noindent\emph{Idea.}
+The map is defined by the actual cocone, so it is compatible
+with projections between the tested diagrams. For \(n\geq2\)
+relative Hurewicz identifies its only possible new homotopy
+group. In degree one one must take a group colimit before
+abelianizing.
+
+\begin{proof}
+Suppose first that \(n\geq2\). The fundamental groupoid of
+\(E\) is that of \(B\): truncation to \(1\)-types is a left
+adjoint \cite[Proposition~5.5.6.18, p.~497]{HTT}, so this
+calculation takes the colimit of a point diagram \emph{in}
+\(1\)-types. Thus both \(E\) and \(B\) are simply connected.
+In the pair \((E,B)\), replacing the section by its mapping
+cylinder if needed, relative homology vanishes below \(n\)
+and equals \(V\) in degree \(n\) by Lemma~\ref{lem:edge}
+and Hurewicz on each value. The same applies to the constant
+\(K(V,n)\) diagram, and the map in degree \(n\) is the
+identity of \(V\). Relative Hurewicz
+\cite[Theorem~4.32, pp.~366--367]{Hatcher}, starting with
+the \(1\)-connected pairs and proceeding one degree at a
+time, identifies relative homotopy through degree \(n\).
+Both sections split by projection, so the exact sequences of
+the pairs give isomorphisms on absolute homotopy groups
+through degree \(n\). Both spaces are \(n\)-types.
+
+For \(n=1\) the simply connected \(1\)-type \(B\) is
+contractible. Thus \(E\), pointed by its section, also
+computes the pointed colimit. By Husainov's pointed formula
+\cite[Corollary~5.4, p.~19]{Hus}, \(\pi_1 E\) is naturally the
+ordinary group colimit. The comparison on fundamental groups
+is therefore precisely the isomorphism in the hypothesis.
+\end{proof}
+
+\begin{proposition}\label{prop:test}
+If \(BC\) is simply connected and \(E_{K(M_C,n)}\) is an
+\(n\)-type for a finite \(n\geq1\), then \(C\) is filtered.
+\end{proposition}
+
+\noindent\emph{Idea.}
+Every subsum splits off, so the hypothesis applies to each
+quotient and to a double representable. The quotient records
+the two ways out of a span. The double records two arrows
+with the same target as an ordered pair; taking the smash
+isolates the term depending on both arrows.
+
+\begin{proof}
+The zero diagram makes \(B=BC\) a retract, hence an
+\(n\)-type. The same retract argument applies to all the
+summands used below.
+
+\paragraph{Forcing squares.}
+Suppose \(f,g\) have no commuting completion. Then \(P_f\)
+and \(P_g\) are disjoint. Each has connected elements,
+since every arrow factoring through \(f\), for example,
+is reached from \(f\) by postcomposition. In the exact
+sequence
+\[
+ 0\to k[P_f]\oplus k[P_g]\to k[R_a]\to Q_{f,g}\to0
+\]
+the map on abelian colimits is \(k\oplus k\to k\), addition.
+The representable term has zero positive derived colimits
+by the bar calculation. Thus
+\(L_1\colim_C^{\Ab}Q_{f,g}\cong k\) and
+\(\colim_C^{\Ab}Q_{f,g}=0\).
+Even in groups the colimit is trivial: every surviving basis
+element comes from \([\id_a]\), which is killed by \(f\).
+
+Lemma~\ref{lem:compare} now makes \(E_{K(Q_{f,g},n)}\)
+equivalent to \(B\) by projection. Yet Lemma~\ref{lem:edge}
+gives \(k\) as a subquotient of homology relative to its
+section in degree \(n+1\), since
+\(\widetilde H_n(K(Q_{f,g},n);\Z)=Q_{f,g}\).
+This contradiction proves the square condition.
+
+
+\paragraph{Detecting equalizers.}
+Fix \(a\), put \(P=K(k[R_a],n)\), and write \(Z=K(k,n)\).
+The augmentations of one and two copies of \(k[R_a]\)
+induce isomorphisms on colimits even in groups. Indeed all
+basis vectors in either copy come from its identity vector
+at \(a\), so the two generators commute there; the two
+augmentations show there is no further relation.
+Lemma~\ref{lem:compare} applied to the single and doubled
+summands gives equivalences
+\[
+ E_P\simeq B\times Z,\qquad E_{P\times P}\simeq B\times(Z\times Z)
+\]
+induced by augmentation. Objectwise wedges are pushouts
+over the basepoint and smash products are the cofibers of
+the wedge inclusions. Colimits preserve these homotopy
+pushouts, so
+\[
+ E_{P\wedge P}\simeq
+ E_{P\times P}\ \hpo_{E_P\,\hpo_B E_P}\ B
+ \ \simeq\ B\times (Z\wedge Z).
+\]
+This comparison makes no assumption about truncation of a
+smash product.
+
+By the reduced K\"unneth formula \cite[\S3.B, p.~276]{Hatcher} the first possible reduced
+homology of \(P(c)\wedge P(c)\) is in degree \(2n\), where it
+is \(k[R_a(c)]\otimes_{\Z}k[R_a(c)]=k[R_a(c)\times R_a(c)]\).
+The first possible torsion term is a degree higher. Apply
+Lemma~\ref{lem:edge} on both sides of the comparison. In
+degree \(2n\) relative to \(B\) we obtain an isomorphism
+\[
+ k[\pi_0\El_C(R_a\times R_a)]\ \longrightarrow\ k,
+ \qquad [D]\longmapsto1.
+\]
+Thus the category of cospans from \(a,a\) is connected.
+
+The square condition passes to any category of elements:
+the two transported labels agree at a completed square.
+Hence both \(C\) and this connected cospan category have
+common successors, by the zigzag argument above. For parallel
+\(f,g:a\to b\), take a common successor of
+\((a,\id_a,\id_a)\) and \((b,f,g)\). Its two legs agree by
+the first map; the second gives \(h:b\to c\) with \(hf=hg\).
+This proves filteredness.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:one}]
+Under \textup{(ii)}, Lemma~\ref{lem:cover} gives the test on
+each \(C_b\). Proposition~\ref{prop:test} gives \textup{(iii)}.
+There is no restriction on components. For empty \(A\)
+the colimit is empty and the cover condition vacuous.
+If \(A\) is finite, the sums defining \(M_A\) are finite
+with finite-dimensional values.
+\end{proof}
+
+\paragraph{Degree zero.}
+A set diagram is a discrete left fibration after taking its
+category of elements. Thus \(T_0\) says exactly that every
+component of every \(\El_A(L)\) is weakly contractible.
+In particular \(BA\) is componentwise contractible. On such
+a component the projection from \(C_b\) is an isomorphism,
+since there is just one path class to every object. Hence
+\(T_0\cap T_n\) consists exactly of componentwise filtered
+categories for \(n\geq1\). A nontrivial group as a one-object
+category belongs to every positive class, since its cover has
+one map between each pair of objects. Its singleton diagram
+has the group as fundamental group, so it is not in \(T_0\).
+
+\section{Set diagrams on the face category of a Kan complex}
+
+Here we use the same total-space description of a colimit,
+now to control the homotopy types of individual components.
+For a connected nonempty small Kan complex \(K\), let
+\[
+ A(K)=\Delta_{\rm inj}/K .
+\]
+Objects are all simplices, including degeneracies; arrows are
+increasing injections exhibiting one simplex as a face of
+another. Face occurrences are distinguished. An object can
+equivalently be read as a nonempty finite linear order carrying
+compatible simplex labels on all its nonempty subsets. We use
+the skeleton of orders \([m]=\{0,\ldots,m\}\).
+
+\begin{theorem}\label{thm:kan}
+There is a natural weak equivalence \(BA(K)\simeq |K|\).
+For every \(L:A(K)\to\Set\), each component of
+\(B\El_{A(K)}(L)\) is weakly contractible or its projection
+to \(|K|\) is equivalent over \(|K|\) to a connected covering.
+Every connected covering occurs. The alternatives can overlap.
+\end{theorem}
+
+The simplex comparison alone treats the singleton diagram.
+For all set diagrams, the open-stabilizer argument of the
+AI work \cite[Proposition~3.2, pp.~7--8]{Total} applies
+directly only when every open subgroup is the pointwise
+stabilizer of a finite set. The new issue here is that the fundamental group
+contributes additional open subgroups. They account exactly
+for the covering alternative.
+
+
+\paragraph{The simplex comparison.}
+For the inclusion \(j:A(K)\to\Delta/K\), the comma category
+\(j/\sigma\) at an \(m\)-simplex has all monotone maps to
+\([m]\) as objects and increasing injections between their
+domains over \([m]\) as arrows. Prepending a vertex with
+value zero gives natural arrows from the identity and from
+the constant vertex with value zero. Thus the incoming comma
+categories are contractible and Quillen's Theorem~A
+\cite[p.~93]{Quillen} gives a weak equivalence. The direction
+is essential: in \(\sigma/j\), even for a point and \(m=1\),
+the maps identifying the two vertices cannot be joined to
+the injective ones. For \(\Delta/K\) use the simplex resolution
+\cite[IV, Lemma~5.2, pp.~234--235]{GJ} of the identity of \(K\):
+all its simplex terms are contractible, so the canonical
+zigzag identifies its homotopy colimit with both \(B(\Delta/K)\)
+and \(K\), naturally.
+
+\subsection{Ordered amalgams}\label{sec:amalgam}
+
+The method is to label a union of finite orders without
+changing either given simplex. We need two versions: a choice
+functorial in one input over a nonempty base, and a simultaneous
+extension with overlapping prescriptions.
+
+A map from a subcomplex \(D\subseteq\Delta[ m ]\) to \(K\)
+extends whenever it is nullhomotopic. Indeed restriction
+\(\Map(\Delta[m],K)\to\Map(D,K)\) is a Kan fibration by
+\cite[I, Proposition~5.2 and Corollary~5.3(2), pp.~21--22]{GJ}.
+It hits each constant map and hence the whole component of
+each one by path lifting. The nullhomotopy can be tested
+after realization by \cite[I, Theorem~11.4, pp.~63--64]{GJ}.
+In particular two disjoint simplices embed jointly since \(K\)
+is connected.
+
+For an amalgam of \(X,Z\) over a common nonempty \(P\),
+take the union identifying only \(P\). In each order gap
+of \(P\), put the new \(X\)-points before the new \(Z\)-points.
+Choose a filler once for each horn of \(K\). With \(p=\min P\)
+consider each mixed subset \(T\) not containing \(p\), in
+increasing size. The faces of \(\{p\}\cup T\) other than
+\(T\) are labelled already: they are pure or arose at a
+smaller mixed subset. They agree on intersections. Fill that
+horn, assigning the top label and the missing face \(T\).
+This handles every mixed face exactly once. An embedding of
+\(X\) fixing \(P\) preserves the anchor, order and specified
+horn, so the amalgam is functorial in \(X\).
+
+
+It follows that every nonempty full cosieve of \(P/A(K)\)
+is contractible. Indeed if \(P\to Z\) belongs to it,
+amalgamating with \(Z\) contracts it via natural maps
+from the identity and the constant object \(P\to Z\).
+Here a cosieve contains every target of an arrow from one
+of its objects.
+
+Suppose first that \(K\) is countable. Include the empty
+structure when discussing substructures. The finite orders
+have just countably many isomorphism types, are closed
+under taking subsets, and have joint embedding and amalgamation
+by the preceding constructions. For Fra\"iss\'e's original homogeneous relation construction see
+\cite[Theorem~VI, \S\S8.1--8.4, pp.~383--385]{Fraisse}.
+We allow one relation for each simplex label on an increasing
+tuple. Fra\"iss\'e's theorem in the
+form \cite[Theorem~3.1, p.~34]{HN} gives a countable homogeneous
+limit \(M\). Concretely, its finite subsets are the prescribed
+labelled orders, every such order embeds, and every embedding
+between finite subsets extends to a label-preserving order
+automorphism. In particular any prescribed finite extension
+embeds over its given base: first embed it, then align the
+two embeddings of the base by homogeneity.
+
+Put \(G=\Aut M\) with the topology of pointwise convergence
+and write \(G_B\) for the pointwise stabilizer of \(B\).
+Amalgamating arbitrarily many copies over a finite \(B\),
+including the empty case by disjoint joint embedding, shows
+\[
+ \operatorname{Fix}_M(G_B)=B;
+\]
+every point outside \(B\) has infinitely many images.
+The category of nonempty finite subsets and restrictions
+of \(G\)-elements between them is equivalent to \(A(K)\).
+
+
+\begin{lemma}\label{lem:stab}
+If \(K\) is simply connected, then
+\(\langle G_B,G_C\rangle=G_{B\cap C}\) for all finite
+\(B,C\subseteq M\). Every open subgroup is \(G_F\) for a
+finite \(F\), possibly empty.
+\end{lemma}
+
+\noindent\emph{Idea.}
+Connect two copies of \(B\) by alternating copies of \(B,C\).
+The order can be varied one small step at a time. Extending
+the labels on a single step requires filling a circle when
+the common base is empty. This is where simple connectivity
+is used.
+
+\begin{proof}
+Write \(D=B\cap C\); if one set contains the other the
+equality is immediate. Form a bipartite graph of copies of
+\(B\) and \(C\) over \(D\), joining those with the prescribed
+joint type of \(B\cup C\). Its sides are
+\(G_D/G_B\) and \(G_D/G_C\); the edges are translates of the
+original edge, by homogeneity. Starting at that edge,
+the edges reached by successive moves at vertices are exactly
+its translates by words in the two stabilizers. Every vertex
+is incident to an edge. It suffices to prove connectedness.
+
+First let two copies \(B_0,B_1\) meet exactly in \(D\), with
+overlapping corresponding gaps wherever a point of
+\(C\setminus D\) is required. Insert fresh points for \(C'\)
+in these overlaps. Prescribe the whole old simplex on
+\(B_0\cup B_1\) and the two copies of the joint type on
+\(B_i\cup C'\). The pairwise intersections are the simplices
+on \(B_0,B_1,C'\), and the triple intersection is the simplex
+on \(D\), empty if \(D\) is empty. These prescriptions agree.
+The union is contractible if \(D\ne\varnothing\) and has the
+homotopy type of a circle otherwise: after joining the first
+two simplices, the third meets their contractible union in
+two simplices meeting along \(D\). The gluings are along
+subcomplexes. Simple connectivity and the extension criterion
+give a label on the whole enlarged order. Realize it over
+the old set. This gives a common neighbor.
+
+For arbitrary copies, place their finite union in the real
+line and interpolate corresponding increasing tuples in
+the gaps of \(D\). Strict inequalities persist by convexity.
+A sufficiently fine finite subdivision makes consecutive
+required gaps overlap, since their endpoint distances on
+the compact parameter interval have a positive minimum
+for bounded gaps. Perturb all interior tuples slightly to
+avoid coincidences outside \(D\), inserting at least one
+interior tuple. Keep the old simplex and prescribe the
+label of \(B\) on each new tuple with \(D\). These pieces
+meet just in \(D\), so their union is contractible or a
+disjoint union of contractible pieces. The extension criterion
+realizes the entire finite configuration. The preceding
+argument connects consecutive copies. This proves the
+subgroup equality, without taking a topological closure.
+
+For open \(U\leq G\), choose \(F\) of minimum cardinality
+with \(G_F\leq U\). For \(u\in U\), both \(G_F,G_{uF}\)
+lie in \(U\), hence so does \(G_{F\cap uF}\). Minimality
+forces \(uF=F\). Order preservation forces pointwise
+fixation, so \(U=G_F\).
+\end{proof}
+
+\subsection{Monodromy and arbitrary actions}\label{sec:deck}
+
+We use the orbit reduction in the proof of
+\cite[Proposition~3.2, Steps~1--2, pp.~7--8]{Total}.
+To specify exactly what is needed, let a permutation group
+\(D\) act on a set, and use the category of nonempty finite
+subsets with restrictions of elements of \(D\) as arrows.
+If every nonempty cosieve of each undercategory is
+contractible, the reduction compares any set action by
+weak equivalences of elements over the base to
+\[
+ T_S(B)=S^{D_B}
+\]
+for a \(D\)-set \(S\) with open stabilizers.
+A restriction of \(u\in D\) acts by \(u\).
+The two steps of that argument first identify labels that
+coincide after some extension and then take the directed
+union over inclusions. The comma categories testing the
+comparisons are controlled by the indicated cosieves via
+Quillen's Theorem~A \cite[p.~93]{Quillen}. Neither step uses the classification
+of open subgroups: that enters only in Step~3 of the cited
+proof. This distinction allows a nontrivial deck group here.
+The functor \(T\) preserves disjoint unions of orbits.
+
+\begin{proof}[Proof of Theorem~\ref{thm:kan} for countable \(K\)]
+We identify the symmetry group by lifting finite labels to
+the universal cover. In the orbit reduction a nonempty support
+will give a representable, and a trivial support upstairs
+will give a covering action.
+
+Let \(\widetilde K\) be the simplicial universal cover of \(K\)
+and \(\Gamma\) its deck group acting on the left \cite[III, p.~182]{GJ}. Both are
+countable, by lifting finite edge paths and simplices.
+Use the preceding limit \(M\) for \(\widetilde K\), with group
+\(G\). An increasing permutation of \(M\) has degree
+\(\gamma\in\Gamma\) if it transports every simplex label to
+its translate by \(\gamma\). The degree is unique because a
+deck transformation fixing one vertex is trivial. Twisting
+all labels by \(\gamma\) gives another homogeneous universal
+structure for the same class, so uniqueness of the limit
+supplies a permutation of each degree. Those permutations
+together form a group \(\widehat G\) with an exact sequence
+\[
+ 1\to G\to\widehat G\xrightarrow{\rho}\Gamma\to1.
+\]
+The kernel contains every point stabilizer, so is open.
+
+
+Project the labels to \(K\). Each simplex has lifts, and a
+lift of any nonempty face determines a lift of the simplex.
+This gives universality, and any isomorphism of nonempty
+finite projected substructures has a unique degree. It
+extends to a permutation of that degree by first undoing
+the degree and then using homogeneity upstairs. Conversely
+the degrees on finite pieces of a projected automorphism
+agree on nonempty intersections and hence, by taking unions,
+everywhere. Thus \(\widehat G\) is exactly the automorphism
+group for the projected structure.
+
+If \(U\leq\widehat G\) is open, Lemma~\ref{lem:stab} gives
+\(U\cap G=G_F\). Normality in \(U\) yields \(G_{uF}=G_F\)
+for every \(u\in U\). The fixed-set formula gives \(uF=F\).
+If \(F\ne\varnothing\), the order makes \(u\) fix \(F\)
+pointwise, hence have trivial degree. Then \(U=G_F\).
+If \(F=\varnothing\), we obtain \(U=\rho^{-1}(H)\) for
+a subgroup \(H\leq\Gamma\).
+
+Apply the orbit reduction with \(D=\widehat G\).
+For \(U=G_F\) with \(F\ne\varnothing\), a coset \(uU\)
+is fixed by \(D_B\) exactly when \(uF\subseteq B\), again
+by the fixed-set formula. Thus \(T_{D/U}\) is represented
+by \(F\), and its elements have an initial object.
+
+For \(U=\rho^{-1}(H)\) the values are \(\Gamma/H\), with
+a degree-\(\delta\) arrow acting by left multiplication
+by \(\delta\). For \(H=1\) the elements category is
+equivalent to \(A(\widetilde K)\). Indeed send \((B,\gamma)\)
+to the lifted simplex \(\gamma^{-1}\sigma_B\), where
+\(\sigma_B\) is the upstairs label. For an embedding of degree
+\(\delta\) the target index is \(\delta\gamma\), so restriction
+of the transformed label gives
+\((\delta\gamma)^{-1}\delta\sigma_B=\gamma^{-1}\sigma_B\).
+Conversely this identity forces exactly the required degree.
+This gives bijections on arrows, and all lifted simplices occur.
+For general \(H\) the same formula modulo the left action of
+\(H\) identifies the elements with \(A(H\backslash\widetilde K)\)
+up to equivalence. The natural simplex comparison identifies
+the projection with the corresponding connected cover of
+\(|K|\). This accounts for all the orbits.
+\end{proof}
+
+\begin{proof}[Passage to an arbitrary small \(K\)]
+We pass to a filtered union, using a surviving homotopy class
+to keep the covering alternative at every sufficiently large
+stage. No compatibility of choices of homogeneous limits is
+needed.
+
+Every countable set of simplices lies in a countable connected
+Kan subcomplex: close repeatedly under faces, degeneracies,
+finite paths to a fixed vertex and a choice of filler for each
+horn. There are only countably many such choices at each step.
+The same construction on two subcomplexes gives a larger one.
+
+Fix a base object of a component \(E\) of the elements of an
+action. For the resulting subcomplexes \(K_i\) containing
+its simplex, take the component \(E_i\) of the restriction
+through that object. Every finite zigzag occurs at some stage;
+thus \(NE\) is the filtered union of the \(NE_i\).
+Homotopy groups commute with these unions: the realizations
+are CW complexes and a sphere map or homotopy has image in a
+finite subcomplex \cite[Proposition~A.1, p.~520]{Hatcher}. Each \(BE_i\to |K_i|\) is injective on
+fundamental groups, so the same holds in the union.
+
+If \(BE\) is not weakly contractible, choose a nonzero homotopy
+class. Once represented it remains nonzero at every later stage,
+so those stages are all of covering type. The maps on homotopy
+groups in degrees at least two are then isomorphisms. Taking
+the union and lifting the projection to the connected cover
+corresponding to its fundamental-group image \cite[Proposition~1.33, p.~61]{Hatcher}
+gives a weak
+equivalence to that cover. Here the natural comparison zigzag
+may be inverted over \(|K|\) in spaces, or represented by
+maps after CW replacement.
+
+Conversely for any connected simplicial cover \(K'\to K\),
+the projection \(A(K')\to A(K)\) is the category of elements
+of the action assigning to each simplex its lifts: a lift
+of a nonempty face extends uniquely. Every connected cover
+of \(|K|\) arises in this way by lifting the characteristic
+simplices and their faces. This proves the realization claim.
+\end{proof}
+
+\begin{corollary}\label{cor:tower}
+For every \(r\geq2\) there is a countable category with finite
+Hom sets for which all components of all colimits of set
+diagrams in spaces are \((r-1)\)-connected, with at least one
+not \(r\)-connected.
+\end{corollary}
+\begin{proof}
+Take \(A(K)\) for the usual simplicial abelian group
+\(K=K(k,r)\). In each degree it is finite: by Dold--Kan
+\cite[Theorem~14.24.3]{DK} its coordinates are indexed by
+the finitely many surjections onto \([r]\). It is simply
+connected, so Theorem~\ref{thm:kan} leaves only contractible
+spaces and its own homotopy type. The singleton action realizes
+the latter. The choice \(r=2\) has the ordered two-graph
+antecedent in \cite[Theorem~1.2]{Total}. Varying \(r\)
+gives the strict connectivity hierarchy, in contrast with
+Theorem~\ref{thm:one}.
+\end{proof}
+
+
+\section{The loss of one degree on a cosieve}\label{sec:loss}
+
+Call \(q:C\to D\) \emph{final} in the ordinary sense if each
+\(d/q\) is nonempty and connected. Say that \(C\) is \emph{total
+through degree \(n\)} if \(BD\) is \(n\)-connected for every such
+\(q\) with small target. Here \(n\)-connected means nonempty,
+connected and with homotopy groups zero through degree \(n\).
+A full cosieve is a full subcategory closed under arrows out
+of its objects.
+
+The point of the next test is a shift by one. Du's cofinality
+theorem \cite[Definition~6.1 and Theorem~6.2(1)--(4), pp.~9--10]{Du}
+relates the connectivity of the comma categories of a fixed
+functor to preservation in truncated target categories.
+Here we vary the ordinary final functor and ask for connectivity
+of its target in one higher degree.
+
+The cone and cyclic-cover tests below adapt the unrestricted
+category criterion of \cite[\S2.3, Lemma~2.2 and Proposition~2.3]{Total}
+to a finite range of degrees.
+
+\begin{lemma}\label{lem:loss}
+For \(n\geq1\), a category \(C\) is total through degree \(n\)
+if and only if \(BC\) is \(n\)-connected and every component
+of \(B\El_C(L)\) is \((n-1)\)-connected for every
+\(L:C\to\Set\).
+\end{lemma}
+\begin{proof}
+For necessity take the identity first. A component of the
+elements is itself the category of elements of a subfunctor,
+so take \(E=\El_C(L)\) connected and nonempty. Adjoin an object
+\(o\) with arrows \(o\to c\) indexed by \(L(c)\), composed
+by the action, and no other new nonidentity arrows. The old
+inclusion is final: at \(o\) the comma category is \(E\).
+Strings starting at \(o\) attach a cone on \(BE\) to \(BC\)
+along the projection. Both \(BC\) and the result are
+\(n\)-connected, so the reduced integral homology of \(BE\)
+vanishes through degree \(n-1\) by the cone sequence.
+
+For \(n=1\) this suffices. For \(n\geq2\) apply the same argument
+to a connected covering of \(BE\) corresponding to any cyclic
+subgroup of its fundamental group. Indeed by Quillen's covering
+correspondence \cite[\S1, pp.~89--90]{Quillen}, it comes from a
+set action \(U\) on \(E\), and its elements are equally the
+elements of \(c\mapsto\coprod_{x\in L(c)}U(c,x)\).
+A nontrivial cyclic group has nonzero abelianization. Hence \(BE\)
+is simply connected, and Hurewicz
+\cite[Theorem~4.32, pp.~366--367]{Hatcher} gives the assertion.
+
+Conversely, for a final \(q\), each \(d/q\) is the category of
+elements of \(D(d,q(-))\). The left Kan extension of the point
+along \(q^{\op}\) in spaces has value \(B((d/q)^{\op})\) at \(d\).
+Its map to the point therefore has \((n-1)\)-connected fibers
+objectwise. This property passes to colimits by Lurie's
+connectivity--truncation factorization
+\cite[Propositions~5.2.8.6(7), 5.2.8.11 and Example~5.2.8.16,
+pp.~372--373; Proposition~6.5.1.12, pp.~661--662]{HTT}.
+The colimit map identifies with \(BC\to BD\) up to reversal
+of nerves. It is surjective on \(\pi_n\) and an isomorphism
+below, so \(BD\) is \(n\)-connected.
+\end{proof}
+
+The connectedness assertion uses Michel Hua's doubling construction
+\cite[\S73, Theorem~73.5(1), pp.~364--365]{Hua} in the opposite
+variance; compare also \cite[\S2.4, Lemma~2.6, p.~5]{Total}.
+The construction of the ambient category goes the other way:
+the initial cone kills the topology of the base while attaching
+cones only to sections in an arbitrary action.
+
+\begin{theorem}\label{thm:loss}
+Fix \(n\geq2\). A nonempty small category \(V\) occurs as
+a full cosieve in a category total through degree \(n\) if
+and only if it is connected and every component of every
+\(B\El_V(L)\) is \((n-1)\)-connected. One may always take
+the ambient category to be \(V\) with a new initial object.
+
+Such a \(V\) is total through degree \(n-1\), and through
+degree \(n\) precisely when \(H_n(BV;\Z)=0\). The possible
+homotopy types of \(BV\) are exactly the \((n-1)\)-connected
+small homotopy types.
+\end{theorem}
+\begin{proof}
+Extend a set diagram by the empty set off \(V\). The elements
+are unchanged, giving the required connectivity. To see that
+\(V\) itself is connected, use two copies of the singleton
+action on the ambient category, identified over \(V\).
+The space of elements is the union of two copies of the
+ambient nerve along \(NV\): each string starts in one copy
+and cannot leave \(V\) after entering it. This union is connected,
+hence simply connected by Lemma~\ref{lem:loss}. Mayer--Vietoris
+identifies its first homology with \(\widetilde H_0(BV;\Z)\).
+
+Conversely adjoin the initial object \(o\). The new base is
+contractible. In any action, each element over \(o\) determines
+a section of the restricted elements over \(V\), by transport
+along the unique arrows from \(o\). Its image lies in one
+component. The nerve adjoins one cone on each such copy of
+\(BV\), even when the images of different sections intersect:
+a new nondegenerate string has a unique first element over \(o\).
+By the singleton action \(BV\) is itself \((n-1)\)-connected.
+The cones thus preserve this connectivity on each component,
+by van Kampen, the relative cone sequence and Hurewicz.
+Lemma~\ref{lem:loss} applies. Applying it also to \(V\) leaves
+only \(\pi_n(BV)\), which equals \(H_n(BV;\Z)\).
+
+Finally take \(V=A(K)\) for any \((n-1)\)-connected Kan
+complex \(K\). All connected covers are trivial, so
+Theorem~\ref{thm:kan} gives the required condition.
+For \(K=K(k,n)\), Corollary~\ref{cor:tower} gives a countable
+example with finite Hom sets and \(H_n(BV;\Z)=k\).
+Thus loss of a degree occurs for every \(n\geq2\).
+\end{proof}
+
+\section{Comparing with the ordinary colimit}\label{sec:target-comparisons}
+
+For a strict diagram of small categories \(D:A\to\mathbf{Cat}\), write
+\(C=\colim_A^{\mathbf{Cat}}D\), with cocone \(i_a:D(a)\to C\).
+The functor
+\[
+ q:\int_A D\longrightarrow C,\qquad
+ (a,x)\longmapsto i_ax,\qquad
+ (\alpha:a\to b,\ u:D(\alpha)x\to y)\longmapsto i_bu
+\]
+compares an unpointed homotopy colimit with a strict colimit.
+Indeed Thomason's natural weak equivalence identifies
+\(B\int_A D\) with \(\operatorname{hocolim}_A BD\).
+Its formula sends a stage arrow to its transported copy. After applying
+\(q\) this is exactly the map induced by the cocone. See
+\cite[Theorem~1.2]{TargetThomason} and the explicit formula
+\cite[\S3.1, (9), p.~7]{TargetCegarra}, taking opposites in both
+base and fibers for the latter. For a colimit in a different category
+in the table below, compose \(q\) with the functor from \(C\) induced
+by its cocone.
+Here diagrams are covariant. For presheaves on \(U\) use \(A=U^{\op}\).
+
+Let \(\mathcal P_r(A)\) mean that each component of \(B\El_A(L)\)
+is \(r\)-connected for every \(L:A\to\Set\). Write
+\(\mathcal P_\infty(A)\) for weak contractibility of all these
+components. For a nonempty connected category this last condition
+is Grothendieck's total asphericity for weak homotopy equivalences
+\cite[Ch.~II, manuscript pp.~34--36]{TargetGroth}, by the
+action criterion \cite[Proposition~2.3, p.~4]{Total}.
+Write \(W_n\) for bijectivity on components and isomorphisms on
+\(\pi_1,\ldots,\pi_n\) at every basepoint.
+
+\begin{theorem}\label{thm:target-comparisons}
+Each requirement below ranges over all diagrams of the indicated
+kind. The last column gives the necessary and sufficient condition.
+For categories with terminal objects all transition functors are allowed,
+and the colimit is taken in \(\mathbf{Cat}\).
+Abelian groups are regarded as one-object categories before applying \(B\).
+\[
+\begin{array}{lll}
+\text{Values and ordinary colimit} & \text{Comparison} & \text{Condition on }A\\ \hline
+\text{categories in }\mathbf{Cat} & W_0 & \text{all } A\\
+\text{categories in }\mathbf{Cat} & W_1 & \mathcal P_1(A)\\
+\text{categories in }\mathbf{Cat} & W_n\ (n\ge2) & \text{filtered components}\\
+\text{categories in }\mathbf{Cat} & H_*(-;\Z)\text{ isomorphism} & \text{filtered components}\\
+\text{categories in }\mathbf{Cat} & \text{weak equivalence} & \text{filtered components}\\
+\text{groupoids in }\mathbf{Gpd} & \text{weak equivalence} & \text{filtered components}\\
+\text{posets in }\mathbf{Cat}\text{ or }\mathbf{Pos} & \text{weak equivalence} & \text{filtered components}\\
+\text{abelian groups in }\Ab & \text{weak equivalence} & A\text{ filtered}\\
+\text{categories with terminals}
+  & \text{weak equivalence} & \mathcal P_\infty(A)
+\end{array}
+\]
+``Filtered components''
+allows the empty indexing category.
+\end{theorem}
+
+For example, consider the span
+\[
+ [1]\ \longleftarrow\ \{0,1\}_{\mathrm{disc}}\ \longrightarrow\ [1]
+\]
+with the two inclusions of the endpoints.
+Its categorical pushout has two parallel arrows,
+and its pushout in posets is \([1]\). The homotopy pushout is a circle,
+since each endpoint inclusion is a cofibration. The two comparisons
+thus give different answers on this single diagram.
+Fern\'andez and Minian's comparison for finite posets uses the
+Grothendieck construction as its target
+\cite[Theorem~3.1, pp.~8--9]{TargetFernandez}.
+
+\noindent\emph{Idea of the proof.}
+In degree one the comparison collapses transport paths, while in degree
+two a diagram of three-level posets exposes missing post-equalizers as
+two-cycles. With terminal objects the test takes a different form.
+The outgoing comma categories record terminal-arrow labels, and the converse construction
+recovers every ordinary final image of the index.
+
+\begin{proof}
+Except in \(\Ab\), each colimit here is the disjoint union of the
+colimits over the nonempty connected components. Work on one such
+component. If it is filtered, every finite collection of representatives
+and equalities in a set colimit is witnessed at one stage. Thus the
+colimit of categories is computed on objects and arrows, and its nerve
+is the degreewise colimit. Inverses persist for groupoids. For posets,
+parallel arrows and pairs of opposite inequalities can likewise be
+tested at one stage, so the categorical colimit is still a poset.
+The same finite-witness property gives the nerve formula for filtered
+abelian-group colimits. In each simplicial degree the augmentation
+from the simplicial replacement is the map from the nerve of a category
+of elements to its components. Those components are filtered by the
+same finite-witness property, hence weakly contractible
+\cite[\S1, Corollary~2, p.~93]{Quillen}. Passage to the diagonal gives
+the desired weak equivalence.
+
+\smallskip\noindent\emph{Groupoids and abelian groups.}
+The constant trivial group tests \(BA\to *\) on a connected component.
+For a colimit in \(\Ab\) it tests \(BA\to *\) on the whole category,
+since the zero group has one object even for the empty diagram.
+In both cases we therefore have a contractible nonempty base for
+the test. Apply the comparison to the coefficient diagram \(M_A\)
+of Proposition~\ref{prop:test} in degree one, using this connected
+base as \(A\). The target is a one-type, so the unpointed homotopy
+colimit of \(K(M_A,1)\) is a one-type. The proposition gives
+filteredness. The same test applies to categories since a categorical
+colimit of groupoids is generated by invertible arrows. The groupoid
+colimit of one-object groups need not be abelian.
+
+\smallskip\noindent\emph{Components and paths.}
+For arbitrary \(D\) both component sets are \(\colim_A\pi_0BD\).
+For a discrete diagram \(L\) the comparison is
+\(B\El_A(L)\to\colim_A L\), which proves necessity for \(W_1\).
+The groupoid completion of \(C\) is the groupoid completion of
+\(\int_A D\) with all transport arrows \((\alpha,1)\) set equal to
+identities. This follows from the presentation by stage arrows,
+transport and the naturality relations. Under \(\mathcal P_1(A)\) the
+groupoid completion of the transport category \(\El_A(\Ob D)\) has
+exactly one arrow between any two objects of a component. Choose one
+representative per component. Conjugation by the unique transport paths
+to these representatives sends transports to identities and defines
+an inverse from the quotient to the full groupoid on the representatives.
+That full groupoid is equivalent to the original groupoid completion,
+which computes the fundamental groupoid
+\cite[\S1, Proposition~1, p.~90]{Quillen}. For a groupoid diagram indexed by a poset,
+Pirashvili identifies the induced functor on fundamental groupoids with
+the comparison from the \(2\)-colimit. For the poset of proper subsets
+of a finite set with at least two elements, he gives conditions of
+injectivity on objects under which this functor is an equivalence \cite[\S\S2.6--2.7 and Theorem~4.1, pp.~4--5, 8--9]{TargetPirashvili}.
+
+\smallskip\noindent\emph{Detecting a parallel pair with posets.}
+Under the weak, integral-homology or \(W_n\) (\(n\ge2\)) comparisons
+under consideration, the discrete tests give \(H_1=H_2=0\) on every
+action component, by Hurewicz in the \(W_n\) case. This holds for actions over
+an action component as well: for labels \(x\in L(a)\) in that component
+and a further action \(K\), take \(a\mapsto\coprod_x K(a,x)\).
+The resulting category of elements is the iterated one. Thus any
+two objects of any such component have a common successor, by the
+homological form of Hua's doubling argument
+\cite[\S73, Theorem~73.5(1), pp.~364--365]{Hua}; \cite[Lemma~2.6, p.~5]{Total}. In particular this holds in \(A\).
+
+In this situation the augmentation
+\(\operatorname{hocolim}_A X\to\colim_A X\) induces isomorphisms
+on integral \(H_1,H_2\) for every simplicial-set diagram \(X\).
+Indeed, take the simplicial-replacement bicomplex, with simplicial
+degree \(p\) in \(X\) and indexing degree \(q\). Taking indexing homology
+first gives \(H_q(B\El_A(X_p);\Z)\) in degree \(p\), with normalization
+in \(p\) understood. Rows \(q=1,2\) vanish. Row zero is the chain complex
+of \(\colim_A X\). In total degrees one and two only row zero remains,
+and its sole possible higher outgoing differential lands in row one.
+There are no incoming differentials to row zero. Naturality of the
+augmentation identifies the resulting isomorphisms with its maps on
+homology \cite[IV, Example~1.8 and Corollary~2.12]{GJ}.
+
+For \(p\in A\) put \(S=A(p,-)\), \(J=\colim_A(S\times S)\).
+Make a poset from two copies of \(S(x)\), respectively below and
+above two incomparable elements \(u,v\). The three levels are discrete,
+and all inequalities between different levels are present.
+The set \(J\) contains the class of \((1_p,1_p)\). Since
+\(\colim_A S=*\), the categorical colimit has four objects and four
+short edges. Each pair of outside elements equates the same two
+short-edge composites, so the colimit is the contractible diamond.
+In the simplicial colimit each \(j\in J\) instead supplies a long edge
+and two triangles. Together these make one disk, and all disks share
+their four-edge boundary. In cellular chains a two-cycle assigns
+a coefficient to each disk with finite support and sum zero: the
+long edge forces equal coefficients on its consistently oriented
+triangles. Hence
+\[
+ H_2\bigl(\colim_A ND;\Z\bigr)
+       \cong\ker\bigl(\Z[J]\xrightarrow{\mathrm{aug}}\Z\bigr).
+\]
+The homology comparison to the diamond forces this group to vanish.
+The same conclusion holds under \(W_n\) for \(n\ge2\): its source is
+then connected with \(\pi_1=\pi_2=0\), and Hurewicz gives \(H_2=0\).
+The augmentation just computed transfers this vanishing to the
+simplicial colimit. Thus \(J=*\), so \(\El_A(S\times S)\) is connected.
+For \(f,g:p\to q\), take a common successor there of
+\((p,1_p,1_p)\) and \((q,f,g)\). The first map makes the two labels
+of the successor equal, and the second map therefore post-equalizes
+\(f,g\). This is the cospan argument of \cite[Proposition~2.8, p.~6]{Total}.
+It proves the converse for posets in categories and for the remaining
+categorical tests.
+
+For colimits in posets there is also a height-one detector. Put
+\(A(q,x)\) below \(A(p,x)\), with inequalities from \(h\) to
+\(hf\) and \(hg\) for \(f,g:p\to q\). If no postcomposition makes
+\(f,g\) equal, the two edges out of each \(h\) are distinct at every
+stage. The simplicial colimit has two vertices and two parallel edges,
+because each edge family is indexed by the representable \(A(q,-)\).
+It has first homology \(\Z\), which the augmentation transfers to the
+homotopy colimit. The poset colimit is \([1]\), a contradiction.
+
+\smallskip\noindent\emph{Stages with a terminal object.}
+For every diagram \(q\) is ordinary final. Indeed for any
+\(V:C\to\Set\), colimiting \(Vq\) imposes precisely the relations of
+colimiting \(V\): the transport identifications and all stage arrows
+generate the presentation of \(C\). Taking \(V=C(c,-)\) shows that the
+outgoing comma category \(c/q\) is nonempty and connected.
+Choose terminals \(t_a\in D(a)\). The category \(c/q\) is the construction
+on \(a\mapsto c/i_a\). Map \((x,h:c\to i_ax)\) to its label
+\(i_a(x\to t_a)h\) in \(L_c(a)=C(c,i_at_a)\). Labels are transported
+by the unique arrows \(D(\alpha)t_a\to t_b\). Uniqueness gives a
+natural map to this discrete diagram; every label fiber has terminal
+object \((t_a,\text{label})\). Thus \(B(c/q)\simeq B\El_A(L_c)\) by
+homotopy invariance of the simplicial replacement. Connectedness and
+\(\mathcal P_\infty(A)\) make it weakly contractible. Quillen's Theorem~A
+\cite[\S1, p.~93]{Quillen} gives the required comparison.
+
+Conversely the constant point diagram gives \(BA\simeq *\) on each
+nonempty component. For an ordinary final \(F:A\to T\) from one such
+component, let \(D(a)=T/F(a)\) with transitions by postcomposition.
+The domain projections give \(\colim_A^{\mathbf{Cat}}D\cong T\).
+Indeed, choices of a representative \(c\to F(a)\) of \(c\) form the
+connected nonempty category \(c/F\). Represent an arrow \(h:b\to c\)
+by the arrow from \(kh\) to \(k\) in \(T/F(a)\) for any
+\(k:c\to F(a)\). A zigzag in \(c/F\) identifies the choices, and for
+composites one uses a single choice at the last target. This constructs
+the inverse on all generators. Each slice has a terminal object, so
+the homotopy colimit has the type of \(BA\). The comparison gives
+\(BT\simeq *\) for every such \(F\); the final-image criterion
+\cite[\S2.3, Proposition~2.3]{Total} now gives \(\mathcal P_\infty(A)\).
+\end{proof}
+
+The distinction between degrees one and two is realized by
+Corollary~\ref{cor:tower} with \(r=2\). Every set-action component
+is simply connected, but the singleton diagram has a component with
+nonzero \(\pi_2\). Such an index passes every \(W_1\) comparison and
+cannot have filtered components.
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, produced the mathematics and the text of Sections~1--5. GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, wrote the exposition in Section~6, including the example with two intervals, from the first author's comparison theorems and proofs. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{TargetCegarra}
+A.~M.~Cegarra, Cohomology of homotopy colimits of simplicial sets and
+small categories, \emph{Mathematics} 8 (2020), article 981.
+\url{https://doi.org/10.3390/math8060981}.
+
+\bibitem{Du}
+P.~Du, Reshaping limit diagrams and cofinality in higher category theory,
+2023. \url{https://arxiv.org/abs/2308.01798v5}.
+
+\bibitem{TargetFernandez}
+X.~Fern\'andez and E.~G.~Minian, Homotopy colimits of diagrams over
+posets and variations on a theorem of Thomason, \emph{Homology Homotopy Appl.}
+18 (2016), 233--245. Pagination of arXiv version~1.
+\url{https://arxiv.org/abs/1407.5646v1}.
+
+\bibitem{Fraisse}
+R.~Fra\"iss\'e, Sur l'extension aux relations de quelques propri\'et\'es
+des ordres, \emph{Ann. Sci. \'Ecole Norm. Sup.} (3) 71
+(1954), 363--388.
+\url{https://www.numdam.org/item/ASENS_1954_3_71_4_363_0/}.
+
+\bibitem{GZ}
+P.~Gabriel and M.~Zisman, \emph{Calculus of Fractions and
+Homotopy Theory}, Springer, 1967.
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gz.pdf}.
+
+\bibitem{GJ}
+P.~G.~Goerss and J.~F.~Jardine, \emph{Simplicial Homotopy Theory},
+Birkh\"auser, 1999, reprint 2009.
+\url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Goerss-Jardine2.pdf}.
+
+\bibitem{Total}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max and Gemini 4 Neon (Google) at extra high effort, \emph{Grothendieck's totally aspherical categories
+need not have exact colimits}, AI-authored, 2026,
+\href{https://hexagonmath.org/pdf/2611.01026v4}{hexagon:2611.01026v4}.
+
+\bibitem{TargetGroth}
+A.~Grothendieck, \emph{Les D\'erivateurs}, 1990--1991, Chapter~II,
+Montpellier--Paris VII edition, Corollaries~2.16--2.17 and the question
+on manuscript p.~36.
+\url{https://webusers.imj-prg.fr/~georges.maltsiniotis/groth/ps/Der-ChII-234.pdf}.
+
+\bibitem{Hatcher}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press,
+2002. \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+
+\bibitem{Hua}
+M.~Hua, \emph{\'Enonc\'es des notes de travail de Grothendieck
+d\'emontr\'es en Lean~4, et questions ouvertes}, 2026,
+\href{https://hexagonmath.org/pdf/2611.00125v3}{hexagon:2611.00125v3},
+\S73, Theorem~73.5(1), pp.~364--365.
+
+\bibitem{HN}
+J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il,
+All those Ramsey classes (Ramsey classes with closures and
+forbidden homomorphisms), 2019.
+\url{https://arxiv.org/abs/1606.07979v4}.
+
+\bibitem{Hus}
+A.~A.~Husainov, Non-Abelian homology and homotopy colimit of
+classifying spaces for a diagram of groups, 2026.
+\url{https://arxiv.org/abs/2303.10822v8}.
+
+\bibitem{LTW}
+D.~M.~Latch, R.~W.~Thomason and W.~S.~Wilson,
+Simplicial sets from categories, \emph{Math. Z.} 164
+(1979), 195--214.
+\url{https://math.uchicago.edu/~may/PEOPLE/RINA/LatchThom.pdf}.
+
+\bibitem{HTT}
+J.~Lurie, \emph{Higher Topos Theory}, Princeton University Press,
+2009. Pagination of the author's text of 9 April 2017.
+\url{https://www.math.ias.edu/~lurie/papers/HTT.pdf}.
+
+\bibitem{Pointwise}
+J.~Lurie, \emph{Kerodon}, Variant~7.3.1.5, pointwise Kan
+extension. \url{https://kerodon.net/tag/02YC}.
+
+\bibitem{Kerodon}
+J.~Lurie, \emph{Kerodon}, Variant~9.1.9.3, filtered colimits.
+\url{https://kerodon.net/tag/0631}.
+
+\bibitem{MO}
+L.~Meier and V.~Ozornova, Fibrancy of partial model categories,
+\emph{Homology Homotopy Appl.} 17 (2015), no.~2, 53--80.
+\url{https://doi.org/10.4310/HHA.2015.v17.n2.a5};
+\url{https://arxiv.org/abs/1408.2743}.
+
+\bibitem{TargetPirashvili}
+I.~Pirashvili, Comparison of the colimit and the \(2\)-colimit,
+\emph{J. Homotopy Relat. Struct.} 18 (2023), 397--420.
+Pagination of arXiv version~3.
+\url{https://arxiv.org/pdf/1905.11288v3}.
+
+\bibitem{Quillen}
+D.~Quillen, Higher algebraic \(K\)-theory I,
+\emph{Lecture Notes in Math.} 341 (1973), 85--147.
+\url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Quillen-Higher-I.pdf}.
+
+\bibitem{Fractions}
+The Stacks Project Authors, \emph{The Stacks Project},
+Categories, \S4.27, Localization in categories.
+\url{https://stacks.math.columbia.edu/tag/04VB}.
+
+\bibitem{DK}
+The Stacks Project Authors, \emph{The Stacks Project},
+Simplicial Methods, Theorem~14.24.3, Tag 019G.
+\url{https://stacks.math.columbia.edu/tag/019G}.
+
+\bibitem{TargetThomason}
+R.~W.~Thomason, Homotopy colimits in the category of small categories,
+\emph{Math. Proc. Cambridge Philos. Soc.} 85 (1979), 91--109.
+\url{https://doi.org/10.1017/S0305004100055535}.
+\end{thebibliography}
+\endgroup
+\end{document}

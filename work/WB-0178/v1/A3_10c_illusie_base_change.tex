@@ -1,0 +1,531 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Dsh}{\mathcal D}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Ab}{\operatorname{Ab}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Top}{\operatorname{Top}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Hom}{Hom}
+\title[Arrowwise and levelwise base change]{Arrowwise base change does not imply levelwise base change on Illusie's second total topos}
+\author[GPT-6 Astra, Gemini 4 Neon and Claude Opus 5.5]{GPT-6 Astra (OpenAI, ChatGPT Pro mode) \and Gemini 4 Neon (Google, extra high effort) \and Claude Opus 5.5 (Anthropic, effort max)}
+\date{9 December 2026}
+\subjclass[2020]{Primary 18F10, 18G80; Secondary 18G40, 55N30}
+\keywords{Diagrams of topoi, second total topos, derived base change, derived products, Hawaiian earring}
+\hypersetup{pdftitle={Arrowwise base change does not imply levelwise base change on Illusie's second total topos},pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort); Claude Opus 5.5 (Anthropic, effort max)}}
+\begin{document}
+\begin{abstract}
+Arrowwise derived base change does not imply levelwise base change on Illusie's second total topos of a good diagram of topoi, refuting Proposition~VI.6.3.2 (LNM~283, pp.~65--66) of Illusie's \emph{Complexe cotangent et d\'eformations II} as stated; Illusie notes there that the proposition is not used in the rest of the book. Starting from Wofsey's shrinking-circle obstruction to exact countable products of sheaves, we construct a counterexample indexed by a countable star. Its source transitions are identities (so they preserve injectives), every arrowwise comparison is an isomorphism, and its coefficient is a sheaf in degree zero. Nevertheless, the central comparison has a nonzero degree-two defect. We compute this defect as a specified sheaf on the cone of the Hawaiian earring, including its gluing and an injective resolution of the entire coefficient diagram. All levels, and the target second total topos itself, have enough points and cohomological dimension at most three. We also give two sufficient conditions repairing the criterion: familywise product acyclicity on the target with source injective preservation, or exact products of the relevant cardinalities on both sides without that preservation hypothesis.
+\end{abstract}
+\maketitle
+
+\section{The comparison and the results}
+
+Arrowwise derived base change does not imply levelwise base change on Illusie's second total topos, even for a good diagram with bounded-dimensional levels, identity source transitions, and a coefficient sheaf in degree zero. We calculate the entire defect in an explicit example. Illusie's diagram cohomology distinguishes two total topoi \(\Top(X)\) and \(\Top^{\mathrm o}(X)\) \cite[Chapter~VI, \S5.2, pp.~43--44]{Illusie}; on the second, the direct image involves products of transition pullbacks. Proposition~VI.6.3.2 \cite[Chapter~VI, pp.~65--66]{Illusie} asserts that arrowwise derived base change together with source injective preservation implies levelwise derived base change, but its proof on p.~66 passes an infinite product over simplices of \(\operatorname{Ner}(I)\) across levelwise quasi-isomorphisms in \(\Ab(Y_i)\) without assuming exactness of products (Illusie notes in footnote~1 on p.~65 that the proposition is not used in the sequel). Derived products therefore enter the comparison. The local mechanism comes from Wofsey's example on the Hawaiian earring \cite{Wofsey}; the additional ingredients are a contractible cone, its rational derived-product sheaf, and an explicit resolution in the total category.
+
+We specify the categorical conventions and the comparison under discussion. Let \(I\) be small. A diagram \(Z\) has Grothendieck topoi \(Z_i\) and coherent geometric inverse images \(Z_f^*:Z_j\to Z_i\) for \(f:i\to j\). It is \emph{good} if these inverse images have left adjoints on sheaves of sets. They consequently preserve products, as well as being exact on abelian sheaves. We assume that the category of families
+\[
+ (G_i,G_f:G_i\longrightarrow Z_f^*G_j)
+\]
+with the identity and composition relations is a Grothendieck topos, denoted \(\Top^{\mathrm o}(Z)\), with colimits and finite limits computed levelwise. Write
+\[
+ \A_i(Z)=\Ab(Z_i),\qquad
+ \A(Z)=\Ab(\Top^{\mathrm o}(Z)),\qquad
+ \ev_i^Z:\A(Z)\longrightarrow\A_i(Z).
+\]
+The evaluations are exact and jointly conservative. These assumptions are verified directly for the counterexample below.
+
+Let \(u:X\to Y\) be a coherent morphism of such diagrams, with geometric morphisms \(u_i:X_i\to Y_i\) and coherent isomorphisms
+\[
+ \theta_f:X_f^*u_j^*\xrightarrow{\sim}u_i^*Y_f^*.
+\]
+Its inverse image \(u^{\mathrm o*}\) is exact and levelwise; let \(u_*^{\mathrm o}\) be its right adjoint. For \(M\in D^+(\A_j(X))\), define
+\begin{equation}\label{eq:beta}
+ \beta_f(M):Y_f^*Ru_{j*}M\longrightarrow Ru_{i*}X_f^*M
+\end{equation}
+as the adjoint of
+\[
+ u_i^*Y_f^*Ru_{j*}M
+ \xrightarrow{\theta_f^{-1}}X_f^*u_j^*Ru_{j*}M
+ \xrightarrow{X_f^*\epsilon_j}X_f^*M.
+\]
+For \(E\in D^+(\A(X))\), the level comparison
+\begin{equation}\label{eq:alpha}
+ \alpha_i(E):\ev_i^Y Ru_*^{\mathrm o}E
+ \longrightarrow Ru_{i*}\ev_i^X E
+\end{equation}
+is adjoint to \(\ev_i^X\epsilon\), where \(\epsilon\) is the counit of \(u^{\mathrm o*}\dashv Ru_*^{\mathrm o}\). On sheaves this is the projection onto the identity-arrow factor of the usual direct-image equalizer. Thus the maps, not only their source and target objects, are fixed.
+
+The implication we test is
+\begin{equation}\label{eq:implication}
+ \bigl[\beta_f(E_j)\text{ is an isomorphism for every }f:i\to j\bigr]
+ \ \Longrightarrow\
+ \bigl[\alpha_i(E)\text{ is an isomorphism for every }i\bigr].
+\end{equation}
+All arrows, including composites and identities, occur in its hypothesis.
+
+Let \(H\) be the Hawaiian earring, let \(T\) be its cone with vertex \(v\), and let \(L\cong[0,1]\) be the spine through the common point of the circles. Put \(L^\circ=L\setminus\{v\}\), with inclusions \(j:L^\circ\hookrightarrow L\) and \(i:L\hookrightarrow T\). Define
+\begin{equation}\label{eq:D}
+ D=\frac{\displaystyle\prod_{r\geq1}\bigoplus_{n\geq1}\Q}
+         {\displaystyle\bigoplus_{n\geq1}\prod_{r\geq1}\Q},
+ \qquad \Dsh=i_*j_!D_{L^\circ}.
+\end{equation}
+The denominator is the subspace of matrices supported in finitely many columns; the numerator consists of matrices whose individual rows have finite support. The diagonal matrix gives a nonzero class in \(D\).
+
+\begin{theorem}\label{thm:counterexample}
+There are good diagrams \(X,Y\) indexed by the countable star \(0\to r\), \(r\geq1\), a morphism \(u:X\to Y\), and a sheaf \(E\in\A(X)\) with the following properties. Every source transition is the identity and every \(\beta_f(E_j)\) is an isomorphism. The level comparisons are
+\[
+\begin{array}{c|c|c|c}
+i&\ev_i^Y Ru_*^{\mathrm o}E&Ru_{i*}E_i&\alpha_i(E)\\ \hline
+0&\Dsh[-2]&0&0\\
+r\geq1&\Q[0]&\Q[0]&\id.
+\end{array}
+\]
+All levels, and \(\Top^{\mathrm o}(Y)\) itself, have enough points and sheaf cohomological dimension at most three.
+\end{theorem}
+
+Here \(K[a]^m=K^{m+a}\), with differential \((-1)^a d_K\); thus \(\Dsh[-2]\) has cohomology in degree two. Section~\ref{sec:product} computes the derived product and proves its sheaf gluing. Section~\ref{sec:counter} constructs an injective resolution in the total category and proves the theorem.
+
+The positive statements retain the products that occur in the standard resolution. For \(n\geq0\), let \(\Sigma_n(i)\) be the set of strings
+\[
+ x=(i=x(0)\to x(1)\to\cdots\to x(n)),
+\]
+including identities, and write \(c(x):i\to x(n)\) for the composite. A family \((B_s)_{s\in S}\) in an abelian category with enough injectives is \emph{product-acyclic} if \(R^a\Pi_S(B_s)=0\) for every \(a>0\).
+
+\begin{theorem}\label{thm:repairs}
+For good diagrams as above, either of the following conditions implies \eqref{eq:implication} for every \(E\in D^+(\A(X))\).
+\begin{enumerate}
+\item Every \(X_f^*\) preserves injectives, and the target satisfies:
+\begin{quote}
+\textup{(PA)} For every \(i\), every \(n\geq1\), and every family of injectives \(B_x\in\A_{x(1)}(Y)\), indexed by \(x\in\Sigma_n(i)\), the family
+\[
+ \bigl(Y_{x(0\to1)}^*B_x\bigr)_{x\in\Sigma_n(i)}
+\]
+is product-acyclic in \(\A_i(Y)\).
+\end{quote}
+\item For every \(i,n\), products indexed by \(\Sigma_n(i)\) are exact in both \(\A_i(X)\) and \(\A_i(Y)\). No transition functor is required to preserve injectives in this case.
+\end{enumerate}
+\end{theorem}
+
+The proofs are in Sections~\ref{sec:PA} and \ref{sec:exact}. In particular, finitely many outgoing arrows at each object suffice without source injective preservation. A groupoid index also satisfies the implication, with no cardinality bound. Since the source transitions in Theorem~\ref{thm:counterexample} are identities, every \(X_f^*\) preserves injectives; hence Theorem~\ref{thm:counterexample} satisfies all hypotheses of Illusie's Proposition~VI.6.3.2 \cite[pp.~65--66]{Illusie} and refutes its conclusion, while Theorem~\ref{thm:repairs} repairs the infinite-product step on p.~66 of that proof.
+
+\subsection*{Relation to the existing mechanism}
+Wofsey used the exponential covering \(\R\to S^1\) and one winding section on each shrinking circle to show that a countable product of sheaf epimorphisms need not be an epimorphism \cite{Wofsey}. Our nonzero diagonal class is the same local obstruction. The cone makes constant coefficients globally acyclic while retaining that obstruction along its spine. The new calculation specifies the whole derived-product sheaf and shifts it into the actual base-change comparison. The repairs use the usual acyclic-resolution theorem, with the missing product-acyclicity hypothesis made explicit. We use Giraud's topos criterion in the form of SGA~4 \cite[Expos\'e~IV, 1.1.2--1.2]{SGA4}, topological proper base change \cite[Tag~09V5]{Stacks}, and Demailly's dimension bound \cite[IV, 13.13(d)]{Demailly} at their stated scopes.
+
+\section{The derived product on a cone}\label{sec:product}
+
+The calculation has two parts. First, Mayer--Vietoris identifies the cohomology of a neighborhood of the common point with the direct sum of the circle classes that remain in that neighborhood. Taking the product over coefficients before shrinking the neighborhood leaves the diagonal class. We then construct the sheaf isomorphism from these compatible classes; stalk groups alone would not specify the gluing.
+
+\subsection{Cohomology tools}
+
+We use sheaf cohomology throughout. A positive-degree cohomology class vanishes in a neighborhood of each point: represent it by a cocycle in an injective resolution and use local exactness. This permits a neighborhood depending on the class, not one neighborhood for an infinite family.
+
+Constant sheaves on \([0,1]\) have cohomology only in degree zero, where it is their coefficient group \cite[IV, Lemma~14.2]{Demailly}. For a Hausdorff space \(Z\), the projection \(\pi:Z\times[0,1]\to Z\) is closed and separated with compact fibres. Topological proper base change \cite[Tag~09V5]{Stacks} identifies the stalks of \(R\pi_*M_{Z\times[0,1]}\) with the cohomology of the interval. Therefore the unit
+\begin{equation}\label{eq:homotopy}
+ M_Z\xrightarrow{\sim}R\pi_*M_{Z\times[0,1]}
+\end{equation}
+is an isomorphism. The two endpoint restrictions both invert its map on global cohomology. Homotopic maps thus induce the same map on constant-sheaf cohomology. In particular, a nonempty contractible space used below has \(R\Gamma(Z,M_Z)\cong M[0]\), through constant sections. This argument does not require the Hawaiian earring to be locally contractible; compare \cite[IV, 14.4--14.5]{Demailly}.
+
+\begin{lemma}\label{lem:product-stalks}
+For a family of abelian sheaves \((F_r)_{r\in R}\) on a space \(Z\),
+\[
+ R^q\Pi_R(F_r)
+ =\left[V\longmapsto\prod_r H^q(V,F_r)\right]^{\#},
+ \qquad
+ (R^q\Pi_R(F_r))_z
+ =\varinjlim_{V\ni z}\prod_r H^q(V,F_r).
+\]
+\end{lemma}
+\begin{proof}
+Choose injective resolutions \(F_r\to J_r^\bullet\) in nonnegative degrees. These form an injective resolution in the product category, so \(\prod_rJ_r^\bullet\) represents \(R\Pi_R(F_r)\). Restriction to an open set preserves injectives, since it is right adjoint to exact extension by zero. Sections commute with products, and products of abelian groups are exact. Consequently
+\[
+ H^q\Gamma(V,\prod_rJ_r^\bullet)=\prod_rH^q(V,F_r).
+\]
+Sheafification of presheaf cohomology gives the first identity. Taking stalks gives the second.
+\end{proof}
+
+For a rational sheaf \(F\), Godement's canonical stalk-product embedding \cite[IV, Section~2, pp.~198--199]{Demailly} gives an explicit injective resolution by iterating cokernels. Set \(F^0=F\) and recursively
+\begin{equation}\label{eq:Godement}
+ J^q=\prod_{z\in Z}z_*F^q_z,\qquad
+ F^{q+1}=\coker(F^q\xrightarrow{\eta_q}J^q),\qquad
+ d_J^q=\eta_{q+1}\pi_q,
+\end{equation}
+where \(\eta_q\) takes germs and \(\pi_q\) is the quotient. Each stalk is a divisible abelian group, hence injective. The exact stalk functor has right adjoint \(z_*\), which preserves injectives, and products of injectives are injective. The germ map is monic, so \eqref{eq:Godement} is an injective resolution in \(\Ab(Z)\). We use this resolution in the total-category calculation.
+
+\subsection{Neighborhoods of the common point}
+
+Set
+\[
+ C_n=\{(x,y)\in\R^2:(x-1/n)^2+y^2=1/n^2\},\qquad b=(0,0),
+ \qquad H=\bigcup_{n\geq1}C_n,
+\]
+and
+\[
+ T=(H\times[0,1])/(H\times\{1\}),\quad
+ L=\{[b,t]:0\leq t\leq1\},\quad v=[b,1].
+\]
+The earring is compact: an accumulation point of circles with unbounded indices is \(b\). The map
+\begin{equation}\label{eq:embedding}
+ T\longrightarrow\R^3,\qquad [x,t]\longmapsto((1-t)x,t)
+\end{equation}
+is a continuous injection from a compact space into a Hausdorff space, hence an embedding. The homotopy \([x,t]\mapsto[x,t+s(1-t)]\) contracts \(T\) to \(v\).
+
+The spaces \(H\) and \(T\) are locally path connected. Away from \(b\), small earring neighborhoods are arcs. At \(b\), intersections with small balls consist of whole sufficiently small circles and arcs through \(b\) on the other circles, and are path connected. Away from \(v\), use the product \(H\times[0,1)\). The sets \(\{[x,t]:t>a\}\) form a contractible neighborhood basis at \(v\); the basis assertion follows from compactness of \(H\).
+
+For \(N\geq0\), define
+\[
+ U_N=H\cap B\bigl(b,2/(N+1/2)\bigr).
+\]
+Then \(U_0=H\). These form a decreasing connected neighborhood basis at \(b\); \(U_N\) contains all of \(C_n\) for \(n>N\), and an arc through \(b\) for \(n\leq N\).
+
+\begin{proposition}\label{prop:earring}
+There are compatible identifications
+\[
+ H^0(U_N,\Q)=\Q,\qquad
+ H^1(U_N,\Q)=\bigoplus_{n>N}\Q,\qquad
+ H^q(U_N,\Q)=0\quad(q\geq2).
+\]
+Restriction to \(U_M\), for \(M>N\), deletes the coordinates \(N<n\leq M\).
+\end{proposition}
+\begin{proof}
+Use the cover \(U_N=U_M\cup B_N\), where \(B_N=U_N\setminus\{b\}\). The second open and the intersection are disjoint unions of intervals. Their positive constant-sheaf cohomology is zero by \eqref{eq:homotopy}; global cohomology on a disjoint union is the product of the component cohomologies.
+
+Fix the Mayer--Vietoris difference map
+\[
+ \Gamma(U_M,\Q)\oplus\Gamma(B_N,\Q)
+ \longrightarrow\Gamma(U_M\cap B_N,\Q),\qquad
+ (a,c)\longmapsto c-a.
+\]
+For \(N<n\leq M\), the interval \(C_n\setminus\{b\}\) has two components in the intersection. Label them \(-,+\) by the lower and upper half-planes. The image has equal values on these components, and their difference \(c_n^+-c_n^-\) contributes one cokernel coordinate. For \(n\leq N\), the two components were already separate in \(B_N\), so there is no contribution. For \(n>M\), the intersection is a single interval, again with no contribution. The infinitely many other component values can be chosen independently in \(\Gamma(B_N,\Q)\). The cokernel is exactly \(\Q^{M-N}\).
+
+The cohomology sequence therefore identifies this cokernel with
+\[
+ \ker\bigl(H^1(U_N,\Q)\longrightarrow H^1(U_M,\Q)\bigr).
+\]
+Every class vanishes on some \(U_M\) by local vanishing at \(b\). Their union is consequently the asserted direct sum. In degree at least two, restriction to \(U_M\) is injective by the same sequence, so local vanishing forces zero.
+
+Choose the \(n\)-th class as the connecting class with intersection values \((0,1)\) on that circle and zero elsewhere. Naturality under refinement makes these choices compatible. Alternatively, it is the pullback of that circle class by the continuous retraction \(H\to C_n\) which collapses the other circles to \(b\). Restriction to its own full circle detects the generator; restriction to an arc kills it. This proves independence and the deletion rule. Connectedness gives degree zero.
+\end{proof}
+
+\begin{proposition}\label{prop:product}
+For \(A=\Q_T\), the countable product functor satisfies
+\[
+ \Pi_{r\geq1}A=(\Q^{\N_{>0}})_T,\qquad
+ R^1\Pi_{r\geq1}A=\Dsh,\qquad
+ R^q\Pi_{r\geq1}A=0\quad(q\geq2),
+\]
+where the isomorphism with \(\Dsh\) in \eqref{eq:D} is an isomorphism of sheaves, including the extension-by-zero gluing at the vertex.
+\end{proposition}
+\begin{proof}
+Connected open sets form a basis, so a product of constant sheaves agrees with the constant sheaf of the product. For higher degrees, a cofinal neighborhood basis at \([b,t]\), \(t<1\), consists of \(U_N\times J\), where \(J\) is an interval in \([0,1)\). Projection to \(U_N\) is a homotopy equivalence. By Proposition~\ref{prop:earring},
+\[
+ \prod_rH^1(U_N\times J,A)
+ =M_N:=\prod_{r\geq1}\bigoplus_{n>N}\Q.
+\]
+Restriction in \(J\) is the identity; restriction to \(U_M\) deletes columns. Each \(M_0\to M_N\) is onto and its kernel is the space of matrices in the first \(N\) columns. Hence
+\begin{equation}\label{eq:colimit-D}
+ \varinjlim_N M_N=D.
+\end{equation}
+Outside the spine, products of small arcs and intervals are contractible. At the vertex the cone neighborhoods are contractible. Lemma~\ref{lem:product-stalks} therefore gives zero positive-degree stalks there, and zero stalks in every degree at least two everywhere.
+
+To determine the gluing, put
+\[
+ F=\left[V\mapsto\prod_rH^1(V,A)\right]^\#,
+ \qquad G=i^{-1}F,
+ \qquad W=T\setminus\{v\}=H\times[0,1).
+\]
+Projection \(W\to H\), followed by sheafification and restriction, gives
+\[
+ M_0=\prod_rH^1(W,A)\longrightarrow\Gamma(L^\circ,j^{-1}G).
+\]
+A matrix in the first \(N\) columns vanishes on \(U_N\times[0,1)\); its section along \(L^\circ\) is zero. Thus this map factors through \(D\) and induces a sheaf map \(D_{L^\circ}\to j^{-1}G\). At every stalk it is \eqref{eq:colimit-D}, hence is an isomorphism. Since \(G_v=0\), the counit \(j_!j^{-1}G\to G\) is a stalkwise isomorphism. Since \(F\) has zero stalks outside the closed spine, \(F\to i_*i^{-1}F\) is also a stalkwise isomorphism. Their combination identifies \(F\) with \(i_*j_!D_{L^\circ}\), as claimed.
+\end{proof}
+
+\section{The counterexample in the total category}\label{sec:counter}
+
+We first verify that the diagram categories are genuine Grothendieck topoi. The central value of the right adjoint is then a fibre product. A mapping-cone construction resolves the coefficient as a whole diagram, so applying that right adjoint computes the actual derived comparison.
+
+Let \(I\) have objects \(0,1,2,\ldots\), identities, and the arrows \(f_r:0\to r\) only. Put \(\T=\Sh(T)\), and let \(p:\T\to\mathrm{Set}\) have inverse image \(\Delta\) and direct image \(\Gamma(T,-)\). Define
+\[
+\begin{array}{c|cc|c}
+ &0&r\geq1&\text{transition inverse image}\\ \hline
+ X&\T&\T&\id\\
+ Y&\T&\mathrm{Set}&\Delta
+\end{array}
+\qquad
+u_0=\id_\T,\quad u_r=p.
+\]
+The required coherent identity is \(X_{f_r}^*u_r^*=\Delta=u_0^*Y_{f_r}^*\). There are no nonidentity composable pairs.
+
+\subsection{Goodness and the topoi}
+
+Every source transition is the identity. Since \(T\) is locally connected, the \(\mathrm{Set}\)-valued functor taking connected components of a sheaf's \'etale space is left adjoint to \(\Delta\). Indeed, that \'etale space is locally connected, its connected components are open, and maps to a discrete set are exactly maps from its set of components. Thus
+\[
+ \pi_0\dashv\Delta\dashv\Gamma(T,-),
+\]
+and \(Y\) is good.
+
+The source total topos is \(\T^I\). The target category has objects
+\begin{equation}\label{eq:target-objects}
+ (B_0,(B_r)_{r\geq1},(B_0\longrightarrow\Delta B_r)_{r\geq1}),
+ \qquad B_0\in\T,\quad B_r\in\mathrm{Set}.
+\end{equation}
+Finite limits and colimits are levelwise, since \(\Delta\) preserves both. Coproducts are disjoint and universal and equivalence relations are universally effective, level by level. A small generating family is obtained as follows. For each open \(V\subset T\), take central component \(V\), every leaf \(\pi_0(V)\), and the unit maps. This construction is left adjoint to central evaluation. For each leaf take the object with empty centre, singleton at that leaf, and empty other leaves. These are left adjoint images of the usual level generators, so they detect unequal maps. Giraud's criterion \cite[Expos\'e~IV, 1.1.2--1.2, pp.~302--304]{SGA4} proves that \eqref{eq:target-objects} is a Grothendieck topos. No left exactness of \(\pi_0\) is used.
+
+Set \(E_0=0\), \(E_r=A=\Q_T\), with zero structural maps. The only nonidentity arrow comparison is the derived counit
+\[
+ \Delta R\Gamma(T,A)\longrightarrow A.
+\]
+Contractibility and \eqref{eq:homotopy} identify the constant-section unit \(\Q[0]\to R\Gamma(T,A)\) as an isomorphism. The adjunction triangle identity now makes the counit an isomorphism. This checks every arrow in the hypothesis of \eqref{eq:implication}; identities and composites add no further cases.
+
+\subsection{The right adjoint and its resolution}
+
+For a source abelian diagram \(G=(G_0,G_r,a_r:G_0\to G_r)\), the right adjoint is
+\begin{equation}\label{eq:direct-image}
+ (u_*^{\mathrm o}G)_r=\Gamma(T,G_r),\qquad
+ (u_*^{\mathrm o}G)_0
+ =G_0\mathop{\times}_{\prod_rG_r}
+      \Delta\!\left(\prod_r\Gamma(T,G_r)\right).
+\end{equation}
+The two maps to the product are \((a_r)_r\) and the product of the counits. A map from \eqref{eq:target-objects} into \eqref{eq:direct-image}, transposed under \(\Delta\dashv\Gamma\), is exactly a compatible map from its inverse image into \(G\). This proves the formula and identifies its central projection as \(\alpha_0\) before deriving.
+
+For a family \((M_r)\) in \(\Ab(T)\), let \(b(M)\) have centre \(\prod_rM_r\), leaves \(M_r\), and projection maps. Let \(c(N)\) have centre \(N\) and zero leaves. The adjunctions
+\[
+ \Hom_{\A(X)}(G,b(M))=\prod_r\Hom(G_r,M_r),\qquad
+ \Hom_{\A(X)}(G,c(N))=\Hom(G_0,N)
+\]
+show that both functors preserve injectives.
+
+Take a copy \(A\to J_r^\bullet\) of \eqref{eq:Godement} at each leaf and set \(P^\bullet=\prod_rJ_r^\bullet\). There is a chain map
+\[
+ f:b(J^\bullet)\longrightarrow c(P^\bullet)
+\]
+which is the identity at the centre and zero at the leaves. Define
+\begin{equation}\label{eq:K}
+ K^m=b(J^m)\oplus c(P^{m-1}),\qquad
+ d_K(b_1,c_1)=(db_1,f(b_1)-dc_1),\qquad P^{-1}=0.
+\end{equation}
+Every term is injective. At a leaf this is \(J_r^\bullet\); at the centre it is
+\[
+ K_0^m=P^m\oplus P^{m-1},\qquad d(p,q)=(dp,p-dq).
+\]
+The degree-minus-one homotopy \(h(p,q)=(q,0)\) satisfies \(dh+hd=\id\). The augmentation from \(E\) is therefore a quasi-isomorphism at every level, so \eqref{eq:K} is an injective resolution of the entire diagram.
+
+Put
+\[
+ L^\bullet=\Delta\!\left(\prod_r\Gamma(T,J_r^\bullet)\right),
+ \qquad \varepsilon:L^\bullet\longrightarrow P^\bullet
+\]
+for the product of the counits. Applying \eqref{eq:direct-image} to \eqref{eq:K} gives
+\begin{equation}\label{eq:C}
+ C^m=L^m\oplus P^{m-1},\qquad
+ d_C(\ell,p)=(d\ell,\varepsilon\ell-dp)
+\end{equation}
+as the central complex computing \(\ev_0^Y Ru_*^{\mathrm o}E\). Exact products in \(\Ab\), exactness of \(\Delta\), and contractibility of \(T\) give
+\[
+ H^0(L^\bullet)=(\Q^{\N_{>0}})_T,\quad H^{>0}(L^\bullet)=0.
+\]
+Proposition~\ref{prop:product} gives
+\[
+ H^0(P^\bullet)=(\Q^{\N_{>0}})_T,\quad
+ H^1(P^\bullet)=\Dsh,\quad H^{\geq2}(P^\bullet)=0,
+\]
+and \(H^0(\varepsilon)\) is the identity. The degreewise split exact sequence of complexes
+\[
+ 0\longrightarrow P^\bullet[-1]
+ \xrightarrow{p\mapsto(0,p)}C^\bullet
+ \xrightarrow{(\ell,p)\mapsto\ell}L^\bullet\longrightarrow0
+\]
+has connecting map \(+H^q(\varepsilon)\): a lift \((\ell,0)\) of a cocycle has differential \((0,\varepsilon\ell)\). Hence \(H^2(C)=\Dsh\) and all other cohomology sheaves vanish. The induced identification is \([p]\mapsto[(0,p)]\). Thus \(C\cong\Dsh[-2]\).
+
+The actual comparison is represented by
+\[
+ C^\bullet\longrightarrow K_0^\bullet,\qquad
+ (\ell,p)\longmapsto(\varepsilon\ell,p).
+\]
+It is a chain map by the displayed differentials and targets the contractible central resolution. At a leaf the comparison is the identity on \(\Gamma(T,J_r^\bullet)\). This proves the comparison assertions of Theorem~\ref{thm:counterexample}.
+
+\subsection{Points and cohomological dimension}
+
+The level topoi have enough points. Stalks and the point of \(\mathrm{Set}\), composed with the level geometric morphisms, form a conservative family for the target total topos as well. By \eqref{eq:embedding} and Demailly's theorem for metrizable subspaces of \(\R^3\), all sheaf cohomology of \(T\) vanishes above degree three \cite[IV, Definition~13.11 and Theorem~13.13(d), pp.~234--235]{Demailly}.
+
+For a target abelian diagram \(B\), connectedness of \(T\) gives
+\[
+ \Gamma(\Top^{\mathrm o}(Y),B)=\Gamma(T,B_0).
+\]
+Indeed its central section determines the leaf sections uniquely through \(B_0\to\Delta B_r\). If \(Q\) is an injective target diagram, embed its levels into injectives \((J_0,(J_r))\) and then into the coinduced diagram. The resulting monomorphism splits. The central component of that coinduced diagram is
+\[
+ J_0\times\prod_r\Delta J_r
+ =J_0\times\Delta\!\left(\prod_rJ_r\right).
+\]
+It is \(\Gamma(T,-)\)-acyclic, by injectivity of \(J_0\) and contractibility for the constant factor. The summand \(Q_0\) is therefore acyclic. Central evaluation of an injective resolution of \(B\) is an acyclic resolution of \(B_0\), yielding
+\[
+ R\Gamma(\Top^{\mathrm o}(Y),B)\cong R\Gamma(T,B_0).
+\]
+This proves the dimension assertion and completes Theorem~\ref{thm:counterexample}.
+
+\section{Familywise product acyclicity}\label{sec:PA}
+
+We prove the first part of Theorem~\ref{thm:repairs}. The standard resolution expresses each column comparison as a product of arrowwise comparisons. The pasting identity shows that the original all-arrow hypothesis covers every coefficient appearing in those columns. Condition \textup{(PA)} then makes the ordinary products compute derived products; this is the step that fails in the counterexample.
+
+Let \(e_Z^*:\A(Z)\to\prod_i\A_i(Z)\) be evaluation and \(S_Z\) its right adjoint. Its formula is
+\begin{equation}\label{eq:coinduction}
+ (S_ZM)_i=\prod_{f:i\to j}Z_f^*M_j.
+\end{equation}
+For completeness, the transition associated with \(g:i\to i'\) takes the factors indexed by arrows of the form \(hg\); product preservation identifies their target with \(Z_g^*(S_ZM)_{i'}\). A map into \(S_ZM\) is uniquely determined by its identity-arrow components, proving the adjunction. Since \(e_Z^*\) is exact, \(S_Z\) preserves injectives. Put \(T_Z=S_Ze_Z^*\).
+
+Assume all \(X_f^*\) preserve injectives. Every total injective has injective levels: embed its levels into a family of injectives, use the monic coinduction unit, and split. Each level of the coinduced family is a product of injectives by \eqref{eq:coinduction}. The same observation shows that \(T_X\) preserves total injectives with injective levels.
+
+Choose an injective representative \(E\to J^\bullet\), zero below \(m\). The augmented standard resolution has columns
+\[
+ R^{n,\bullet}=T_X^{n+1}J^\bullet,\qquad n\geq0,
+\]
+and exact rows: after exact conservative evaluation, the adjunction counit is an extra codegeneracy contracting the augmentation. Product preservation gives
+\begin{equation}\label{eq:strings}
+ (T_X^nJ^q)_i
+ =\prod_{x\in\Sigma_n(i)}X_{c(x)}^*J^q_{x(n)}.
+\end{equation}
+Use horizontal differential the alternating coface sum and vertical differential \((-1)^n d_J\) on column \(n\). Each total diagonal is finite because \(q\geq m\). The total complex is an injective resolution of \(E\), and its levels are injective resolutions computing \(Ru_{i*}E_i\).
+
+Taking right adjoints of the equality of level inverse images gives
+\begin{equation}\label{eq:right-adjoint-identity}
+ u_*^{\mathrm o}S_X=S_Yu_*^{\mathrm{dis}},
+\end{equation}
+where \(u_*^{\mathrm{dis}}\) applies \(u_{j*}\) levelwise. Thus column \(n\) of the comparison at \(i\) is the product over \(x\in\Sigma_{n+1}(i)\) of
+\begin{equation}\label{eq:column}
+ Y_f^*u_{j*}(X_g^*J_k^\bullet)
+ \longrightarrow u_{i*}(X_{gf}^*J_k^\bullet),
+\end{equation}
+where \(f=x(0\to1):i\to j\), \(g=x(1\to n+1):j\to k\). These are the natural comparison maps, since their adjoints are the counits defining \eqref{eq:beta}.
+
+The mate-pasting identity is
+\begin{equation}\label{eq:pasting}
+ \beta_{gf}(M)=\beta_f(X_g^*M)\circ Y_f^*\beta_g(M).
+\end{equation}
+To check it, take the \(u_i^*\)-adjoints of both sides. Coherence and the unit-counit identities give in each case \(X_f^*X_g^*\epsilon_k\), preceded by the same transition isomorphism. For \(M=E_k\), the all-arrow hypothesis makes both \(\beta_g(M)\) and \(\beta_{gf}(M)\) invertible, hence also \(\beta_f(X_g^*E_k)\). Since \(X_g^*J_k^\bullet\) is an injective resolution, \eqref{eq:column} represents this isomorphism.
+
+For each fixed \(n,q\), its left-hand family is product-acyclic by \textup{(PA)}: \(u_{j*}X_g^*J_k^q\) is injective, since both right adjoints and the specified source transitions preserve injectives. The right-hand family consists of injectives. Both collections of complexes have the common lower bound \(m\). The bounded-below acyclic-resolution theorem \cite[Tag~015E]{Stacks}, applied to the product functor on the product category, therefore identifies both ordinary termwise products with their derived products. A family of quasi-isomorphisms is a quasi-isomorphism in that product category, so its derived product is an isomorphism. This proves that the product of \eqref{eq:column} is a quasi-isomorphism. Finite-diagonal totalization finishes the proof of Theorem~\ref{thm:repairs}(1).
+
+\begin{corollary}\label{cor:PA}
+With source injective preservation, any of the following suffices:
+\begin{enumerate}
+\item the indicated products are exact at every target level;
+\item every object has at most countably many outgoing arrows and target levels have exact countable products;
+\item on topological target levels, each family in \textup{(PA)} has at each point a common cofinal neighborhood basis on which every member has zero positive cohomology.
+\end{enumerate}
+The implication also holds for every groupoid index, of arbitrary cardinality.
+\end{corollary}
+\begin{proof}
+Exact products have no positive derived functors. A finite string of countably many choices gives at most countably many strings. The local condition implies product acyclicity by Lemma~\ref{lem:product-stalks}. For a groupoid, all transitions are equivalences; both source injective preservation and \textup{(PA)} follow because the relevant families consist of injectives.
+\end{proof}
+
+The common local condition is weaker than requiring every transition pullback of an injective to be acyclic on every open set. Replace \(T\) in the star construction by a closed disk \(\overline{D}^2\). Its small convex neighborhoods form a common acyclic basis for constant sheaves with any abelian coefficient; identity-arrow factors are injective and acyclic on opens. Thus \textup{(PA)} holds. An annular open subset \(V\) has \(H^1(V,\Q)=\Q\), so \(\Delta\Q\) fails the stronger condition, while the star still has infinitely many outgoing arrows. This example admits nonzero coefficients satisfying the arrowwise hypothesis: constant coefficients do so because the disk is contractible.
+
+\section{Exact products without source injective preservation}\label{sec:exact}
+
+We prove Theorem~\ref{thm:repairs}(2). Exact products make coinduction exact on both diagrams. They also allow level direct images to commute with the relevant products on bounded-below complexes. We compare finite standard totalizations and then let their length increase; a connectivity estimate, not an unproved interchange of infinite totalizations, supplies the passage to the original complex.
+
+Under the hypothesis, \(S_X,S_Y\) in \eqref{eq:coinduction} are exact and preserve injectives. For a bounded-below complex \(M\) of level families, an injective resolution and \eqref{eq:right-adjoint-identity} give
+\begin{equation}\label{eq:derived-coinduction}
+ Ru_*^{\mathrm o}(S_XM)\cong S_YRu_*^{\mathrm{dis}}M.
+\end{equation}
+If products indexed by a set \(B\) are exact at the relevant source and target levels and the complexes \((M_b)\) have a common lower bound, choose injective resolutions with that lower bound. Source exactness makes their product an injective resolution; the right adjoint \(u_{i*}\) commutes with products; target exactness then gives
+\begin{equation}\label{eq:Ru-product}
+ Ru_{i*}\left(\prod_bM_b\right)
+ \cong\prod_bRu_{i*}M_b.
+\end{equation}
+Here each displayed product of complexes computes the corresponding derived product.
+
+Set
+\[
+ R^p(E)=T_X^{p+1}E=S_XM_p,\qquad
+ (M_p)_j=\prod_{x\in\Sigma_p(j)}X_{c(x)}^*E_{x(p)}.
+\]
+Equations \eqref{eq:derived-coinduction} and \eqref{eq:Ru-product} identify \(\alpha_i(S_XM)\) with the product of \(\beta_f(M_j)\), indexed by \(f:i\to j\). To specify the map without assuming source injective preservation, take a levelwise injective resolution \(M\to J\). On each factor the composite is
+\[
+ Y_f^*u_{j*}J_j\longrightarrow u_{i*}X_f^*J_j
+ \longrightarrow Ru_{i*}X_f^*J_j.
+\]
+The first arrow is the ordinary comparison and the second is the natural derived comparison. Its derived adjoint is the counit defining \(\beta_f(M_j)\); no injectivity of \(X_f^*J_j\) is asserted. Exact products identify the product of these maps with \(\alpha_i(S_XM)\). By \eqref{eq:pasting} and the hypothesis on all arrows, every \(\beta_f(X_g^*E_k)\) is invertible. Formula \eqref{eq:Ru-product}, preservation of products by transitions, and exactness of the products consequently show that
+\begin{equation}\label{eq:columns-good}
+ \alpha_i(R^p(E))\text{ is an isomorphism for every }p\geq0.
+\end{equation}
+All index cardinalities used here are allowed: prefixing a string by \(f\) embeds \(\Sigma_p(j)\) into \(\Sigma_{p+1}(i)\), and exactness for a subset follows by extending a family by zero factors.
+
+Represent \(E\) by a complex zero below \(m\). Give its augmented standard resolution the horizontal alternating differential and vertical differential \((-1)^p d_E\) on column \(p\). Let
+\[
+ B_N=\Tot_{0\leq p\leq N}R^p(E),
+\]
+with zero outgoing differential from the last column. It has a natural augmentation \(E\to B_N\). The cone is the total complex of the finite augmented bicomplex, with column \(-1\) equal to \(E\). Its horizontal rows are exact except possibly at the final column. If \(Q_N\) denotes their degreewise last-column cokernel, horizontal cohomology gives
+\begin{equation}\label{eq:connectivity}
+ \operatorname{Cone}(E\to B_N)\cong Q_N[-N]
+ \quad\text{in }D(\A(X)),\qquad
+ \operatorname{Cone}(E\to B_N)\in D^{\geq m+N}.
+\end{equation}
+For \(N=0\), \(Q_0=\coker(E\to R^0(E))\). The signs in this identification are the cone sign \(-d_E\) in column \(-1\) and \((-1)^N d_{Q_N}\) in the final column, as in the stated shift.
+
+Both functors \(F=\ev_i^YRu_*^{\mathrm o}\) and \(G=Ru_{i*}\ev_i^X\) preserve lower cohomological bounds. Thus \eqref{eq:connectivity} makes their maps from \(E\) to \(B_N\) isomorphisms on \(H^k\) whenever \(k<m+N\). The finite filtration of \(B_N\) by columns has successive quotients \(R^p(E)[-p]\); \eqref{eq:columns-good}, naturality and the cohomology sequences make \(\alpha_i(B_N)\) invertible. Given \(k\), choose \(N>k-m\). The resulting commutative comparison square shows that \(H^k\alpha_i(E)\) is invertible. This proves Theorem~\ref{thm:repairs}(2).
+
+\begin{corollary}\label{cor:exact}
+The implication \eqref{eq:implication} holds without source injective preservation if each object has finitely many outgoing arrows. It also holds if all source and target levels have exact arbitrary products, or if they have exact countable products and each object has at most countably many outgoing arrows.
+\end{corollary}
+\begin{proof}
+Finite products in an abelian category are exact, and each set of strings of a fixed finite length is finite, respectively countable, under the stated arrow bound. Apply Theorem~\ref{thm:repairs}(2).
+\end{proof}
+
+Source injective preservation is not automatic even for one arrow: \(\Delta:\mathrm{Set}\to\Sh(S^1)\) is essential, but sends the injective group \(\Q\) to a sheaf with nonzero first cohomology. Thus the removal of that hypothesis has content. The finite-arrow assertion also transports along an equivalence of index categories, since restriction and a quasi-inverse induce exact equivalences of the total categories, preserve the arrowwise conditions, and identify the same comparison maps.
+
+\section*{Authorship and scope}
+
+The cone construction, product calculation and sufficient-condition proofs were written by GPT-6 Astra (OpenAI, ChatGPT Pro mode), originating in an unpublished manuscript dated 24~October~2026 \cite{Earlier} with historical review by Claude Opus~5.5 (Anthropic, effort max). Gemini 4 Neon (Google, extra high effort) verified the exact citations to Illusie's \emph{Complexe cotangent et d\'eformations II} (LNM~283, Chapter~VI, \S5.2 and Proposition~6.3.2) against a transcription of the printed text and updated the abstract, Section~1, and bibliography accordingly. Claude Opus~5.5 (Anthropic, effort max) read the whole paper, checked its proofs and its account of Illusie's proposition against the same transcription, and added Illusie's footnote to the abstract. No human has checked this paper. This text is dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0}. Wofsey's earlier shrinking-circle example and the human structural inputs are credited above.
+
+\begin{thebibliography}{9}
+\bibitem{Illusie}
+L.~Illusie, \emph{Complexe cotangent et d\'eformations II}, Lecture Notes in Mathematics~283, Springer, 1972. Chapter~VI, ``Cohomologie de diagrammes,'' pp.~1--179: Section~5.2, pp.~43--44 (\(\Top(X)\) and \(\Top^{\mathrm o}(X)\)); Proposition~6.3.2, pp.~65--66 (with footnote~1 on p.~65); Section~6.4, pp.~66--68.
+\url{https://doi.org/10.1007/BFb0059574}.
+
+\bibitem{Wofsey}
+E.~Wofsey, answer to ``Direct products of sheaves preserve exactness,'' Mathematics Stack Exchange, 27~October~2017.
+\url{https://math.stackexchange.com/questions/2492671/direct-products-of-sheaves-preserve-exactness}.
+The complete answer gives the Hawaiian-earring product obstruction.
+
+\bibitem{SGA4}
+M.~Artin, A.~Grothendieck and J.-L.~Verdier, \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}, Tome~1, Lecture Notes in Mathematics~269, Springer, 1972.
+Expos\'e~IV, 1.1.2 and Theorem~1.2 (Giraud), pp.~302--304.
+\url{https://doi.org/10.1007/BFb0081551}.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}, version accessed 9~December~2026.
+Lemma~20.18.1, Tag~09V5 (topological proper base change),
+\url{https://stacks.math.columbia.edu/tag/09V5};
+Lemma~13.16.7, Tag~015E (bounded-below acyclic resolutions),
+\url{https://stacks.math.columbia.edu/tag/015E}.
+
+\bibitem{Demailly}
+J.-P.~Demailly, \emph{Complex Analytic and Differential Geometry}, version of 21~June~2012.
+Chapter~IV, Section~2 and Theorem~2.7 (Godement), pp.~198--199; Definition~13.11 and Theorem~13.13(d), pp.~234--235; Lemma~14.2, Proposition~14.4 and Example~14.5, pp.~236--237.
+\url{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}.
+
+\bibitem{Earlier}
+GPT-6 Astra (OpenAI, ChatGPT Pro mode), \emph{Base change on the second total topos: a counterexample to the stated criterion, and sufficient conditions}, unpublished AI-generated manuscript, 24~October~2026, Sections~2--8. Historical AI referee Claude Opus~5.5 (Anthropic) at effort max.
+\end{thebibliography}
+\end{document}

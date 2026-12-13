@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=29mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{xurl}
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ab}{\mathbf{Ab}}
+\newcommand{\El}{\operatorname{El}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\A}{\mathcal A}
+\title{Contractibility detects exactness on filtered colimits of Kan face categories}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\\
+GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}
+\hypersetup{pdftitle={Contractibility detects exactness on filtered colimits of Kan face categories},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra}}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ordinary filtered colimit of the face categories of nonempty connected Kan complexes has exact integral module colimits precisely when its classifying space is weakly contractible. The transition functors may be arbitrary. Over a connected base with exact integral colimits, the Grothendieck construction is exact precisely when each positive integral homology class and each loop in a fibre dies after a base arrow. In both cases exactness is equivalent to total asphericity. We use Isbell and Mitchell's affine criterion and the ordered Ramsey theorem of Hubi\v{c}ka and Ne\v{s}et\v{r}il. Finite supports in a Fra\"iss\'e limit allow witnesses to pass through functors that change vertex sets. For rational Eilenberg--Mac Lane fibres three arrows can carry a cohomological obstruction in arbitrarily high degree. Shifted windows on \(n\) vertices require exactly \(2n+1\) terms over every nonzero ring. Consequently even an ultrapower of the category of finite nonempty orders can fail exactness. One base arrow kills a prescribed finite list of classes by a common-successor argument adapted from Michel Hua's two-copy construction for full sieves.
+\end{abstract}
+
+\section{When the classifying space suffices}
+
+When do constant coefficients and loops detect exactness for \emph{all} module diagrams on a category? For the face categories of spaces the answer survives arbitrary transition functors. Write \(BC=|NC|\). For a small simplicial set \(K\), let \(A(K)=\Delta_{\rm inj}/K\). An object is a simplex on a nonempty finite order, including a degenerate simplex. An arrow is an increasing injection giving the prescribed face. Different occurrences of a face give different arrows. A category is \(R\)-exact when colimit of its covariant diagrams of left modules over the unital ring \(R\) is exact. Integral exactness means \(R=\Z\).
+
+\begin{theorem}\label{filtered}
+Let \(I\) be a nonempty small filtered category and \(i\mapsto A(K_i)\) a diagram of categories for nonempty connected small Kan complexes \(K_i\). Put \(C=\colim_I A(K_i)\) in ordinary categories. The following are equivalent:
+\[
+ BC\simeq *,\qquad C\text{ is totally aspherical},\qquad
+ C\text{ is integrally exact}.
+\]
+When they hold \(C\) is \(R\)-exact for every unital ring \(R\).
+\end{theorem}
+
+\begin{theorem}\label{exact}
+Let \(D\) be nonempty, connected, small and integrally exact. Let \(d\mapsto C_d=A(K_d)\) be a diagram as above, and \(C=\int_D C_d\) its Grothendieck construction. Then \(C\) is integrally exact if and only if both of the following hold:
+\begin{itemize}
+\item For each \(q>0\), each class of \(H_q(BC_d;\Z)\) maps to zero under some arrow out of \(d\).
+\item Each based loop in \(BC_d\) becomes nullhomotopic under some arrow out of \(d\).
+\end{itemize}
+These conditions are also equivalent to total asphericity of \(C\), and imply exactness over every unital ring.
+\end{theorem}
+
+Here total asphericity of a connected category means that every ordinary final functor from it has weakly contractible target. Equivalently, every component of every category of elements of a covariant set functor on it is weakly contractible \cite[\S2.3, Proposition~2.3, p.~4]{Total}. An arrow of \(\int_D C_d\) consists of \(u:d\to e\) and a fibre arrow \(F_u x\to y\); the transition functors need not be induced by simplicial maps. No injectivity of transitions is required in Theorem~\ref{filtered}.
+
+Isbell and Mitchell characterize exact colimits by affine filteredness \cite[\S1, Theorem~1 and Lemma~1, pp.~994--995]{IM}. Ad\'amek, Koubek and Reiterman reproduce their result as Theorem~[4] in \cite[\S A.3, pp.~369--370]{AKR}. Isbell's earlier signed-relations criterion already treats a finite family at once \cite[\S1, theorem, pp.~569--570]{Isbell}. For a connected category the version we use requires common successors and, for each finite parallel family \(f_i:P\to Q\), arrows \(h:Q\to T\) with finitely supported integer coefficients \(a_h\) such that
+\[
+ \sum_h a_h=1,\qquad
+ \sum_h a_h[hf_i]=\sum_h a_h[hf_0]\quad\text{for all }i.
+\]
+The equalities are in the free abelian group on arrows \(P\to T\). To see the connection with affine filteredness, take a finite diagram and move its objects to one common successor. Each remaining triangle is a pair of arrows. After an affine witness \(\sum a_h[h]\) has imposed some triangles, impose the next one \(u,v\) by equalizing the finite family of all \(hu,hv\) at once. Composing the two affine witnesses preserves all previously imposed equalities and has mass one. Conversely an affine cocone on a parallel family equalizes its arrows. An integral witness works over every ring. Integral exactness implies total asphericity, which in turn supplies commutative completions of spans and integral affine equalizers for pairs \cite[Propositions~2.5 and~2.7, pp.~4--5]{Total}. Totality need not imply integral exactness in general \cite[Theorem~1.1]{Total}.
+
+In the span implication the common-successor argument in \cite[\S2.4, Lemma~2.6, p.~5]{Total} adapts Michel Hua's two-copy construction for full sieves \cite[\S73, Theorem~73.5(1), pp.~364--365]{Hua}. We use this implication to choose one outgoing arrow that kills a prescribed finite list in Theorem~\ref{exact}.
+
+The ordered Ramsey theorem of Hubi\v{c}ka and Ne\v{s}et\v{r}il first gives witnesses when the labelling space is contractible. To use it after an arbitrary functor, one must control the extra vertices the functor can introduce. On a simply connected source the finite supports in its Fra\"iss\'e limit either furnish a natural retraction on the relevant simplices or give an invariant cone point. This is the step needed for Theorem~\ref{filtered}. The linearization theorem for weak test categories \cite[Theorem~1.3, pp.~4--5]{Linear} identifies a localization of contravariant module diagrams at derived homology isomorphisms. Here one detects vanishing of the higher colimits of all covariant modules. For Theorem~\ref{exact}, marking a persistent loop by its cyclic cover detects classes invisible to ordinary first homology.
+
+\section{Finite parallel families}
+
+For \(f=(f_0,\dots,f_m):P\rightrightarrows Q\), write \(R_f\) for the quotient of the simplex \(\Delta^Q\) by the simplicial identifications \(f_i x\sim f_0 x\) for \(x\in\Delta^P\). The label of \(Q\) descends to \(c_f:R_f\to K\). It also gives a map \(\bar c_f:|R_f|\to\|K\|\) to the fat realization, because all generating identifications are face inclusions. There is a natural identification of \(BA(K)\) with the barycentric subdivision of \(\|K\|\): subdivide each simplex using its flags of nonempty faces, retaining each occurrence. Segal's fat-to-thin comparison \cite[Appendix~A, Proposition~A.1(iv), pp.~308--310]{Segal} gives \(\|K\|\simeq|K|\).
+
+\begin{lemma}\label{null}
+For a nonempty weakly contractible Kan complex \(K\), \(A(K)\) has the embedding Ramsey property and is integrally exact. In a connected Kan complex \(L\), a finite family has an integral affine equalizer whenever its map \(c_f\) is nullhomotopic.
+\end{lemma}
+\begin{proof}
+For a finite test \(P,Q\) and a finite number of colours, keep the simplex labels on all their faces. In a finite relational language, allow partially labelled tuples of distinct vertices, at most one label per tuple, with the specified labels on every ordered subtuple. Give each vertex one allowed vertex label. This hereditary class amalgamates freely: any labelled tuple belongs to one input and so do all its faces. Give these structures an arbitrary linear order. Hubi\v{c}ka and Ne\v{s}et\v{r}il's Corollary~4.2 \cite[pp.~50--51]{HN} supplies a Ramsey target for the encodings that label only increasing tuples in \(P,Q\). Discard labels on nonincreasing tuples of that target. The remaining labels define a map from a subcomplex of its full simplex to \(K\). As \(K\to *\) is a trivial Kan fibration, this map extends across the inclusion. All old copies survive as labelled embeddings. A colouring of the completed target therefore has the required monochromatic copy. Two simplices embed jointly by the same extension. The finite Ramsey equalizer lemma \cite[Lemma~3.2 and Remark~3.3, p.~6]{Ramsey} gives integral witnesses; see also \cite[Lemma~4.1, pp.~6--7]{Binary}. In the homogeneous extremely amenable case the module-theoretic antecedent is Evans's exactness of invariants on compact continuous modules \cite[Lemma~3.7(i), p.~17]{Evans}.
+
+For the second assertion take the Kan complex of paths in \(L\) starting at a fixed vertex in the component of the nullhomotopy. It is contractible, and endpoint evaluation is a Kan fibration \cite[I, Lemma~7.5, pp.~30--31]{GJ}. Applying \(\operatorname{Map}(R_f,-)\) gives a Kan fibration whose image contains the constant map and its whole component \cite[I, Proposition~5.2, Corollary~5.3(1), pp.~21--22, and Theorem~11.4, pp.~63--64]{GJ}. A lift of \(c_f\) therefore labels \(P,Q\) and all their specified identifications in the path complex. Push its integral witness down by evaluation.
+\end{proof}
+
+An arbitrary \(F:A(K)\to A(L)\) acts on the fat realization up to homotopy. Choose one vertex of \(F(v)\) for each vertex label \(v\) of \(K\). On the simplex \(B\), send each vertex \(x\) to the image of the chosen vertex under \(F(x\hookrightarrow B)\) and extend affinely. These maps \(j_B\) commute with face embeddings, even when the vertex assignments are not order preserving. The resulting \(J_F:\|K\|\to\|L\|\) represents \(BF\): on each flag of faces its image and the image of the barycentric subdivision map for \(BF\) lie in the same simplex, giving a compatible straight-line homotopy.
+
+\begin{lemma}\label{transport}
+Suppose \(K\) is nonempty simply connected Kan, \(L\) is connected Kan, and \(F:A(K)\to A(L)\) is arbitrary. If \(J_F\bar c_f\) is nullhomotopic then \(Ff\) has an integral affine equalizer.
+\end{lemma}
+
+The simplex on \(FQ\) can be much larger than the simplex on \(Q\). A barycentre of the finite support of each extra vertex gives a map back to \(Q\) that descends through all identifications of the family. A globally fixed vertex gives a contraction instead.
+\begin{proof}
+First take \(K\) countable. Let \(M\) be the countable homogeneous ordered limit of its simplices and \(G=\operatorname{Aut}(M)\), with pointwise-convergence topology. The finite nonempty subsets of \(M\) and restrictions of elements of \(G\) give \(A(K)\) up to equivalence. We recall the finite-support argument of the companion paper \emph{When colimits preserve truncated spaces, and when strict colimits of small categories are homotopy colimits} (\S4.1, Lemma~4.2). Two labelled simplices embed over a common face \(D\) with no extra identifications: their union is contractible for \(D\ne\varnothing\), and for \(D=\varnothing\) its two components are simplices. Its label extends over the full ordered vertex union by the same lifting argument as in Lemma~\ref{null}. Fra\"iss\'e's homogeneous-limit theorem \cite[\S8, Theorem~VI, pp.~383--385]{Fraisse}, \cite[Theorem~3.1, p.~34]{HN} applies, and these disjoint amalgams give \(\operatorname{Fix}_M(G_D)=D\) for the pointwise stabilizer of any finite subset \(D\).
+
+For finite \(U,V\) put \(D=U\cap V\). The translates over \(D\) of the incidence \(U,V\) form a bipartite graph. Its edges reachable from the original edge are its translates by words in \(G_U,G_V\). To see it is connected, take two copies of \(U\) over \(D\). Place their union in the real line. Interpolate corresponding coordinates linearly in each gap of \(D\), dividing the path finely enough that consecutive gaps needed for \(V\setminus D\) overlap. This is possible since consecutive distinct coordinates of each moving tuple have positive minimum separation. A small perturbation gives intermediate tuples disjoint off \(D\), including at least one intermediate tuple. Their prescribed labels extend over the union with the old simplex: the prescribed pieces meet only in \(D\), or are disjoint if \(D\) is empty. For two consecutive tuples insert a copy of \(V\) in the overlapping gaps. Prescribe its two joint simplices with those tuples and preserve the old simplex on their union. The three prescribed simplices have contractible pairwise intersections and triple intersection the simplex on \(D\). If neither set contains the other, their union is therefore contractible for \(D\ne\varnothing\) and has the homotopy type of a circle otherwise. Simple connectivity gives extension in the latter case. Homogeneity realizes the extensions over the original vertices. Each consecutive pair now has a common neighbour. Containments give the stabilizer equality directly. We obtain \(\langle G_U,G_V\rangle=G_D\). For any open subgroup choose a finite \(U\) of least size with \(G_U\) contained in it. Intersecting \(U\) with each of its translates under the subgroup shows those translates equal \(U\). Order preservation makes the fixation pointwise. Thus every open subgroup is \(G_U\), and the fixed-set formula makes its finite support unique.
+
+Form the directed union \(S\) of the vertex sets of \(FB\) over finite nonempty \(B\subset M\), using inclusions. The maps are injective. This is an ordered \(G\)-set with open stabilizers. Transport through finite supersets shows that the coherent labels define a \(G\)-invariant map from the full simplex on \(S\) to \(\|L\|\). Realize \(P,Q\) in \(M\). Each partial isomorphism \(f_i f_0^{-1}:f_0P\to f_iP\) extends to \(g_i\in G\). Its action identifies the two images of \(FP\) in \(S\). If \(z\in S\) is fixed, cone the simplex on \(FQ\) to \(z\) and apply the label map. The \(g_i\) fix the cone vertex and preserve the labels, so the resulting contraction descends to \(|R_{Ff}|\). Lemma~\ref{null} applies.
+
+Otherwise each \(s\in S\) has nonempty support \(U_s\) with \(G_s=G_{U_s}\). For \(s\in FB\), \(G_B\subseteq G_s\) implies \(U_s\subseteq B\). The affine map sending \(s\) to the barycentre of \(U_s\) thus restricts to \(p_B:|\Delta^{FB}|\to|\Delta^B|\). Uniqueness gives \(U_{gs}=gU_s\), hence naturality. The chosen vertex in \(F(x)\) has support \(\{x\}\). Thus \(p_Bj_B=1\), and the straight line from the identity to \(j_Bp_B\) stays in the simplex on \(FB\). Naturality makes the maps and homotopy descend to the two quotients. In particular \(\bar c_{Ff}\simeq J_F\bar c_f p_f\), which is null by hypothesis.
+
+For general \(K\), contain the finitely many labels of \(f\) in a countable simply connected Kan subcomplex. Successively add faces and degeneracies, paths between vertices, horn fillers and finite edge-path nullhomotopies of all loops in the current subcomplex. The ambient complex supplies these data and countable iteration suffices. Restrict \(F\) and its original vertex choices to this subcomplex. The nullhomotopy has the same target, so the countable argument applies.
+\end{proof}
+
+Already on \(A(*)=\Delta_{\rm inj}\), replacement of a finite order by its lexicographically ordered product with a two-element order gives a functor outside the simplicial-map case. Each of its two new vertices over \(x\) has support \(\{x\}\). A constant functor to a singleton gives the other case of the lemma.
+
+\section{Killing homology classes and loops}
+
+\begin{proof}[Proof of Theorem~\ref{filtered}]
+Under a filtered colimit of categories, every finite composable string and every equality of such strings occurs at one stage. Thus the nerve preserves the colimit. A nullhomotopy in its realization, with finite simplicial domain, is witnessed at a later stage up to homotopy. Indeed the Kan replacement \(\operatorname{Ex}^{\infty}\) commutes with filtered colimits since each \(\operatorname{Sd}\Delta^n\) is finite \cite[III, Theorem~4.8, p.~188]{GJ}. Maps and simplicial homotopies out of a finite simplicial set then use finite data. The same assertion holds for homotopy classes with a finite CW domain, by a finite simplicial model, in particular for the realization of \(R_f\).
+
+Suppose \(BC\simeq *\). Represent a finite parallel family at one stage. Each path given by \(f_i\) followed by the reverse of \(f_0\) dies at a later common stage \(j\). Choose a lift of \(Q\) to the universal simplicial cover of \(K_j\). Its restrictions along the \(f_i\) all give the same lift of \(P\), by the vanishing just proved. Equivalently, the cover of the face category assigns to a simplex its lifts, transported by unique extension from a nonempty face. This is the covering correspondence of Quillen \cite[\S1, Proposition~1, pp.~89--90]{Quillen}. Denote the lifted family by \(\widetilde f\). The finite domain \(|R_{\widetilde f}|\) maps to \(BA(K_j)\) and then to the contractible \(BC\). Hence its label dies after passage to some \(BA(K_k)\). Apply Lemma~\ref{transport} to \(A(\widetilde K_j)\to A(K_j)\to A(K_k)\). The resulting integral witness descends to \(C\).
+
+Two simplices of any connected Kan complex embed jointly: their disjoint union maps nullhomotopically to the complex and the map extends over a full simplex by the mapping-complex lifting argument in Lemma~\ref{null}. Consequently \(C\) has common successors. The affine criterion gives exactness; integral exactness gives totality, and the singleton action of a total category has weakly contractible classifying space.
+\end{proof}
+
+For \(A=\int_D C_d\) let \(\pi:A\to D\) forget the fibre objects. The pointwise left Kan extension \((\pi_!N)(d)\) is \(\colim_{C_d}N|_{C_d}\): the fibre inclusion in \(\pi/d\) has a left adjoint given by transport. A free abelian representable of \(A\) based at \((e,x)\) restricts to the sum of the representables of \(C_d\) based at \(F_u x\) for \(u:e\to d\). Restriction therefore preserves projectives. Applying this observation to a projective resolution and then taking the exact colimit over \(D\) gives
+\begin{equation}\label{derived}
+ L_q\colim_A N =
+ \colim_{d\in D}L_q\colim_{C_d}N|_{C_d}.
+\end{equation}
+The transition homomorphisms use the maps of \(N\) along cocartesian arrows as well as \(F_u\). This is the collapse over an exact base of the derived-colimit spectral sequence of Gabriel and Zisman \cite[Appendix~II, Theorem~3.6, p.~155, and Remark~3.8, p.~157]{GZ}.
+
+\begin{proof}[Proof of Theorem~\ref{exact}]
+Necessity uses a set action to distinguish an individual class from its other images in the colimit. Sufficiency uses only countably many witnesses at a time: they produce a filtered colimit with contractible nerve to which Theorem~\ref{filtered} applies.
+
+\paragraph{Necessity.}
+The category of elements of any set functor on \(D\), and each of its components, is integrally exact. Indeed its projection computes left Kan extension by taking direct sums over the set fibres, an exact operation. Suppose \(v\in H_q(BC_d;\Z)\), \(q>0\), survives every arrow. Among the finite orders of its images choose the least \(n\), moving to an image of that order. If no image has finite order put \(n=\infty\). All further images of that element have order \(n>1\). On \(D\) take the set functor of elements of the homology groups having order \(n\) under every outgoing arrow. On a nonempty component \(E\) of its elements the chosen classes define a monomorphism from the constant cyclic group \(C_n\) into the homology diagram (write \(C_\infty=\Z\)). Since \(E\) is connected and exact, \(C_n\) embeds in the colimit. The induced action component over \(A\) is \(\int_E C_d\), which is connected since base and fibres are connected. By \eqref{derived} its \(q\)-th integral homology is nonzero. This is impossible if \(A\) is total.
+
+If a loop survives, stabilize its order in the same way. Write \(\Pi_d\) for the fundamental groupoid on the object vertices of \(BC_d\) and \(T(d)\) for pairs \((z,g)\) with \(g\in\Pi_d(z,z)\) of stable order \(n>1\). On \(A\) use the set action
+\[
+ (d,x)\longmapsto
+ \coprod_{(z,g)\in T(d)}\Pi_d(z,x)/\langle g\rangle .
+\]
+The quotient is by precomposition. The arrow \((u,\alpha)\) sends a class \([h]\) marked by \((z,g)\) to \([\alpha F_u h]\) marked by \((F_uz,F_ug)\). Over each mark the fibre is the connected cyclic-subgroup cover \cite[\S1, Proposition~1, pp.~89--90]{Quillen}; its first homology is \(C_n\) with distinguished generator \(g\). Transition maps preserve that generator. Apply \eqref{derived} over a nonempty component of \(\El_D(T)\). The resulting action component has first homology \(C_n\), again contradicting totality.
+
+\paragraph{Sufficiency.}
+Given \(N:A\to\Ab\), take a positive-degree bar cycle with these coefficients in a fibre \(C_{d_0}\). Its strings belong to \(C'_0=A(K'_0)\) for a countable connected Kan subcomplex \(K'_0\subseteq K_{d_0}\): repeatedly add faces, degeneracies, paths and chosen horn fillers. We build a sequence \(d_0\to d_1\to\cdots\) and such subcomplexes \(K'_j\subseteq K_{d_j}\), with \(F_u\) restricting between their face categories. Enumerate at each stage the integral positive-degree cycles with \emph{constant} coefficients and the edge loops in \(NC'_j\). The lists are countable. At step \(j\) process the first \(j+1\) entries from the first \(j+1\) lists, transported to the current stage. The hypotheses kill their classes and loops, individually. Commutative completions of spans in \(D\) combine the finitely many killing arrows into one composite. Include in \(K'_{j+1}\) the labels of all image objects of \(C'_j\) and all the finitely many strings witnessing the scheduled boundaries and nullhomotopies. Close under the countable operations above. As every face arrow between these objects lies in the subcategory, this restricts the whole transition functor.
+
+The classifying space of \(C'_\infty=\colim_j C'_j\) is connected, simply connected and has zero positive integral homology, by finite support of chains and simplicial homotopies. Hurewicz and Whitehead \cite[Theorems~4.32 and~4.5, pp.~366--367 and~346]{Hatcher} give \(BC'_\infty\simeq *\). By Theorem~\ref{filtered} this category is integrally exact. Give a represented object its coefficient group \(N_\infty\) by taking the sequential colimit of \(N\) along its successive transports. Equal objects or arrows agree at a later stage; this defines a functor on \(C'_\infty\). Degreewise, the bar complex with \(N_\infty\) is the colimit of the bar complexes on \(C'_j\) with the restricted coefficients: each finite string, coefficient and equality lifts to a stage. Our original cycle with its actual coefficients is thus a boundary at some finite stage. Every positive fibre-derived class dies after a base arrow. Equation~\eqref{derived} now gives \(L_q\colim_A N=0\) for all \(q>0\), as required.
+\end{proof}
+
+\section{Obstructions for rational cocycles}
+
+Write \(\A_r(V)=A(K(V,r))\) for \(r\ge2\). We use the simplicial abelian model with \(m\)-simplices the normalized \(V\)-valued \(r\)-cocycles on \(\Delta^m\): its normalized chain complex is \(V\) in degree \(r\), as follows by restricting to all faces except the zeroth \cite[Theorem~14.24.3]{DK}; see also Proposition~6.2 of the companion paper \emph{Ordered cocycles have amenable limits and exact Ramsey degrees}. The cocycle on the model is its universal class \cite[Theorem~4.57, p.~393]{Hatcher}. For one finite family, the space on which the universal class must vanish is much smaller.
+
+\begin{proposition}\label{rational}
+Let \(V,W\) be small rational vector spaces. A finite family \(f:P\rightrightarrows Q\) in \(\A_r(V)\) has a rational affine equalizer if and only if it has an integral one, precisely when
+\[
+ o_f=[c_Q]\in H^r(R_f;\Q)\otimes_{\Q}V
+\]
+vanishes. Equivalently the cocycle \(c_Q\) has a primitive with equal restrictions to \(P\). For any functor \(F:\A_r(V)\to\A_s(W)\):
+\begin{itemize}
+\item if \(s=r\), the image family has an integral equalizer precisely when \((1\otimes H_r(BF;\Q))o_f=0\);
+\item if \(2\le s<r\) or \(s\ge |Q|\), the image family always has an integral equalizer.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+If \(\sum a_h[h]\) is a rational equalizer with target \(D\), choose a primitive of the cocycle on its full simplex. The weighted sum of its pullbacks to \(Q\) is a primitive since \(\sum a_h=1\); the free-module equalities give coincident restrictions. Conversely a compatible primitive descends to \(R_f\). In fact normalized cochains on \(R_f\) are the kernel of the differences \(f_i^*-f_0^*\) on normalized cochains on \(\Delta^Q\): all identifications are induced by injections and preserve which consecutive vertices repeat. The complex is finite in every degree, so tensoring rational cochains with \(V\) computes \(V\)-valued cohomology. Vanishing of \(o_f\) makes the label into \(K(V,r)\) null, and Lemma~\ref{null} gives an integral witness.
+
+The affine vertex maps for \(F\) descend to \(j_f:|R_f|\to|R_{Ff}|\) with \(\bar c_{Ff}j_f=J_F\bar c_f\). If the image family equalizes, the first part makes its ordinary label null, so the pullback of its universal class along this composite is zero. Conversely, if the pullback vanishes, representability of cohomology and the equivalence from fat to ordinary realization give a nullhomotopy of the composite. Lemma~\ref{transport} supplies the integral witness. When \(s=r\), Hurewicz and universal coefficients identify the pullback of the target universal class along \(BF\) with the linear map \(H_r(BF;\Q):V\to W\). Restriction to \(R_f\) gives the displayed condition. For \(s<r\), the source \(K(V,r)\) has no cohomology in degree \(s\); for \(s\ge|Q|\), \(R_f\) has dimension at most \(|Q|-1\).
+\end{proof}
+
+\begin{corollary}\label{ratasm}
+For a filtered diagram of \(\A_{r_i}(V_i)\) with rational vector spaces, \(r_i\ge2\), and arbitrary functors, its ordinary colimit is integrally exact precisely when its classifying space is rationally acyclic. This holds automatically if arbitrarily large degrees occur beyond every stage.
+\end{corollary}
+\begin{proof}
+All stages are simply connected. Accordingly, changes of basepoint on homotopy groups are canonical, and finite spheres and homotopies give \(\pi_n(BC)=\colim_i\pi_n(K(V_i,r_i))\) for \(n\ge2\), as in Theorem~\ref{filtered}. Each term is a rational vector space, and each homomorphism between such additive groups is rational linear. If a positive homotopy group of \(BC\) were nonzero, the first one would give nonzero rational homology by Hurewicz. Rational acyclicity thus implies weak contractibility, and Theorem~\ref{filtered} applies. Conversely integral exactness kills the positive derived colimits of the constant rational diagram. If arbitrarily large degrees occur beyond every stage, each individual sphere class dies at a stage of higher degree.
+\end{proof}
+
+\begin{corollary}\label{coeff}
+Let \(D\) be as in Theorem~\ref{exact}, let \(\Lambda:D\to\Ab\), and fix \(r\ge2\). Using coefficient pushforwards, \(\int_D\A_r(\Lambda(d))\) is totally aspherical, equivalently integrally exact, precisely when every coefficient element is killed by some outgoing arrow. If multiplication by \(p\) is bijective on all the groups \(\Lambda(d)\), the construction is \(\F_p\)-exact.
+\end{corollary}
+\begin{proof}
+Necessity follows from \(H_r(K(\Lambda(d),r);\Z)=\Lambda(d)\). For sufficiency, any positive integral cycle in a fibre uses only finitely many labelled simplices. Kill their finitely many coefficient values with one arrow by the span condition on \(D\). The image cycle then factors through the face category of the zero simplices, whose realization is contractible. The fibres are simply connected, so Theorem~\ref{exact} applies. At the specified prime, exactness for every coefficient diagram on a single fibre is the primitive descent theorem (Theorem~6.1 and Propositions~6.6--6.7) of the companion paper \emph{Ordered cocycles have amenable limits and exact Ramsey degrees}. The colimit over the entire construction is the composite of the fibrewise colimits and the colimit on \(D\); both operations are exact over \(\F_p\).
+\end{proof}
+
+\section{Support and degree of finite equalizers}
+\label{sec:finite-assembly-witnesses}
+
+An affine equalizer has finite support, the number of distinct arrows with nonzero coefficients. Write \(I_n=\{1<\cdots<n\}\).
+
+\begin{lemma}[Exact support of two shifted windows]
+\label{lem-col-window-support}
+Let $n\ge1$. In the category $\Delta_{\rm inj}$ of nonempty finite
+orders and increasing injections, put $d_0(j)=j$ and $d_1(j)=j+1$
+from $I_n$ to $I_{n+1}$. The least support of an affine equalizer of
+$d_0,d_1$, over every nonzero unital ring, is $2n+1$.
+\end{lemma}
+\begin{proof}
+The lower bound comes from the signed length of cycles in a shift graph; the upper bound uses two paths with common endpoints.
+For an ordered target $D$, take as vertices the increasing $n$-tuples
+in $D$. An increasing $(n+1)$-tuple gives an edge from its prefix to
+its suffix of length $n$. The two endpoints determine the edge. This
+is the shift graph of Erd\H{o}s and Hajnal
+(\cite[Theorem~7, pp.~118--119]{WinEH}), with the orientation induced
+by the order. The boundary of an edge chain $u$ is $u d_1-u d_0$.
+
+Count a forward traversal as $+1$ and a backward traversal as $-1$.
+Every closed walk with nonzero signed length uses at least $2n+1$
+steps. To prove this, keep the signs in the projection argument for
+odd girth of Hell and Ne\v{s}et\v{r}il
+(\cite[Lemmas~2.20 and 2.22, pp.~48--49]{WinHN}). For $n=1$, a
+closed walk of fewer than three steps is empty or retraces one edge.
+For $n>1$, project each vertex to its first $n-1$ entries. Each edge
+projects to an edge with the same orientation. The lexicographically
+least vertex of a closed walk of positive length has both incident
+steps pointing away from it as graph edges. Its two neighbors have
+the same prefix of length $n-1$, namely its own suffix. Delete the
+resulting two-step backtrack in the projected walk. Its signed length
+is unchanged, so induction gives the bound.
+
+Choose a spanning forest of the support graph of a chain of boundary
+zero. For each edge outside the forest subtract its coefficient times
+the oriented fundamental cycle, taken with coefficient $+1$ on that
+edge. The remaining chain on the forest has boundary zero, hence
+vanishes by successive removal of leaves. If the support had at most
+$2n$ edges, each fundamental cycle would have signed length zero.
+Its coefficient sum would therefore be zero in $R$. The same would
+hold for the original chain. This excludes an affine equalizer and
+uses only the additive group of $R$.
+
+For attainment take a sorted list $x_1,\ldots,x_n,b,y_1,\ldots,y_n$.
+Read its successive windows of length $n+1$ as a path from the
+$x$-tuple to the $y$-tuple. Read the windows in the list with $b$
+deleted as a second path between the same endpoints. The first path
+has $n+1$ edges, all containing $b$; the second has $n$ edges, none
+containing $b$. Their difference has boundary zero, coefficient sum
+one, and support $2n+1$. This is the two-list cycle (\S5.1) of the companion paper \emph{Embeddings into quasi-filtered mono-categories need uniform bounds: sharp cycle lengths for the theorem of Ad\'amek, Koubek and Reiterman}.
+\end{proof}
+
+For $n=2$ the two routes in the proof are
+\[
+\begin{array}{l}
+(1,2)\xrightarrow{123}(2,3)\xrightarrow{234}(3,4)
+                         \xrightarrow{345}(4,5),\\[3pt]
+(1,2)\xrightarrow{124}(2,4)\xrightarrow{245}(4,5).
+\end{array}
+\]
+Each edge label lists the image of the three-point order. Subtracting
+the second path cancels both endpoints and leaves mass $3-2=1$.
+
+\begin{corollary}[Ordinary ultrapowers of orders]
+\label{thm-col-ultraproduct-failure}
+Let $\mathcal U$ be a nonprincipal ultrafilter on $\mathbb N$.
+The ordinary ultrapower of $\Delta_{\rm inj}$ is neither total nor
+exact over any nonzero unital ring. The same holds for
+$\prod_{i\to\mathcal U}\mathcal A_{r_i}(\mathbb Q)$, for arbitrary
+$r_i\ge2$. Here $\mathcal A_r(\mathbb Q)$ consists of nonempty finite
+orders with a normalized rational $r$-cocycle on their full simplex,
+and of increasing injections preserving the cocycle.
+\end{corollary}
+\begin{proof}
+Use the two windows of sizes $n_i=i+1$ and $n_i+1$ at coordinate $i$,
+giving both orders the zero cocycle in the labeled case. If the pair
+in the ultraproduct had an equalizer with $m$ terms, choose coordinate
+representatives for its target and its arrows, keeping the $m$
+coefficients fixed in $R$. The equalities among the finitely many
+composites from the two sums hold simultaneously on a set in
+$\mathcal U$. On this set the coordinate sums are equal: coefficients
+cancel within every equality class from the ultraproduct and further
+identifications only combine these classes. Forgetting the labels
+gives window equalizers with at most $m$ terms. This contradicts
+Lemma~\ref{lem-col-window-support} since $2n_i+1>m$ on a set in
+$\mathcal U$.
+
+Both categories have common successors. In a labeled factor, choose
+a primitive for the cocycle on each of two given simplices, extend
+these cochains to their ordered disjoint union by zero on mixed
+faces, and use the coboundary there. Choose the resulting joint
+embeddings coordinatewise. For any category $A$ with common
+successors and any pair $f,g:P\to Q$, the map of free left module
+diagrams $R[A(Q,-)]\to R[A(P,-)]$, $v\mapsto vf-vg$, induces zero
+on colimits, since both free diagrams have colimit $R$ by augmentation.
+Exactness of the colimit would lift $1_R$ to the colimit of the
+kernel. Move the finitely many representatives of such a lift to one
+common successor and add to obtain an affine equalizer. Totality
+would give an integral affine equalizer for this pair by
+\cite[Definition~2.1(d) and Proposition~2.7, pp.~3, 5]{Total}.
+The contradiction applies to both conclusions. The category
+$\Delta_{\rm inj}$ itself is integrally exact by Isbell
+and Mitchell \cite[\S2, Theorem~3, pp.~995--996]{IM}; see Mitchell's account
+\cite[pp.~9--10]{WinMFO}. It is therefore total by
+\cite[Proposition~2.5 and Appendix~A.3, pp.~4--5, 21--22]{Total}.
+\end{proof}
+
+\begin{theorem}[Three arrows with a prescribed degree of obstruction]
+\label{thm-col-three-arrow-degree}
+For every $r\ge2$ there are three distinct arrows $f_0,f_1,f_2:P\to Q$
+in $\mathcal A_r(\mathbb Q)$ such that the descended cocycle on their
+simplicial coequalizer $X$ pairs with an integral $r$-cycle by $r!$.
+In particular $H_r(X;\mathbb Q)\ne0$ and the family has no rational
+affine equalizer.
+\end{theorem}
+A shift conjugates one lamp translation to every coordinate translation. The two generators can therefore identify all opposite faces of a finite cube. A translation-invariant cocycle records its oriented volume in the quotient.
+The three plane embeddings in the binary evaluation code of \cite[Proposition~10.1, pp.~21--22]{Binary} obstruct a prescribed marginal on that code. Here the cocycle measures a cycle in a finite simplicial quotient in each degree \(r\).
+\begin{proof}
+Put $L=\bigoplus_{j\in\mathbb Z}\mathbb Z e_j$ and $Te_j=e_{j+1}$.
+In the restricted wreath product $\Gamma=L\rtimes\mathbb Z$ write
+$(v,m)(w,k)=(v+T^mw,m+k)$. This is the standard base and shift
+description \cite[\S1.5, p.~3 of the preprint]{WinKM}. Set $a=(e_0,0)$,
+$t=(0,1)$, and $a_i=t^iat^{-i}=(e_i,0)$. Order $L$ by declaring a
+nonzero vector positive when its highest nonzero coordinate is positive.
+Order $\Gamma$ first by the integer component and then by the $L$
+component. Left multiplication preserves this order, since shifts
+preserve the order on $L$.
+
+Define an alternating $r$-linear form $\omega$ on $L\otimes\mathbb Q$
+by assigning value one to each consecutive increasing basis tuple
+$(e_j,\ldots,e_{j+r-1})$ and zero to the other increasing basis
+tuples. It is shift invariant, and the coordinates of each argument
+are finitely supported. For $g_j=(v_j,m_j)$ put
+\[
+ c(g_0,\ldots,g_r)=\omega(v_1-v_0,\ldots,v_r-v_0).
+\]
+Expansion gives $\sum_{j=0}^r(-1)^j
+\omega(v_0,\ldots,\widehat v_j,\ldots,v_r)$, so $c$ is an alternating
+cocycle by the alternating-face identity. Each left translation
+changes the vectors by one common shift and translation; hence it
+preserves $c$.
+
+Let $V$ be the $2^r$ vertices $\sum_{i=0}^{r-1}\epsilon_i e_i$ with
+$\epsilon_i\in\{0,1\}$, placed in $\Gamma$ at integer component zero.
+For each $i$, carry the face $\epsilon_i=0$ to its opposite by $i$
+applications of $t^{-1}$, then $a$, then $i$ applications of $t$,
+all acting on the left. Let $P_0$ consist of $V$ and all intermediate
+translated faces. Set
+\[
+ Q=P_0\cup aP_0\cup tP_0,\qquad P=\{g\in Q:ag,tg\in Q\}.
+\]
+In particular $P_0\subseteq P$. With the induced orders and cocycles,
+inclusion, left multiplication by $a$, and left multiplication by $t$
+give the three arrows. Their values at the identity are distinct.
+The simplicial set $X$ is the quotient of the simplex on $Q$ by the
+three images of each simplex on $P$, identified entry by entry. It
+has finitely many nondegenerate simplices. Each $a$ or $t$ step on
+a translated face is one of these identifications, using its initial
+face in $P_0$. A $t^{-1}$ step uses the terminal face in $P_0$ and
+the $t$ identification in reverse. Thus the quotient identifies each
+lower face of the cube with its upper face by the translation $a_i$.
+
+Write $\pi=(\pi_1,\ldots,\pi_r)$ for an ordering of $0,\ldots,r-1$.
+The oriented triangulation of the cube is the chain
+\[
+ z=\sum_{\pi}\operatorname{sgn}(\pi)
+ \left[0,e_{\pi_1},e_{\pi_1}+e_{\pi_2},\ldots,
+                   \sum_{i=0}^{r-1}e_i\right].
+\]
+Its summands are ordered simplices, as every increment is positive.
+Deleting an interior entry gives the same face as interchanging the
+two consecutive increments adjacent to it, with opposite sign.
+Deleting the initial entry of an ordering beginning with $i$ gives
+the translate by $a_i$ of the face obtained by deleting the final
+entry of the ordering with $i$ moved to the end. Moving $i$ across
+$r-1$ positions has sign $(-1)^{r-1}$, and the final face has
+boundary sign $(-1)^r$. These two faces cancel in $X$. Consequently
+the image of $z$ is a cycle.
+
+The three maps preserve $c$, so $c$ descends to a cocycle on $X$.
+On the simplex of $\pi$, successive column subtraction evaluates
+$c$ as $\omega(e_{\pi_1},\ldots,e_{\pi_r})=\operatorname{sgn}(\pi)$.
+The evaluation on $z$ is therefore $r!$, proving the homology claim.
+Proposition~\ref{rational} identifies its nonzero evaluation with the obstruction to rational affine equalization.
+\end{proof}
+
+\begin{corollary}[Support in the three-arrow family]
+\label{cor-col-three-arrow-support}
+Over any nonzero unital ring, every affine equalizer of the three
+arrows of Theorem~\ref{thm-col-three-arrow-degree} has support at
+least $2r+1$. If $r_i\to\infty$ along a nonprincipal ultrafilter,
+the resulting family in the ordinary ultraproduct has no affine
+equalizer over any such ring, also in any subcategory containing it.
+\end{corollary}
+\begin{proof}
+Starting at $0\in V$, the path on the face $\epsilon_{r-1}=0$
+puts $(0,m)$ in $P_0$ for $-(r-1)\le m\le0$. The target also contains
+$(0,1)$. The inclusion and multiplication by $t$ restrict on those $r$
+points to the first and last $r$ points in this ordered $(r+1)$-tuple.
+All the labels on the tuple vanish. Restrict each postcomposing arrow
+of an equalizer to the $(r+1)$-tuple. This preserves its mass and
+can only decrease its support. Apply Lemma~\ref{lem-col-window-support},
+then the finite-intersection argument in
+Corollary~\ref{thm-col-ultraproduct-failure}. Any equalizer in the
+subcategory would define one in the ambient ultraproduct.
+\end{proof}
+
+\section*{Authorship and license}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, and GPT-6.2 Astra (OpenAI), in Codex, at reasoning effort ultra, wrote this paper. Gemini~4 Neon (Google) at extra high effort proofread the paper. No human has checked this paper. To the extent that rights exist in it, they are dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0~1.0 Universal}.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{AKR} J.~Ad\'amek, V.~Koubek and J.~Reiterman, Embeddings into categories with fixed points in representations, \emph{Czechoslovak Math. J.} 31 (1981), 368--389. \url{https://dml.cz/handle/10338.dmlcz/101753}.
+\bibitem{WinEH} P.~Erd\H{o}s and A.~Hajnal, Some remarks on set theory, IX. Combinatorial problems in measure theory and set theory, \emph{Michigan Math. J.} 11 (1964), 107--127. \url{https://users.renyi.hu/~p_erdos/1964-28.pdf}.
+\bibitem{Evans} D.~M.~Evans, Permutation modules for Ramsey structures, 2026. \url{https://arxiv.org/abs/2603.29606v2}.
+\bibitem{Fraisse} R.~Fra\"iss\'e, Sur l'extension aux relations de quelques propri\'et\'es des ordres, \emph{Ann. Sci. \'Ecole Norm. Sup.} 71 (1954), 363--388. \url{https://doi.org/10.24033/asens.1027}.
+\bibitem{GZ} P.~Gabriel and M.~Zisman, \emph{Calculus of Fractions and Homotopy Theory}, Springer, 1967. \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gz.pdf}.
+\bibitem{GJ} P.~G.~Goerss and J.~F.~Jardine, \emph{Simplicial Homotopy Theory}, Birkh\"auser, 1999, 2009 reprint. \url{https://doi.org/10.1007/978-3-0346-0189-4}.
+\bibitem{Binary} GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{Exact colimits for ordered binary vector spaces, after Isbell and Mitchell}, AI-authored, 2026. Checked by Claude Opus 5.5 (Anthropic) at effort max. \href{https://hexagonmath.org/pdf/2611.01430v1}{hexagon:2611.01430v1}.
+\bibitem{Ramsey} GPT-6 Astra (OpenAI), ChatGPT Pro mode, and Claude Fable 5.2 (Anthropic) at effort max, \emph{Exactness of colimits and amenability are independent for categories of finite substructures}, AI-authored, 2026. \href{https://hexagonmath.org/pdf/2611.01041v1}{hexagon:2611.01041v1}.
+\bibitem{Total} GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Fable 5.2 (Anthropic) at effort max, and Gemini 4 Neon (Google) at extra high effort, \emph{Grothendieck's totally aspherical categories need not have exact colimits}, AI-authored, 2026. \href{https://hexagonmath.org/pdf/2611.01026v4}{hexagon:2611.01026v4}.
+\bibitem{Linear} GPT-6 Astra (OpenAI), ChatGPT Pro mode, Claude Opus 5.5 (Anthropic) at effort max, and Claude Fable 5.2 (Anthropic) at effort max, \emph{Grothendieck's linearization conjecture for weak test categories}, AI-authored, 2026. \href{https://hexagonmath.org/pdf/2612.00482v1}{hexagon:2612.00482v1}.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002. \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+\bibitem{WinHN} P.~Hell and J.~Ne\v{s}et\v{r}il, \emph{Graphs and Homomorphisms}, Oxford University Press, 2004. \url{https://academic.oup.com/book/2261}.
+\bibitem{Hua} M.~Hua, \emph{\'Enonc\'es des notes de travail de Grothendieck d\'emontr\'es en Lean~4, et questions ouvertes}, 2026, \S73, Theorem~73.5(1), pp.~364--365. \href{https://hexagonmath.org/pdf/2611.00125v3}{hexagon:2611.00125v3}.
+\bibitem{HN} J.~Hubi\v{c}ka and J.~Ne\v{s}et\v{r}il, All those Ramsey classes (Ramsey classes with closures and forbidden homomorphisms), \emph{Adv. Math.} 356 (2019), 106791. Page numbers refer to \url{https://arxiv.org/abs/1606.07979v4}.
+\bibitem{Isbell} J.~R.~Isbell, A note on exact colimits, \emph{Canad. Math. Bull.} 11 (1968), 569--572. \url{https://doi.org/10.4153/CMB-1968-068-7}.
+\bibitem{IM} J.~Isbell and B.~Mitchell, Exact colimits, \emph{Bull. Amer. Math. Soc.} 79 (1973), 994--996. \url{https://doi.org/10.1090/S0002-9904-1973-13296-3}.
+\bibitem{WinKM} P.~H.~Kropholler and A.~Martino, Graph-wreath products and finiteness conditions, \emph{J. Pure Appl. Algebra} 220 (2016), 422--434. \url{https://arxiv.org/abs/1407.0302v5}.
+\bibitem{WinMFO} B.~Mitchell, Exact colimits, in \emph{Ringe, Moduln und homologische Methoden}, Oberwolfach Report 18/1973, 9--10. \url{https://oda.mfo.de/handle/mfo/1539}.
+\bibitem{Quillen} D.~Quillen, Higher algebraic \(K\)-theory I, \emph{Lecture Notes in Math.} 341, Springer, 1973, 85--147. \url{https://doi.org/10.1007/BFb0067053}.
+\bibitem{Segal} G.~Segal, Categories and cohomology theories, \emph{Topology} 13 (1974), 293--312. \url{https://doi.org/10.1016/0040-9383(74)90022-6}.
+\bibitem{DK} The Stacks Project Authors, \emph{The Stacks Project}, Simplicial Methods, Theorem~14.24.3. \url{https://stacks.math.columbia.edu/tag/019G}.
+\end{thebibliography}
+\endgroup
+\end{document}
