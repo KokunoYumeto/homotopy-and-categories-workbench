@@ -1,0 +1,1386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,main=english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\setlist{beginpenalty=10000}
+\usepackage{tikz-cd}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Coherators are strict test categories: Maltsiniotis's conjectures on Grothendieck's infinity-groupoids},
+  pdfauthor={Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbf R}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\D}{\mathrm D}
+\newcommand{\bD}{\partial\mathrm D}
+\newcommand{\B}{\mathbf B}
+\newcommand{\Sph}{\mathbf S}
+\newcommand{\Ar}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\thI}{\mathsf I}
+\newcommand{\thP}{\mathsf P}
+\newcommand{\thTop}{\mathsf{E}}
+\newcommand{\thCh}{\mathsf{Ch}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\PSh}{\operatorname{PSh}}
+\newcommand{\Set}{\mathsf{Set}}
+\newcommand{\Top}{\mathsf{Top}}
+\newcommand{\Cat}{\mathsf{Cat}}
+\newcommand{\Gpd}{\mathsf{Gpd}}
+\newcommand{\Ab}{\mathsf{Ab}}
+\newcommand{\Hot}{\mathsf{Hot}}
+\newcommand{\Ho}{\operatorname{Ho}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ch}{\mathrm{Ch}}
+\newcommand{\Codisc}{\operatorname{Codisc}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pol}{\mathrm{pol}}
+\newcommand{\Pinf}{\Pi_\infty}
+\newcommand{\bd}{\partial}
+\title{Coherators are strict test categories:\\ Maltsiniotis's conjectures on Grothendieck's \(\infty\)-groupoids}
+\author{Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A coherator is a category of operations, freely generated in stages, whose models are the weak \(\infty\)-groupoids of Grothendieck's \emph{Pursuing Stacks}. In 2007 Maltsiniotis proposed to deduce the homotopy hypothesis for these \(\infty\)-groupoids from four conjectures on a coherator~\(C\). We prove the first two for every coherator: \(C\) is a test category, and a
+map \(X\to Y\) of \(\infty\)-groupoids is a weak equivalence if and only if the functor \(C/X\to C/Y\) of the categories of elements is one. The homotopy hypothesis follows for every coherator, also for the larger class of arities in Grothendieck's letter to Quillen. The third conjecture, that the model structure of the presheaves on \(C\) can be transferred to the
+\(\infty\)-groupoids, contradicts the second, and the fourth presupposes it. The \(\infty\)-groupoids nevertheless form a closed model category that is Quillen equivalent to that of spaces, with fewer cofibrations. Two further conjectures from the same text, on fundamental \(\infty\)-groupoids, are true. We also show that the canonical topology on the category of \(\infty\)-groupoids gives the right homotopy types, as Grothendieck expected in 1983, and that the polygraphic
+equivalences of weak \(\infty\)-groupoids are the weak equivalences, as conjectured by Guetta and Maltsiniotis. The main tool is a resolution that describes how \(C/X\) changes if a cell is attached to \(X\). It applies to weak \(\infty\)-categories, too. One theorem is used without proof, for one coherator: to attach a cell together with a homotopy from a given cell to it is a weak equivalence. This is the
+main theorem of an AI-produced preprint of OpenAI of September 2026, which is not refereed; there is a formal proof in Lean. The theorem on the resolution, its consequences for \(\infty\)-categories and the contradiction between the second and the third conjecture do not depend on it.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Four conjectures}\label{sec:conjectures}
+
+In the letter to Quillen of February 1983 with which \emph{Pursuing Stacks} begins, Grothendieck defines weak \(\infty\)-groupoids \cite[\S\S5--10]{PursuingStacks}. The operations that one can apply to the cells of an \(\infty\)-groupoid are the arrows of a category. This category is built in stages. If two operations with the same arguments have the same source and the same target, one adds
+freely an operation that leads from the first to the second, and one goes on until no such operation is missing. A category \(C\) of this kind is called a \emph{coherator}, and an \emph{\(\infty\)-groupoid of type \(C\)} is a presheaf on \(C\) whose values are determined by its cells. The definitions are recalled in Section~\ref{sec:theories}. The \(\infty\)-groupoids should be models for all
+homotopy types.
+
+Maltsiniotis brought the definition into its present form and stated this expectation as a conjecture \cite[Conjecture~1]{Maltsiniotis2007}: for every coherator \(C\) the localization of the category \(\Mod(C)\) of the \(\infty\)-groupoids of type \(C\) by the weak equivalences is equivalent to the homotopy category \(\Hot\) of CW complexes. This is the \emph{homotopy hypothesis}. He proposed to deduce it from four
+conjectures \cite[pp.~16--17]{Maltsiniotis2007}. Let \(\PSh(C)\) be the category of all presheaves of sets on \(C\). For a presheaf \(X\) let \(C/X\) be the category of elements of \(X\), and call a map \(X\to Y\) in \(\PSh(C)\) a weak equivalence if the functor \(C/X\to C/Y\) induces a homotopy equivalence of the classifying spaces.
+\begin{itemize}[leftmargin=8mm]
+\item[(A)] Every coherator \(C\) is a test category, in the sense of Grothendieck. This implies that \(X\mapsto C/X\) induces an equivalence of the localization of \(\PSh(C)\) by the weak equivalences with \(\Hot\), and that \(\PSh(C)\) is a closed model category with these weak equivalences and with the monomorphisms as cofibrations.
+\item[(B)] A map of \(\infty\)-groupoids of type \(C\) is a weak equivalence if and only if it is a weak equivalence of \(\PSh(C)\).
+\item[(C)] The model structure of \(\PSh(C)\) can be transferred to \(\Mod(C)\), by a theorem of Crans \cite{Crans1995}. So \(\Mod(C)\) is a closed model category in which a map is a weak equivalence, or a fibration, if and only if it is one in \(\PSh(C)\).
+\item[(D)] The inclusion of \(\Mod(C)\) in \(\PSh(C)\) and its left adjoint then form a Quillen equivalence.
+\end{itemize}
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}[Conjectures A and B]\label{thm:intro-AB}
+Let \(C\) be a coherator.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(C\) is a strict test category.
+\item A map \(X\to Y\) of \(\infty\)-groupoids of type \(C\) is a weak equivalence if and only if \(C/X\to C/Y\) is a weak equivalence of categories.
+\end{enumerate}
+\end{theorem}
+
+This is proved in Sections~\ref{sec:A} and~\ref{sec:B}. Part~(b) holds for all theories in which no operation is missing, whether they are free or not. So does part~(a), under a weak condition that excludes degenerate cases such as the theory with exactly one arrow between any two objects (Theorem~\ref{thm:A}). In this generality part~(a) contains the theorem of Ara that the
+theory of strict \(\infty\)-groupoids is a strict test category \cite{Ara2012}.
+
+\begin{theorem}[The homotopy hypothesis]\label{thm:intro-hypothesis}
+Let \(C\) be a coherator. The functor that sends an \(\infty\)-groupoid \(X\) of type \(C\) to the space \(|C/X|\) and the functor that sends a space to its fundamental \(\infty\)-groupoid induce equivalences between the localization of \(\Mod(C)\) by the weak equivalences and \(\Hot\), which are quasi-inverse to each other.
+\end{theorem}
+
+So an \(\infty\)-groupoid \(X\) has the homotopy type of its category of elements \(C/X\). This is proved in Section~\ref{sec:hypothesis}. There is no condition on \(C\). In particular we do not need the bound on the dimension of the arities that is used in \cite{Ara2013}, \cite{Henry2016} and \cite{OpenAI2026}. This bound is neither in Grothendieck's letter nor in
+\cite{Maltsiniotis2007,Maltsiniotis2010}.
+
+There are two further conjectures in \cite[p.~19]{Maltsiniotis2007}. According to the first one, which Maltsiniotis attributes to Grothendieck, the fundamental \(\infty\)-groupoid of a space does not depend on the choices that are made in its construction, up to isomorphism in the localization of \(\Mod(C)\). According to the second one, for an object \(X\) of a closed model category
+in which all objects are fibrant, the fundamental \(\infty\)-groupoid has the homotopy type of the space of maps from the final object to \(X\). Both are true (Corollaries~\ref{cor:choice} and~\ref{cor:mapping-space}). In \cite[2.8]{Maltsiniotis2010} the homotopy hypothesis is stated in a more precise form: the left adjoint of the functor that sends a space to its fundamental
+\(\infty\)-groupoid should preserve weak equivalences, too. This is true for the \(\infty\)-groupoids that are built from cells, but not in general, and one has to replace the left adjoint by its derived functor (Example~\ref{ex:collapse}).
+
+\begin{theorem}[Conjecture C]\label{thm:intro-C}
+Let \(C\) be a coherator.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Conjectures B and~C contradict each other. So Conjecture~C is false for every coherator.
+\item Nevertheless \(\Mod(C)\) is a closed model category with the weak equivalences of \(\infty\)-groupoids. It is cofibrantly generated by the inclusions of the boundaries of the globes, all its objects are fibrant, it is proper, and it is Quillen equivalent to the category of topological spaces.
+\end{enumerate}
+\end{theorem}
+
+For~(a) we give in Section~\ref{sec:C} contractible \(\infty\)-groupoids \(A\subset B\) and a map \(A\to A'\) such that \(A'\) is of type \(K(H,2)\) with a group \(H\ne1\), but the amalgamated sum \(A'\amalg_AB\) is trivial. So there are too many monomorphisms in \(\Mod(C)\). The cofibrations in~(b) are the retracts of those maps that are composed of attachments of cells. Part~(b) is
+shown in Section~\ref{sec:model}.
+
+There are two applications. In March 1983 Grothendieck expected that the canonical topology on the category of \(\infty\)-groupoids gives the right homotopy types: the site of the \(\infty\)-groupoids over \(X\) should have the homotopy type of \(X\) \cite[\S20]{PursuingStacks}. This is true (Theorem~\ref{thm:topology}). For the category of small categories it is false, as he noticed two days later \cite[\S24]{PursuingStacks}. Guetta and Maltsiniotis conjecture
+that a map of weak \(\infty\)-groupoids is a weak equivalence if and only if it is an equivalence for polygraphic homology with local coefficients \cite{GuettaMaltsiniotis2024}. We prove this in Section~\ref{sec:homology}, together with a corresponding statement for maps between weak polygraphs in the theory of weak \(\infty\)-categories.
+
+\subsection{The method}\label{sec:method}
+
+A coherator is a category that is generated freely in a certain sense. We use this to attach to every presheaf \(X\) on \(C\) a cell complex \(R(X)\) that has the homotopy type of \(C/X\). It has one ball for each cell of \(X\) and one further ball for each value of each generating operation. Such a ball is a homotopy from the new value to something that has been constructed before. If one attaches a cell \(\beta\) freely to an
+\(\infty\)-groupoid \(Y\), then infinitely many other cells arise, since \(\beta\) can be composed with the cells of \(Y\). But they are contracted by the further balls, and the result is as simple as possible (Theorem~\ref{thm:cellular}): \emph{the classifying space of \(C/Y'\) is obtained from that of \(C/Y\), up to homotopy, by attaching one ball.} This is true for
+all theories that are freely generated in this sense, and in particular for the coherators of weak \(\infty\)-categories.
+
+The next step is to show that \(C/X\) is aspheric if \(X\) is contractible (Section~\ref{sec:contractible}). Here a theorem of OpenAI is used, on which more will be said below. First one treats the \(\infty\)-groupoids that are built from cells, for one particular coherator \(C_0\) and by the theorem on the attachment of cells. Then Theorem~A of Quillen gives the assertion for all contractible \(\infty\)-groupoids of type \(C_0\), and
+finally for the models of any other theory. Conjecture~A follows at once, because the product of two representable presheaves on \(C\) is a contractible \(\infty\)-groupoid.
+
+For Conjecture~B one has to show that, conversely, \(X\) is contractible if \(C/X\) is aspheric. We prove by induction on \(n\) that the spheres of dimension less than \(n\) in \(X\) can be filled. In the induction step they are lifted to a fibration \(P\to X\) with a contractible \(\infty\)-groupoid \(P\), and Theorem~B of Quillen shows that the lifting is possible. For the homotopy hypothesis one compares \(C/\Pinf(Y)\) with
+the space \(Y\) by means of the path fibration.
+
+\subsection{What is used without proof}\label{sec:input}
+
+Besides theorems from the published literature we use one recent result, Theorem~\ref{thm:expansion}. It is the main theorem of a preprint of OpenAI of 24~September 2026 \cite{OpenAI2026}, which was produced by an AI system and is not refereed. Let \(X\) be an \(\infty\)-groupoid that is built from cells. If one attaches a cell \(x'\) and a cell \(x\to x'\) to \(X\), where \(x\) is a cell of \(X\), then the inclusion of \(X\) is a weak equivalence. This was
+conjectured by Henry \cite[Conjecture~5.3.3]{Henry2016}. We need it for a single coherator with the bound on the arities that was mentioned above. The authors have published a formal proof of precisely this theorem in Lean~4, and it is a part of the formal proof of the homotopy hypothesis for the coherators with this bound that Xu has given in October 2026 \cite{Xu2026}. We have not run these programs. A proof in the usual style, which follows the preprint with a few
+changes, is also in \cite[Section~11.5]{TomeVIA}.
+
+The following parts of this paper do not depend on this result: Sections~\ref{sec:theories} to~\ref{sec:resolution}, Theorem~\ref{thm:C} on the contradiction between Conjectures B and~C and on the monomorphisms as cofibrations, the determination of the canonical topology in Theorem~\ref{thm:topology}(a), and Theorem~\ref{thm:weak-polygraphs} on weak polygraphs. On the other hand, a result of this kind cannot be avoided, because Conjecture~B for a coherator implies the expansion theorem for it
+(Remark~\ref{rem:B-implies-expansion}).
+
+\subsection{Earlier work}\label{sec:earlier}
+
+Ara developed the homotopy theory of the \(\infty\)-groupoids of a coherator \cite{Ara2010,Ara2013}, and we use his characterizations of the weak equivalences. Bourke proved basic properties of free theories, and with them another conjecture of Maltsiniotis, that the functors in the tower of a coherator are faithful \cite[Theorem~5.2]{Bourke2020}. Henry showed that the homotopy hypothesis follows from the expansion theorem \cite{Henry2016}. For \(3\)-groupoids it was proved by Henry and Lanari \cite{HenryLanari2023}. Taylor deduces it for certain coherators from conditions on the attachment of cells \cite{Taylor2026,Taylor2026Algebraic}. With the
+expansion theorem of \cite{OpenAI2026} it is known for the coherators with the bound on the arities; see also the survey \cite{Riposo2026}. For all coherators over the category \(\Theta_0\) of pasting schemes, without the bound, the existence of the model category and the Quillen equivalence with spaces are stated as Theorem~1 in an unfinished draft of Roytman of September 2026 \cite{Roytman2026}, which
+outlines constructions but does not contain the proof. For the weak \(\omega\)-groupoids of Batanin, which are defined by operads, Cisinski showed how the homotopy type of a space can be recovered from the category of elements of its \(\omega\)-groupoid \cite{Cisinski2007}.
+
+Most results of this paper are also in the draft of a book, by the same AI system \cite[Chapter~11]{TomeVIA}. The homotopy hypothesis for all coherators was first proved there, together with the expansion theorem for \(\infty\)-groupoids that are built from cells, a semi-model structure and the two further conjectures of \cite[p.~19]{Maltsiniotis2007}
+(Theorems 11.48, 11.49, 11.57 and~11.63 and Proposition~11.88 of the book; the second of these conjectures for model categories with functorial factorizations). Among other things the proofs use a comparison of different coherators and algebraic Kan complexes. Conjectures A and~B are deduced from these results in Section~11.12 of the book.
+
+The present paper does not use the book. Its proofs of Conjectures A and~B, of the homotopy hypothesis and of the two further conjectures are different and shorter. The resolution of Section~\ref{sec:resolution}, the model structure, the example for Conjecture~C, the canonical topology and Corollary~\ref{cor:complex} are treated as in Section~11.12 of the book, which
+contains a first version of these parts, and the elementary facts in Sections~\ref{sec:attaching} and~\ref{sec:weak-equivalences} as in Sections 11.3 and~11.4. For the polygraphic equivalences see also Proposition~11.70 and the end of Section~11.12 of the book.
+
+Conjectures A to~D are also discussed in Ara's thesis \cite[Section~4.5]{Ara2010}. Apart from this, from \cite{Ara2012} and from the book we know of no earlier work on them.
+
+This paper was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max. No human has checked it.
+
+\subsection*{Conventions}
+
+Presheaves are presheaves of sets. The final object of a category is denoted by \(1\). We write \(|A|\) for the classifying space of a small category \(A\), and \(|X|\) for the realization of a globular set \(X\). By \(\Top\) we denote the category of all topological spaces, with the weak homotopy equivalences and the Serre fibrations as weak equivalences and fibrations. \emph{Pursuing Stacks} is cited by its sections and by the pages of the typescript.
+\section{Theories and coherators}\label{sec:theories}
+
+\subsection{Globular sets and arities}\label{sec:globular-sets}
+
+Let \(\GG\) be the category with the objects \(\D_0,\D_1,\D_2,\ldots\) that is generated by arrows
+\(\sigma,\tau\colon\D_j\rightrightarrows\D_{j+1}\), \(j\ge0\), with the relations \(\sigma\sigma=\tau\sigma\) and
+\(\sigma\tau=\tau\tau\) between arrows \(\D_j\to\D_{j+2}\). A \emph{globular set} is a presheaf of sets \(X\) on \(\GG\). The elements of
+\(X_j=X(\D_j)\) are its \(j\)-cells; a \(0\)-cell is also called a vertex. The arrows \(\sigma,\tau\) induce the source and target maps
+\(s,t\colon X_{j+1}\rightrightarrows X_j\). We write \(\D_j\) also for the globular set that is represented by \(\D_j\), the \(j\)-globe, and
+\(\bD_j\subset\D_j\) for the globular subset of all cells except the one of dimension \(j\). So \(\bD_0=\varnothing\).
+
+Two \(j\)-cells are \emph{parallel} if \(j=0\), or if they have the same source and the same target. A \emph{filler} of a pair \((x,x')\) of
+parallel \(j\)-cells is a \((j+1)\)-cell \(z\) with \(sz=x\) and \(tz=x'\); we write \(z\colon x\to x'\). A map \(\bD_{j+1}\to X\) is the same
+thing as a pair of parallel \(j\)-cells of \(X\). A map \(b\colon\bD_j\to X\) is called a \emph{boundary} of dimension \(j\) in \(X\), and a
+\(j\)-cell \(x\colon\D_j\to X\) \emph{has the boundary} \(b\) if its restriction to \(\bD_j\) is \(b\).
+
+A globular set \(X\) is \emph{contractible} if it is not empty and every pair of parallel cells of \(X\) has a filler. In other words, every map
+\(\bD_j\to X\), \(j\ge0\), extends to \(\D_j\). It follows that every map \(K\to X\) extends to \(K'\) if \(K\) is a globular subset of a globular
+set \(K'\) and \(X\) is contractible.
+
+Let \(\B^j\) be the closed unit ball of \(\RR^j\), and let \(\sigma,\tau\colon\B^j\rightrightarrows\B^{j+1}\) be the inclusions
+\(u\mapsto(u,\mp\sqrt{1-|u|^2})\) of the lower and of the upper hemisphere. The \emph{realization} of a globular set \(X\) is the space
+\(|X|=\colim_{(\D_j\to X)}\B^j\). It is a CW complex with one open \(j\)-ball for each \(j\)-cell of \(X\), and \(|\D_j|=\B^j\),
+\(|\bD_j|=\Sph^{j-1}\).
+
+Let \(K\) be a globular set and \(x\) a \(j\)-cell of \(K\). An \emph{elementary expansion} of \(K\) at \(x\) is one of the two inclusions
+\(K\to K\amalg_{\D_j}\D_{j+1}\) that arise from \(\sigma\) and from \(\tau\colon\D_j\to\D_{j+1}\) by pushout along \(x\colon\D_j\to K\). It adds a
+\(j\)-cell \(x'\) parallel to \(x\) and a \((j+1)\)-cell between \(x\) and \(x'\). On the realizations a ball \(\B^{j+1}\) is glued to \(|K|\)
+along one hemisphere of its boundary. So \(|K|\) is a deformation retract of the new space.
+
+A \emph{globular sum} is a globular set of the form
+\begin{equation}\label{eq:globular-sum}
+  \D_{i_1}\amalg_{\D_{k_1}}\D_{i_2}\amalg_{\D_{k_2}}\cdots\amalg_{\D_{k_{m-1}}}\D_{i_m},\qquad k_l<i_l\text{ and }k_l<i_{l+1},
+\end{equation}
+where \(\D_{k_l}\) is mapped to \(\D_{i_l}\) by \(\tau\cdots\tau\) and to \(\D_{i_{l+1}}\) by \(\sigma\cdots\sigma\). These are the pasting schemes for
+compositions. We fix a small full subcategory \(\Ar\) of the category of globular sets that contains the globular sums, and each of whose objects
+can be obtained from \(\D_0\) by finitely many elementary expansions. The objects of \(\Ar\) are called \emph{arities}. An arity \(S\) is a finite globular set
+that is not empty, and \(|S|\) is contractible.
+
+The globular sums can indeed be obtained in this way, and expansions of type \(\sigma\) are enough. For \(\sigma\colon\D_j\to\D_{j+1}\) is itself an elementary
+expansion of \(\D_j\), at the cell of dimension \(j\), and the arrows \(\sigma\cdots\sigma\) in~\eqref{eq:globular-sum} are composites of such arrows. So one
+can take for \(\Ar\) the category \(\Theta_0\) of the globular sums, as in \cite{Maltsiniotis2010} and \cite{Ara2013}. The other extreme is the
+category of all globular sets, up to isomorphism, that can be obtained from \(\D_0\) by finitely many elementary expansions. These are the standard amalgams of
+Grothendieck's letter \cite[\S7]{PursuingStacks}, and this is the class of arities in \cite[pp.~7--8]{Maltsiniotis2007}. It contains, for
+example, two \(1\)-cells with the same source.
+
+\subsection{Theories and their models}\label{sec:models}
+
+\begin{definition}\label{def:theory}
+An \emph{\(\Ar\)-theory} is a category \(T\) with the same objects as \(\Ar\), together with a functor \(\Ar\to T\) that is the identity on objects,
+such that the map \(T(S,L)\to\lim_{(\D_j\to S)}T(\D_j,L)\) is bijective for all arities \(S\) and \(L\). Here \(\D_j\to S\) runs through the
+cells of \(S\). A map of \(\Ar\)-theories is a functor under \(\Ar\). A \emph{model} of \(T\), or a \(T\)-model, is a presheaf of sets \(X\) on
+\(T\) for which \(X(S)\to\lim_{(\D_j\to S)}X(\D_j)\) is bijective for every arity \(S\). The full subcategory of \(\PSh(T)\) formed by the
+\(T\)-models is denoted by \(\Mod(T)\).
+\end{definition}
+
+A \(T\)-model \(X\) has an underlying globular set, with \(X_j=X(\D_j)\), and \(X(S)=\Hom(S,X)\) is the set of the diagrams of shape \(S\) in it.
+An arrow \(f\colon L\to S\) of \(T\) acts on \(X\) as a map \(X(S)\to X(L)\), which we write \(y\mapsto f(y)\). For \(L=\D_j\) it is an operation that
+produces a \(j\)-cell from a diagram of shape \(S\).
+
+The \(T\)-models are the models of a sketch with finite limits. So \(\Mod(T)\) has all limits and colimits, the forgetful functor to globular sets
+has a left adjoint \(F_T\), and filtered colimits of models are formed on the underlying globular sets. If \(S\) is an arity, then
+\(F_T(S)\) is the representable presheaf \(T(-,S)\), because this is a \(T\)-model and \(\Hom(T(-,S),X)=X(S)=\Hom(S,X)\) for every \(T\)-model \(X\). So the
+\(j\)-cells of \(F_T(S)\) are the arrows \(\D_j\to S\) of \(T\), and an element \(y\in X(S)\) is the same thing as a map \(F_T(S)\to X\) of \(T\)-models.
+The empty presheaf is the initial \(T\)-model. The final \(T\)-model \(1\) has one cell in each dimension. A map \(\chi\colon T\to T'\) of theories induces a
+functor \(\chi^*\colon\Mod(T')\to\Mod(T)\), which does not change the underlying globular sets.
+
+For a globular set \(X\) let \(\cE_X\) be the category with \(\cE_X(S,L)=\Set(X(L),X(S))\), where maps are composed in the opposite order. It is an
+\(\Ar\)-theory, and a structure of \(T\)-model on \(X\) is the same thing as a map of theories \(T\to\cE_X\). In the same way, for a map
+\(h\colon X\to Y\) of globular sets, the pairs \((a,b)\in\cE_X(S,L)\times\cE_Y(S,L)\) that commute with the maps induced by \(h\) form a theory
+\(\cE_h\), and a map \(T\to\cE_h\) is the same thing as a pair of structures of \(T\)-model on \(X\) and \(Y\) for which \(h\) is a map of
+\(T\)-models.
+
+\subsection{Coherators}\label{sec:coherators}
+
+An \(\Ar\)-theory \(T\) is \emph{contractible} if \(F_T(S)\) is a contractible globular set for every arity \(S\). This means that for every pair of parallel arrows
+\(f^-,f^+\colon\D_{j-1}\rightrightarrows S\) of \(T\), with \(j\ge1\), there is an arrow \(h\colon\D_j\to S\) of \(T\) with \(h\sigma=f^-\) and
+\(h\tau=f^+\). We call \(h\) a filler of the pair.
+
+Let \(T\) be an \(\Ar\)-theory and let \(G\) be a family of pairs of parallel arrows of \(T\), in which a pair may occur more than once. For \(g\in G\) we write
+\[
+  f_g^-,f_g^+\colon\D_{j(g)-1}\rightrightarrows S_g,\qquad j(g)\ge1,
+\]
+for the two arrows. Let \(T[G]\) be the theory that is obtained from \(T\) by adding freely a filler \(\gamma_g\colon\D_{j(g)}\to S_g\) of the pair \(g\), for every \(g\in G\). So a map of theories
+\(T[G]\to T'\) is a map \(T\to T'\) together with a filler in \(T'\) of the image of each pair \(g\). Such a theory exists, because the
+\(\Ar\)-theories are again the models of a sketch with finite limits.
+
+\begin{definition}\label{def:coherator}
+An \(\Ar\)-theory \(T\) is \emph{cellular} if it is the colimit of a sequence
+\begin{equation}\label{eq:tower}
+  \Ar=T_0\longrightarrow T_1\longrightarrow T_2\longrightarrow\cdots,\qquad T_{r+1}=T_r[G_r],
+\end{equation}
+where \(G_r\) is a family of pairs of parallel arrows of \(T_r\). Such a sequence is called a \emph{tower} for \(T\), and the elements of
+\(G=\coprod_rG_r\) are the \emph{generators} of \(T\). A \emph{coherator} over \(\Ar\) is a cellular theory that is contractible. The models of a
+coherator \(C\) are the \emph{\(\infty\)-groupoids of type \(C\)}.
+\end{definition}
+
+If \(G_r\) consists of all pairs of parallel arrows of \(T_r\), one obtains a coherator, since every pair of parallel arrows of
+\(T\) comes from some \(T_r\). For the largest choice of \(\Ar\) the definition is that of Grothendieck's letter \cite[\S9]{PursuingStacks} and of
+\cite[pp.~8--9]{Maltsiniotis2007}, and for \(\Ar=\Theta_0\) it is that of \cite[1.4, 1.5]{Maltsiniotis2010}. In the first two texts one finds
+the opposite categories, and in the last two a coherator is any category that is equivalent to one of these, in a way that is compatible with
+the globes. This makes no difference for what follows.
+
+A theory that is not cellular may be contractible as well. In such a theory the operations can satisfy equations. The theory \(\widetilde\Theta\) of
+strict \(\infty\)-groupoids is of this kind (Example~\ref{ex:strict}).
+
+\begin{lemma}\label{lem:structures}
+Let \(X\) be a globular set. A structure of \(T[G]\)-model on \(X\) is the same thing as a structure of \(T\)-model on \(X\) together with a
+filler \(\gamma_g(y)\in X_{j(g)}\) of the pair \((f_g^-(y),f_g^+(y))\) for every \(g\in G\) and every \(y\in X(S_g)\). A map of
+\(T[G]\)-models is a map of \(T\)-models that commutes with the operations \(\gamma_g\).
+\end{lemma}
+
+\begin{proof}
+This is the universal property of \(T[G]\) for the theories \(\cE_X\) and \(\cE_h\). For \(\Ar=\Theta_0\) it is \cite[Proposition~2.5]{Bourke2020}.
+\end{proof}
+
+\begin{lemma}\label{lem:weakly-initial}
+Let \(T\) be a cellular theory with the tower \((T_r)\), and let \(T'\) be a contractible theory. Every map of theories \(T_r\to T'\) can be
+extended to \(T\). In particular there is a map \(T\to T'\).
+\end{lemma}
+
+\begin{proof}
+To extend a map from \(T_r\) to \(T_{r+1}\) one chooses fillers of the images of the pairs in \(G_r\). For \(\Ar=\Theta_0\) this is
+\cite[Proposition~3.16]{Maltsiniotis2010}.
+\end{proof}
+
+We shall need two contractible theories that are not cellular.
+
+\begin{example}\label{ex:theories}
+(a) Let \(\thI(S,L)=\Set(S_0,L_0)\). This is an \(\Ar\)-theory, since \(S_0\) is the colimit of the sets \((\D_j)_0\) over the cells \(\D_j\to S\). For a set \(E\) let
+\(\langle E\rangle\) be the \(\thI\)-model \(S\mapsto\Set(S_0,E)\). Its vertices are the elements of \(E\). For \(j\ge1\) its \(j\)-cells are the pairs
+\((e,e')\in E\times E\). For \(j=1\) the source and the target of \((e,e')\) are \(e\) and \(e'\), and for \(j\ge2\) both are \((e,e')\). So two
+vertices have exactly one filler, and parallel cells of dimension \(j\ge1\) are equal. Hence \(\langle E\rangle\) is contractible if \(E\ne\varnothing\). Since
+\(F_{\thI}(S)=\langle S_0\rangle\), the theory \(\thI\) is contractible.
+
+(b) Let \(\thTop(S,L)=\Top(|S|,|L|)\). A pair of parallel arrows \(\D_{j-1}\rightrightarrows L\) of \(\thTop\) is a continuous map
+\(\Sph^{j-1}\to|L|\). It extends to \(\B^j\), because \(|L|\) is contractible. So \(\thTop\) is a contractible theory. For every space
+\(Y\) the functor \(S\mapsto\Top(|S|,Y)\) is a model of \(\thTop\).
+\end{example}
+
+Let \(T\) be a cellular theory. By Lemma~\ref{lem:weakly-initial} there is a map \(T\to\thTop\), in other words, a functor
+\begin{equation}\label{eq:E}
+  E\colon T\longrightarrow\Top\qquad\text{that extends the functor }S\mapsto|S|\text{ on }\Ar .
+\end{equation}
+We fix such a functor. For a space \(Y\) let \(\Pinf(Y)\) be the \(T\)-model \(S\mapsto\Top(E(S),Y)\). If \(T\) is a coherator, this is the fundamental
+\(\infty\)-groupoid of \(Y\), see \cite[\S11]{PursuingStacks} and \cite[2.6, 3.17]{Maltsiniotis2010}. The functor \(\Pinf\) has a left adjoint \(X\mapsto|X|_E\), which is
+given by \(|X|_E=\colim_{(S,x)\in T/X}|S|\). For a globular set \(K\) we have \(|F_T(K)|_E=|K|\).
+
+\subsection{Attaching cells}\label{sec:attaching}
+
+Let \(T\) be a theory. A \(T\)-model \(X'\) is obtained from \(X\) by \emph{attaching a \(j\)-cell} along a boundary \(b\colon\bD_j\to X\) if it is the pushout
+of \(F_T(\bD_j)\to F_T(\D_j)\) along the map \(F_T(\bD_j)\to X\) defined by \(b\). A map of \(T\)-models is \emph{relative cellular} if it is a transfinite
+composite of such steps, and the attached cells form its \emph{basis}. A \(T\)-model \(X\) is \emph{cellular} if \(\varnothing\to X\) is relative
+cellular. For a globular set \(K\) the model \(F_T(K)\) is cellular, with the cells of \(K\) as its basis.
+
+\begin{lemma}\label{lem:injective}
+Let \(T\) be a cellular theory.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let \(X\) be a \(T\)-model, and let \(Z\) be a contractible globular set that contains the globular set \(X\). Then \(Z\) has a structure of
+\(T\)-model for which \(X\) is a submodel.
+\item Relative cellular maps of \(T\)-models are injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We construct structures of \(T_r\)-model on \(Z\) by induction on \(r\). If the structure is given for \(r\), then by Lemma~\ref{lem:structures} we
+have to choose a filler of \((f_g^-(y),f_g^+(y))\) for all \(g\in G_r\) and \(y\in Z(S_g)\). For \(y\in X(S_g)\) we take the one that belongs to the structure of
+\(X\), and for the other \(y\) we take any filler in \(Z\).
+
+(b) Let \(X'\) be obtained from \(X\) by attaching a \(j\)-cell along \(b\). The globular set \(X\) is contained in a contractible globular set \(Z\): one adds fillers
+of all pairs of parallel cells, repeats this infinitely often, and starts with a point if \(X\) is empty. By~(a) we may consider \(Z\) as a \(T\)-model that contains \(X\) as a submodel.
+Since \(b\) extends to a map \(\D_j\to Z\), the inclusion \(X\to Z\) factors through \(X\to X'\). So \(X\to X'\) is injective. Filtered
+colimits are formed on cells, and the general case follows by transfinite induction.
+\end{proof}
+
+So \(X\) is a submodel of \(X'\) if \(X'\) is obtained from \(X\) by attaching cells. For \(\Ar=\Theta_0\) part~(b) is contained in \cite[Theorem~5.1]{Bourke2020}. Next we compare the attachment of a cell over \(T\) and over \(T[G]\).
+
+\begin{lemma}\label{lem:restriction}
+Let \(T\) be a cellular theory, \(G\) a family of pairs of parallel arrows of \(T\), and \(T'=T[G]\). Let \(Y'\) be obtained from a \(T'\)-model \(Y\) by attaching a cell
+\(\beta\). Let \(W_{-1}=Y\), considered as a \(T\)-model, and let \(W_0\) be the \(T\)-model that is obtained from \(W_{-1}\) by attaching \(\beta\). For
+\(k\ge0\) let \(W_{k+1}\) be the \(T\)-model that is obtained from \(W_k\) by attaching a \(j(g)\)-cell \(\gamma_g(y)\) with source \(f_g^-(y)\) and
+target \(f_g^+(y)\), for every \(g\in G\) and every \(y\in W_k(S_g)\) that does not belong to \(W_{k-1}(S_g)\). Then \(Y'\) is the union of the
+\(T\)-models \(W_{-1}\subset W_0\subset W_1\subset\cdots\).
+\end{lemma}
+
+\begin{proof}
+Let \(W\) be the union. An arity is finite, so \(W(S_g)\) is the union of the sets \(W_k(S_g)\), and every \(y\in W(S_g)\) has a value \(\gamma_g(y)\): for \(y\in Y(S_g)\)
+it is given by the structure of \(Y\), and for the other \(y\) it is the cell that was attached for \(y\). By Lemma~\ref{lem:structures} \(W\) is a
+\(T'\)-model, and \(Y\) is a submodel. Let \(h\colon Y\to Z\) be a map of \(T'\)-models, and let \(z\) be a cell of \(Z\) whose boundary is the image of the
+boundary of \(\beta\). There is exactly one map of \(T\)-models \(W_0\to Z\) that extends \(h\) and sends \(\beta\) to \(z\). It has exactly one extension to \(W_1\),
+to \(W_2\), and so on, that commutes with the operations \(\gamma_g\). So \(W\) has the universal property of \(Y'\).
+\end{proof}
+
+\begin{lemma}\label{lem:union}
+Let \(T\) be a cellular theory with the tower \((T_r)\), and let \(Y'\) be obtained from a \(T\)-model \(Y\) by attaching a cell \(\beta\). Let \(Y^{(r)}\) be
+the \(T_r\)-model that is obtained by attaching \(\beta\) to \(Y\), considered as a \(T_r\)-model. Then \(Y'\) is the union of the
+globular sets \(Y^{(0)}\subset Y^{(1)}\subset\cdots\), and \(Y^{(r)}\) is a \(T_r\)-submodel of \(Y^{(r+1)}\).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:restriction} \(Y^{(r)}\) is a \(T_r\)-submodel of \(Y^{(r+1)}\). The union \(W\) of the \(Y^{(r)}\) is a \(T_r\)-model for every \(r\), and these structures
+are compatible, so it is a \(T\)-model. It has the universal property of \(Y'\), because a map of \(T\)-models \(W\to Z\) is a compatible family
+of maps of \(T_r\)-models \(Y^{(r)}\to Z\).
+\end{proof}
+\section{Weak equivalences and fibrations}\label{sec:weak-equivalences}
+
+In this section \(T\) is a contractible \(\Ar\)-theory. It may be cellular or not.
+
+\subsection{Homotopy groups}\label{sec:homotopy-groups}
+
+Let \(X\) be a \(T\)-model. For \(j\ge0\) a filler \(\D_{j+1}\to\D_j\) of the pair \((\id,\id)\) gives every \(j\)-cell \(x\) a \emph{unit} \(1_x\colon x\to x\). For \(j\ge1\) a filler
+\(\D_j\to\D_j\) of the pair \((\tau,\sigma)\) gives every \(j\)-cell \(x\colon a\to b\) an \emph{inverse} \(x^{-1}\colon b\to a\). Let \(P_j=\D_j\amalg_{\D_{j-1}}\D_j\) be the globular sum of two \(j\)-cells
+\(a\to b\to c\). A filler \(\D_j\to P_j\) of the pair \((a,c)\) gives a \emph{composite} \(x'\circ x\colon a\to c\) of any two \(j\)-cells \(x\colon a\to b\) and
+\(x'\colon b\to c\) of \(X\). We fix such fillers.
+
+Two parallel \(j\)-cells \(x,x'\) are \emph{homotopic} if there is a cell \(x\to x'\). This is an equivalence relation. The composition is compatible with it, and up to homotopy it is associative, with the units as
+identities and with the inverses \(x^{-1}\). For in each case the two expressions that have to be compared are the values of two parallel arrows
+\(\D_j\rightrightarrows S\) of \(T\), and these have a filler. So for \(n\ge1\) the \((n-1)\)-cells of \(X\) and the homotopy classes of \(n\)-cells form a groupoid. For \(n=1\) it is the fundamental
+groupoid of \(X\). Let \(\pi_0(X)\) be the set of the homotopy classes of vertices. For \(n\ge1\) and a vertex \(x\) let \(\pi_n(X,x)\) be the group
+of the automorphisms, in this groupoid, of the iterated unit of dimension \(n-1\) of~\(x\). These definitions are those of the letter; see
+\cite[pp.~14--15]{Maltsiniotis2007} and \cite[Section~4]{Ara2013}.
+
+\begin{definition}\label{def:weak-equivalence}
+A map \(f\colon X\to Y\) of \(T\)-models is a \emph{weak equivalence} if \(\pi_0(X)\to\pi_0(Y)\) is bijective and \(\pi_n(X,x)\to\pi_n(Y,f(x))\) is
+bijective for every \(n\ge1\) and every vertex \(x\) of \(X\).
+\end{definition}
+
+\begin{theorem}[Ara]\label{thm:ara}
+Let \(f\colon X\to Y\) be a map of \(T\)-models.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The map \(f\) is a weak equivalence if and only if, for every \(j\ge0\), every boundary \(b\colon\bD_j\to X\) and every \(j\)-cell \(y\) of
+\(Y\) with the boundary \(fb\), there are a \(j\)-cell \(x\) of \(X\) with the boundary \(b\) and a cell \(f(x)\to y\) of \(Y\).
+\item Let \(n\ge1\), and let \(x\to x'\) be a \(1\)-cell of \(X\). Then \(\pi_n(X,x)\to\pi_n(Y,f(x))\) is bijective if and only if
+\(\pi_n(X,x')\to\pi_n(Y,f(x'))\) is bijective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For \(\Ar=\Theta_0\) these are \cite[Theorem~4.18 and Corollary~4.14]{Ara2013}. There a theory is called contractible if a pair of parallel arrows
+\(\D_{j-1}\rightrightarrows S\) has a filler whenever \(\dim S\le j\), and the theory is not supposed to be cellular. For other \(\Ar\) we
+apply this to the full subcategory of \(T\) whose objects are the globular sums. It is a contractible \(\Theta_0\)-theory, and \(X\) and \(Y\) are models of it, with the same cells, units,
+inverses and composites.
+\end{proof}
+
+The condition in~(a) concerns only the underlying globular sets. So if \(\chi\colon T'\to T\) is a map of contractible theories, then \(f\) is a weak equivalence if and
+only if \(\chi^*f\) is one.
+
+\begin{proposition}\label{prop:weak-equivalences}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let \(f\colon X\to Y\) and \(g\colon Y\to Z\) be maps of \(T\)-models. If two of the maps \(f\), \(g\), \(gf\) are weak equivalences, so is the third.
+\item Retracts, filtered colimits and transfinite composites of weak equivalences are weak equivalences.
+\item A \(T\)-model \(X\) is contractible if and only if \(X\to1\) is a weak equivalence. A map between contractible models is a weak
+equivalence. If \(X\to Y\) is a weak equivalence and one of the two models is contractible, so is the other.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(b) We use the condition of Theorem~\ref{thm:ara}(a). Let \(f\) be a retract of \(f'\colon X'\to Y'\), by maps \(i\) into and \(p\) out of \(X'\) and \(Y'\). Given \(b\) and \(y\), there are a cell \(x'\) of \(X'\)
+with the boundary \(ib\) and a cell \(c\colon f'(x')\to i(y)\). Then \(p(x')\) has the boundary \(b\), and \(p(c)\) is a cell \(f(p(x'))\to y\). For filtered colimits the
+assertion holds because \(\bD_j\) and \(\D_j\) are finite. A transfinite composite is treated by induction, by means of~(a) and, at the limit steps, of the
+filtered system of the maps from the first model to the later ones.
+
+(a) Let \(f\) and \(g\) be weak equivalences, \(b\) a boundary in \(X\), and \(z\) a cell of \(Z\) with the boundary \(gfb\). There are a cell \(y\) with the boundary \(fb\) and a cell
+\(d\colon g(y)\to z\), and then a cell \(x\) with the boundary \(b\) and a cell \(c\colon f(x)\to y\). So \(d\circ g(c)\) is a cell \(gf(x)\to z\).
+Let \(g\) and \(gf\) be weak equivalences, and let \(y\) be a cell of \(Y\) with the boundary \(fb\). There are a cell \(x\) with the boundary \(b\) and a cell \(c\colon gf(x)\to g(y)\). The cells \(f(x)\) and \(y\) are parallel, and \(c\) has the image under \(g\) of the boundary formed by them. So there is
+a cell \(f(x)\to y\). Let \(f\) and \(gf\) be weak equivalences. Then \(g\) induces bijections of \(\pi_0\) and of the groups \(\pi_n\) at the vertices \(f(x)\). Every vertex of \(Y\) is the
+end of a \(1\)-cell that begins at one of these, so \(g\) is a weak equivalence by Theorem~\ref{thm:ara}(b).
+
+(c) The final model has one cell in each dimension. So the condition of Theorem~\ref{thm:ara}(a) for \(X\to1\) says that all boundaries in
+\(X\) have fillers, the empty boundary included. The other assertions follow from~(a).
+\end{proof}
+
+\subsection{Fibrations}\label{sec:fibrations}
+
+A map \(p\colon X\to Y\) of \(T\)-models is a \emph{fibration} if for every cell \(x\) of \(X\) and every cell \(c\colon p(x)\to y\) of \(Y\) there is a cell
+\(c'\colon x\to x'\) of \(X\) with \(p(c')=c\). It is a \emph{trivial fibration} if for every \(j\ge0\), every boundary \(b\colon\bD_j\to X\) and every \(j\)-cell \(y\) of \(Y\)
+with the boundary \(pb\) there is a \(j\)-cell \(x\) of \(X\) with the boundary \(b\) and with \(p(x)=y\). So these are the maps that have the right lifting property with respect to
+\[
+  J_T=\{F_T(\sigma)\colon F_T(\D_j)\to F_T(\D_{j+1})\mid j\ge0\},\qquad
+  I_T=\{F_T(\bD_j)\to F_T(\D_j)\mid j\ge0\},
+\]
+respectively. Both classes are stable under composition and base change. Every map \(X\to1\) is a fibration, because of the units, and it is a trivial fibration if and only if \(X\) is
+contractible.
+
+\begin{lemma}\label{lem:trivial-fibration}
+A map is a trivial fibration if and only if it is a fibration and a weak equivalence.
+\end{lemma}
+
+\begin{proof}
+Let \(p\) be a trivial fibration. Given a cell \(c\colon p(x)\to y\), one lifts first \(y\) and then \(c\). So \(p\) is a fibration, and it is a weak
+equivalence because of the units \(1_y\). Conversely, let \(p\) be a fibration and a weak equivalence. For \(b\) and \(y\) as above there are a cell \(x\) with the boundary \(b\) and a cell
+\(c\colon p(x)\to y\). Let \(c'\colon x\to x'\) be a cell with \(p(c')=c\). Then \(x'\) has the boundary \(b\), and \(p(x')=y\).
+\end{proof}
+
+\begin{lemma}\label{lem:right-proper}
+Let \(p\colon Y\to Z\) be a fibration and \(w\colon Z'\to Z\) a weak equivalence. Then \(Y\times_ZZ'\to Y\) is a weak equivalence.
+\end{lemma}
+
+\begin{proof}
+Let \(b\) be a boundary in \(Y\times_ZZ'\), and let \(y\) be a cell of \(Y\) whose boundary is the image of \(b\). There are a cell \(z'\) of \(Z'\) whose boundary is the
+image of \(b\) and a cell \(d\colon w(z')\to p(y)\) of \(Z\). Let \(e\colon y\to y'\) be a cell of \(Y\) that is mapped to \(d^{-1}\colon p(y)\to w(z')\). Then \((y',z')\) is a cell of \(Y\times_ZZ'\) with the boundary \(b\), and \(e^{-1}\) is a cell
+\(y'\to y\).
+\end{proof}
+
+The \emph{elementary expansion} of a \(T\)-model \(X\) at a \(j\)-cell \(x\) is the map \(X\to X^+\) that arises from \(F_T(\sigma)\colon F_T(\D_j)\to F_T(\D_{j+1})\) by pushout along
+\(x\colon F_T(\D_j)\to X\). One obtains \(X^+\) from \(X\) by attaching first a cell \(x'\) that is parallel to \(x\), and then a cell \(x\to x'\). A transfinite composite of elementary
+expansions is called a \emph{relative \(J\)-cellular} map. So relative \(J\)-cellular maps are relative cellular.
+
+The globular sets \(\bD_j\) and \(\D_j\) are finite. By the small object argument \cite[Theorem~2.1.14]{Hovey1999} every map \(f\) of \(T\)-models can be written in the form
+\(f=pi\), where \(i\) is relative cellular and \(p\) is a trivial fibration, and also in the form \(f=pj\), where \(j\) is relative \(J\)-cellular and \(p\) is a fibration. Both factorizations can be
+chosen as functors of \(f\). In particular there is for every \(X\) a trivial fibration \(QX\to X\) with a cellular model \(QX\), and \(QX\) is a functor of~\(X\).
+\section{The category of elements over a cellular theory}\label{sec:resolution}
+
+In this section \(T\) is a cellular theory with the tower \((T_r)\) and the set \(G\) of generators. It need not be contractible. We
+describe the homotopy type of the category of elements \(T/X\) of a presheaf \(X\) on \(T\) by a cell complex \(R(X)\), and we determine how it changes if
+a cell is attached to a model. The objects of \(T/X\) are the pairs \((S,x)\) with \(x\in X(S)\), and the arrows \((L,x')\to(S,x)\) are the arrows \(f\colon L\to S\) of \(T\) with
+\(f(x)=x'\). For a small category \(A\) let \(|A|\) be its classifying space. We say that \(A\) is \emph{aspheric} if \(|A|\) is contractible, and that a functor is a \emph{weak equivalence} if it
+induces a homotopy equivalence of the classifying spaces.
+
+\subsection{Free functors}\label{sec:free}
+
+Let \(A\) be a small category. For a presheaf \(X\) on \(A\) and a functor \(R\colon A\to\Top\) let
+\[
+  X\otimes_AR=\colim_{(a,x)\in A/X}R(a).
+\]
+This is compatible with colimits in \(X\) and in \(R\), and \(A(-,a)\otimes_AR=R(a)\). We call \(R\) \emph{free} if it is obtained from the empty functor by attaching functors of the form
+\(A(a,-)\times\B^n\), one after the other in a transfinite sequence. Here \(A(a,-)\times\B^n\) is attached along a map \(A(a,-)\times\Sph^{n-1}\to R'\), where \(R'\) is the part of \(R\)
+that is already constructed. By Yoneda's lemma such a map is given by a map \(\Sph^{n-1}\to R'(a)\). We call \(A(a,-)\times\B^n\) a free ball of \(R\) of dimension~\(n\). Since
+\(X\otimes_A(A(a,-)\times\B^n)=X(a)\times\B^n\), the space \(X\otimes_AR\) is then a cell complex, and a free ball \(A(a,-)\times\B^n\) contributes to it one ball \(\B^n\) for each
+element of \(X(a)\).
+
+\begin{lemma}\label{lem:free}
+Let \(R\colon A\to\Top\) be a free functor for which all spaces \(R(a)\) are contractible. For the presheaves \(X\) on \(A\) there are
+homotopy equivalences \(|A/X|\to X\otimes_AR\) that are natural in~\(X\).
+\end{lemma}
+
+\begin{proof}
+Let \(B(a)\) be the classifying space of the category \(A/a\) of the arrows with target \(a\). The functor \(B\) is free: its free balls correspond to the sequences
+\(a_0\to\cdots\to a_n\) of arrows that are not identities, and the ball of such a sequence is \(A(a_n,-)\times\B^n\). The spaces \(B(a)\) are contractible, because \(A/a\) has a final object. The
+space \(X\otimes_AB\) is \(|A/X|\).
+
+If \(R'\) is a free functor and the values of \(R\) are contractible, then there is a natural transformation \(R'\to R\), and any two are connected by a natural homotopy. One constructs them on
+one free ball after the other, which is possible because every map \(\Sph^{n-1}\to R(a)\) extends to \(\B^n\). So \(B\) and \(R\) are homotopy equivalent by natural transformations and natural homotopies, and these
+induce homotopy equivalences between \(X\otimes_AB\) and \(X\otimes_AR\).
+\end{proof}
+
+Free functors with contractible values are the universal free spaces over a category of \cite[Section~3]{DavisLueck1998}, where the lemma can be found.
+
+\subsection{The resolution}\label{sec:construction}
+
+We construct free functors \(R_r\colon T_r\to\Top\) with contractible values, together with maps \(|S|\to R_r(S)\) that are natural in \(S\in\Ar\). For a presheaf \(X\) on \(T_r\) we write
+\(R_r(X)=X\otimes_{T_r}R_r\). So \(R_r(S)=R_r(T_r(-,S))=R_r(F_{T_r}(S))\) for an arity \(S\). A cell \(x\in X(\D_j)\) defines a map
+\[
+  c_x\colon\B^j=|\D_j|\longrightarrow R_r(\D_j)\longrightarrow R_r(X),
+\]
+and \(c_{sx}\) and \(c_{tx}\) are the restrictions of \(c_x\) to the two hemispheres of the boundary. So two parallel cells \(x,x'\) of dimension \(j\) define a map
+\(c_x\cup c_{x'}\colon\Sph^j\to R_r(X)\).
+
+Let \(R_0(S)=|S|\). This functor on \(T_0=\Ar\) is free, with one free ball \(\Ar(\D_j,-)\times\B^j\) for each \(j\ge0\), and its values are contractible. Suppose that \(R_r\) is constructed.
+Let \(g\in G_r\) and \(j=j(g)\). The arrows \(f_g^-\) and \(f_g^+\) are parallel cells of \(F_{T_r}(S_g)\). As \(R_r(S_g)\) is contractible, there is a map
+\begin{equation}\label{eq:xi}
+  \xi_g\colon\B^j\longrightarrow R_r(S_g)\qquad\text{whose restriction to }\Sph^{j-1}\text{ is }c_{f_g^-}\cup c_{f_g^+}.
+\end{equation}
+Let \(R_r'\colon T_{r+1}\to\Top\) be the left Kan extension of \(R_r\). It is free, with the same free balls, and \(X\otimes_{T_{r+1}}R_r'=R_r(X)\) for every presheaf \(X\) on
+\(T_{r+1}\). The new arrow \(\gamma_g\) defines a second map \(c_{\gamma_g}\colon\B^j\to R_r'(S_g)\) with the same restriction to \(\Sph^{j-1}\). The two maps together are a map
+\(\Sph^j\to R_r'(S_g)\). Let \(R_{r+1}\) be obtained from \(R_r'\) by attaching, for every \(g\in G_r\), a free ball \(T_{r+1}(S_g,-)\times\B^{j+1}\) along this map.
+
+So for a presheaf \(X\) on \(T_{r+1}\) the complex \(R_{r+1}(X)\) consists of \(R_r(X)\) and of one ball \([g,y]\) of dimension \(j(g)+1\) for each \(g\in G_r\) and each \(y\in X(S_g)\).
+One hemisphere of the boundary of \([g,y]\) is mapped by \(c_{\gamma_g(y)}\), and the other one by \(y_*\xi_g\), where \(y_*\colon R_r(S_g)\to R_r(X)\) is induced by \(y\). In words,
+\([g,y]\) is a homotopy from the value \(\gamma_g(y)\) of the new operation to something that is formed with the cells of the diagram \(y\) by the operations of \(T_r\).
+
+Altogether \(R_r(X)\) has the following balls: one ball \([x]\) of dimension \(j\) for each \(j\ge0\) and each \(x\in X_j\), with the characteristic map \(c_x\), and one ball \([g,y]\) of
+dimension \(j(g)+1\) for each \(g\in G_0\sqcup\cdots\sqcup G_{r-1}\) and each \(y\in X(S_g)\). If \(X\) is a subpresheaf of \(X'\), then \(R_r(X)\) is a subcomplex of \(R_r(X')\).
+
+The values of \(R_{r+1}\) are contractible; this is part of the next proof. Finally let \(R\colon T\to\Top\) be the union of the left Kan extensions of the functors \(R_r\) to \(T\), and let
+\(R(X)=X\otimes_TR\) for a presheaf \(X\) on \(T\). This is the union of the complexes \(R_r(X)\).
+
+\begin{proposition}\label{prop:attach}
+Let \(Y'\) be obtained from a \(T_r\)-model \(Y\) by attaching a cell \(\beta\). Then \(R_r(Y)\cup[\beta]\) is a subcomplex of \(R_r(Y')\), and its inclusion in
+\(R_r(Y')\) is a homotopy equivalence. The same holds for \(T\) and \(R\) in place of \(T_r\) and \(R_r\). Moreover the map
+\begin{equation}\label{eq:R-of-free}
+  |K|\longrightarrow R(F_T(K))
+\end{equation}
+is a homotopy equivalence for every globular set \(K\). In particular \(R(S)\) is contractible for every arity \(S\).
+\end{proposition}
+
+\begin{proof}
+The idea is this. A cell of \(Y'\) that is neither \(\beta\) nor a cell of \(Y\) is the value of an operation. We add these cells one after the other, each together with the ball that contracts it, and the homotopy type does not change.
+
+By Lemma~\ref{lem:injective} \(Y\) is a submodel of \(Y'\). The faces of \(\beta\) belong to \(Y\), so \(R_r(Y)\cup[\beta]\) is a subcomplex. We prove the
+second assertion by induction on \(r\), together with the contractibility of the spaces \(R_r(S)\), which is needed for the construction of \(R_{r+1}\). For \(r=0\) the models are
+globular sets, \(Y'=Y\cup\{\beta\}\), and \(R_0(Y)\cup[\beta]=R_0(Y')\).
+
+\emph{From \(r\) to \(r+1\).} Let \(Y\) be a \(T_{r+1}\)-model. We use the sequence of \(T_r\)-models \(Y=W_{-1}\subset W_0\subset W_1\subset\cdots\) with the union \(Y'\) of
+Lemma~\ref{lem:restriction}, for \(T_{r+1}=T_r[G_r]\). For \(k\ge0\) let \(K_k\) be the union of \(R_r(W_k)\) and of the balls \([g,y]\) with \(g\in G_r\) and
+\(y\in W_{k-1}(S_g)\). This is a subcomplex of \(R_{r+1}(Y')\), because \(\gamma_g(y)\) is a cell of \(W_k\) and \(y_*\xi_g\) has its values in \(R_r(W_{k-1})\). We have
+\[
+  R_{r+1}(Y)\cup[\beta]\ \subset\ K_0\ \subset\ K_1\ \subset\ \cdots,\qquad\bigcup_kK_k=R_{r+1}(Y').
+\]
+We show that all these inclusions are homotopy equivalences.
+
+The complex \(K_0\) is the union of \(R_{r+1}(Y)\cup[\beta]\) and \(R_r(W_0)\), and the intersection of these two subcomplexes is \(R_r(Y)\cup[\beta]\). By the induction hypothesis
+\(R_r(Y)\cup[\beta]\to R_r(W_0)\) is a homotopy equivalence. So \(R_{r+1}(Y)\cup[\beta]\to K_0\) is one.
+
+Let \(k\ge0\). One obtains \(W_{k+1}\) from \(W_k\) by attaching cells one after the other: \(W_k=V_0\subset V_1\subset\cdots\subset V_\lambda=W_{k+1}\), where \(V_{\alpha+1}\) is obtained from
+\(V_\alpha\) by attaching the cell \(x_\alpha=\gamma_{g_\alpha}(y_\alpha)\), with \(y_\alpha\in W_k(S_{g_\alpha})\), and where one takes unions at limit ordinals. Let \(L_\alpha\) be the union of \(K_k\), of \(R_r(V_\alpha)\)
+and of the balls \([g_{\alpha'},y_{\alpha'}]\) with \(\alpha'<\alpha\). Then \(L_0=K_k\) and \(L_\lambda=K_{k+1}\). The complex \(L_\alpha\cup[x_\alpha]\cup[g_\alpha,y_\alpha]\) arises from
+\(L_\alpha\) if one glues the ball \([g_\alpha,y_\alpha]\) to it along one hemisphere of the boundary, by the map \((y_\alpha)_*\xi_{g_\alpha}\) to \(R_r(W_k)\); the other hemisphere is the new ball
+\([x_\alpha]\). So \(L_\alpha\) is a deformation retract of \(L_\alpha\cup[x_\alpha]\cup[g_\alpha,y_\alpha]\). Moreover \(L_{\alpha+1}\) is the union of the latter complex and of
+\(R_r(V_{\alpha+1})\), and the intersection of the two is \(R_r(V_\alpha)\cup[x_\alpha]\). By the induction hypothesis \(R_r(V_\alpha)\cup[x_\alpha]\to R_r(V_{\alpha+1})\) is a homotopy
+equivalence. So \(L_\alpha\to L_{\alpha+1}\) is one, and by transfinite composition \(K_k\to K_{k+1}\) is one. This proves the assertion for \(r+1\).
+
+\emph{Contractibility.} Let the second assertion be true for some \(r\). One obtains a globular set \(K\) from the empty one by attaching cells one after the other. Let \(K'=K\cup\{\beta\}\),
+and suppose that \(|K|\to R_r(F_{T_r}(K))\) is a homotopy equivalence. As \([\beta]\) is attached to \(R_r(F_{T_r}(K))\) in the same way as to \(|K|\), the map
+\(|K'|\to R_r(F_{T_r}(K))\cup[\beta]\) is a homotopy equivalence, and so is \(|K'|\to R_r(F_{T_r}(K'))\). By transfinite induction \(|K|\to R_r(F_{T_r}(K))\) is a
+homotopy equivalence for every \(K\). If \(K=S\) is an arity, then \(|S|\) is contractible, and \(R_r(F_{T_r}(S))=R_r(S)\).
+
+\emph{The theory \(T\).} Let \(Y\) be a \(T\)-model, and let \(Y^{(r)}\) be the \(T_r\)-models of Lemma~\ref{lem:union}, whose union is \(Y'\). Then \(R(Y')\) is the union of the complexes
+\(R_r(Y^{(r)})\), and \(R(Y)\cup[\beta]\) is the union of the complexes \(R_r(Y)\cup[\beta]\). The inclusions \(R_r(Y)\cup[\beta]\to R_r(Y^{(r)})\) are homotopy equivalences, and so is
+the inclusion of the unions. The assertion on \(|K|\) follows as before.
+\end{proof}
+
+\begin{theorem}\label{thm:cellular}
+Let \(T\) be a cellular theory over \(\Ar\) with the set \(G\) of generators.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every presheaf \(X\) on \(T\) the category \(T/X\) has the homotopy type of the cell complex \(R(X)\), naturally in \(X\). This complex has one ball of dimension \(j\) for each element
+of \(X(\D_j)\), \(j\ge0\), and one ball of dimension \(j(g)+1\) for each \(g\in G\) and each element of \(X(S_g)\).
+\item Let \(Y'\) be obtained from a \(T\)-model \(Y\) by attaching a \(j\)-cell. Then \(|T/Y'|\) is obtained from \(|T/Y|\), up to homotopy, by attaching a \(j\)-ball. More precisely, \(|T/Y'|\) is the
+homotopy pushout of \(|T/Y|\) and \(|T/F_T(\D_j)|\simeq\B^j\) over \(|T/F_T(\bD_j)|\simeq\Sph^{j-1}\).
+\item Let \(X\to X'\) be a relative \(J\)-cellular map of \(T\)-models. Then \(T/X\to T/X'\) is a weak equivalence.
+\item For the cellular \(T\)-models \(P\) there are homotopy equivalences \(|T/P|\to|P|_E\) that are natural in \(P\), where \(E\) is a functor as in~\eqref{eq:E}. So \(|T/P|\) has the homotopy type of a CW complex
+that has one ball for each element of the basis of \(P\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The functor \(R\) is free, and by Proposition~\ref{prop:attach} its values are contractible. So Lemma~\ref{lem:free} applies.
+
+(b) follows from~(a) and Proposition~\ref{prop:attach}.
+
+(c) As \(R\) is compatible with transfinite composition, it suffices to consider an elementary expansion \(X\to X^+\) at a cell \(x\). Let \(X_1\) be obtained from \(X\) by attaching the cell \(x'\), so that \(X^+\) is obtained from
+\(X_1\) by attaching the cell \(c\colon x\to x'\). By Proposition~\ref{prop:attach} the inclusions \(R(X)\cup[x']\subset R(X_1)\) and \(R(X_1)\cup[c]\subset R(X^+)\) are homotopy equivalences, and so is
+\(R(X)\cup[x']\cup[c]\subset R(X^+)\). The complex \(R(X)\cup[x']\cup[c]\) arises from \(R(X)\) if one glues the ball \([c]\) along the hemisphere of its boundary that is mapped by \(c_x\). So \(R(X)\) is a deformation retract of it.
+
+(d) There is a natural transformation \(R\to E\) that is the identity of \(|S|\) on \(R_0\). One constructs it on the free balls that belong to the generators, one after the other, because the spaces
+\(E(S_g)=|S_g|\) are contractible. It induces a map \(R(X)\to|X|_E\) for every \(T\)-model \(X\), natural in \(X\). If \(Y'\) is obtained from \(Y\) by attaching a cell
+\(\beta\), then \(|Y'|_E\) is obtained from \(|Y|_E\) by attaching a ball, because \(X\mapsto|X|_E\) preserves colimits. So if \(R(Y)\to|Y|_E\) is a homotopy equivalence, then
+\(R(Y)\cup[\beta]\to|Y'|_E\) is one, and so is \(R(Y')\to|Y'|_E\) by Proposition~\ref{prop:attach}. The assertion follows by transfinite induction.
+\end{proof}
+
+In~(b) the cell is attached in \(\Mod(T)\). The model \(Y'\) is much larger than the pushout in the category of presheaves, since the new cell can be composed with all the cells
+of \(Y\). The theorem says that this has no effect on the homotopy type. The reason is that the operations of \(T\) are free: every new value of an operation comes with a ball that contracts it.
+
+\begin{remark}\label{rem:small-subcategory}
+Let \(B\) be a full subcategory of \(T\) that contains the globes \(\D_j\), \(j\ge0\), and the arities \(S_g\), \(g\in G\). Then \(B/X\to T/X\) is a weak equivalence for every presheaf \(X\) on
+\(T\). For all free balls of \(R\) have the form \(T(b,-)\times\B^n\) with \(b\in B\). So the restriction of \(R\) to \(B\) is a free functor on \(B\) with contractible values, and \(X\otimes_BR=X\otimes_TR\). The homotopy equivalences of
+Lemma~\ref{lem:free} for \(B\) and for \(T\) are compatible with the map \(|B/X|\to|T/X|\) up to homotopy, by the uniqueness in the proof of the lemma.
+\end{remark}
+\section{Contractible \texorpdfstring{\(\infty\)}{infinity}-groupoids}\label{sec:contractible}
+
+We now show that \(T/X\) is aspheric if \(T\) is a contractible theory and \(X\) a contractible \(T\)-model. This is where a theorem from the preprint \cite{OpenAI2026} is used.
+
+\subsection{The expansion theorem}\label{sec:expansion}
+
+Ara uses a notion of coherator with a bound on the dimension of the arities \cite[2.3, 2.9--2.11]{Ara2013}. We call it a \emph{bounded coherator}. This is a
+\(\Theta_0\)-theory that is the colimit of a tower~\eqref{eq:tower} in which all generators satisfy \(\dim S_g\le j(g)\), and in which a pair of parallel arrows \(\D_{j-1}\rightrightarrows S\) has a filler
+whenever \(\dim S\le j\). There are bounded coherators: let \(G_r\) be the set of all pairs of parallel arrows \(\D_{j-1}\rightrightarrows S\) of \(T_r\) with \(\dim S\le j\). As we said in the proof of
+Theorem~\ref{thm:ara}, the results of Ara hold for the models of a bounded coherator, and so does everything in Section~\ref{sec:weak-equivalences}.
+
+\begin{theorem}[{\cite[Theorem~1.1]{OpenAI2026}}]\label{thm:expansion}
+Let \(C_0\) be a bounded coherator, \(X\) a cellular \(C_0\)-model and \(x\) a cell of \(X\). Then the elementary expansion \(X\to X^+\) at \(x\) is a weak equivalence.
+\end{theorem}
+
+For finite cellular models this is the conjecture on which Henry based the homotopy hypothesis \cite[Conjecture~5.3.3]{Henry2016}. In \(X^+\) the new cells can be composed with all the others, and one has to show that this creates
+no new homotopy classes. We use the theorem for one bounded coherator, which we fix and denote by \(C_0\).
+
+\begin{lemma}\label{lem:C0}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A relative \(J\)-cellular map \(X\to X'\) of \(C_0\)-models is a weak equivalence if \(X\) is cellular.
+\item The \(C_0\)-model \(F_{C_0}(S)\) is contractible for every globular sum \(S\). So \(C_0\) is a coherator over \(\Theta_0\) in the sense of Definition~\textup{\ref{def:coherator}}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) All models in the sequence of elementary expansions are cellular, so the assertion follows from Theorem~\ref{thm:expansion} and Proposition~\ref{prop:weak-equivalences}(b).
+
+(b) A pair of parallel arrows \(\D_{j-1}\rightrightarrows\D_0\) of \(C_0\) has a filler for every \(j\ge1\), so \(F_{C_0}(\D_0)\) is contractible. A globular sum \(S\) can be obtained from \(\D_0\) by elementary expansions of type
+\(\sigma\) (Section~\ref{sec:globular-sets}). So there is a relative \(J\)-cellular map \(F_{C_0}(\D_0)\to F_{C_0}(S)\). It is a weak equivalence by~(a), and \(F_{C_0}(S)\) is contractible.
+\end{proof}
+
+Part~(b) holds for every bounded coherator, with the same proof. It can also be shown without Theorem~\ref{thm:expansion}, see \cite[Proposition~3.8]{Lanari2020} and \cite[Proposition~3.4]{OpenAI2026}. So the coherators of \cite{Ara2013} are coherators in the sense of Definition~\ref{def:coherator}, and the theorems of this paper apply to them.
+
+\subsection{Cellular models}
+
+\begin{lemma}\label{lem:cellular-aspheric}
+Let \(A\) be a \(C_0\)-model that is cellular and contractible. Then \(C_0/A\) is aspheric.
+\end{lemma}
+
+\begin{proof}
+Let \(F_{C_0}(\D_0)\to A\) be the map that belongs to a vertex of \(A\). It is the composite of a relative \(J\)-cellular map \(F_{C_0}(\D_0)\to A'\) and a fibration \(p\colon A'\to A\). By Lemma~\ref{lem:C0} \(A'\) is contractible.
+So \(p\) is a weak equivalence, and by Lemma~\ref{lem:trivial-fibration} it is a trivial fibration. As \(A\) is cellular, \(p\) has a section. So \(C_0/A\) is a retract of \(C_0/A'\).
+
+The functor \(C_0/F_{C_0}(\D_0)\to C_0/A'\) is a weak equivalence by Theorem~\ref{thm:cellular}(c), and \(C_0/F_{C_0}(\D_0)\) has a final object. So \(|C_0/A'|\) is contractible, and its retract \(|C_0/A|\) is contractible as well.
+\end{proof}
+
+\subsection{All models}
+
+We use Theorem~A of Quillen \cite[\S1]{Quillen1973}. Let \(u\colon A\to B\) be a functor between small categories. For an object \(b\) of \(B\) let \(u/b\) be the category of the pairs \((a,u(a)\to b)\). If
+all categories \(u/b\) are aspheric, then \(u\) is a weak equivalence.
+
+Let \(T\) be an \(\Ar\)-theory, \(X\) a \(T\)-model and \((A,h)\) a \(T\)-model with a map \(h\colon A\to X\). An object of \(T/X\) is the same thing as an arity \(S\) with a map \(F_T(S)\to X\). So the objects of \(T/X\) with a map to \((A,h)\), in the
+category of \(T\)-models over \(X\), form the category \(T/A\). This remark will be used several times.
+
+\begin{proposition}\label{prop:C0-contractible}
+Let \(Z\) be a contractible \(C_0\)-model. Then \(C_0/Z\) is aspheric.
+\end{proposition}
+
+\begin{proof}
+We compare \(C_0/Z\) with a small category of cellular and contractible models over \(Z\) that is mapped to itself by a functorial construction and can therefore be contracted.
+
+We write \(F\) for \(F_{C_0}\). Let \(z\colon F(\D_0)\to Z\) be the map that belongs to a vertex of \(Z\). For a \(C_0\)-model \(A\) over \(Z\), with \(h\colon A\to Z\), let
+\[
+  A\amalg F(\D_0)\longrightarrow\Phi(A)\longrightarrow Z
+\]
+be the functorial factorization of the map \((h,z)\) into a relative cellular map and a trivial fibration. So \(\Phi\) is a functor from the category of the \(C_0\)-models over \(Z\) to itself, and there are natural
+transformations
+\begin{equation}\label{eq:zigzag}
+  \id\ \Longrightarrow\ \Phi\ \Longleftarrow\ \mathrm{const},
+\end{equation}
+where \(\mathrm{const}\) is the constant functor with the value \((F(\D_0),z)\). If \(A\) is cellular, so is \(\Phi(A)\). As \(Z\) is contractible, \(\Phi(A)\) is always contractible.
+
+Let \(\cZ\) be the full subcategory of the category of \(C_0\)-models over \(Z\) whose objects are the models \(\Phi^n(F(S),y)\) with \(n\ge0\), a globular sum \(S\) and \(y\in Z(S)\). It is a small category, it contains \((F(\D_0),z)\), and
+\(\Phi\) maps it to itself. A natural transformation defines a homotopy on the classifying spaces. So by~\eqref{eq:zigzag} the identity of \(|\cZ|\) is homotopic to a constant map, and \(\cZ\) is aspheric.
+
+Let \(u\colon C_0/Z\to\cZ\) be the functor \((S,y)\mapsto(F(S),y)\). For an object \((A,h)\) of \(\cZ\) the category \(u/(A,h)\) is \(C_0/A\). The model \(A\) is cellular and contractible, for \(n=0\) by Lemma~\ref{lem:C0}(b) and for
+\(n>0\) by what has been said about \(\Phi\). So \(C_0/A\) is aspheric by Lemma~\ref{lem:cellular-aspheric}, and \(u\) is a weak equivalence by Theorem~A. Hence \(C_0/Z\) is aspheric.
+\end{proof}
+
+\begin{theorem}\label{thm:contractible}
+Let \(T\) be a contractible \(\Ar\)-theory, cellular or not.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(X\) is a contractible \(T\)-model, then \(T/X\) is aspheric.
+\item Let \(T|_{\Theta_0}\) be the full subcategory of \(T\) formed by the globular sums, and let \(\chi\colon C_0\to T|_{\Theta_0}\) be a map of \(\Theta_0\)-theories. For every \(T\)-model \(X\) the functor
+\(C_0/\chi^*X\to T/X\) that is induced by \(\chi\) is a weak equivalence.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) An object of \(C_0/\chi^*X\) over an object \((L,x)\) of \(T/X\) is a globular sum \(S\) with an arrow \(f\colon S\to L\) of \(T\); the element of \(X(S)\) is \(f(x)\). So these objects form the category
+\(C_0/\chi^*F_T(L)\). As \(T\) is contractible, \(F_T(L)\) is a contractible globular set, and \(\chi^*F_T(L)\) is a contractible \(C_0\)-model. By Proposition~\ref{prop:C0-contractible} the category
+\(C_0/\chi^*F_T(L)\) is aspheric, and Theorem~A applies.
+
+(a) The theory \(T|_{\Theta_0}\) is contractible, so there is a map \(\chi\) by Lemma~\ref{lem:weakly-initial}. If \(X\) is contractible, then \(\chi^*X\) is a contractible \(C_0\)-model. So~(a) follows from~(b) and
+Proposition~\ref{prop:C0-contractible}.
+\end{proof}
+
+So the coherator \(C_0\) is only a tool. The theorems of the following sections hold for all contractible theories, or for all coherators.
+\section{Conjecture A: coherators are strict test categories}\label{sec:A}
+
+A small category \(A\) is \emph{totally aspheric} if it is aspheric and if \(A/(a\times a')\) is aspheric for all objects \(a,a'\) of \(A\), where \(a\times a'\) is the product of the representable presheaves. A \emph{strict test category} is a
+test category that is totally aspheric. For these notions of Grothendieck we refer to \cite[Section~1.6]{Maltsiniotis2005} and \cite[4.3]{Cisinski2006}. We need the following criterion. Let \(A\) be totally aspheric, and suppose that there is a presheaf \(I\) on \(A\) with two maps
+\(e_0,e_1\colon1\rightrightarrows I\) from the final presheaf such that \(A/I\) is aspheric and \(e_0(a)\ne e_1(a)\) in \(I(a)\) for every object \(a\) of \(A\). Then \(A\) is a strict test category
+\cite[Proposition~1.6.8]{Maltsiniotis2005}, \cite[Proposition~4.3.4]{Cisinski2006}.
+
+\begin{theorem}\label{thm:A}
+Let \(T\) be a contractible \(\Ar\)-theory. Suppose that there is a contractible \(T\)-model \(I\) with two maps of \(T\)-models \(e_0,e_1\colon1\rightrightarrows I\) that have different vertices as their values. Then \(T\) is a
+strict test category. In particular every coherator is a strict test category.
+\end{theorem}
+
+\begin{proof}
+Let \(S\) and \(S'\) be arities. The product of the presheaves \(T(-,S)=F_T(S)\) and \(T(-,S')=F_T(S')\) is a \(T\)-model. Its underlying globular set is the product of two contractible globular sets, and it is contractible, since fillers can be found
+in each factor. So \(T/(F_T(S)\times F_T(S'))\) is aspheric by Theorem~\ref{thm:contractible}(a). The final \(T\)-model is contractible, too, so \(T=T/1\) is aspheric. Hence \(T\) is totally aspheric.
+
+The category \(T/I\) is aspheric by Theorem~\ref{thm:contractible}(a). For every arity \(S\) the elements \(e_0(S)\) and \(e_1(S)\) of \(I(S)\) are different, because \(S\) has a vertex, and at this vertex they have different values. So \(T\) is a strict test category by
+the criterion above.
+
+Let \(T\) be a coherator. By Lemma~\ref{lem:weakly-initial} there is a map \(T\to\thI\) to the theory of Example~\ref{ex:theories}(a). So \(I=\langle\{0,1\}\rangle\) is a contractible \(T\)-model, and the constant maps \(S_0\to\{0,1\}\) define \(e_0\) and \(e_1\).
+\end{proof}
+
+So the presheaves on a coherator \(C\) are models for homotopy types: the functor \(X\mapsto C/X\) induces an equivalence of the localization of \(\PSh(C)\) by the weak equivalences with \(\Hot\), and there is a closed model structure on \(\PSh(C)\) with these weak
+equivalences, whose cofibrations are the monomorphisms \cite[Corollaire~4.2.18]{Cisinski2006}. Theorem~\ref{thm:A} also applies to theories whose operations satisfy equations.
+
+\begin{example}\label{ex:strict}
+Let \(\widetilde\Theta\) be the \(\Theta_0\)-theory whose models are the strict \(\infty\)-groupoids. The free strict \(\infty\)-groupoids on globular sums are contractible \cite[Theorem~6.1]{Ara2013Strict}, so
+\(\widetilde\Theta\) is a contractible theory. A groupoid is a strict \(\infty\)-groupoid. The groupoid with the objects \(0,1\) and with exactly one arrow between any two objects is contractible, and its objects define \(e_0\) and \(e_1\). So
+\(\widetilde\Theta\) is a strict test category. This is the main theorem of \cite{Ara2012}, where it is proved directly. In the introduction to that paper Ara hopes to deduce Conjecture~A from it, by means of a map \(C\to\widetilde\Theta\). Here both results follow from properties of the coherator \(C_0\).
+\end{example}
+
+\begin{example}\label{ex:continuous}
+The theory \(\thTop\) of Example~\ref{ex:theories}(b), with \(\thTop(S,L)=\Top(|S|,|L|)\), is a strict test category as well. For \(I\) one takes the model \(S\mapsto\Top(|S|,[0,1])\).
+\end{example}
+\section{Conjecture B: weak equivalences}\label{sec:B}
+
+\begin{theorem}\label{thm:B}
+Let \(T\) be a contractible \(\Ar\)-theory. A map \(X\to Y\) of \(T\)-models is a weak equivalence if and only if the functor \(T/X\to T/Y\) is a weak equivalence of categories.
+\end{theorem}
+
+The proof takes up the rest of this section. One direction is Lemma~\ref{lem:we}. For the converse we show that a model \(Z\) is contractible if \(C_0/Z\) is aspheric (Proposition~\ref{prop:aspheric-contractible}), and apply this to the fibres of a fibration.
+
+Choose a map \(\chi\) as in Theorem~\ref{thm:contractible}(b). The functors \(C_0/\chi^*X\to T/X\) are weak equivalences and natural in \(X\), and \(X\to Y\) is a weak equivalence if and only if \(\chi^*X\to\chi^*Y\) is one, since both statements concern
+only the underlying globular sets. So it is enough to consider the theory \(C_0\). We write \(F\) for \(F_{C_0}\), and all models are \(C_0\)-models.
+
+Let \(p\colon X\to Y\) be a map of models. For an object \((S,y)\) of \(C_0/Y\), with \(y\colon F(S)\to Y\), let
+\[
+  X_y=X\times_YF(S).
+\]
+The objects of \(C_0/X\) over \((S,y)\) form the category \(C_0/X_y\).
+
+\begin{lemma}\label{lem:tf}
+If \(p\colon X\to Y\) is a trivial fibration, then \(C_0/X\to C_0/Y\) is a weak equivalence.
+\end{lemma}
+
+\begin{proof}
+The map \(X_y\to F(S)\) is a trivial fibration, and \(F(S)\) is contractible. So \(X_y\) is contractible, and \(C_0/X_y\) is aspheric by Proposition~\ref{prop:C0-contractible}. Now apply Theorem~A.
+\end{proof}
+
+\begin{lemma}\label{lem:we}
+If \(f\colon X\to Y\) is a weak equivalence, then \(C_0/X\to C_0/Y\) is a weak equivalence.
+\end{lemma}
+
+\begin{proof}
+Let \(q\colon QX\to X\) be a trivial fibration with a cellular model \(QX\). The map \(fq\) is a weak equivalence. We write \(fq=pj\), where \(j\) is relative \(J\)-cellular and \(p\) is a fibration. The source \(QX\) of \(j\) is cellular, so \(j\) is a weak equivalence by Lemma~\ref{lem:C0}(a). Hence \(p\)
+is a weak equivalence, and it is a trivial fibration by Lemma~\ref{lem:trivial-fibration}. By Theorem~\ref{thm:cellular}(c) and Lemma~\ref{lem:tf} the functors that are induced by \(j\), \(p\) and \(q\) are weak equivalences. So the one that is induced by \(f\) is a weak equivalence.
+\end{proof}
+
+We also need Theorem~B of Quillen \cite[\S1]{Quillen1973}. Let \(u\colon A\to B\) be a functor such that for every arrow \(b\to b'\) of \(B\) the functor \(u/b\to u/b'\) is a weak equivalence. Then \(|u/b|\) is the homotopy fibre of \(|A|\to|B|\) over the
+point \(b\), for every object \(b\) of \(B\).
+
+\begin{lemma}\label{lem:cartesian}
+Let \(p\colon X\to Y\) be a fibration.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every object \((S,y)\) of \(C_0/Y\) the space \(|C_0/X_y|\) is the homotopy fibre of \(|C_0/X|\to|C_0/Y|\) over \((S,y)\).
+\item Let \(Y'\to Y\) be a map of models and \(X'=X\times_YY'\). Then the square of the spaces \(|C_0/X'|\), \(|C_0/X|\), \(|C_0/Y'|\), \(|C_0/Y|\) is homotopy cartesian.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let \((L,y')\to(S,y)\) be an arrow of \(C_0/Y\). The map \(F(L)\to F(S)\) is a map between contractible models, so it is a weak equivalence. The map \(X_{y'}\to X_y\) is its base change along the fibration \(X_y\to F(S)\). By Lemma~\ref{lem:right-proper} it is a weak equivalence, and by
+Lemma~\ref{lem:we} the functor \(C_0/X_{y'}\to C_0/X_y\) is one. So Theorem~B applies.
+
+(b) The map \(X'\to Y'\) is a fibration as well. For an object \((S,y')\) of \(C_0/Y'\) with the image \((S,y)\) in \(C_0/Y\) we have \(X'_{y'}=X_y\). So by~(a) the homotopy fibres of the two vertical maps are the same.
+\end{proof}
+
+\begin{proposition}\label{prop:aspheric-contractible}
+Let \(Z\) be a model for which \(C_0/Z\) is aspheric. Then \(Z\) is contractible.
+\end{proposition}
+
+\begin{proof}
+We prove the following statement by induction on \(n\): \emph{if \(Z\) is a model for which \(C_0/Z\) is aspheric, then every boundary of dimension at most \(n\) in \(Z\) is the boundary of a cell.} For \(n=0\) this means that \(Z\) has a vertex. This is true, because \(C_0/Z\) is not empty and every
+arity has a vertex.
+
+Let the statement be true for \(n\), and let \(C_0/Z\) be aspheric. Let \(F(\D_0)\to Z\) be a map. We write it as the composite of a relative \(J\)-cellular map \(F(\D_0)\to P\) and a fibration \(q\colon P\to Z\). By Lemma~\ref{lem:C0} \(P\) is contractible, and \(C_0/P\) is aspheric by
+Proposition~\ref{prop:C0-contractible}. So \(|C_0/P|\to|C_0/Z|\) is a homotopy equivalence, and its homotopy fibres are contractible. By Lemma~\ref{lem:cartesian}(a) all categories \(C_0/P_y\) are aspheric. So the induction hypothesis holds for the models
+\(P_y=P\times_ZF(S)\).
+
+We claim: \emph{let \(m\le n\), let \(w\) be an \(m\)-cell of \(Z\), and let \(d\colon\bD_m\to P\) be a boundary for which \(qd\) is the boundary of \(w\). Then there is an \(m\)-cell of \(P\) with the boundary \(d\) and the image \(w\).} We consider \(w\) as a map \(F(\D_m)\to Z\). Let \(\iota\colon\bD_m\to F(\D_m)\) be the boundary of the cell
+\(e=\id_{\D_m}\) of \(F(\D_m)\), so that \(w(e)=w\). Then \((d,\iota)\) is a boundary of dimension \(m\) in \(P\times_ZF(\D_m)\). By the induction hypothesis it is the boundary of a cell \((v,a)\). So \(v\) is an \(m\)-cell of \(P\) with the boundary \(d\), and \(a\) is a cell of \(F(\D_m)\) that is parallel to \(e\), with
+\(q(v)=w(a)\). As \(F(\D_m)\) is contractible, it contains a cell \(k\colon a\to e\). Its image \(w(k)\) is a cell \(q(v)\to w\) of \(Z\). Since \(q\) is a fibration, there is a cell \(v\to v'\) of \(P\) that is mapped to \(w(k)\). So \(q(v')=w\), and \(v'\) has the boundary \(d\). This proves the claim.
+
+Now let \(b\colon\bD_{n+1}\to Z\) be a boundary of dimension \(n+1\). The globular set \(\bD_{n+1}\) has only cells of dimension at most \(n\). By the claim, applied to one cell after the other in the order of the dimensions, there is a map \(\tilde b\colon\bD_{n+1}\to P\) with \(q\tilde b=b\). As \(P\) is contractible, \(\tilde b\) is the
+boundary of a cell of \(P\). The image of this cell in \(Z\) has the boundary \(b\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:B}}]
+One direction is Lemma~\ref{lem:we}. Conversely, let \(f\colon X\to Y\) be a map of models for which \(C_0/X\to C_0/Y\) is a weak equivalence. As in the proof of Lemma~\ref{lem:we} let \(q\colon QX\to X\) be a trivial fibration with a cellular model \(QX\), and write \(fq=pj\), where \(j\colon QX\to W\) is relative
+\(J\)-cellular and \(p\colon W\to Y\) is a fibration. Then \(j\) and \(q\) are weak equivalences, and the functors that are induced by them are weak equivalences. So \(C_0/W\to C_0/Y\) is a weak equivalence, and it remains to show that \(p\) is a weak equivalence. We show that it is a trivial fibration.
+
+By Lemma~\ref{lem:cartesian}(a) the categories \(C_0/W_y\) are aspheric for all objects \((S,y)\) of \(C_0/Y\). So the models \(W_y=W\times_YF(S)\) are contractible by Proposition~\ref{prop:aspheric-contractible}. Let \(b\colon\bD_j\to W\) be a boundary, and let \(y\) be a \(j\)-cell of \(Y\) with the boundary \(pb\). The map
+\(W_y\to F(\D_j)\) is a fibration between contractible models. So it is a weak equivalence, and it is a trivial fibration by Lemma~\ref{lem:trivial-fibration}. With \(\iota\) and \(e\) as above, \((b,\iota)\) is a boundary in \(W_y\) over the boundary of the cell \(e\) of \(F(\D_j)\). So there is a cell \((x,e)\) of \(W_y\) with the boundary
+\((b,\iota)\). Then \(x\) is a cell of \(W\) with the boundary \(b\), and \(p(x)=y(e)=y\).
+\end{proof}
+
+\begin{remark}\label{rem:B-implies-expansion}
+For every coherator \(C\) Conjecture~B implies the expansion property: by Theorem~\ref{thm:cellular}(c), which does not depend on Theorem~\ref{thm:expansion}, the functor \(C/X\to C/X^+\) is a weak equivalence for every elementary expansion of a \(C\)-model. So no proof of Conjecture~B can avoid a theorem of the kind of
+Theorem~\ref{thm:expansion}. We have shown that, conversely, the expansion property of one coherator over \(\Theta_0\) implies Conjectures A and~B for all coherators.
+\end{remark}
+
+From now on we may use Lemma~\ref{lem:cartesian} for all contractible theories \(T\) in place of \(C_0\). Indeed, by Theorem~\ref{thm:contractible}(b) the spaces \(|T/X|\) and \(|C_0/\chi^*X|\) are homotopy equivalent, naturally in \(X\), and \(\chi^*\) preserves fibrations and fibre products.
+\section{The homotopy hypothesis}\label{sec:hypothesis}
+
+Let \(C\) be a coherator. We fix a functor \(E\colon C\to\Top\) as in~\eqref{eq:E}. So we have the functor \(\Pinf\) from spaces to \(\infty\)-groupoids of type \(C\) and its left adjoint \(X\mapsto|X|_E\). In the proof of Theorem~\ref{thm:cellular}(d) we have constructed
+maps \(\rho_X\colon R(X)\to|X|_E\) that are natural in \(X\). For a space \(Y\) let
+\[
+  \varepsilon_Y\colon R(\Pinf(Y))\longrightarrow|\Pinf(Y)|_E\longrightarrow Y
+\]
+be the composite of \(\rho_{\Pinf(Y)}\) and of the counit of the adjunction. A vertex of \(\Pinf(Y)\) is a point \(y\) of \(Y\), and \(\varepsilon_Y\) sends the vertex \([y]\) of \(R(\Pinf(Y))\) to \(y\).
+
+\begin{proposition}\label{prop:epsilon}
+For every space \(Y\) the map \(\varepsilon_Y\) is a weak homotopy equivalence.
+\end{proposition}
+
+\begin{proof}
+We show by induction on \(n\ge0\), by means of the path fibration, that \(\pi_n(R(\Pinf(Y)),[y])\to\pi_n(Y,y)\) is bijective for all spaces \(Y\) and all \(y\in Y\).
+
+Let \(n=0\). For every \(\infty\)-groupoid \(X\) the balls of dimension \(1\) of \(R(X)\) are the balls \([x]\) with \(x\in X_1\), because \(j(g)+1\ge2\) for all generators \(g\). So \(\pi_0(R(X))\) is the quotient of the set \(X_0\) by the equivalence relation that is generated by \(sx\sim tx\), \(x\in X_1\). For \(X=\Pinf(Y)\) this is the set of
+the path components of \(Y\).
+
+Let the assertion be true for \(n\). Let \(P\) be the space of the paths in \(Y\) that begin at \(y\), let \(e\colon P\to Y\) be the evaluation at the end, and let \(\Omega\) be the fibre of \(e\) over \(y\), the loop space. The map \(e\) has the homotopy lifting property for all spaces, and \(\sigma\colon\B^j\to\B^{j+1}\) is isomorphic to the
+inclusion of \(\B^j\times\{0\}\) in \(\B^j\times[0,1]\). So \(\Pinf(e)\) is a fibration of \(\infty\)-groupoids. The functor \(\Pinf\) preserves fibre products, so there is a commutative cube whose front and back are the squares
+\[
+\begin{tikzcd}[column sep=small]
+R(\Pinf(\Omega))\arrow[r]\arrow[d]&R(\Pinf(P))\arrow[d]\\
+R(1)\arrow[r]&R(\Pinf(Y))
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=small]
+\Omega\arrow[r]\arrow[d]&P\arrow[d,"e"]\\
+\{y\}\arrow[r]&Y
+\end{tikzcd}
+\]
+and whose other arrows are the maps \(\varepsilon\). Both squares are homotopy cartesian, the first one by Lemma~\ref{lem:cartesian}(b), for \(C\) in place of \(C_0\), and by Theorem~\ref{thm:cellular}(a). The spaces \(P\) and \(\{y\}\) are contractible. As \(P\) is contractible, every map \(\Sph^{j-1}\to P\) extends to \(\B^j\), so \(\Pinf(P)\) is a contractible \(\infty\)-groupoid. By
+Theorem~\ref{thm:contractible}(a) the spaces \(R(\Pinf(P))\) and \(R(1)\) are contractible. So the map \(\pi_{n+1}(R(\Pinf(Y)),[y])\to\pi_{n+1}(Y,y)\) can be identified with the map
+\(\pi_n(R(\Pinf(\Omega)),[y])\to\pi_n(\Omega,y)\), where \(y\) also denotes the constant path. The latter is bijective by the induction hypothesis.
+\end{proof}
+
+So a space \(Y\) has the homotopy type of the category of elements of its fundamental \(\infty\)-groupoid. For the weak \(\omega\)-groupoids of Batanin, which are defined by operads, this was shown by Cisinski, on the basis of work of Berger
+\cite[Section~4]{Cisinski2007}.
+
+We consider \(\Hot\) as the localization of \(\Top\) by the weak homotopy equivalences. Let \(\Ho(\Mod(C))\) be the localization of \(\Mod(C)\) by the weak equivalences.
+
+\begin{theorem}\label{thm:hypothesis}
+Let \(C\) be a coherator.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A continuous map \(Y\to Y'\) is a weak homotopy equivalence if and only if \(\Pinf(Y)\to\Pinf(Y')\) is a weak equivalence.
+\item For every cellular \(\infty\)-groupoid \(X\) of type \(C\) the unit \(X\to\Pinf(|X|_E)\) is a weak equivalence.
+\item The functors \(X\mapsto|C/X|\) and \(Y\mapsto\Pinf(Y)\) induce equivalences between \(\Ho(\Mod(C))\) and \(\Hot\) that are quasi-inverse to each other.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:B} and Theorem~\ref{thm:cellular}(a) \(\Pinf(Y)\to\Pinf(Y')\) is a weak equivalence if and only if \(R(\Pinf(Y))\to R(\Pinf(Y'))\) is a homotopy equivalence. Now apply Proposition~\ref{prop:epsilon}.
+
+(b) Let \(\eta_X\) be the unit. As \(\rho\) is natural and the composite \(|X|_E\to|\Pinf(|X|_E)|_E\to|X|_E\) of \(|\eta_X|_E\) with the counit is the identity, we have \(\varepsilon_{|X|_E}\circ R(\eta_X)=\rho_X\). Since \(X\) is cellular, \(\rho_X\) is a homotopy equivalence by Theorem~\ref{thm:cellular}(d). By
+Proposition~\ref{prop:epsilon} \(\varepsilon_{|X|_E}\) is a weak homotopy equivalence. So \(R(\eta_X)\) is a homotopy equivalence, and \(\eta_X\) is a weak equivalence by Theorem~\ref{thm:B}.
+
+(c) Both functors preserve weak equivalences, by Theorem~\ref{thm:B} and by~(a). The maps \(|C/\Pinf(Y)|\to R(\Pinf(Y))\to Y\) form an isomorphism of functors on \(\Hot\). For an \(\infty\)-groupoid \(X\) let \(QX\to X\) be the functorial trivial fibration with a cellular model \(QX\). By~(b) the maps
+\(X\leftarrow QX\to\Pinf(|QX|_E)\) are weak equivalences. The space \(|QX|_E\) is isomorphic to \(|C/QX|\) in \(\Hot\), and hence to \(|C/X|\), naturally in \(X\). So the other composite is isomorphic to the identity as well.
+\end{proof}
+
+Part~(a) is due to Ara, who shows directly that \(\Pinf(Y)\) has the homotopy groups of \(Y\) \cite[Theorem~8.7 and Corollary~8.11]{Ara2013}. Part~(c) is Grothendieck's conjecture in the form of \cite[Conjecture~1]{Maltsiniotis2007}, \cite[2.3]{Maltsiniotis2010} and \cite[Conjecture~8.14]{Ara2013}. For bounded coherators it is known: by the work of Henry \cite[5.3.13]{Henry2016} it follows from Theorem~\ref{thm:expansion}, as shown in
+\cite{OpenAI2026}, and Xu has given a formal proof \cite{Xu2026}. For all coherators another proof is in \cite[Theorem~11.63]{TomeVIA}. The proof above is independent of these.
+
+The functor \(X\mapsto|C/X|\) does not depend on the choice of~\(E\). This gives the following statement, which is \cite[Conjecture~2]{Maltsiniotis2007}, where it is attributed to Grothendieck; see also \cite[2.8]{Maltsiniotis2010}.
+
+\begin{corollary}\label{cor:choice}
+Let \(\Pinf\) and \(\Pinf'\) be the functors that belong to two choices of \(E\) in~\eqref{eq:E}. They induce isomorphic functors from \(\Hot\) to \(\Ho(\Mod(C))\). In particular \(\Pinf(Y)\) and \(\Pinf'(Y)\) are isomorphic in \(\Ho(\Mod(C))\) for every space~\(Y\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:hypothesis}(c) both functors are quasi-inverse to the functor that is induced by \(X\mapsto|C/X|\).
+\end{proof}
+
+For bounded coherators this also follows from Theorem~\ref{thm:expansion} and \cite[Theorem~5.1.2(5)]{Henry2016}. For all coherators another proof is in \cite[Theorem~11.57]{TomeVIA}.
+
+In the form of the conjecture in \cite[2.8]{Maltsiniotis2010} the functors \(X\mapsto|X|_E\) and \(\Pinf\) themselves preserve weak equivalences and induce equivalences that are quasi-inverse to each other. For \(\Pinf\) this is part~(a) of the theorem. The functor \(X\mapsto|X|_E\) preserves the weak equivalences between cellular \(\infty\)-groupoids, by Theorems~\ref{thm:cellular}(d) and~\ref{thm:B}, and
+its derived functor \(X\mapsto|QX|_E\) is quasi-inverse to \(\Pinf\), as we have seen in the proof of~(c). But the functor \(X\mapsto|X|_E\) does not preserve all weak equivalences. The following example is also in \cite[Counterexample~11.67]{TomeVIA}.
+
+\begin{example}\label{ex:collapse}
+Let \(\cG\ne1\) be a group, considered as a groupoid with one object, and let \(\cG^\natural\) be the \(\thI\)-model that will be defined in Section~\ref{sec:local-systems}. By the map \(C\to\thI\) it is an \(\infty\)-groupoid of type \(C\). It has one vertex, its \(1\)-cells are the elements of \(\cG\), composed as in \(\cG\), and its cells of higher dimension are iterated units of \(1\)-cells. So
+\(\pi_1(\cG^\natural)=\cG\). Let \(Q\to\cG^\natural\) be a trivial fibration with a cellular \(\infty\)-groupoid \(Q\). By Theorem~\ref{thm:hypothesis}(b) the space \(|Q|_E\) has the fundamental group \(\cG\). But \(|\cG^\natural|_E\) is a point, for every choice of~\(E\).
+
+For let \(\ell_u\colon[0,1]\to|\cG^\natural|_E\) be the loop that belongs to a \(1\)-cell \(u\). The loop \(\ell_1\) is constant, because \(1\) is the unit of the vertex. Let \(c\colon\D_1\to P_1\) be a composition in \(C\), and let \(q=E(c)\colon[0,1]\to|P_1|=[0,2]\). Since \(1\circ u=u=u\circ1\), the loop \(\ell_u\) is the composite of \(q\) with the map \([0,2]\to|\cG^\natural|_E\) that is
+\(\ell_u\) on \([0,1]\) and constant on \([1,2]\), and it is also the composite of \(q\) with the map that is constant on \([0,1]\) and equal to \(t\mapsto\ell_u(t-1)\) on \([1,2]\). If \(q(t)\ge1\), the first description shows that \(\ell_u(t)\) is the vertex, and if \(q(t)\le1\), the second one shows it. So \(\ell_u\) is constant. As the other cells are iterated units of \(1\)-cells, \(|\cG^\natural|_E\)
+is a point.
+\end{example}
+
+In the letter Grothendieck says that a coherator can be constructed in many ways, and that the choice should be irrelevant \cite[\S\S9--10]{PursuingStacks}. This is true in the following sense. Another proof is in \cite[Theorem~11.60]{TomeVIA}.
+
+\begin{corollary}\label{cor:independence}
+Let \(\chi\colon C\to C'\) be a map between two coherators over \(\Ar\). The functor \(\chi^*\) from the \(\infty\)-groupoids of type \(C'\) to those of type \(C\) induces an equivalence \(\Ho(\Mod(C'))\to\Ho(\Mod(C))\).
+\end{corollary}
+
+\begin{proof}
+For a \(C'\)-model \(X\) the functor \(C/\chi^*X\to C'/X\) is a weak equivalence. This is shown as in the proof of Theorem~\ref{thm:contractible}(b): the objects over \((L,x)\) form the category \(C/\chi^*F_{C'}(L)\), which is aspheric by Theorem~\ref{thm:contractible}(a). So the functors
+\(X\mapsto|C'/X|\) and \(X\mapsto|C/\chi^*X|\) from \(\Ho(\Mod(C'))\) to \(\Hot\) are isomorphic. The first one is an equivalence, and the second one is the composite of \(\chi^*\) with an equivalence.
+\end{proof}
+
+\begin{example}\label{ex:maps-to-Y}
+Let \(Y\) be a space. Consider the category whose objects are the continuous maps \(|S|\to Y\), \(S\in\Ar\), and whose arrows are all continuous maps over \(Y\). It is the category of elements of the \(\thTop\)-model \(S\mapsto\Top(|S|,Y)\). By Theorem~\ref{thm:contractible}(b) and Proposition~\ref{prop:epsilon} it has the weak homotopy type of~\(Y\).
+\end{example}
+
+Maltsiniotis also considers a closed model category \(\mathcal M\) in which all objects are fibrant \cite[p.~19]{Maltsiniotis2007}; for the following construction see \cite[5.13, 5.14]{Ara2013}. Let \(*\) be the final object of \(\mathcal M\). There is a functor \(\GG\to\mathcal M\), \(\D_j\mapsto\D_j^{\mathcal M}\), for which the maps
+\(\colim_{(\D_i\to\bD_j)}\D_i^{\mathcal M}\to\D_j^{\mathcal M}\) are cofibrations and the maps \(\D_j^{\mathcal M}\to*\) are weak equivalences. For an arity \(S\) let \(E_{\mathcal M}(S)=\colim_{(\D_j\to S)}\D_j^{\mathcal M}\). This object can be obtained from \(\D_0^{\mathcal M}\) by finitely many pushouts of the maps \(\sigma,\tau\colon\D_j^{\mathcal M}\to\D_{j+1}^{\mathcal M}\), which are trivial
+cofibrations. So \(E_{\mathcal M}(S)\to*\) is a weak equivalence, and hence a trivial fibration. As in Example~\ref{ex:theories}(b) it follows that the sets \(\mathcal M(E_{\mathcal M}(S),E_{\mathcal M}(L))\) form a contractible theory, so the functor \(E_{\mathcal M}\) on \(\Ar\) extends to a functor \(E_{\mathcal M}\colon C\to\mathcal M\). In this way every object \(X\) of \(\mathcal M\) has a fundamental
+\(\infty\)-groupoid \(\Pi_{\mathcal M}(X)\colon S\mapsto\mathcal M(E_{\mathcal M}(S),X)\). Ara has shown that its homotopy groups are those of \(X\) in the sense of Quillen \cite[Theorem~8.7]{Ara2013}. We can now determine its homotopy type.
+
+\begin{corollary}[{\cite[Conjecture~3]{Maltsiniotis2007}}]\label{cor:mapping-space}
+Let \(X\) be an object of \(\mathcal M\). The \(\infty\)-groupoid \(\Pi_{\mathcal M}(X)\) has the homotopy type of the space of the maps from \(*\) to \(X\) in the simplicial localization of \(\mathcal M\) by the weak equivalences, naturally in \(X\).
+\end{corollary}
+
+\begin{proof}
+Let \(\cW\) be the full subcategory of \(\mathcal M\) that consists of the objects \(W\) for which \(W\to*\) is a weak equivalence, and let \(\cW/X\) be the category of the arrows \(W\to X\) of \(\mathcal M\) with \(W\) in \(\cW\). For this we choose a universe in which \(\mathcal M\) is small.
+
+We show first that \(|\cW/X|\) has the homotopy type of the space of the maps from \(*\) to \(X\). We consider the simplicial localization as the localization of \(\mathcal M\) in the sense of quasi-categories and use the theorem on the calculus of fractions \cite[Theorem~7.2.8]{Cisinski2019}. The category \(\cW\) has the final object \(*\), and its arrows are weak equivalences.
+So by this theorem the space of the maps from \(*\) to \(X\) is the homotopy colimit of the sets \(\mathcal M(W,X)\) over \(W\in\cW^\op\), naturally in \(X\), if the functor \(X\mapsto\cW/X\) sends weak equivalences to weak equivalences. This homotopy colimit is \(|\cW/X|\). Since all objects of \(\mathcal M\) are fibrant, it suffices by Ken Brown's lemma \cite[Lemma~1.1.12]{Hovey1999}
+to consider a trivial fibration \(X\to X'\). The objects of \(\cW/X\) over an arrow \(W\to X'\) form the category \(\cW/(X\times_{X'}W)\). As \(X\times_{X'}W\to W\) is a trivial fibration, \(X\times_{X'}W\) belongs to \(\cW\), and this category has a final object. So \(\cW/X\to\cW/X'\) is a weak equivalence by Theorem~A.
+
+Now we compare \(\cW/X\) with \(C/\Pi_{\mathcal M}(X)\). An object of \(C/\Pi_{\mathcal M}(X)\) is an arity \(S\) with an arrow \(E_{\mathcal M}(S)\to X\), so \(E_{\mathcal M}\) defines a functor \(C/\Pi_{\mathcal M}(X)\to\cW/X\), which is natural in \(X\). The objects over an arrow \(W\to X\) form the category \(C/\Pi_{\mathcal M}(W)\). As \(W\to*\) is a trivial
+fibration, the \(\infty\)-groupoid \(\Pi_{\mathcal M}(W)\) is contractible, and \(C/\Pi_{\mathcal M}(W)\) is aspheric by Theorem~\ref{thm:contractible}(a). So the functor is a weak equivalence by Theorem~A.
+\end{proof}
+
+The category \(\cW/X\) does not depend on the choices that were made in the construction of \(\Pi_{\mathcal M}\). So by Theorem~\ref{thm:hypothesis}(c) \(\Pi_{\mathcal M}(X)\) does not depend on them either, up to isomorphism in \(\Ho(\Mod(C))\). This is \cite[Conjecture~4.4.6]{Ara2010}. For model categories with functorial factorizations other proofs of both conjectures are in \cite[Theorem~11.57 and Proposition~11.88]{TomeVIA}. For \(\mathcal M=\Top\) we see again that \(C/\Pinf(Y)\) has the homotopy type of the
+space~\(Y\).
+
+\section{The model category}\label{sec:model}
+
+In the letter Grothendieck presumes that the \(\infty\)-groupoids form a model category for the homotopy category of spaces \cite[\S3, p.~3]{PursuingStacks}.
+
+\begin{theorem}\label{thm:model}
+Let \(C\) be a coherator.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every \(\infty\)-groupoid \(X\) of type \(C\), cellular or not, and every cell of \(X\) the elementary expansion \(X\to X^+\) is a weak equivalence.
+\item \(\Mod(C)\) is a closed model category with the weak equivalences and the fibrations of Section~\textup{\ref{sec:weak-equivalences}}. It is cofibrantly generated by the sets \(I_C\) and \(J_C\) of Section~\textup{\ref{sec:fibrations}}, all its objects are fibrant, and it is proper.
+\item The functors \(X\mapsto|X|_E\) and \(\Pinf\) form a Quillen equivalence between \(\Mod(C)\) and \(\Top\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The functor \(C/X\to C/X^+\) is a weak equivalence by Theorem~\ref{thm:cellular}(c). Now apply Theorem~\ref{thm:B}.
+
+(b) We apply the recognition theorem \cite[Theorem~2.1.19]{Hovey1999}. The weak equivalences have the properties that are needed by Proposition~\ref{prop:weak-equivalences}. The maps with the right lifting property for \(I_C\) are those with the right lifting property for \(J_C\) that are weak equivalences, by Lemma~\ref{lem:trivial-fibration}. The relative
+\(J\)-cellular maps are relative cellular, and they are weak equivalences by~(a) and Proposition~\ref{prop:weak-equivalences}(b). So the conditions of the theorem are satisfied. By Lemma~\ref{lem:right-proper} \(\Mod(C)\) is right proper.
+
+Let \(X\to Y\) be a weak equivalence, let \(X'\) be obtained from \(X\) by attaching a cell \(\beta\), and let \(Y'=Y\amalg_XX'\). Then \(R(X)\to R(Y)\) is a homotopy equivalence by Theorem~\ref{thm:B}, and so is \(R(X)\cup[\beta]\to R(Y)\cup[\beta]\). By Proposition~\ref{prop:attach} \(R(X')\to R(Y')\) is a homotopy equivalence, and
+\(X'\to Y'\) is a weak equivalence by Theorem~\ref{thm:B}. By transfinite induction the same is true for every relative cellular map \(X\to X'\), and by passage to retracts for every cofibration. So \(\Mod(C)\) is left proper.
+
+(c) The functor \(X\mapsto|X|_E\) sends the maps in \(I_C\) to the inclusions \(\Sph^{j-1}\to\B^j\), and the maps in \(J_C\) to the inclusions \(\B^j\to\B^{j+1}\) of the lower hemisphere. These are cofibrations and trivial cofibrations of \(\Top\). So the two functors form a Quillen pair. All objects of \(\Top\) are fibrant, so the right derived functor is induced by
+\(\Pinf\), and it is an equivalence by Theorem~\ref{thm:hypothesis}(c).
+\end{proof}
+
+Part~(a) extends Theorem~\ref{thm:expansion} to all coherators and to all \(\infty\)-groupoids. For cellular \(\infty\)-groupoids it is \cite[Theorem~11.48]{TomeVIA}, and the whole theorem is also in \cite[Theorem~11.81]{TomeVIA}. Henry has shown that the expansion property for cellular \(\infty\)-groupoids implies the existence of a semi-model structure \cite[Theorem~5.3.5]{Henry2016}. In such a structure
+the axioms on trivial cofibrations are required only for maps with a cofibrant source. For \(3\)-groupoids such a structure was constructed by Lanari \cite[Theorem~4.10]{Lanari2018}. In a draft of September 2026 Roytman states, without a proof, that the \(\infty\)-groupoids of every coherator form a model category that is Quillen equivalent to \(\Top\)
+\cite{Roytman2026}.
+\section{Conjecture C: the monomorphisms as cofibrations}\label{sec:C}
+
+In March 1983 Grothendieck had the idea to take as cofibrations the monomorphisms of \(\infty\)-groupoids, and as weak equivalences the maps that become weak equivalences by topological realization. He expected that one obtains a closed model category in this way \cite[\S19, p.~13]{PursuingStacks}. Conjecture~C is a variant of this idea. It says that there is a closed
+model structure on \(\Mod(C)\) in which a map is a weak equivalence, or a fibration, if and only if it is a weak equivalence, or a fibration, in the closed model category \(\PSh(C)\), whose cofibrations are the monomorphisms. We show that both are impossible. The next theorem does not depend on Theorem~\ref{thm:expansion}.
+
+\begin{theorem}\label{thm:C}
+Let \(C\) be a coherator over \(\Ar\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There are contractible \(\infty\)-groupoids \(A\subset B\) of type \(C\) and a map \(A\to A'\) of \(\infty\)-groupoids such that \(A'\) is not contractible, but the amalgamated sum \(A'\amalg_AB\) in \(\Mod(C)\) is the final \(\infty\)-groupoid.
+\item If Conjecture~B is true for \(C\), then Conjecture~C is not true for~\(C\).
+\item There is no closed model structure on \(\Mod(C)\) whose cofibrations are the monomorphisms.
+\end{enumerate}
+\end{theorem}
+
+By Theorem~\ref{thm:B} Conjecture~C is therefore false for every coherator, and there is no Quillen equivalence as in Conjecture~D. Parts (a) and~(b) are also in \cite[Theorem~11.82]{TomeVIA}, and part~(c), with another example, is \cite[Proposition~11.52]{TomeVIA}.
+
+\begin{proof}[Proof of \textup{(b)} and \textup{(c)}]
+In a closed model category the cofibrations are stable under amalgamated sums. In~(a) \(A\to B\) is a monomorphism. If \(A'\to A'\amalg_AB=1\) were one, too, \(A'\) would have at most one cell in each dimension. As \(A'\) has a vertex and the units of this vertex, it would be isomorphic to~\(1\), and it would be contractible. This proves~(c).
+
+Let Conjectures B and~C be true for \(C\). The map \(A\to B\) is a map between contractible \(\infty\)-groupoids, so it is a weak equivalence, also in \(\PSh(C)\) by Conjecture~B. It is a monomorphism. So it is a trivial cofibration of \(\PSh(C)\), and it has the left lifting property with respect to all fibrations of \(\PSh(C)\). In particular it has this property for the maps in \(\Mod(C)\) that are
+fibrations. So \(A\to B\) is a trivial cofibration in the structure of Conjecture~C, and \(A'\to A'\amalg_AB\) is one, too. By~(a) \(A'\to1\) would be a weak equivalence, but \(A'\) is not contractible.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(a)}]
+For \(B\) we take a contractible \(\infty\)-groupoid with one vertex whose \(1\)-cells form a simple non-abelian group \(G\) and whose \(2\)-cells form the group \(G\times G\). In the amalgamated sum some \(2\)-cells of \(B\) become equal. So a normal subgroup of \(G\times G\) is divided out, and we arrange
+that it is the whole group.
+
+\emph{A theory.} For an arity \(S\) let \(\Fr(S)\) be the free groupoid on the graph \(S_1\rightrightarrows S_0\). The functor \(S\mapsto\Fr(S)\) preserves the colimits \(S=\colim_{(\D_j\to S)}\D_j\). So the sets \(\thP(S,L)=\Gpd(\Fr(S),\Fr(L))\) form an \(\Ar\)-theory. Every groupoid \(\cG\) gives a \(\thP\)-model
+\[
+  \cG^\flat\colon S\longmapsto\Gpd(\Fr(S),\cG).
+\]
+Its vertices are the objects and its \(1\)-cells are the arrows of \(\cG\). For \(j\ge2\) its \(j\)-cells are the pairs \((u,v)\) of parallel arrows of \(\cG\). For \(j=2\) the source of \((u,v)\) is \(u\) and the target is \(v\), and for \(j\ge3\) both are \((u,v)\). So two parallel \(1\)-cells have exactly one filler, and parallel cells of dimension
+at least \(2\) are equal. Hence \(\cG^\flat\) is contractible if \(\cG\) is connected and not empty. We have \(F_{\thP}(S)=\Fr(S)^\flat\), and the graph of an arity is connected. So \(\thP\) is a contractible theory. By Lemma~\ref{lem:weakly-initial} we can choose a map of theories \(C\to\thP\), and the \(\thP\)-models become \(\infty\)-groupoids of type \(C\). (They are the
+strict \(2\)-groupoids, but this will not be used.)
+
+\emph{The models.} Let \(H\) be an abelian group, written multiplicatively and considered as a groupoid with one object. Then \(H^\flat(S)=H^{S_1}\) is a group. The functors \(\Fr(S)\to H\) of the form
+\((u\colon p\to q)\mapsto b(q)b(p)^{-1}\) with \(b\in H^{S_0}\) form a subgroup, and this subgroup is functorial in \(S\in\thP\). Let \(K_H(S)\) be the quotient. The rule \(z\mapsto(e\mapsto z(te)z(se)^{-1})\) identifies \(K_H(S)\) with the group of the functions \(\zeta\colon S_2\to H\) for which \(\zeta(se)=\zeta(te)\) for all \(3\)-cells \(e\) of \(S\). For these are the
+\(2\)-cocycles of the CW complex \(|S|\), and \(H^1(|S|;H)=H^2(|S|;H)=0\), because \(|S|\) is contractible. Such a function is determined by its restrictions to the cells of \(S\), and these are arbitrary compatible elements. So \(K_H\) is a \(\thP\)-model. It has one vertex and one \(1\)-cell. For \(j\ge2\) its \(j\)-cells are the elements of \(H\), and for \(j\ge3\) the source and the target maps are
+the identity. Two different \(2\)-cells of \(K_H\) are parallel and have no filler. So \(K_H\) is not contractible if \(H\ne1\).
+
+Let \(G\) be a non-abelian simple group and \(H\ne1\) an abelian subgroup of \(G\). Put \(A=H^\flat\subset B=G^\flat\) and \(A'=K_H\), and let \(A\to A'\) be the quotient map. The \(\infty\)-groupoids \(A\) and \(B\) are contractible, and \(A(S)\to A'(S)\) is surjective for every arity \(S\). A \(2\)-cell \((u,v)\) of \(A\) is mapped to the element \(vu^{-1}\) of \(H\).
+
+\emph{The amalgamated sum.} Let \(f\colon B\to Y\) and \(f'\colon A'\to Y\) be maps of \(\infty\)-groupoids of type \(C\) that agree on \(A\). We show that \(f\) is constant on \(B_j\) for every \(j\).
+
+Let \(Q=\D_2\amalg_{\D_0}\D_2\), where the last vertex of the first globe is glued to the first vertex of the second. Let \(P_1=\D_1\amalg_{\D_0}\D_1\), and let \(m\colon\D_1\to P_1\) be a composition in \(C\). The sources and the targets of the two \(2\)-cells of \(Q\) give two maps \(P_1\rightrightarrows Q\). Their composites with \(m\) are parallel arrows \(\D_1\rightrightarrows Q\) of \(C\). Let
+\(h\colon\D_2\to Q\) be a filler. In \(\Fr(P_1)\) there is only one arrow between any two objects. So \(m\) acts on \(B\) by the multiplication of \(G\), and \(h\) acts by
+\(h((u,v),(u',v'))=(u'u,v'v)\). This is the multiplication of the group \(B_2=G\times G\), with the factors in the opposite order. As \(f\) commutes with \(h\), the element \(f(\alpha'\alpha)\) depends only on \(f(\alpha)\) and \(f(\alpha')\), for \(\alpha,\alpha'\in B_2\). It follows that the elements \(\alpha\) with \(f(\alpha)=f(1)\) form a normal subgroup \(N\) of
+\(G\times G\).
+
+Let \(1\ne z\in H\). The \(2\)-cells \((z,z)\) and \((1,1)\) of \(A\) have the same image in \(A'\), so \((z,z)\in N\). As the centre of \(G\) is trivial, there is \(k\in G\) with \(kzk^{-1}z^{-1}\ne1\). Then
+\[
+  (kzk^{-1}z^{-1},1)=(k,1)(z,z)(k,1)^{-1}(z,z)^{-1}\in N.
+\]
+Since \(G\) is simple, \(G\times1\subset N\), and in the same way \(1\times G\subset N\). So \(N=G\times G\), and \(f\) is constant on \(B_2\). A \(1\)-cell \(u\) of \(B\) is the source of \((u,1)\), so \(f\) is constant on \(B_1\). There is only one vertex. Let \(j\ge3\), and let \(e\colon\D_j\to\D_{j-1}\) be a unit of \(C\). The map
+\(\Fr(\D_{j-1})\to\Fr(\D_j)\) defined by \(\sigma\) is the identity, so \(e\) acts on \(B\) by the identity of \(G\times G\). Hence every \(j\)-cell of \(B\) is the unit of a \((j-1)\)-cell, and \(f\) is constant on \(B_j\) by induction.
+
+So \(f\) is constant on \(B(S)\) for every arity \(S\), and it factors through a map \(1\to Y\). As \(A(S)\to A'(S)\) is surjective, \(f'\) factors through the same map. Therefore \(A'\amalg_AB=1\).
+\end{proof}
+
+In the example \(\pi_2(A')=H\), and all other homotopy groups of \(A'\) are trivial. The homotopy pushout of \(A'\) and \(B\) over \(A\) is \(A'\), but the amalgamated sum is trivial. By Theorem~\ref{thm:model} this cannot happen if \(A\to B\) is relative cellular. So there are too many monomorphisms in \(\Mod(C)\), and one has to be content with the
+cofibrations of Theorem~\ref{thm:model}. The purpose of Conjectures C and~D, to deduce the homotopy hypothesis from Conjecture~A, is reached nevertheless.
+
+\begin{corollary}\label{cor:D}
+The inclusion of \(\Mod(C)\) in \(\PSh(C)\) induces an equivalence of the localized categories, for every coherator~\(C\).
+\end{corollary}
+
+\begin{proof}
+Both localized categories are equivalent to \(\Hot\) by the functor \(X\mapsto|C/X|\). For \(\Mod(C)\) this is Theorem~\ref{thm:hypothesis}(c), and for \(\PSh(C)\) it is a property of test categories.
+\end{proof}
+\section{The canonical topology on the category of \texorpdfstring{\(\infty\)}{infinity}-groupoids}\label{sec:topology}
+
+In March 1983 Grothendieck expected that most categories \(M\) of models for homotopy types carry a natural topology, ``presumably'' the canonical one, for which the homotopy type of an object \(X\) is that of the site \(M_{/X}\). He expected this in particular
+for the \(\infty\)-groupoids of an arbitrary coherator \cite[\S20, pp.~14--15]{PursuingStacks}. A footnote that he added later says that the canonical topology is not always the right one. For the category of small categories it is too fine: it only gives the homotopy type of the \(2\)-skeleton of the nerve \cite[\S24]{PursuingStacks}. For \(\infty\)-groupoids it is the right one.
+
+Let \(C\) be a coherator with the set \(G\) of generators, and let \(B\) be the full subcategory of \(C\) whose objects are the globes \(\D_j\), \(j\ge0\), and the arities \(S_g\), \(g\in G\). We consider the topology \(\tau_B\) on \(\Mod(C)\) for which a sieve of \(X\) is covering if it contains all maps \(F_C(b)\to X\) with \(b\in B\). In other
+words, a family \(X_i\to X\) is covering if every diagram of a shape \(b\in B\) in \(X\) can be lifted to one of the~\(X_i\). The homotopy type of a site is that of its topos of sheaves, and the homotopy type of the topos \(\PSh(A)\) is that of \(|A|\), for a small category~\(A\).
+
+\begin{theorem}\label{thm:topology}
+Let \(C\) be a coherator.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(\tau_B\) is the canonical topology of \(\Mod(C)\).
+\item For every \(\infty\)-groupoid \(X\) of type \(C\) the site \(\Mod(C)_{/X}\) has the homotopy type of \(X\), which is that of \(C/X\).
+\end{enumerate}
+\end{theorem}
+
+Part~(a) is true for all cellular theories, and it does not depend on Theorem~\ref{thm:expansion}. For the proof we need the normal form of a cell.
+
+\begin{lemma}\label{lem:normal-form}
+Let \(T\) be a cellular theory with the set \(G\) of generators, and let \(P\) be a cellular \(T\)-model with the basis \(\Sigma\). Every cell of \(P\) is either an element of \(\Sigma\) or of the form \(\gamma_g(y)\) with \(g\in G\) and \(y\in P(S_g)\). These two cases exclude each other, and in the second case \(g\) and \(y\) are unique.
+\end{lemma}
+
+\begin{proof}
+We show more generally: if \(Y'\) is obtained from a \(T_r\)-model \(Y\) by attaching cells with the basis \(\Sigma\), then the cells of \(Y'\) that do not belong to \(Y\) are the elements of \(\Sigma\) and the cells \(\gamma_g(y)\) with \(g\in G_0\sqcup\cdots\sqcup G_{r-1}\) and \(y\in Y'(S_g)\smallsetminus Y(S_g)\), and all these are different from each
+other. For \(r=0\) this is clear. Suppose that it is true for \(r\), and let \(Y'\) be obtained from a \(T_{r+1}\)-model \(Y\) by attaching one cell \(\beta\). By Lemma~\ref{lem:restriction} \(Y'\) is obtained from \(Y\), as a \(T_r\)-model, by attaching cells with a basis that consists of \(\beta\) and of one cell \(\gamma_g(y)\) for each \(g\in G_r\) and each
+\(y\in Y'(S_g)\smallsetminus Y(S_g)\). So the assertion for \(r+1\) follows from the one for \(r\). For several cells it follows by transfinite induction, since an element of \(Y'(S_g)\) that is not in \(Y(S_g)\) appears at exactly one step. By Lemma~\ref{lem:union} the same assertion holds for \(T\)-models and all generators. The lemma is the case \(Y=\varnothing\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:topology}}]
+(b) A covering sieve of \(F_C(b)\), with \(b\in B\), contains the identity. So by the comparison lemma \cite[Exp.~III, Th\'eor\`eme~4.1]{SGA4} the sheaves for \(\tau_B\) on \(\Mod(C)_{/X}\) are the presheaves on the category \(B/X\). Its homotopy type is that of \(C/X\) by Remark~\ref{rem:small-subcategory}.
+
+(a) Let \(X\) and \(Y\) be \(C\)-models. A morphism from \(Y\) to \(X\), as presheaves on \(B\), is a map of globular sets that commutes with the operations \(\gamma_g\), because these are arrows of \(B\). By Lemma~\ref{lem:structures} it is a map of \(C\)-models. So the functor \(\Mod(C)\to\PSh(B)\) is fully faithful, and the representable presheaves on \(\Mod(C)\)
+are sheaves for \(\tau_B\). Therefore the canonical topology is finer than \(\tau_B\), or equal to it.
+
+Conversely, let a sieve of \(X\) be covering for the canonical topology, and let \(F_C(b)\to X\) be a map with \(b\in B\). The inverse image of the sieve is a covering sieve of \(F_C(b)\), and we have to show that it contains the identity. Suppose that it does not. Then no map in it has a section. So the sieve \(\cR\) of all maps \(V\to F_C(b)\) that have no section is covering for
+the canonical topology. As the representable presheaves are sheaves, this means: for every \(C\)-model \(Z\) and every family of maps \(\psi_v\colon V\to Z\), one for each \(v\colon V\to F_C(b)\) in \(\cR\), that is compatible with the maps over \(F_C(b)\), there is exactly one map \(\psi\colon F_C(b)\to Z\) with \(\psi v=\psi_v\) for all \(v\in\cR\). We show that this is
+impossible.
+
+\emph{Let \(b=\D_j\).} The \(C\)-model \(F_C(b)\) is cellular, and its basis consists of the cells of \(\D_j\). Let \(e=\id_b\) be the one of dimension \(j\). Let \(U\) be the set of the cells of \(F_C(b)\) that are different from \(e\) and do not have \(e\) as an iterated source or target. We show that \(U\) is a submodel. Let \(y\) be a diagram of shape \(S_g\) in \(U\). The
+iterated sources and targets of \(\gamma_g(y)\) are the values at \(y\) of arrows \(\D_i\to S_g\) of~\(C\). By Lemma~\ref{lem:normal-form}, applied to \(F_C(S_g)\), such a value is either one of the cells of the diagram \(y\), or it has the form \(\gamma_{g'}(y')\). It is not \(e\), in the first case because \(y\) is a diagram in \(U\), and in the second case because \(e\) belongs to the basis. The same
+argument shows \(\gamma_g(y)\ne e\). So \(\gamma_g(y)\in U\).
+
+Let \(v\colon V\to F_C(b)\) be in \(\cR\). A \(j\)-cell of \(V\) with the image \(e\) would define a section of \(v\). So the image of \(v\) is contained in \(U\), and for \(Z=U\) and \(\psi_v=v\) we obtain a map \(\psi\colon F_C(b)\to U\) with \(\psi v=v\) for all \(v\in\cR\). Its composite with the inclusion \(U\subset F_C(b)\) and the identity of
+\(F_C(b)\) have the same composites with all \(v\in\cR\), so they are equal. Hence \(e\in U\), which is not true.
+
+\emph{Let \(b=S_{g_0}\) be an arity that is not isomorphic to a globe.} We first show that a map \(v\colon F_C(\D_i)\to F_C(b)\) has no section. Let \(u\) be a section, and let \(z\) be a cell of \(b\), which is an element of the basis of \(F_C(b)\). The cell \(u(z)\) does not have the form \(\gamma_g(y)\), since otherwise \(z=v(u(z))=\gamma_g(v(y))\), in contradiction to
+Lemma~\ref{lem:normal-form}. So \(u(z)\) belongs to the basis of \(F_C(\D_i)\), that is, to \(\D_i\). So \(u\) defines an injective map \(b\to\D_i\) of globular sets. Up to isomorphism, the globular subsets of \(\D_i\) are the globes \(\D_k\) with \(k\le i\) and the boundaries \(\bD_k\) with \(k\le i\). As \(|b|\) is contractible, \(b\) is
+isomorphic to a globe, in contradiction to the assumption. So all maps \(F_C(\D_i)\to F_C(b)\), \(i\ge0\), belong to~\(\cR\).
+
+Now we construct a model \(W\) that contains the globular set \(F_C(b)\). At all diagrams without a section the operations have the same values in \(W\) as in \(F_C(b)\), but \(\gamma_{g_0}\) has another value at the diagram \(\id_b\). Then the maps \(V\to F_C(b)\subset W\) with \(v\in\cR\) are a compatible family that does
+not come from a map \(F_C(b)\to W\).
+
+Let \(W\) be a globular set that contains \(F_C(b)\) and in which every pair of parallel cells has at least two fillers. One obtains it as in the proof of Lemma~\ref{lem:injective}(b), if one adds two fillers in each step. We construct a structure of \(C\)-model on \(W\) by induction on the stages of the tower \((C_r)\), as in Lemma~\ref{lem:structures}, with the
+following property: \emph{if \(S\) is an arity and \(y\colon F_C(S)\to F_C(b)\) a map that has no section, then every arrow \(f\colon\D_i\to S\) of \(C_r\) has the same value at \(y\) in \(W\) as in \(F_C(b)\).} For \(r=0\) this is clear. Suppose that the structure of \(C_r\)-model is constructed, and let \(g\in G_r\) and \(y\in W(S_g)\).
+\begin{enumerate}[label=(\arabic*)]
+\item If \(y\) is a diagram in \(F_C(b)\) for which \(F_C(S_g)\to F_C(b)\) has no section, let \(\gamma_g(y)\) be the value in \(F_C(b)\). By the property for \(r\) it has the right source and target.
+\item If \(g=g_0\) and if \(y\) is the diagram \(\id_b\), that is, the inclusion of \(b\) in \(F_C(b)\subset W\), let \(\gamma_g(y)\) be a filler that is different from the cell \(\gamma_{g_0}\) of \(F_C(b)\).
+\item In all other cases let \(\gamma_g(y)\) be any filler.
+\end{enumerate}
+We verify the property for \(r+1\). Let \(y\) be as there, and consider the two maps from the globular set \(F_{C_{r+1}}(S)\) to \(W\) that send an arrow \(f\) to its value at \(y\) in \(W\) and to its value at \(y\) in \(F_C(b)\). The cells at which the two maps agree form a globular set \(\Delta\) that contains the basis \(S\). Let \(x\) be a diagram of shape \(S_g\) in
+\(\Delta\), with \(g\in G_0\sqcup\cdots\sqcup G_r\), and let \(y'\) be the diagram of its values, which is the composite of \(F_C(S_g)\to F_C(S)\) and \(y\). It has no section, because \(y\) has none. By~(1) \(\gamma_g(y')\) is the same in \(W\) as in \(F_C(b)\), so \(\gamma_g(x)\in\Delta\). Hence \(\Delta\) is a submodel that contains the basis, and \(\Delta=F_{C_{r+1}}(S)\).
+
+Now let \(v\colon V\to F_C(b)\) be in \(\cR\). Its composite with the inclusion \(F_C(b)\subset W\) is a map of \(C\)-models \(\psi_v\colon V\to W\). For if \(x\) is a diagram of shape \(S\) in \(V\), then \(v(x)\colon F_C(S)\to V\to F_C(b)\) has no section, and all arrows \(\D_i\to S\) of \(C\) have the same value at \(v(x)\) in \(W\) as in \(F_C(b)\). So we obtain a map of
+\(C\)-models \(\psi\colon F_C(b)\to W\) with \(\psi v=\psi_v\) for all \(v\in\cR\). As all maps \(F_C(\D_i)\to F_C(b)\) belong to \(\cR\), \(\psi\) is the inclusion on the cells. But \(\psi\) commutes with \(\gamma_{g_0}\), so it sends the cell \(\gamma_{g_0}=\gamma_{g_0}(\id_b)\) of \(F_C(b)\) to the value of \(\gamma_{g_0}\) at \(\id_b\) in \(W\), and by~(2) this is
+another cell. This is a contradiction.
+\end{proof}
+
+So the topos of the sheaves on \(\Mod(C)_{/X}\) for the canonical topology is \(\PSh(B/X)\), and it has the homotopy type of \(X\). In 1975 Grothendieck asked for a classifying topos of an \(n\)-groupoid. It should have the homotopy type of the \(n\)-groupoid, depend functorially on it and generalize the classifying topos of a group \cite[Appendix, letter of 5~February 1975]{PursuingStacks}. The topos
+\(\PSh(B/X)\) has the first two of these properties. For a group it is larger than the classifying topos.
+\section{Homology and polygraphic equivalences}\label{sec:homology}
+
+\subsection{The complex of the cells and the operations}\label{sec:complex}
+
+Let \(C\) be a coherator with the tower \((C_r)\) and the set \(G\) of generators. By cellular approximation one can choose the maps \(\xi_g\) in~\eqref{eq:xi} in such a way that the image of \(\xi_g\) lies in the union of the balls of dimension at most \(j(g)\). Then \(R(X)\) is a CW complex, and its cellular chains give the
+homology of~\(X\).
+
+\begin{corollary}\label{cor:complex}
+Let \(X\) be an \(\infty\)-groupoid of type \(C\). Let \(L_n(X)\) be the free abelian group whose basis consists of the \(n\)-cells of \(X\) and of the pairs \((g,y)\) with \(g\in G\), \(j(g)=n-1\) and \(y\in X(S_g)\). With the boundary operators
+\begin{equation}\label{eq:complex}
+  \bd x=tx-sx,\qquad\bd(g,y)=\gamma_g(y)-y_*(\xi_g)
+\end{equation}
+these groups form a complex, and its homology groups are those of the homotopy type of \(X\). Here \(\xi_g\), for \(g\in G_r\), is a chain of degree \(j(g)\) in the corresponding complex for \(F_{C_r}(S_g)\) and \(G_0\sqcup\cdots\sqcup G_{r-1}\), and one can take any chain with the boundary \(f_g^+-f_g^-\).
+\end{corollary}
+
+One can indeed take any such chain. For these complexes are acyclic in positive degrees, so two choices of \(\xi_g\) differ by a boundary, and by induction on \(r\) one obtains isomorphisms between the two complexes that are natural in \(X\). For a composition \(c\colon\D_1\to P_1\) one can take \(\xi_c=u_1+u_2\), where \(u_1,u_2\) are the two \(1\)-cells of \(P_1\), and for
+a unit \(e\colon\D_1\to\D_0\) one can take \(\xi_e=0\). So \(\bd(c,(x,x'))=x'\circ x-x-x'\) and \(\bd(e,x)=1_x\).
+
+In 1975 Grothendieck asked for a direct description of the cohomology groups of an \(n\)-groupoid with coefficients in a local system \cite[Appendix, letter of 5~February 1975]{PursuingStacks}. In a later note to \emph{Pursuing Stacks} he says that one can take the complex of all cells with the operator \(\bd x=tx-sx\) \cite[\S15, note to p.~4]{PursuingStacks}. Guetta and
+Maltsiniotis remark that this is not correct \cite[Introduction]{GuettaMaltsiniotis2024}: the final \(\infty\)-groupoid has one cell in each dimension, and the operator is zero. By Corollary~\ref{cor:complex} one has to add a generator \((g,y)\) for each value of each operation \(\gamma_g\), in the dimension above this value. Guetta and Maltsiniotis replace \(X\) by a
+resolution instead. We come to this now.
+
+\subsection{Local systems}\label{sec:local-systems}
+
+Let \(T\) be a cellular theory over \(\Ar\), contractible or not. In the \(\thI\)-models \(\langle E\rangle\) of Example~\ref{ex:theories}(a) every pair of parallel cells has exactly one filler. So there is exactly one map of theories \(T\to\thI\). For a set \(E\) let \(\Codisc(E)\) be the groupoid with the set \(E\) of objects and with exactly one arrow from each object to each object. A groupoid \(\cG\) defines the \(\thI\)-model
+\(\cG^\natural\colon S\mapsto\Gpd(\Codisc(S_0),\cG)\). It is a model, because a functor \(\Codisc(S_0)\to\cG\) is given by objects for the vertices of \(S\) and by arrows for the \(1\)-cells of \(S\) such that the source and the target of each \(2\)-cell correspond to the same arrow; this holds because \(|S|\) is simply connected. The functor \(\cG\mapsto\cG^\natural\) from groupoids to
+\(T\)-models has a left adjoint \(X\mapsto\Pi_1(X)\), and we call \(\Pi_1(X)\) the \emph{fundamental groupoid} of \(X\). Its set of objects is \(X_0\). For a globular set \(K\) the groupoid \(\Pi_1(F_T(K))\) is the fundamental groupoid of the space \(|K|\) on the set \(K_0\), and \(\Pi_1(F_T(S))=\Codisc(S_0)\) for an arity \(S\). If \(T\) is contractible, \(\Pi_1(X)\) is the groupoid
+of Section~\ref{sec:homotopy-groups}, whose arrows are the homotopy classes of the \(1\)-cells. For then any two \(1\)-cells of \(F_T(S)\) with the same ends are homotopic, so a functor from the latter groupoid to \(\cG\) is the same thing as a map \(X\to\cG^\natural\) of \(T\)-models.
+
+A \emph{local system} on \(X\) is a functor \(M\colon\Pi_1(X)\to\Ab\). For an arity \(S\) and \(y\in X(S)\) the map \(y\colon F_T(S)\to X\) defines a functor \(\Codisc(S_0)\to\Pi_1(X)\). Let \(M(y)\) be the limit of the composite functor \(\Codisc(S_0)\to\Ab\). It is isomorphic to each of the groups \(M(y(v))\), \(v\in S_0\), and an arrow \(f\colon L\to S\) of \(T\) defines an
+isomorphism \(M(y)\to M(f(y))\). So \(M\) defines a local system on the space \(|T/X|\). All local systems on \(|T/X|\) are obtained in this way. For let a family of groups \(M'(y)\), \(y\in X(S)\), be given, with compatible isomorphisms \(M'(y)\to M'(f(y))\). The isomorphisms
+\(M'(y)\to M'(y(v))\), \(v\in S_0\), define a functor on \(\Codisc(S_0)\), and these functors form a map of \(T\)-models from \(X\) to \(\cG^\natural\), where \(\cG\) is the groupoid of abelian groups and isomorphisms. The same holds for sets in place of abelian groups. So \(\Pi_1(X)\) is equivalent to the fundamental groupoid of~\(|T/X|\).
+
+\subsection{Weak polygraphs}\label{sec:polygraphs}
+
+Let \(K\) be a globular set, and let \(\Ch_*(K)\) be the complex of the cellular chains of \(|K|\), with \(\Ch_j(K)=\ZZ^{(K_j)}\), \(\bd x=tx-sx\) and the augmentation \(\Ch_0(K)\to\ZZ\). Let \(\thCh\) be the \(\Ar\)-theory for which \(\thCh(S,L)\) is the set of the maps \(\Ch_*(S)\to\Ch_*(L)\) of augmented complexes. If \(\chi\colon T\to\thCh\) is a map of theories and \(f\colon\D_j\to S\) an
+arrow of \(T\), we write \(\chi(f)\in\Ch_j(S)\) for the image of the \(j\)-cell of \(\D_j\).
+
+Let \(P\) be a cellular \(T\)-model with the basis \(\Sigma\), and let \(M\) be a local system on \(P\). Let
+\begin{equation}\label{eq:polygraphic-complex}
+  \mathcal C(P,M)=\colim_{(S,y)\in T/P}\Ch_*(S)\otimes M(y),
+\end{equation}
+where an arrow \(f\colon(L,y')\to(S,y)\) of \(T/P\) acts by \(\chi(f)\) and by the inverse of the isomorphism \(M(y)\to M(y')\). As \(\Ch_*(S)\) is the colimit of the complexes \(\Ch_*(\D_j)\) over the cells of \(S\), the functor~\eqref{eq:polygraphic-complex} is a left adjoint on the category of \(T\)-models over a given model with a local system, so it preserves the colimits by which
+\(P\) is built from cells. It follows that \(\mathcal C_n(P,M)\) is the direct sum of the groups \(M(\beta)\) over the \(n\)-dimensional elements \(\beta\) of \(\Sigma\).
+
+If \(T\) is a coherator, a map \(\chi\colon T\to\thCh\) exists by Lemma~\ref{lem:weakly-initial}. For the complexes \(\Ch_*(S)\) are acyclic, and this means that \(\thCh\) is a contractible theory.
+
+Let \(T\) be a coherator for \(\infty\)-categories in the sense of \cite[4.4]{Maltsiniotis2010}. This is a cellular \(\Theta_0\)-theory in which only certain pairs of parallel arrows have a filler. Its models are weak \(\infty\)-categories, and its cellular models are the \emph{weak polygraphs}. There is a canonical map \(u\colon T\to\Theta\) to the theory of strict \(\infty\)-categories. Guetta and Maltsiniotis define the homology of a weak polygraph \(P\) with coefficients in \(M\) by the complex which they attach to the strict \(\infty\)-category
+\(u_!P\) and to \(M\) \cite[Section~3 and Appendix~C]{GuettaMaltsiniotis2024}. For \(P=F_T(S)\) this is the complex \(\Ch_*(S)\otimes M(y)\), and it preserves colimits \cite[Section~3 and Appendix~A]{GuettaMaltsiniotis2024}. So it is the complex \(\mathcal C(P,M)\), for the map \(\chi\colon T\to\Theta\to\thCh\) that is given by the action of \(\Theta\) on
+the complexes \(\Ch_*(S)\).
+
+\begin{lemma}\label{lem:choice-of-E}
+Let \(\chi\colon T\to\thCh\) be a map of theories. The functor \(E\colon T\to\Top\) in~\eqref{eq:E} can be chosen in such a way that the maps \(E(f)\) are cellular, for all arrows \(f\) of \(T\), and that they act on the cellular chains by \(\chi(f)\).
+\end{lemma}
+
+\begin{proof}
+The cellular maps \(|S|\to|L|\) form an \(\Ar\)-theory, which has a map to \(\thCh\). So one has to choose the maps \(E(\gamma_g)\) for the generators \(g\) of one stage after the other. Let \(j=j(g)\), and let \(K\) be the \(j\)-skeleton of \(|S_g|\). The maps \(E(f_g^-)\) and \(E(f_g^+)\) define a map \(\Sph^{j-1}\to K\). As \(|S_g|\) is contractible, \(K\) is \((j-1)\)-connected,
+so there is an extension \(\B^j\to K\). It defines a chain in \(\Ch_j(S_g)\) with the same boundary as \(\chi(\gamma_g)\), so the difference is a cycle, that is, an element of \(H_j(K;\ZZ)\). By the theorem of Hurewicz it belongs to the image of \(\pi_j(K)\). So one can change the extension in such a way that its chain is \(\chi(\gamma_g)\).
+\end{proof}
+
+\begin{proposition}\label{prop:polygraphs}
+Let \(P\) be a cellular \(T\)-model and \(M\) a local system on \(P\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(E\) is chosen as in Lemma~\textup{\ref{lem:choice-of-E}}, then \(|P|_E\) is a CW complex, \(\Pi_1(P)\) is its fundamental groupoid on the set \(P_0\) of vertices, and \(\mathcal C(P,M)\) is the complex of its cellular chains with coefficients in~\(M\).
+\item The homology groups of \(\mathcal C(P,M)\) are those of \(|T/P|\) with coefficients in~\(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(E\) be chosen as in Lemma~\ref{lem:choice-of-E}. We show by transfinite induction along the basis that \(|P|_E\) is a CW complex with the elements of \(\Sigma\) as its cells, and that the maps \(|S|\to|P|_E\) that belong to the elements of \(P(S)\) are cellular. Let this be true for \(P\), and let \(P'\) be obtained from \(P\) by attaching a cell \(\beta\). The faces of \(\beta\) are cells of
+\(P\), so the new ball is attached by a cellular map. The cells \(x\in P'_i\) for which \(\B^i=|\D_i|\to|P'|_E\) is cellular form a submodel that contains \(P\) and \(\beta\), and this is \(P'\). The limit steps are clear.
+
+(a) Let \(\cG\) be the fundamental groupoid of \(|P|_E\) on \(P_0\). For \(y\in P(S)\) the map \(|S|\to|P|_E\) defines a functor \(\Codisc(S_0)\to\cG\). So we obtain a map of \(T\)-models \(P\to\cG^\natural\), and hence a functor \(\Pi_1(P)\to\cG\), natural in \(P\). It is an isomorphism if \(P=F_T(K)\) for a globular set \(K\). If \(P'\) is obtained from \(P\) by
+attaching a cell \(\beta\), then \(\Pi_1(P')\) is the pushout of \(\Pi_1(P)\) and \(\Pi_1(F_T(\D_j))\) over \(\Pi_1(F_T(\bD_j))\), and by the theorem of van Kampen the same is true for the other groupoids. So \(\Pi_1(P)=\cG\) by transfinite induction.
+
+For \((S,y)\in T/P\) the cellular map \(|S|\to|P|_E\) defines a map of the complex \(\Ch_*(S)\otimes M(y)\) to the complex of the cellular chains of \(|P|_E\) with coefficients in \(M\). By the choice of \(E\) these maps are compatible with the arrows of \(T/P\), and they define a map on \(\mathcal C(P,M)\). It is an isomorphism for \(P=F_T(K)\), and both complexes are
+compatible with the attachment of cells. So it is an isomorphism for all \(P\).
+
+(b) follows from~(a) and Theorem~\ref{thm:cellular}(d).
+\end{proof}
+
+\begin{theorem}\label{thm:weak-polygraphs}
+Let \(T\) be a coherator for \(\infty\)-categories, or any other cellular theory with a map \(T\to\thCh\), and let \(P\to Q\) be a map between cellular \(T\)-models. The functor \(T/P\to T/Q\) is a weak equivalence if and only if \(\Pi_1(P)\to\Pi_1(Q)\) is an equivalence and the maps \(H_n(\mathcal C(P,M))\to H_n(\mathcal C(Q,M))\) are isomorphisms for all \(n\ge0\) and all
+local systems \(M\) on~\(Q\).
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:cellular}(d) \(T/P\to T/Q\) is a weak equivalence if and only if \(|P|_E\to|Q|_E\) is a homotopy equivalence. So this is the theorem of Whitehead, by Proposition~\ref{prop:polygraphs}.
+\end{proof}
+
+A \emph{polygraphic resolution} of a \(T\)-model \(X\) is a map \(P\to X\) from a cellular model that has the right lifting property with respect to the maps \(F_T(\bD_j)\to F_T(\D_j)\), \(j\ge0\). Guetta and Maltsiniotis define the homology of a weak \(\infty\)-category \(X\) with coefficients in a local system \(M\) by the complex \(\mathcal C(P,M)\) of a polygraphic resolution. They
+conjecture that it does not depend on the resolution \cite[Conjecture~C.1]{GuettaMaltsiniotis2024}. They call a map \(X\to Y\) a \emph{polygraphic equivalence} if it induces an equivalence of the fundamental groupoids and isomorphisms of the homology groups with coefficients in all local systems on \(Y\), and a \emph{Thomason equivalence} if \(T/X\to T/Y\) is a weak equivalence, and they conjecture that the
+two conditions are equivalent \cite[Conjecture~C.3]{GuettaMaltsiniotis2024}. Theorem~\ref{thm:weak-polygraphs}, which does not depend on Theorem~\ref{thm:expansion}, proves this for the maps between weak polygraphs, if one takes each of them as its own resolution.
+
+For strict \(\infty\)-categories the corresponding statement is false \cite[Section~6]{GuettaMaltsiniotis2024}. The strict \(2\)-category that is generated freely by one object and one \(2\)-cell from its identity to itself has the homotopy type of \(K(\ZZ,2)\). The weak polygraph with the same generators has the homotopy type of the \(2\)-sphere, by
+Theorem~\ref{thm:cellular}(d).
+
+\subsection{Weak \texorpdfstring{\(\infty\)}{infinity}-groupoids}\label{sec:polygraphic-groupoids}
+
+Guetta and Maltsiniotis also conjecture that for weak \(\infty\)-groupoids the polygraphic equivalences, the Thomason equivalences and the weak equivalences are the same \cite[Introduction]{GuettaMaltsiniotis2024}. We prove this for the \(\infty\)-groupoids of a coherator \(C\). The definitions are those of Section~\ref{sec:polygraphs}, for a map
+\(\chi\colon C\to\thCh\).
+
+\begin{theorem}\label{thm:polygraphic}
+Let \(C\) be a coherator, \(X\) an \(\infty\)-groupoid of type \(C\) and \(M\) a local system on \(X\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every polygraphic resolution \(P\to X\) the homology groups of \(\mathcal C(P,M)\) are those of \(|C/X|\) with coefficients in \(M\). So they depend neither on the resolution nor on~\(\chi\).
+\item For a map \(f\colon X\to Y\) of \(\infty\)-groupoids of type \(C\) the following are equivalent: \(f\) is a weak equivalence; \(C/X\to C/Y\) is a weak equivalence; \(f\) is a polygraphic equivalence.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) A polygraphic resolution is a trivial fibration, so it is a weak equivalence, and \(C/P\to C/X\) is a weak equivalence by Theorem~\ref{thm:B}. Now apply Proposition~\ref{prop:polygraphs}(b).
+
+(b) The first two conditions are equivalent by Theorem~\ref{thm:B}. The spaces \(|C/X|\) and \(|C/Y|\) have the fundamental groupoids \(\Pi_1(X)\) and \(\Pi_1(Y)\) up to equivalence, by Section~\ref{sec:local-systems}. If \(P\to X\) and \(Q\to Y\) are polygraphic resolutions, there is a map \(P\to Q\) over \(f\), because \(P\) is cellular, and it defines the map between the homology groups. So
+the second and the third condition are equivalent by~(a) and the theorem of Whitehead.
+\end{proof}
+
+In \cite[Proposition~11.70]{TomeVIA} the theorem is deduced from the homotopy hypothesis. For a groupoid \(X\) Guetta and M\'etayer have considered resolutions by free strict \(\infty\)-groupoids. They have shown that these also give the homology of the classifying space of \(X\) \cite{GuettaMetayer2026}.
+
+\subsection{What is missing for weak \texorpdfstring{\(\infty\)}{infinity}-categories}\label{sec:open}
+
+Let \(T\) be a coherator for \(\infty\)-categories. Guetta and Maltsiniotis also expect that \(T\) is a test category \cite[Appendix~C]{GuettaMaltsiniotis2024}. We do not know whether this is true. Nor do we know whether \(T/P\to T/X\) is a weak equivalence for every polygraphic resolution \(P\to X\). If this is the case, then the argument for Theorem~\ref{thm:polygraphic} shows that the
+polygraphic homology of a weak \(\infty\)-category with coefficients in a local system does not depend on the resolution, and that the polygraphic equivalences are the Thomason equivalences. For contractible theories the statement follows from Theorem~\ref{thm:B}. The proof uses Theorem~\ref{thm:expansion} and the inverses of the cells, and it cannot be carried over.
+\begin{thebibliography}{99}
+
+\bibitem{Ara2010}
+D. Ara, \emph{Sur les \(\infty\)-groupo\"{\i}des de Grothendieck et une variante \(\infty\)-cat\'egorique}, thesis, Universit\'e Paris Diderot (Paris~7), 2010,
+\url{https://www.i2m.univ-amu.fr/perso/dimitri.ara/files/these.pdf}.
+
+\bibitem{Ara2012}
+D. Ara, \emph{The groupoidal analogue \(\widetilde\Theta\) to Joyal's category \(\Theta\) is a test category}, Appl. Categ. Structures \textbf{20} (2012), no.~6, 603--649,
+\href{https://doi.org/10.1007/s10485-011-9255-2}{doi:10.1007/s10485-011-9255-2}.
+
+\bibitem{Ara2013}
+D. Ara, \emph{On the homotopy theory of Grothendieck \(\infty\)-groupoids}, J. Pure Appl. Algebra \textbf{217} (2013), no.~7, 1237--1278,
+\href{https://doi.org/10.1016/j.jpaa.2012.10.010}{doi:10.1016/j.jpaa.2012.10.010}; numbers of the statements from \href{https://arxiv.org/abs/1206.2941}{arXiv:1206.2941}.
+
+\bibitem{Ara2013Strict}
+D. Ara, \emph{Strict \(\infty\)-groupoids are Grothendieck \(\infty\)-groupoids}, J. Pure Appl. Algebra \textbf{217} (2013), no.~12, 2298--2312,
+\href{https://doi.org/10.1016/j.jpaa.2013.03.008}{doi:10.1016/j.jpaa.2013.03.008}; numbers of the statements from \href{https://arxiv.org/abs/1212.3085}{arXiv:1212.3085}.
+
+\bibitem{SGA4}
+M. Artin, A. Grothendieck and J.-L. Verdier (eds.), \emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas (SGA~4), Tome~1}, Lecture Notes in Math. \textbf{269}, Springer, Berlin, 1972,
+\href{https://doi.org/10.1007/BFb0081551}{doi:10.1007/BFb0081551}.
+
+\bibitem{Bourke2020}
+J. Bourke, \emph{Iterated algebraic injectivity and the faithfulness conjecture}, High. Struct. \textbf{4} (2020), no.~2, 183--210,
+\href{https://doi.org/10.21136/hs.2020.13}{doi:10.21136/hs.2020.13}.
+
+\bibitem{Cisinski2006}
+D.-C. Cisinski, \emph{Les pr\'efaisceaux comme mod\`eles des types d'homotopie}, Ast\'erisque \textbf{308} (2006).
+
+\bibitem{Cisinski2007}
+D.-C. Cisinski, \emph{Batanin higher groupoids and homotopy types}, Categories in Algebra, Geometry and Mathematical Physics, Contemp. Math. \textbf{431}, American Mathematical Society, Providence, RI, 2007, 171--186,
+\href{https://doi.org/10.1090/conm/431/08272}{doi:10.1090/conm/431/08272}, \href{https://arxiv.org/abs/math/0604442}{arXiv:math/0604442}.
+
+\bibitem{Cisinski2019}
+D.-C. Cisinski, \emph{Higher categories and homotopical algebra}, Cambridge Studies in Advanced Mathematics~\textbf{180}, Cambridge University Press, Cambridge, 2019,
+\href{https://doi.org/10.1017/9781108588737}{doi:10.1017/9781108588737}.
+
+\bibitem{TomeVIA}
+Claude Opus 5.6 (Anthropic) at effort max, Gemini 4 Neon (Google) at extra high effort and Claude Fable 5.2 (Anthropic) at effort max, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~VI, Tome~A: The pursuit of stacks}, AI-created,
+draft of 23~December 2026, 971~pages, \url{https://openmaths.org/research/grothendieck/vi-a/}; the numbers are those of the version
+\url{https://github.com/KokunoYumeto/grothendieck-montpellier-archive/tree/9bec0d680d6c4c227661f383f072c8100ea693ba/series/tomes/TOME_VI_A}.
+
+\bibitem{Crans1995}
+S. E. Crans, \emph{Quillen closed model structures for sheaves}, J. Pure Appl. Algebra \textbf{101} (1995), no.~1, 35--57,
+\href{https://doi.org/10.1016/0022-4049(94)00033-F}{doi:10.1016/0022-4049(94)00033-F}.
+
+\bibitem{DavisLueck1998}
+J. F. Davis and W. L\"uck, \emph{Spaces over a category and assembly maps in isomorphism conjectures in \(K\)- and \(L\)-theory}, K-Theory \textbf{15} (1998), no.~3, 201--252,
+\href{https://doi.org/10.1023/A:1007784106877}{doi:10.1023/A:1007784106877}.
+
+\bibitem{PursuingStacks}
+A. Grothendieck, \emph{Pursuing stacks}, manuscript, 1983, Fonds Alexandre Grothendieck, Universit\'e de Montpellier, cotes 134-2 and 134-3,
+\url{https://grothendieck.umontpellier.fr/archives-grothendieck/}; edition \href{https://arxiv.org/abs/2111.01000}{arXiv:2111.01000}, whose numbers of the sections are used here.
+
+\bibitem{GuettaMaltsiniotis2024}
+L. Guetta and G. Maltsiniotis, \emph{Homologie polygraphique des syst\`emes locaux}, Adv. Math. \textbf{448} (2024), 109719,
+\href{https://doi.org/10.1016/j.aim.2024.109719}{doi:10.1016/j.aim.2024.109719}, \href{https://arxiv.org/abs/2309.10466}{arXiv:2309.10466}.
+
+\bibitem{GuettaMetayer2026}
+L. Guetta and F. M\'etayer, \emph{Groupoidal polygraphic homology}, preprint, 2026, \href{https://arxiv.org/abs/2609.29967}{arXiv:2609.29967}.
+
+\bibitem{Henry2016}
+S. Henry, \emph{Algebraic models of homotopy types and the homotopy hypothesis}, preprint, 2016, \href{https://arxiv.org/abs/1609.04622}{arXiv:1609.04622}.
+
+\bibitem{HenryLanari2023}
+S. Henry and E. Lanari, \emph{On the homotopy hypothesis for \(3\)-groupoids}, Theory Appl. Categ. \textbf{39} (2023), 735--768,
+\href{https://arxiv.org/abs/1905.05625}{arXiv:1905.05625}.
+
+\bibitem{Hovey1999}
+M. Hovey, \emph{Model categories}, Mathematical Surveys and Monographs \textbf{63}, American Mathematical Society, Providence, RI, 1999.
+
+\bibitem{Lanari2018}
+E. Lanari, \emph{A semi-model structure for Grothendieck weak \(3\)-groupoids}, preprint, 2018, \href{https://arxiv.org/abs/1809.07923}{arXiv:1809.07923}.
+
+\bibitem{Lanari2020}
+E. Lanari, \emph{Towards a globular path object for weak \(\infty\)-groupoids}, J. Pure Appl. Algebra \textbf{224} (2020), no.~2, 630--702,
+\href{https://doi.org/10.1016/j.jpaa.2019.06.004}{doi:10.1016/j.jpaa.2019.06.004}, \href{https://arxiv.org/abs/1805.00156}{arXiv:1805.00156}.
+
+\bibitem{Maltsiniotis2005}
+G. Maltsiniotis, \emph{La th\'eorie de l'homotopie de Grothendieck}, Ast\'erisque \textbf{301} (2005),
+\href{https://doi.org/10.24033/ast.689}{doi:10.24033/ast.689}.
+
+\bibitem{Maltsiniotis2007}
+G. Maltsiniotis, \emph{Infini groupo\"{\i}des d'apr\`es Grothendieck}, preprint, 2007, \url{https://webusers.imj-prg.fr/~georges.maltsiniotis/ps/infgrart.pdf}.
+
+\bibitem{Maltsiniotis2010}
+G. Maltsiniotis, \emph{Grothendieck \(\infty\)-groupoids, and still another definition of \(\infty\)-categories}, preprint, 2010, \href{https://arxiv.org/abs/1009.2331}{arXiv:1009.2331}.
+
+\bibitem{OpenAI2026}
+OpenAI, \emph{The Grothendieck homotopy hypothesis via elementary expansions}, AI-produced preprint, 24~September 2026, not refereed, \href{https://doi.org/10.83295/yap3-wphv}{doi:10.83295/yap3-wphv},
+\url{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-Grothendieck-homotopy-hypothesis-via-elementary-expansions-September-24-2026}; formal proof of Theorem~1.1 in Lean~4: declaration \texttt{OAI.Grothendieck.elementary\_expansion} in the directory \texttt{lean} of the same repository.
+
+\bibitem{Quillen1973}
+D. Quillen, \emph{Higher algebraic \(K\)-theory.~I}, Algebraic \(K\)-theory,~I: Higher \(K\)-theories, Lecture Notes in Math. \textbf{341}, Springer, Berlin, 1973, 85--147,
+\href{https://doi.org/10.1007/BFb0067053}{doi:10.1007/BFb0067053}.
+
+\bibitem{Riposo2026}
+J. Riposo, \emph{Grothendieck \(\infty\)-groupoids and the homotopy hypothesis}, preprint, 2026, \href{https://doi.org/10.2139/ssrn.7741078}{doi:10.2139/ssrn.7741078}.
+
+\bibitem{Roytman2026}
+B. Roytman, \emph{Globular homotopy theory of spaces}, unfinished draft, 16~September 2026,
+\url{https://github.com/BarRoytman/globular-homotopy-hypothesis}, commit \texttt{70b00e542151}.
+
+\bibitem{Taylor2026}
+J. Taylor, \emph{An inductive strategy towards a solution to the generalized homotopy hypothesis}, preprint, 2026, \href{https://arxiv.org/abs/2604.09867}{arXiv:2604.09867}.
+
+\bibitem{Taylor2026Algebraic}
+J. Taylor, \emph{Algebraic coherators, controlled theories, and Grothendieck realizations}, preprint, 2026, \href{https://arxiv.org/abs/2607.28540}{arXiv:2607.28540}.
+
+\bibitem{Xu2026}
+Y. Xu, \emph{homotopy-hypothesis-lean4}, a proof of the homotopy hypothesis for coherators in Lean~4, version~1.0.0 of 15~October 2026,
+\url{https://github.com/cadamcat/homotopy-hypothesis-lean4}, commit \texttt{5481f84b13da}.
+
+\end{thebibliography}
+
+\end{document}

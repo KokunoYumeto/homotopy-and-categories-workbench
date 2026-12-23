@@ -1,0 +1,45 @@
+chains xi_g computed for 15 generators; the boundary of each is f^+ - f^-
+   xi_c has 2 terms
+   xi_e1 has 0 terms
+   xi_i has 1 terms
+   xi_ass has 4 terms
+   xi_lu has 2 terms
+Z/5 as a group     attach a 0-cell                    piece of  188 balls, relative part  176: d d = 0, acyclic
+Z/5 as a group     attach a 1-cell                    piece of  217 balls, relative part  190: d d = 0, acyclic
+Z/5 as a group     attach a 2-cell                    piece of   42 balls, relative part   24: d d = 0, acyclic
+Z/5 as a group     elementary expansion at a vertex   piece of  136 balls, relative part  110: d d = 0, acyclic
+Z/5 as a group     elementary expansion at a 1-cell   piece of  187 balls, relative part  168: d d = 0, acyclic
+S_3 as a group     attach a 0-cell                    piece of   72 balls, relative part   56: d d = 0, acyclic
+S_3 as a group     attach a 1-cell                    piece of  257 balls, relative part  226: d d = 0, acyclic
+S_3 as a group     attach a 2-cell                    piece of   56 balls, relative part   38: d d = 0, acyclic
+S_3 as a group     elementary expansion at a vertex   piece of   92 balls, relative part   68: d d = 0, acyclic
+S_3 as a group     elementary expansion at a 1-cell   piece of  130 balls, relative part  106: d d = 0, acyclic
+K(Z/3,2)           attach a 0-cell                    piece of  111 balls, relative part  102: d d = 0, acyclic
+K(Z/3,2)           attach a 1-cell                    piece of  234 balls, relative part  222: d d = 0, acyclic
+K(Z/3,2)           attach a 2-cell                    piece of   30 balls, relative part   20: d d = 0, acyclic
+K(Z/3,2)           attach a 3-cell                    piece of    9 balls, relative part    0: d d = 0, acyclic
+K(Z/3,2)           elementary expansion at a vertex   piece of  188 balls, relative part  176: d d = 0, acyclic
+K(Z/3,2)           elementary expansion at a 1-cell   piece of  240 balls, relative part  228: d d = 0, acyclic
+K(Z/3,2)           elementary expansion at a 2-cell   piece of   28 balls, relative part   20: d d = 0, acyclic
+the final model    attach a 0-cell                    piece of    5 balls, relative part    0: d d = 0, acyclic
+the final model    attach a 1-cell                    piece of  174 balls, relative part  164: d d = 0, acyclic
+the final model    attach a 2-cell                    piece of   32 balls, relative part   26: d d = 0, acyclic
+the final model    attach a 3-cell                    piece of    5 balls, relative part    0: d d = 0, acyclic
+the final model    elementary expansion at a vertex   piece of  164 balls, relative part  156: d d = 0, acyclic
+the final model    elementary expansion at a 1-cell   piece of  227 balls, relative part  218: d d = 0, acyclic
+the final model    elementary expansion at a 2-cell   piece of   45 balls, relative part   40: d d = 0, acyclic
+72 pieces checked over Z/2, Z/3 and Z/1000003
+F(D1): closed piece of 325 balls has the homology of a point
+F(D2): closed piece of 373 balls has the homology of a point
+F(P1): closed piece of 315 balls has the homology of a point
+F(Q): closed piece of 337 balls has the homology of a point
+F(V2): closed piece of 335 balls has the homology of a point
+final model: {'x_0': {}, 'x_1': {}, 'x_2': {}, 'x_3': {}, 'x_4': {}, 'e1': {'x_1': 1}, 'c': {'x_1': -1}, 'i': {'x_1': 2}, 'ass': {'x_2': 1}, 'lu': {'x_2': 1, 'c': 1, 'e1': 1}, 'ru': {'x_2': 1, 'c': 1, 'e1': 1}, 'inv': {'x_2': 1, 'e1': -1, 'c': 1, 'i': 1}, 'hc': {'x_2': -1}, 'e2': {'x_2': 1}, 'vc': {'x_2': -1}, 'vi': {'x_2': 2}, 'e3': {'x_3': 1}, 'int': {'x_3': 1, 'hc': -1, 'e2': -1}, 'tri': {'x_3': 1, 'ru': -1, 'vc': 1, 'ass': 1, 'lu': 1}, 'vlu': {'x_3': 1, 'vc': 1, 'e2': 1}}
+   Betti numbers for this theory (only degrees 0 and 1 have to be those of a point): {0: 1, 1: 0, 2: 0, 3: 2, 4: 1}
+H_1 of L(Z/5 as a group): invariant factors [5] , rank 0
+H_1 of L(S_3 as a group): invariant factors [2] , rank 0
+ALL CHECKS PASSED
+
+real	0m5.126s
+user	0m0.030s
+sys	0m0.031s

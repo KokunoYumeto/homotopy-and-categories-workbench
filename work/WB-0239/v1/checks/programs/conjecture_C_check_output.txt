@@ -1,0 +1,13 @@
+1. 1200 pairs (arity, prime): K_H(S) = H^{S_1}/coboundaries is the group of the compatible functions on S_2
+2. 300 random functors Fr(L) -> Fr(S): coboundaries go to coboundaries, the map on K_H is well defined
+3. G = A_5 of order 60, H of order 2: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 4, |K_H,2| = 2)
+3. G = A_5 of order 60, H of order 3: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 9, |K_H,2| = 3)
+3. G = A_5 of order 60, H of order 5: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 25, |K_H,2| = 5)
+3. G = PSL(2,7) of order 168, H of order 2: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 4, |K_H,2| = 2)
+3. G = PSL(2,7) of order 168, H of order 3: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 9, |K_H,2| = 3)
+3. G = PSL(2,7) of order 168, H of order 7: 1 classes of 2-cells of B in the amalgamated sum (|A_2| = 49, |K_H,2| = 7)
+ALL CHECKS PASSED
+
+real	0m4.157s
+user	0m0.030s
+sys	0m0.000s
