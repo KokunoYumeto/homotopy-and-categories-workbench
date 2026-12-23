@@ -1,0 +1,7 @@
+1 ok: the kernel of L -> N^m is the space of the even graphs on the remaining vertices, for K <= 7
+2 ok: triangles are a cocycle, and tri(0,a,b) gives c^a + c^b on [0,a)
+3 ok: V x L x N is a group of class 2, and (0,y,0) conjugates (t_b,0,n) to (t_b,0,n + y(b))
+4 ok: for finite length K <= 7 the equations (2.1) have solutions, as they must (the telescope)
+  every cut of an even graph has an even number of edges (2000 random graphs)
+5 ok: the augmented complex of a chain with a last term is exact (lengths up to 6)
+6 ok: g(xi) - g(alpha) is recovered from delta g

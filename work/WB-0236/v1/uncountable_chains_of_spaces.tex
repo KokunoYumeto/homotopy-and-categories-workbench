@@ -1,0 +1,983 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Uncountable chains of pointed connected spaces need not have weak colimits that preserve homotopy groups, as conjectured by Arlin and Christensen},
+  pdfauthor={Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Hot}{\mathrm{Hot}}
+\newcommand{\Hotc}{\mathrm{Hot}_{*,c}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\PExt}{\operatorname{PExt}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\bA}{\mathbb A}
+
+\title{Uncountable chains of pointed connected spaces\\ need not have weak colimits that preserve homotopy groups,\\ as conjectured by Arlin and Christensen}
+\author{Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Arlin and Christensen conjectured that the set of spheres is not bounded, in the sense of Heller, in the homotopy category of pointed connected
+spaces. We prove this. For every ordinal \(\kappa\) of uncountable cofinality and all \(p,q\ge1\) the chain of the spaces
+\(X_\alpha=\bigl(\bigvee_{\beta<\alpha}S^p\bigr)\times S^q\), \(\alpha<\kappa\), has no weak colimit \(W\) for which
+\(\varinjlim\pi_n(X_\alpha)\to\pi_n(W)\) is bijective for all~\(n\). The proof comes down to the fact that in a finite graph with even degrees every
+cut has an even number of edges. No other set of spaces that jointly reflects isomorphisms is bounded either, so Heller's representability
+theorem, as stated, does not imply Brown's theorem. A variant of the proof shows that compatible homotopy classes of maps on the finite subcomplexes of an
+uncountable complex need not come from a map on the whole complex. From a theorem of Bazzoni and \v{S}\v{t}ov\'{\i}\v{c}ek on abelian groups we deduce that
+chains of Eilenberg--Mac~Lane spectra need not have minimal weak colimits. Finally we ask how large the homotopy groups of a space \(Y\) have to
+be if maps to \(Y\) are to show that the homotopy colimit of some chain of length \(\kappa\) is not a weak colimit. Groups of cardinality at
+most \(\mu\) suffice if and only if there is no \(\mu^+\)-complete ultrafilter on \(\kappa\) that contains all final segments.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}
+
+A \emph{weak colimit} of a diagram in a category is a cocone through which every cocone factors, not necessarily in a unique way. In homotopy
+categories weak colimits exist, but they are far from unique: if \(W\) is a weak colimit of a diagram of pointed connected spaces, so is
+\(W\vee Z\) for every~\(Z\). For a sequence \(X_0\to X_1\to\cdots\) there is a good one, Milnor's mapping telescope
+\cite[p.~338]{Milnor1962}. Its homotopy groups are the direct limits of the groups \(\pi_n(X_i)\). We ask whether longer chains of spaces have weak colimits with this property.
+
+The question comes from Heller's abstract version \cite{Heller1981} of Brown's representability theorem. We use the terms of Arlin and
+Christensen \cite[Definition~1.1]{ArlinChristensen2023}. Let \(\cG\) be a set of objects of a category~\(\cC\). It \emph{jointly reflects
+isomorphisms} if a morphism \(f\) of \(\cC\) is an isomorphism as soon as \(\cC(S,f)\) is bijective for all \(S\in\cG\). A cocone \(W\) of a
+diagram \(D\) is \emph{\(\cG\)-privileged} if \(\varinjlim_i\cC(S,D_i)\to\cC(S,W)\) is bijective for all \(S\in\cG\). For an ordinal \(\kappa\)
+the set \(\cG\) is \emph{\(\kappa\)-bounded} if every diagram \(\kappa\to\cC\) has a \(\cG\)-privileged weak colimit, and it is \emph{bounded} if it
+is \(\kappa\)-bounded for all sufficiently large regular cardinals~\(\kappa\). Heller's theorem says: if \(\cC\) has coproducts and weak pushouts
+and contains a bounded set that jointly reflects isomorphisms, then the representable functors \(\cC^{\mathrm{op}}\to\mathrm{Set}\) are those that
+take coproducts to products and weak pushouts to weak pullbacks; see \cite[pp.~2975--2976]{ArlinChristensen2023}.
+
+Let \(\Hotc\) be the homotopy category of pointed connected spaces. By Whitehead's theorem the set of the spheres \(S^n\), \(n\ge1\), jointly
+reflects isomorphisms in \(\Hotc\), and a cocone \(W\) is privileged for it if and only if \(\varinjlim\pi_n(D_\alpha)\to\pi_n(W)\) is bijective for
+all~\(n\). The telescope shows that the set of spheres is \(\kappa\)-bounded if \(\kappa\) is a limit ordinal of countable cofinality. In the
+homotopy category \(\Hot\) of spaces without base point the set of spheres is not \(\kappa\)-bounded for any ordinal \(\kappa\) of uncountable
+cofinality. This is a theorem of Arlin and Christensen \cite[Theorem~3.1]{ArlinChristensen2023}, and they conjecture that the set of spheres is
+not bounded in \(\Hotc\) either \cite[pp.~2977--2978]{ArlinChristensen2023}. We prove this conjecture.
+
+\begin{maintheorem}\label{thm:A}
+Let \(\kappa\) be an ordinal of uncountable cofinality, let \(p,q\ge1\), and let \(X_\alpha=\bigl(\bigvee_{\beta<\alpha}S^p\bigr)\times S^q\) for
+\(\alpha\le\kappa\). The chain \((X_\alpha)_{\alpha<\kappa}\) of inclusions has no weak colimit \(W\) in \(\Hotc\) for which
+\(\varinjlim_{\alpha<\kappa}\pi_n(X_\alpha)\to\pi_n(W)\) is bijective for all \(n\ge1\). Hence, for a limit ordinal \(\kappa\), the set of spheres is
+\(\kappa\)-bounded in \(\Hotc\) if and only if \(\kappa\) has countable cofinality. In particular, it is not bounded.
+\end{maintheorem}
+
+\begin{maintheorem}\label{thm:B}
+No set of objects of \(\Hotc\) that jointly reflects isomorphisms is bounded.
+\end{maintheorem}
+
+So Heller's theorem, as stated, cannot be applied to \(\Hotc\), whatever set of spaces one chooses, and it does not imply Brown's theorem. Its
+proof, however, only needs a set that jointly reflects isomorphisms and is \(\kappa\)-bounded for one regular cardinal~\(\kappa\). As Arlin and
+Christensen point out, the spheres satisfy this with \(\kappa=\aleph_0\) \cite[p.~2978]{ArlinChristensen2023}. For \(\kappa=\aleph_0\) Heller's
+theorem has been extended to higher categories by Nguyen, Raptis and Schrade \cite[Theorem~4.2.11]{NguyenRaptisSchrade2022}.
+
+The proof of Theorem~\ref{thm:A} can be adapted to directed sets in place of chains. In Section~\ref{sec:directed} we obtain in this way a complex \(X\) and a
+space \(Y'\) for which the map \([X,Y']\to\varprojlim[K,Y']\), where \(K\) runs through the finite subcomplexes of~\(X\), is not surjective. Whether such an
+example exists had been left open by Warner \cite[p.~5-93]{Warner2022}.
+
+\subsection{The idea of the proof}
+
+By Whitehead's theorem a weak colimit as in Theorem~\ref{thm:A} would be isomorphic to \(X_\kappa\). So we need a space \(Y\), a \emph{test space},
+and compatible homotopy classes \(f_\alpha\colon X_\alpha\to Y\) that do not come from a map \(X_\kappa\to Y\). Arlin and Christensen report that
+Franke, in the introduction to \cite{Franke2001}, suggests comparing weak colimits with homotopy colimits by means of the Bousfield--Kan spectral
+sequence, and that they could not find an example in which they could prove that a certain differential is not zero
+\cite[p.~2977]{ArlinChristensen2023}. In the following example the differential \(d_2\) is not zero. Behind it is a theorem of Mitchell
+\cite[Corollary~36.9]{Mitchell1972}, \cite[Theorem~A]{Mitchell1973}: if \(\kappa\) has uncountable cofinality, then \(\varprojlim^2\) is not zero on the inverse systems of length~\(\kappa\). The
+graphs that we use form the canonical example of this (Remark~\ref{rem:BK}).
+
+Our \(Y\) is the homotopy fibre of a cup product
+\[
+  K(V,p)\times K(L,q+1)\longrightarrow K(N,p+q+1).
+\]
+Here \(L\) is the group of the finite graphs with the vertex set \(\kappa\) in which all degrees are even, \(N\) is the group of the finite subsets
+of \(\kappa\), both with the symmetric difference as addition, and \(V\) is the vector space over \(\FF_2\) with a basis \((t_\beta)_{\beta<\kappa}\).
+The pairing \(V\times L\to N\) sends \((t_\beta,y)\) to the set of the neighbours of \(\beta\) in the graph~\(y\). Consider the maps
+\(X_\alpha\to Y\) that send the \(\beta\)-th sphere \(S^p\) to \(t_\beta\) and have the component \(0\) in \(K(L,q+1)\). Such a map is given by a finite
+subset \(c_\beta\) of \(\kappa\) for every \(\beta<\alpha\), one for each cell of dimension \(p+q\). Two of these families \((c_\beta)\) give the same
+homotopy class if and only if their difference consists of the sets of neighbours of the vertices \(\beta<\alpha\) in a graph \(y\in L\). Let
+\(f_\alpha\) be given by \(c_0=\{\alpha\}\) and \(c_\beta=\emptyset\) for \(0<\beta<\alpha\). For \(\alpha<\alpha'\) the triangle with the
+vertices \(0,\alpha,\alpha'\) shows that \(f_{\alpha'}\) extends~\(f_\alpha\). If all \(f_\alpha\) came from one map \(X_\kappa\to Y\), then there would
+be, for a large \(\alpha\), a graph in \(L\) with exactly one edge between \([0,\alpha)\) and \([\alpha,\kappa)\). This is impossible, because every
+cut of a finite graph with even degrees has an even number of edges.
+
+\subsection{Spaces without base point, groups and spectra}
+
+The same graphs give a short proof of the theorem of Arlin and Christensen for \(\Hot\), also for their own chain, which consists of wedges of
+circles (Section~\ref{sec:free}).
+
+For regular cardinals \(\kappa\) the conjecture also follows from a theorem on abelian \(p\)-groups which Bazzoni and \v{S}\v{t}ov\'{\i}\v{c}ek
+published in 2013 \cite[Theorem~2.5]{BazzoniStovicek2013}, before the conjecture was made. We have not found this observation in the literature.
+They consider a chain of groups \(P_\beta\), \(\beta<\kappa\), with fewer than \(\kappa\) elements, and show that its union \(P_\kappa\) has
+\(\kappa\)-pure projective dimension at least~\(2\). We show in Section~\ref{sec:groups} that this means that
+\(\Ext(P_\kappa,G)\to\varprojlim\Ext(P_\beta,G)\) is not surjective for a suitable group~\(G\). So the spaces \(K(P_\beta,2)\) form a chain as in the
+conjecture, and one obtains the corresponding result for spectra.
+
+\begin{maintheorem}[after Bazzoni and \v{S}\v{t}ov\'{\i}\v{c}ek]\label{thm:C}
+Let \(\kappa\) be an uncountable regular cardinal. There is a chain of abelian groups \((P_\beta)_{\beta<\kappa}\) with \(|P_\beta|<\kappa\) such that
+the chain of the Eilenberg--Mac~Lane spectra \(HP_\beta\) has no weak colimit \(W\) in the stable homotopy category for which
+\(\varinjlim\pi_n(HP_\beta)\to\pi_n(W)\) is bijective for all \(n\in\ZZ\).
+\end{maintheorem}
+
+So the stable homotopy category does not have all minimal weak colimits in the sense of Margolis \cite[Chapter~3]{Margolis1983} and of Hovey,
+Palmieri and Strickland \cite[Definition~2.2.1]{HoveyPalmieriStrickland1997}. The existence of minimal weak colimits of filtered diagrams of spectra is called an open
+problem in \cite[p.~453]{Rosicky2005}. Christensen doubted that for a filtered diagram of abelian groups \(G_\alpha\) with the direct limit \(G\) the
+spectrum \(HG\) is always a minimal weak colimit of the spectra \(HG_\alpha\) \cite[Section~6.1]{Christensen1998}. The chain \((P_\beta)\) shows that his
+doubt was justified.
+
+There is a consequence for Rosick\'y's functors. Let \(\lambda\) be a regular cardinal, and assign to a space \(X\) the functor
+\(E_\lambda(X)=[-,X]\) on the homotopy category of the spaces with fewer than \(\lambda\) cells. Is \(E_\lambda\) full? Rosick\'y stated that it is, for
+spaces and for spectra, if \(\lambda=\aleph_1\) and for many other uncountable cardinals~\(\lambda\) \cite[5.10 and~5.11]{Rosicky2005}. A note
+at the end of the erratum withdraws the proof and leaves the statements open \cite[p.~24]{Rosicky2008}. From \cite[Proposition~1.6]{Rosicky2008} he
+concludes that for spaces without base point and all sufficiently large \(\lambda\) the functor \(E_\lambda\) is not both full and surjective on
+isomorphism classes of objects, since idempotents need not split there. For the derived category of \(\ZZ\) the answer is negative for every uncountable
+regular~\(\lambda\). This follows from the theorems of Braun and G\"obel \cite{BraunGobel2012} and of Bazzoni and
+\v{S}\v{t}ov\'{\i}\v{c}ek on \(\lambda\)-pure projective dimensions; see \cite[Section~5]{BazzoniStovicek2013}, the introduction of
+\cite{MuroRaventos2016}, and \cite[Section~5]{CasacubertaRosicky2020}. Theorems \ref{thm:A} and~\ref{thm:C} give the same answer for spaces and for
+spectra: \(E_\lambda\) is not full for any uncountable regular~\(\lambda\) (Corollaries \ref{cor:rosicky} and~\ref{cor:rosicky-spectra}). For
+\(\lambda=\aleph_0\) it is full for spectra by a theorem of Adams \cite[p.~452]{Rosicky2005}, but not for spaces (Corollary~\ref{cor:finite}).
+
+\subsection{The size of the test spaces}
+
+The homotopy groups of the space \(Y\) above have the cardinality of~\(\kappa\). How large must they be? Unlike Theorem~\ref{thm:A}, the answer
+depends on large cardinals. In the following theorem a chain of
+spaces is a functor from the ordered set \(\kappa\) to simplicial sets, and \(X_\kappa\) denotes its direct limit, which is also its homotopy
+colimit. For infinite \(\mu\), an ultrafilter is \emph{\(\mu^+\)-complete} if it is closed under intersections of at most \(\mu\) sets.
+
+\begin{maintheorem}\label{thm:D}
+For every infinite cardinal \(\mu\) there is an abelian group \(A_\mu\) with \(|A_\mu|=\mu\), where one can take \(A_{\aleph_0}=\ZZ\), such that for
+every ordinal \(\kappa\) of uncountable cofinality the following statements are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{D:a} There is a \(\mu^+\)-complete ultrafilter on \(\kappa\) that contains the sets \([\alpha,\kappa)\) for all \(\alpha<\kappa\).
+\item\label{D:b} For every chain \((X_\alpha)_{\alpha<\kappa}\) of pointed connected spaces and every pointed connected space \(Y\) with
+\(|\pi_n(Y)|\le\mu\) for all \(n\) the map \([X_\kappa,Y]\to\varprojlim[X_\alpha,Y]\) is surjective.
+\item\label{D:c} For every chain \((X_\alpha)_{\alpha<\kappa}\) of simply connected spaces the map
+\(H^3(X_\kappa;A_\mu)\to\varprojlim H^3(X_\alpha;A_\mu)\) is surjective.
+\end{enumerate}
+The equivalence also holds for chains of spectra, with spectra \(Y\) in \textup{\ref{D:b}} and with \(H^1\) in place of \(H^3\)
+in~\textup{\ref{D:c}}.
+\end{maintheorem}
+
+If the homotopy groups of \(Y\) are finite, then the map in \ref{D:b} is bijective for every chain. This follows from a theorem of Sullivan
+\cite[Proposition~3.1]{Sullivan2005}, and it is the reason why Theorem~\ref{thm:D} begins with infinite cardinals. If \(\mu=|\kappa|\), there is
+no ultrafilter as in~\ref{D:a}. So there is a chain of simply connected spaces of length \(\kappa\) whose homotopy colimit is
+not a weak colimit, and the single space \(K(A_\mu,3)\) is enough to see this. This proves the conjecture once more. If \(\kappa\) is smaller than the
+first measurable cardinal, then already integral cohomology \(H^3(-;\ZZ)\) is enough. If \(\kappa\) is a measurable cardinal, then a space \(Y\)
+which shows that some \(X_\kappa\) is not a weak colimit must have a homotopy group with at least \(\kappa\) elements, as in our example. By a
+theorem of Usuba, an uncountable cardinal \(\lambda\) is \(\omega_1\)-strongly compact if and only if
+\(H^3(X_\kappa;\ZZ)\to\varprojlim H^3(X_\alpha;\ZZ)\) is surjective for all regular \(\kappa\ge\lambda\) and all chains of simply connected spaces of
+length~\(\kappa\) (Corollary~\ref{cor:cardinals}). Eda and Abe have characterized these cardinals by homomorphisms of abelian groups
+\cite{EdaAbe1987}.
+
+\medskip
+We came to the question through Grothendieck's notes on closed model categories, where he asks whether filtering direct limits exist in the
+homotopy category \cite[scan~19]{Grothendieck107}. This paper was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max. No human has
+checked it.
+
+\subsection*{Conventions}
+
+Spaces are CW complexes or simplicial sets; \([X,Y]\) denotes the set of pointed homotopy classes, except in Section~\ref{sec:free}. An ordinal is
+the set of the smaller ordinals. A \emph{chain} of length \(\kappa\) is a functor on the ordered set~\(\kappa\). We write \(\varprojlim^i\) for the
+derived functors of the inverse limit of inverse systems of abelian groups \((M_\alpha)_{\alpha<\kappa}\). They are the cohomology groups of the
+complex with the terms \(\prod_{\beta_0<\cdots<\beta_i}M_{\beta_0}\), and for a constant system they vanish if \(i>0\), because \(\kappa\) has a
+smallest element.
+
+\section{Even graphs and the proof of Theorems \ref{thm:A} and~\ref{thm:B}}\label{sec:graphs}
+
+\subsection{A lemma on graphs}
+
+Let \(\kappa\) be an ordinal. A \emph{finite graph} on \(\kappa\) is a finite set \(y\) of two-element subsets of \(\kappa\), the edges of~\(y\).
+For \(\beta<\kappa\) let \(y(\beta)\) be the set of the neighbours of~\(\beta\), that is, of all \(\gamma\) with \(\{\beta,\gamma\}\in y\). The graph is
+\emph{even} if \(|y(\beta)|\) is even for all~\(\beta\). Let \(N\) be the group of the finite subsets of \(\kappa\), with the symmetric difference as
+addition. The even finite graphs on \(\kappa\) form a group \(L\), again with the symmetric difference, and \(y\mapsto y(\beta)\) is a homomorphism
+\(L\to N\) for every~\(\beta\). Both groups are vector spaces over~\(\FF_2\).
+
+\begin{lemma}\label{lem:parity}
+Let \(\kappa\) be an ordinal of uncountable cofinality. There are no families \((c_\beta)_{\beta<\kappa}\) in \(N\) and
+\((y_\alpha)_{1\le\alpha<\kappa}\) in \(L\) such that
+\begin{equation}\label{eq:data}
+  y_\alpha(0)=c_0+\{\alpha\}\qquad\text{and}\qquad y_\alpha(\beta)=c_\beta\quad\text{for }0<\beta<\alpha.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that there are such families. Let \(B\) be the set of all \(\beta>0\) with \(c_\beta\ne\emptyset\). For every \(\alpha\) the elements
+\(\beta<\alpha\) of \(B\) are vertices of the finite graph \(y_\alpha\) which lie on an edge, so there are only finitely many of them. Since \(\kappa\)
+has uncountable cofinality, every countable subset of \(B\) is contained in some \(\alpha<\kappa\). Hence \(B\) is finite.
+
+So there is an \(\alpha<\kappa\) that is larger than \(0\), than all elements of \(B\) and than all elements of the finitely many finite sets
+\(c_0\) and \(c_\beta\), \(\beta\in B\). By \eqref{eq:data} exactly one edge of \(y_\alpha\) joins an element of \([0,\alpha)\) to an element of
+\([\alpha,\kappa)\), namely \(\{0,\alpha\}\). But the sum of the degrees \(|y_\alpha(\beta)|\) over all \(\beta<\alpha\) is even, and it has the
+same parity as the number of the edges between \([0,\alpha)\) and \([\alpha,\kappa)\), because the edges inside \([0,\alpha)\) are counted twice.
+\end{proof}
+
+\subsection{The test space}\label{ssec:test}
+
+Let \(V\) be the vector space over \(\FF_2\) with the basis \((t_\beta)_{\beta<\kappa}\), and let \(V\times L\to N\), \((v,y)\mapsto v\cdot y\), be the
+bilinear map with \(t_\beta\cdot y=y(\beta)\). Together with the cup product it gives products
+\(H^i(X;V)\times H^j(X;L)\to H^{i+j}(X;N)\) for every space~\(X\). Let \(p\ge1\) and \(q\ge0\), and let \(E=K(V,p)\times K(L,q+1)\). The product of
+the two fundamental classes is an element of \(H^{p+q+1}(E;N)\). It vanishes on the wedge \(K(V,p)\vee K(L,q+1)\). So it can be represented by a map
+\[
+  k\colon K(V,p)\times K(L,q+1)\longrightarrow K(N,p+q+1)
+\]
+that sends the wedge to the base point. Let \(Y=Y_{p,q}\) be the homotopy fibre of~\(k\). Since \(k\) induces the zero map on homotopy groups,
+\(Y\) is connected, and its homotopy groups come from \(V\) in degree \(p\), from \(L\) in degree \(q+1\) and from \(N\) in degree~\(p+q\); the
+others are~\(0\).
+
+\begin{lemma}\label{lem:classes}
+Let \(X\) be a pointed connected space, \(u\in H^p(X;V)\) and \(q\ge1\). The pointed homotopy classes of maps \(X\to Y\) with the image \((u,0)\) in
+\([X,E]=H^p(X;V)\times H^{q+1}(X;L)\) correspond, naturally in \(X\), to the elements of the group
+\begin{equation}\label{eq:classes}
+  H^{p+q}(X;N)\big/\bigl(u\cup H^q(X;L)\bigr).
+\end{equation}
+For homotopy classes of maps without base points the same is true for all \(q\ge0\).
+\end{lemma}
+
+\begin{proof}
+Let \(e\colon X\to E\) be a map with the first component \(u\) and with a constant second component. Then \(k\circ e\) is constant. The space
+\(\Map_*(X,Y)\) of pointed maps is the homotopy fibre of the map \(\Map_*(X,E)\to\Map_*(X,K(N,p+q+1))\) given by~\(k\). Therefore the classes in
+question are the orbits of the group \(\pi_1(\Map_*(X,E),e)\) in the group
+\[
+  \pi_1\bigl(\Map_*(X,K(N,p+q+1)),*\bigr)=H^{p+q}(X;N),
+\]
+on which it operates by translations through the homomorphism given by~\(k\). A loop in \(\Map_*(X,E)\) with the origin \(e\) is a map
+\(S^1\times X\to E\) with the two components \(1\times u+s\times a\) and \(s\times b\). Here \(s\) is the generator of \(H^1(S^1;\ZZ)\), and
+\(a\in H^{p-1}(X;V)\) and \(b\in H^q(X;L)\) are arbitrary, where the cohomology is reduced. As \(s^2=0\), the product of the two components is
+\(s\times(u\cup b)\). So the loop operates by the translation with \(u\cup b\). For maps without base points the argument is the same with unreduced
+cohomology. The reduced and the unreduced group \(H^q(X;L)\) differ only for \(q=0\). The naturality is clear from the construction.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:A}}\label{ssec:proofA}
+
+Let \(\kappa\) be an ordinal of uncountable cofinality, let \(p,q\ge1\) and \(Y=Y_{p,q}\). For \(\alpha\le\kappa\) the space
+\(X_\alpha=\bigl(\bigvee_{\beta<\alpha}S^p\bigr)\times S^q\) has, besides the base point and the cell \(S^q\), a cell of dimension \(p\) and a cell
+of dimension \(p+q\) for every \(\beta<\alpha\). The boundary maps between the cellular chains are zero. So \(H_n(X_\alpha)\) is free,
+\(H^n(X_\alpha;A)=\Hom(H_n(X_\alpha),A)\) for every abelian group \(A\), and
+\begin{equation}\label{eq:Hlim}
+  H^n(X_\kappa;A)=\varprojlim_{\alpha<\kappa}H^n(X_\alpha;A).
+\end{equation}
+In particular \(H^{p+q}(X_\alpha;N)=\prod_{\beta<\alpha}N\).
+
+\begin{proposition}\label{prop:notonto}
+The map \([X_\kappa,Y]\to\varprojlim_{\alpha<\kappa}[X_\alpha,Y]\) is not surjective.
+\end{proposition}
+
+\begin{proof}
+Let \(u\in H^p(X_\kappa;V)\) be the inverse image of the class on \(\bigvee_{\beta<\kappa}S^p\) with the value \(t_\beta\) on the \(\beta\)-th sphere,
+and let \(u_\alpha\) be its restriction to~\(X_\alpha\). We determine the group \eqref{eq:classes} for \(X_\alpha\) and~\(u_\alpha\). An element of
+\(H^q(X_\alpha;L)\) is the sum of the inverse image of an element \(y\in H^q(S^q;L)=L\) and, if \(p=q\), of the inverse image of a class on
+\(\bigvee_{\beta<\alpha}S^p\). The product of \(u_\alpha\) with the latter is~\(0\), because products of classes of positive degree vanish on a wedge
+of spheres. The product of \(u_\alpha\) with the former is the family \((t_\beta\cdot y)_{\beta<\alpha}\). So by Lemma~\ref{lem:classes} the
+classes in \([X_\alpha,Y]\) over \((u_\alpha,0)\) correspond to the elements of
+\begin{equation}\label{eq:quotient}
+  \Bigl(\prod_{\beta<\alpha}N\Bigr)\Big/\bigl\{(y(\beta))_{\beta<\alpha}\,\bigm|\,y\in L\bigr\},
+\end{equation}
+and the restriction to smaller \(\alpha\) is the projection of the product.
+
+For \(1\le\alpha<\kappa\) let \(f_\alpha\in[X_\alpha,Y]\) be the class over \((u_\alpha,0)\) that is given by the family
+\(c^\alpha\) with \(c^\alpha_0=\{\alpha\}\) and \(c^\alpha_\beta=\emptyset\) for \(0<\beta<\alpha\). Let \(\alpha<\alpha'\). On \([0,\alpha)\) the
+families \(c^\alpha\) and \(c^{\alpha'}\) differ only at \(\beta=0\), by the set \(\{\alpha,\alpha'\}\). This difference is the family
+\((y(\beta))_{\beta<\alpha}\) for the triangle \(y\) with the vertices \(0,\alpha,\alpha'\). So the restriction of \(f_{\alpha'}\) to \(X_\alpha\)
+is~\(f_\alpha\), and the \(f_\alpha\) define an element of \(\varprojlim[X_\alpha,Y]\).
+
+Suppose that there is a class \(f\in[X_\kappa,Y]\) with the restrictions~\(f_\alpha\). By \eqref{eq:Hlim} its image in \([X_\kappa,E]\) is
+\((u,0)\). So \(f\) is given by a family \((c_\beta)_{\beta<\kappa}\) of elements of~\(N\). The restriction of \(f\) to \(X_\alpha\) is \(f_\alpha\) if
+and only if there is a \(y_\alpha\in L\) with \(c_\beta+c^\alpha_\beta=y_\alpha(\beta)\) for all \(\beta<\alpha\). These are the
+equations~\eqref{eq:data}, which have no solution by Lemma~\ref{lem:parity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let \(W\) be a weak colimit of \((X_\alpha)_{\alpha<\kappa}\) in \(\Hotc\) for which all maps \(\varinjlim\pi_n(X_\alpha)\to\pi_n(W)\) are
+bijective. The inclusions \(X_\alpha\to X_\kappa\) factor through a map \(g\colon W\to X_\kappa\). Every compact subset of \(X_\kappa\) lies in
+some~\(X_\alpha\), so \(\varinjlim\pi_n(X_\alpha)\to\pi_n(X_\kappa)\) is bijective too. Hence \(g\) is an isomorphism in \(\Hotc\), and \(X_\kappa\) is
+also a weak colimit of the \(X_\alpha\). This contradicts Proposition~\ref{prop:notonto}.
+
+Now let \(\kappa\) be a limit ordinal of countable cofinality, \(D\colon\kappa\to\Hotc\) a diagram and \(\alpha_0<\alpha_1<\cdots\) a sequence with the
+supremum~\(\kappa\). The mapping telescope \(T\) of \(D_{\alpha_0}\to D_{\alpha_1}\to\cdots\) has the homotopy groups
+\(\varinjlim\pi_n(D_\alpha)\). Let \(Z\) be a pointed connected space. Maps \(D_{\alpha_i}\to Z\) together with homotopies which show that their classes
+are compatible define a map \(T\to Z\). So \([T,Z]\to\varprojlim_i[D_{\alpha_i},Z]=\varprojlim_{\alpha<\kappa}[D_\alpha,Z]\) is surjective, and
+\(T\) is a weak colimit of~\(D\).
+\end{proof}
+
+\begin{remark}[The obstruction]\label{rem:BK}
+Let \(L_\alpha\) be the group of the graphs \(y\in L\) with \(y(\beta)=\emptyset\) for all \(\beta<\alpha\). For \(\alpha<\alpha'<\alpha''\) let
+\(\Delta_{\alpha\alpha'\alpha''}\in L_\alpha\) be the triangle with these vertices. The triangles form a cocycle, and its class in
+\(\varprojlim^2L_\alpha\) is not~\(0\). Otherwise there would be graphs \(z_{\alpha\alpha'}\in L_\alpha\) with
+\(\Delta_{\alpha\alpha'\alpha''}=z_{\alpha'\alpha''}+z_{\alpha\alpha''}+z_{\alpha\alpha'}\). Let \(y_\alpha=\Delta_{01\alpha}+z_{1\alpha}\) for
+\(\alpha>1\) and \(y_1=0\). For \(1\le\alpha<\alpha'\) we would have \(y_\alpha+y_{\alpha'}=\Delta_{0\alpha\alpha'}+z_{\alpha\alpha'}\). So for
+\(\beta<\alpha\) the sets \(c^\alpha_\beta+y_\alpha(\beta)\) and \(c^{\alpha'}_\beta+y_{\alpha'}(\beta)\) would be equal, and they would form a family
+\((c_\beta)\) that does not exist by Lemma~\ref{lem:parity}.
+
+This is an elementary proof of a case of a theorem of Mitchell. In the standard projective resolution of the constant inverse system \(\FF_2\) the terms
+of degree \(1\) and \(0\) at \(\alpha\) are the group of the finite graphs and the group of the finite sets of vertices on \([\alpha,\kappa)\). So
+\((L_\alpha)\) is the second syzygy, and the class of the triangles is \(0\) if and only if the constant system has projective dimension at
+most~\(1\). Mitchell showed that the projective dimension is \(n+1\) if \(\kappa\) has the cofinality \(\aleph_n\) with a finite \(n\), and that it is
+infinite otherwise \cite[Corollary~36.9]{Mitchell1972}. The same is true for all directed sets \cite[Theorem~A]{Mitchell1973}; see also
+\cite[Theorem~2.13]{Bergfalk2021}.
+
+The class of the triangles comes from a differential in the spectral sequence of Bousfield and Kan. Let \(p=1\). Then \(\pi_1(Y)=V\), and \(\pi_{q+1}(Y)\) is the
+\(V\)-module \(M=L\oplus N\) on which \(v\in V\) operates by \((y,n)\mapsto(y,n+v\cdot y)\). By means of \(u_\alpha\) it is a local system
+on~\(X_\alpha\). The pointed homotopy classes \(X_\alpha\to Y\) over \(u_\alpha\) are the elements of \(H^{q+1}(X_\alpha,*;M)\), and the spectral
+sequence is
+\[
+  \varprojlim\nolimits^iH^j(X_\alpha,*;M)\Longrightarrow H^{i+j}(X_\kappa,*;M).
+\]
+Its differential \(d_2\) sends \((f_\alpha)\in\varprojlim H^{q+1}(X_\alpha,*;M)\) to an element of \(\varprojlim^2H^q(X_\alpha,*;M)\). Now \(f_\alpha\)
+is given by the cochain with the values \((0,c^\alpha_\beta)\) on the cells of dimension \(q+1\), and for \(\alpha<\alpha'\) the difference of these
+cochains is the coboundary of the cochain with the value \((\Delta_{0\alpha\alpha'},0)\) on the cell \(S^q\) and \(0\) on the other cells. So
+\(d_2((f_\alpha))\) is given by the cochains with the values \((\Delta_{\alpha\alpha'\alpha''},0)\) on~\(S^q\). If \((y,n)\) is the value of a cocycle
+of degree \(q\) on \(S^q\), then \(t_\beta\cdot y=0\) for all \(\beta<\alpha\), that is, \(y\in L_\alpha\). In this way we obtain homomorphisms
+\(H^q(X_\alpha,*;M)\to L_\alpha\). They send \(d_2((f_\alpha))\) to the class of the triangles. Hence \(d_2((f_\alpha))\ne0\).
+\end{remark}
+
+\subsection{Consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let \(\cG\) be a set of objects of \(\Hotc\) that jointly reflects isomorphisms, and let \(\kappa\) be an uncountable regular cardinal such that every
+\(S\in\cG\) is homotopy equivalent to a complex with fewer than \(\kappa\) cells. We show that \(\cG\) is not \(\kappa\)-bounded. Since \(\kappa\) is
+regular, the image of every map from such a complex to \(X_\kappa\) lies in some~\(X_\alpha\), and the same is true for homotopies. So
+\(\varinjlim[S,X_\alpha]\to[S,X_\kappa]\) is bijective for all \(S\in\cG\). If \(W\) is a \(\cG\)-privileged weak colimit of
+\((X_\alpha)_{\alpha<\kappa}\), then the map \(g\colon W\to X_\kappa\) as above induces bijections \([S,W]\to[S,X_\kappa]\). Therefore it is an
+isomorphism, and \(X_\kappa\) is a weak colimit, in contradiction to Proposition~\ref{prop:notonto}.
+\end{proof}
+
+\begin{remark}\label{rem:connected}
+If \(p,q>m\), then the spaces \(X_\alpha\), \(X_\kappa\) and \(Y\) are \(m\)-connected. So Theorem~\ref{thm:A} also holds in the homotopy category
+of pointed \(m\)-connected spaces. If \(p=q=1\), then \(X_\alpha\) is a two-dimensional complex with a contractible universal covering, and
+\(\pi_n(Y)=0\) for \(n>2\). So the theorem also holds in the homotopy category of pointed connected spaces whose homotopy groups
+vanish in all degrees \(n>2\). The corresponding category with \(n>1\) is the category of groups, and there every chain has a colimit, which is the
+direct limit of the groups.
+\end{remark}
+
+Let \(\lambda\) be a regular cardinal. Let \(\Hot_*\) be the homotopy category of pointed spaces, and let \(\Hot_*^\lambda\) be
+its full subcategory of the complexes with fewer than \(\lambda\) cells. For a pointed space \(X\) let \(E_\lambda(X)\) be the functor \([-,X]\) from
+\((\Hot_*^\lambda)^{\mathrm{op}}\) to sets. This is Rosick\'y's functor \(E_\lambda\) for the model category of pointed simplicial sets. For
+simplicial sets without base points it is defined in the same way.
+
+\begin{corollary}\label{cor:rosicky}
+Let \(\lambda\) be an uncountable regular cardinal. The functor \(E_\lambda\) is not full, neither for pointed spaces nor for spaces without base
+point.
+\end{corollary}
+
+\begin{proof}
+Let \(\kappa=\lambda\) in Proposition~\ref{prop:notonto}, with \(p\ge2\). The spaces \(X_\alpha\) with \(\alpha<\lambda\) have fewer than \(\lambda\)
+cells, and as in the proof of Theorem~\ref{thm:B} we have \(E_\lambda(X_\lambda)=\varinjlim E_\lambda(X_\alpha)\). By Yoneda's lemma the natural
+transformations \(E_\lambda(X_\lambda)\to E_\lambda(Y)\) are the elements of \(\varprojlim[X_\alpha,Y]\). The element \((f_\alpha)\) does not come from a map
+\(X_\lambda\to Y\). Since \(Y\) is simply connected and the \(X_\alpha\) are connected, pointed and free homotopy classes of maps \(X_\alpha\to Y\) are the
+same for all \(\alpha\le\lambda\), and the second case follows as well.
+\end{proof}
+
+\section{Directed sets and finite subcomplexes}\label{sec:directed}
+
+We now replace the ordinal \(\kappa\) by a directed set~\(D\), for example by the set of the finite subcomplexes of a complex. If \(D\) has a countable
+cofinal subset, then it has a greatest element or a cofinal sequence \(d_0<d_1<\cdots\), and every diagram \(D\to\Hotc\) has a weak colimit that is
+privileged for the spheres; for a sequence this is the telescope, as in the proof of Theorem~\ref{thm:A}. In all other cases there is a diagram without
+such a weak colimit. We prove this with graphs again. Lemma~\ref{lem:parity} is not sufficient, because its proof uses that every countable
+subset has an upper bound.
+
+For \(d\in D\) let \(D_{\ge d}\) be the set of all \(e\in D\) with \(e\ge d\). For a finite graph \(z\) on \(D\) let \(\partial z\) be the set of the
+vertices of odd degree. It has an even number of elements, and \(\partial(z+z')=\partial z+\partial z'\).
+
+\begin{lemma}\label{lem:directed}
+Let \(D\) be a directed set without a countable cofinal subset, and let \(o\in D\). There is no family \((z_d)_{d\in D}\) of finite graphs on \(D\) such
+that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{dir:boundary} \(\partial z_d=\{o\}+\{d\}\) for all \(d\in D\), and
+\item\label{dir:edges} all edges of \(z_d+z_{d'}\) are contained in \(D_{\ge d}\) if \(d\le d'\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose that there is such a family. Since \(D\) has no greatest element, there is a countable set \(A\subset D\) that contains \(o\) and, with
+every~\(a\), the ends of all edges of \(z_a\) and an element that is not \(\le a\). Since \(A\) is not cofinal, there is a \(g\in D\) with \(g\not\le a\)
+for all \(a\in A\). Let \(w\) be the graph that consists of the edges of \(z_g\) with both ends in~\(A\).
+
+Let \(a\in A\). We show that all edges of \(z_a+w\) are contained in~\(D_{\ge a}\). Choose \(b\in D\) with \(b\ge a\) and \(b\ge g\).
+By~\ref{dir:edges} the edges of \(z_a+z_b\) are contained in \(D_{\ge a}\), and the edges of \(z_b+z_g\) are contained in \(D_{\ge g}\), a set that
+contains no element of~\(A\). So all edges of the sum \(z_a+z_g\) with both ends in \(A\) are contained in \(D_{\ge a}\), and these are the edges
+of~\(z_a+w\).
+
+Let \(S=\{o\}+\partial w\). This is a subset of \(A\) with an odd number of elements. By~\ref{dir:boundary} we have \(\partial(z_a+w)=\{a\}+S\), so
+every element of \(S\) is \(\ge a\). This is true for all \(a\in A\). So the elements of \(S\) are greatest elements of~\(A\). But \(A\) has no greatest
+element, and \(S\) is not empty.
+\end{proof}
+
+As in Remark~\ref{rem:BK} the lemma shows that the class of the triangles in \(\varprojlim^2L_d\) is not \(0\), where \(L_d\) is the group of the even
+finite graphs on~\(D_{\ge d}\). So it contains a case of Mitchell's theorem on directed sets \cite[Theorem~A]{Mitchell1973}.
+
+\begin{proposition}\label{prop:directed}
+Let \(D\) be a directed set without a countable cofinal subset, and let \(p,q\ge1\). For \(d\in D\) let
+\(X_d=\bigl(\bigvee_{e\le d}S^p\bigr)\times S^q\), and let \(X_D=\bigl(\bigvee_{e\in D}S^p\bigr)\times S^q\). There is a connected space \(Y'\) whose
+homotopy groups have at most \(|D|\) elements, such that the map \([X_D,Y']\to\varprojlim_{d\in D}[X_d,Y']\) is not surjective. Hence the diagram
+\((X_d)_{d\in D}\) has no weak colimit in \(\Hotc\) that is privileged for the spheres.
+\end{proposition}
+
+\begin{proof}
+Let \(\Gamma\) be the group of all finite graphs on~\(D\), let \(L\subset\Gamma\) be the subgroup of the even graphs, and let \(V\) be the vector space
+over \(\FF_2\) with the basis \((t_e)_{e\in D}\). For a finite graph \(y\) let \(t_e\cdot y\) be the graph that consists of the edges of \(y\) that are
+not contained in~\(D_{\ge e}\). This gives a bilinear map \(V\times L\to\Gamma\). Let \(Y'\) be the homotopy fibre of the map
+\(K(V,p)\times K(L,q+1)\to K(\Gamma,p+q+1)\) that belongs to it. Everything in Section~\ref{ssec:test} is true for this bilinear map in place of
+\(V\times L\to N\), with the same proofs. Let \(u_d\in H^p(X_d;V)\) be the class with the value \(t_e\) on the \(e\)-th sphere~\(S^p\). As in the
+proof of Proposition~\ref{prop:notonto}, the classes in \([X_d,Y']\) over \((u_d,0)\) correspond to the elements of \(\prod_{e\le d}\Gamma\) modulo the
+families \((t_e\cdot y)_{e\le d}\) with \(y\in L\).
+
+We fix an element \(o\in D\). For \(d\ne o\) let \(k_d\) be the graph with the single edge \(\{o,d\}\), and let \(k_o=\emptyset\). Let
+\(f_d\in[X_d,Y']\) be the class over \((u_d,0)\) that is given by the family \((t_e\cdot k_d)_{e\le d}\). Let \(d<d'\). The graph
+\(y=k_d+k_{d'}+\{\{d,d'\}\}\) is a triangle or empty, so it is even. For \(e\le d\) the edge \(\{d,d'\}\) is contained in \(D_{\ge e}\), and therefore
+\(t_e\cdot k_d+t_e\cdot k_{d'}=t_e\cdot y\). So the restriction of \(f_{d'}\) to \(X_d\) is~\(f_d\), and the \(f_d\) define an element of
+\(\varprojlim[X_d,Y']\).
+
+Suppose that there is a class \(f\in[X_D,Y']\) with the restrictions~\(f_d\). As before it is given by a family \((c_e)_{e\in D}\) in \(\Gamma\), and for
+every \(d\) there is a graph \(z_d\in k_d+L\) with \(t_e\cdot z_d=c_e\) for all \(e\le d\). Then \(\partial z_d=\partial k_d=\{o\}+\{d\}\). For
+\(d\le d'\) we have \(t_d\cdot z_d=c_d=t_d\cdot z_{d'}\), so all edges of \(z_d+z_{d'}\) are contained in~\(D_{\ge d}\). This contradicts
+Lemma~\ref{lem:directed}. The last statement follows as in the proof of Theorem~\ref{thm:A}.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Let \(I\) be an uncountable set, let \(p,q\ge1\), and let \(X=\bigl(\bigvee_{i\in I}S^p\bigr)\times S^q\). There is a connected space \(Y'\) with homotopy
+groups of cardinality at most \(|I|\), such that the map
+\[
+  [X,Y']\longrightarrow\varprojlim_K\,[K,Y']
+\]
+is not surjective, where \(K\) runs through the finite subcomplexes of~\(X\). Hence the functor \(E_{\aleph_0}\) is not full, neither for pointed spaces
+nor for spaces without base point.
+\end{corollary}
+
+\begin{proof}
+Let \(D\) be the set of the finite subsets of~\(I\), ordered by inclusion. It has the cardinality of \(I\), so we can take \(X=X_D\). A countable set of
+finite subsets of \(I\) has a countable union, so it is not cofinal. The \(X_d\) are finite subcomplexes of \(X_D\), and every finite subcomplex is
+contained in one of them. So the first statement follows from Proposition~\ref{prop:directed}. The second one follows from the first with \(p\ge2\), as in
+the proof of Corollary~\ref{cor:rosicky}.
+\end{proof}
+
+This answers two questions. Warner asks whether for connected complexes \(X\) and \(Z\) the map \([X,Z]\to\varprojlim[K,Z]\) is always surjective, and he
+writes that what happens in general has yet to be decided \cite[p.~5-93]{Warner2022}. Rosick\'y left open whether simplicial sets are \(\aleph_0\)-Brown
+\cite[5.11(1)]{Rosicky2005}. They are not, because this property includes that \(E_{\aleph_0}\) is full.
+
+The map \([X,Z]\to\varprojlim[K,Z]\) is surjective if \(X\) has only countably many cells, by the telescope, or if the homotopy groups of \(Z\) are
+countable \cite[p.~5-92]{Warner2022}. The corollary with \(|I|=\aleph_1\) shows that neither bound can be raised. The case of countably many cells is
+Step~1 in Sullivan's note to \cite[Proposition~3.1]{Sullivan2005}. The step is formulated there for all complexes; for uncountable ones it needs a
+condition on~\(Z\). Proposition~3.1 itself is about finite homotopy groups and holds for all complexes: \(Z\) can be represented by a Kan complex with
+finitely many simplices in every dimension, and an inverse limit of non-empty finite sets is not empty. For spectra the map is always surjective, by a
+theorem of Adams; see \cite[Theorem~6.1]{Christensen1998}.
+
+\section{Spaces without base point}\label{sec:free}
+
+In this section \([X,Y]\) denotes the set of homotopy classes of maps without base points, that is, of morphisms in~\(\Hot\). The following theorem is
+due to Arlin and Christensen \cite[Theorem~3.1]{ArlinChristensen2023}, who prove (b) for \(p=1\) with the theory of graphs of groups.
+
+\begin{theorem}[Arlin and Christensen]\label{thm:free}
+Let \(\kappa\) be an ordinal of uncountable cofinality.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{free:a} The set of the spheres \(S^n\), \(n\ge0\), is not \(\kappa\)-bounded in~\(\Hot\).
+\item\label{free:b} Let \(p\ge1\). The chain of the wedges \(A_\alpha=\bigvee_{\beta<\alpha}S^p\), \(\alpha<\kappa\), has no weak colimit in \(\Hot\) that is
+privileged for the spheres.
+\end{enumerate}
+\end{theorem}
+
+Of course \ref{free:b} implies~\ref{free:a}. But \ref{free:a} also follows at once from Theorem~\ref{thm:A}: a weak colimit in \(\Hot\) of the chain
+\((X_\alpha)\) with \(p,q\ge2\) that is privileged for the spheres is connected and simply connected, so it is isomorphic to \(X_\kappa\) as above,
+and since \(Y\) is simply connected, Proposition~\ref{prop:notonto} is also true for free homotopy classes.
+
+\begin{proof}[Proof of \ref{free:b}]
+Let \(Y=Y_{p,0}\). First we show that \([A_\kappa,Y]\to\varprojlim[A_\alpha,Y]\) is not surjective. Let \(u_\alpha\in H^p(A_\alpha;V)\) be the class with
+the value \(t_\beta\) on the \(\beta\)-th sphere. By the last statement of Lemma~\ref{lem:classes}, with \(q=0\), the classes in \([A_\alpha,Y]\)
+over \((u_\alpha,0)\) correspond to the elements of \(H^p(A_\alpha;N)/(u_\alpha\cup L)\), and this is again the group~\eqref{eq:quotient}. The rest of
+the proof of Proposition~\ref{prop:notonto} applies without change.
+
+Now let \(W\) be a weak colimit of the \(A_\alpha\) in \(\Hot\) that is privileged for the spheres. We show that it is isomorphic to~\(A_\kappa\),
+which gives a contradiction. The inclusions \(A_\alpha\to A_\kappa\) factor through a map \(g\colon W\to A_\kappa\), and \(g\) induces
+bijections \([S^n,W]\to[S^n,A_\kappa]\) for all \(n\ge0\), since every compact subset of \(A_\kappa\) lies in some~\(A_\alpha\). In particular \(W\) is
+connected. If \(p\ge2\), then \([S^1,W]\) has only one element, so \(W\) is simply connected, and \(g\) induces isomorphisms of the homotopy
+groups.
+
+Let \(p=1\). For \(n\ge2\) the set \([S^n,W]\) has only one element, so \(\pi_n(W)=0\). Let \(\Pi=\pi_1(W)\), let \(F=\pi_1(A_\kappa)\) be the free group
+with the generators \(x_\beta\), \(\beta<\kappa\), and let \(F_\alpha\) be the subgroup generated by the \(x_\beta\) with \(\beta<\alpha\). The map \(g\) is
+given by a homomorphism \(h\colon\Pi\to F\), and we have to show that \(h\) is bijective. It is injective, because it induces a bijection between the
+sets of the conjugacy classes. The maps \(A_\alpha\to W\) are given by homomorphisms \(j_\alpha\colon F_\alpha\to\Pi\). There are elements
+\(g_\alpha\in F\) with
+\[
+  h(j_\alpha(x))=g_\alpha xg_\alpha^{-1}\qquad(x\in F_\alpha),
+\]
+and for \(\alpha<\alpha'\) there is a \(w\in\Pi\) with \(j_{\alpha'}(x)=wj_\alpha(x)w^{-1}\) for all \(x\in F_\alpha\). So
+\(g_{\alpha'}^{-1}h(w)g_\alpha\) commutes with all elements of~\(F_\alpha\). For \(\alpha\ge2\) only the element \(1\) of \(F\) has this
+property, since the centralizers of \(x_0\) and of \(x_1\) in \(F\) are the groups generated by \(x_0\) and by~\(x_1\). Hence
+\(g_{\alpha'}=h(w)g_\alpha\), and the coset \(h(\Pi)g_\alpha\) is the same for all \(\alpha\ge2\). Let \(h(\Pi)g\) be this coset. As
+\(h(\Pi)\) contains \(g_\alpha F_\alpha g_\alpha^{-1}\), it contains \(gF_\alpha g^{-1}\) for all \(\alpha\), and so \(h(\Pi)=F\).
+\end{proof}
+
+For \(p=1\) the space \(Y_{1,0}\) is the classifying space of the group \(V\times L\times N\) with the multiplication
+\((v,y,n)(v',y',n')=(v+v',\,y+y',\,n+n'+v\cdot y')\), which is nilpotent of class~\(2\). The class \(f_\alpha\) is given by the homomorphism with
+\(x_0\mapsto(t_0,0,\{\alpha\})\) and \(x_\beta\mapsto(t_\beta,0,0)\) for \(0<\beta<\alpha\), and the conjugation with \((0,y,0)\) sends \((t_\beta,0,n)\)
+to \((t_\beta,0,n+y(\beta))\).
+
+\section{Abelian groups and spectra}\label{sec:groups}
+
+In this section we deduce Theorem~\ref{thm:C}, and the conjecture for regular cardinals, from the theorem of Bazzoni and
+\v{S}\v{t}ov\'{\i}\v{c}ek. We need two lemmas on higher inverse limits. The first one will be used again in Section~\ref{sec:size}.
+
+\begin{lemma}\label{lem:lim2}
+Let \((F_\alpha)_{\alpha<\kappa}\) be a chain of abelian groups with the direct limit \(F\), and let \(A\) be an abelian group. The cokernel of the
+map \(\Ext(F,A)\to\varprojlim\Ext(F_\alpha,A)\) is isomorphic to \(\varprojlim^2\Hom(F_\alpha,A)\).
+\end{lemma}
+
+\begin{proof}
+Let \(C_\bullet\) be the complex with the terms \(C_i=\bigoplus_{\beta_0<\cdots<\beta_i}F_{\beta_0}\) for \(i\ge0\). It is a resolution of
+\(F\), because it is the direct limit of the analogous complexes for the chains \((F_\beta)_{\beta\le\alpha}\), and a chain with a last term has
+a contractible complex. Let \(0\to A\to I\to I'\to0\) be an exact sequence with injective groups \(I\) and~\(I'\). The complex
+that computes \(\varprojlim^i\Hom(F_\alpha,I)\) is \(\Hom(C_\bullet,I)\). So these groups are \(0\) for \(i>0\), and for \(i=0\) one obtains
+\(\Hom(F,I)\). The same is true for~\(I'\). Let \(K_\alpha\) be the
+image of \(\Hom(F_\alpha,I)\) in \(\Hom(F_\alpha,I')\). The exact sequences
+\begin{gather*}
+  0\longrightarrow\Hom(F_\alpha,A)\longrightarrow\Hom(F_\alpha,I)\longrightarrow K_\alpha\longrightarrow0,\\
+  0\longrightarrow K_\alpha\longrightarrow\Hom(F_\alpha,I')\longrightarrow\Ext(F_\alpha,A)\longrightarrow0
+\end{gather*}
+give an isomorphism \(\varprojlim^1K_\alpha\cong\varprojlim^2\Hom(F_\alpha,A)\) and an exact sequence
+\[
+  \Hom(F,I')\longrightarrow\varprojlim\Ext(F_\alpha,A)\longrightarrow\varprojlim\nolimits^1K_\alpha\longrightarrow0.
+\]
+Its first map is the composite of the surjective map \(\Hom(F,I')\to\Ext(F,A)\) with the map of the lemma.
+\end{proof}
+
+Let \(\kappa\) be an uncountable regular cardinal, let \(p\) be a prime number, and let \(\ZZ_{(p)}\) be the local ring of \(\ZZ\) at~\(p\). An exact
+sequence of \(\ZZ_{(p)}\)-modules is \emph{\(\kappa\)-pure} if it remains exact under \(\Hom(Q,-)\) for all modules \(Q\) with fewer than
+\(\kappa\) generators and relations. A module \(R\) is \emph{\(\kappa\)-pure projective} if \(\Hom(R,-)\) is exact on all \(\kappa\)-pure sequences;
+direct sums of such modules \(Q\) have this property. Let \(\PExt^i_\kappa\) be the derived functors of \(\Hom\) that are computed with
+\(\kappa\)-pure resolutions by \(\kappa\)-pure projective modules. The \(\kappa\)-pure projective dimension is defined with these resolutions, too.
+
+\begin{lemma}\label{lem:pext}
+Let \((P_\beta)_{\beta<\kappa}\) be a chain of \(\ZZ_{(p)}\)-modules with \(|P_\beta|<\kappa\), and let \(P\) be its direct limit. Then
+\(\PExt^i_\kappa(P,G)\cong\varprojlim^i\Hom(P_\beta,G)\) for every \(\ZZ_{(p)}\)-module \(G\) and all \(i\ge0\).
+\end{lemma}
+
+\begin{proof}
+The complex
+\[
+  \cdots\longrightarrow\bigoplus_{\beta_0<\beta_1}P_{\beta_0}\longrightarrow\bigoplus_{\beta_0}P_{\beta_0}\longrightarrow P\longrightarrow0
+\]
+is the direct limit of the analogous complexes for the chains \((P_\beta)_{\beta\le\alpha}\) with \(\alpha<\kappa\), which are contractible. As
+\(\kappa\) is regular, \(\Hom(Q,-)\) commutes with this direct limit if \(Q\) has fewer than \(\kappa\) generators and relations. So the complex is
+a \(\kappa\)-pure resolution of \(P\) by \(\kappa\)-pure projective modules. If one applies
+\(\Hom(-,G)\) to it, one obtains the complex that computes \(\varprojlim^i\Hom(P_\beta,G)\).
+\end{proof}
+
+For an ordinal \(\beta\) let \(P_\beta\) be the abelian group with the generators \([\beta_1,\dots,\beta_n]\) for all \(n\ge0\) and all sequences
+\(\beta>\beta_1>\dots>\beta_n\) of ordinals, and with the relations
+\[
+  p\,[\beta_1,\dots,\beta_n]=[\beta_1,\dots,\beta_{n-1}]\quad(n\ge1),\qquad p\,[\,]=0.
+\]
+These are the groups of Walker; the generator \([\,]\) of \(P_\beta\) is denoted by \(\beta\) in
+\cite[Construction~1.7]{BazzoniStovicek2013}. For \(\beta<\gamma\) the evident map \(P_\beta\to P_\gamma\) is injective, and for a limit ordinal
+\(\gamma\) the group \(P_\gamma\) is the union of the \(P_\beta\) with \(\beta<\gamma\).
+
+\begin{theorem}[Bazzoni and \v{S}\v{t}ov\'{\i}\v{c}ek {\cite[Theorem~2.5]{BazzoniStovicek2013}}]\label{thm:BS}
+Let \(\kappa\) be an uncountable regular cardinal. The \(\kappa\)-pure projective dimension of the \(\ZZ_{(p)}\)-module \(P_\kappa\) is at least~\(2\).
+\end{theorem}
+
+\begin{corollary}\label{cor:ext}
+Let \(\kappa\) be an uncountable regular cardinal. There is an abelian group \(G\) for which the map
+\(\Ext(P_\kappa,G)\to\varprojlim_{\beta<\kappa}\Ext(P_\beta,G)\) is not surjective.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:BS} there is a \(\ZZ_{(p)}\)-module \(G\) with \(\PExt^2_\kappa(P_\kappa,G)\ne0\). Since \(|P_\beta|<\kappa\) for \(\beta<\kappa\), the
+claim follows from Lemmas \ref{lem:pext} and~\ref{lem:lim2}.
+\end{proof}
+
+\begin{theorem}\label{thm:EM}
+Let \(\kappa\) be an uncountable regular cardinal and \(n\ge2\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{EM:spaces} The chain \((K(P_\beta,n))_{\beta<\kappa}\) has no weak colimit in \(\Hotc\) that is privileged for the spheres.
+\item\label{EM:spectra} The chain \((HP_\beta)_{\beta<\kappa}\) has no weak colimit \(W\) in the stable homotopy category for which
+\(\varinjlim\pi_i(HP_\beta)\to\pi_i(W)\) is bijective for all \(i\in\ZZ\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A weak colimit as in the theorem would be isomorphic to \(K(P_\kappa,n)\), respectively to~\(HP_\kappa\). Let \(P\) be an abelian group. The space
+\(K(P,n)\) can be obtained from a Moore space with the cells in dimension \(n\) and \(n+1\) by attaching cells of dimension at least~\(n+2\). So
+\(H_{n+1}(K(P,n))=0\), and \([K(P,n),K(G,n+1)]=H^{n+1}(K(P,n);G)=\Ext(P,G)\). In the same way \([HP,\Sigma HG]=\Ext(P,G)\). These isomorphisms are
+natural in~\(P\). So the maps
+\[
+  [K(P_\kappa,n),K(G,n+1)]\to\varprojlim[K(P_\beta,n),K(G,n+1)],\qquad [HP_\kappa,\Sigma HG]\to\varprojlim[HP_\beta,\Sigma HG]
+\]
+are not surjective for the group \(G\) of Corollary~\ref{cor:ext}.
+\end{proof}
+
+Part \ref{EM:spectra} is Theorem~\ref{thm:C}. Part \ref{EM:spaces} is the conjecture of Arlin and Christensen, for every uncountable regular
+cardinal. As in the proof of Corollary~\ref{cor:rosicky} we obtain:
+
+\begin{corollary}\label{cor:rosicky-spectra}
+Let \(\lambda\) be an uncountable regular cardinal. The functor \(X\mapsto[-,X]\) from the stable homotopy category to the category of functors on
+the spectra with fewer than \(\lambda\) cells is not full.\qed
+\end{corollary}
+
+\section{The size of the test spaces}\label{sec:size}
+
+In this section we prove Theorem~\ref{thm:D}. That \ref{D:a} implies \ref{D:b} is an averaging argument. Bergfalk and Lambie-Hanson use it in the
+same way for the cohomology of ordinals \cite[Theorem~3.9]{BergfalkLambieHanson2019}. For the converse we assume that \ref{D:a} is false and
+construct a chain of abelian groups \(G_\alpha\) for which \(\Ext(G_\kappa,A_\mu)\to\varprojlim\Ext(G_\alpha,A_\mu)\) is not surjective. By
+Lemma~\ref{lem:lim2} this means that \(\varprojlim^2\Hom(G_\alpha,A_\mu)\ne0\). The groups \(G_\alpha\) are made from the functions on
+\([\alpha,\kappa)\) with values in a fixed group, and the point is that the homomorphisms from such a group of functions to \(A_\mu\) are given by
+ultrafilters. For \(\mu=\aleph_0\) and \(A_\mu=\ZZ\) this is Eda's generalization of a theorem of {\L}o\'s \cite[Corollary~2, p.~189]{Eda1982}. For
+larger \(\mu\) Eda has proved a similar theorem on modules over suitable rings \cite[Theorem~1.5]{Eda1990}, and a method of Corner makes it
+possible to replace these modules by abelian groups.
+
+\subsection{Averages}
+
+\begin{proof}[Proof of \ref{D:a}\(\Rightarrow\)\ref{D:b}]
+Let \(\mathcal U\) be an ultrafilter as in~\ref{D:a}. We can assume that \(Y\) is a minimal Kan complex. By induction it has at most \(\mu\)
+simplices in every dimension, since in a minimal complex there are at most \(|\pi_n(Y)|\) simplices of dimension \(n\) with a given boundary. If \(g\)
+is a function with values in a set of at most \(\mu\) elements that is defined on some \([\alpha,\kappa)\), then there is exactly one value that
+\(g\) takes on a set in~\(\mathcal U\). We denote it by \(\lim_{\mathcal U}g(\beta)\).
+
+Let \(f_\alpha\colon X_\alpha\to Y\) be pointed maps whose classes are compatible. For \(\alpha\le\beta\) choose a pointed homotopy \(h_{\alpha\beta}\) from
+\(f_\alpha\) to the composite of \(X_\alpha\to X_\beta\) with~\(f_\beta\). An \(n\)-simplex \(x\) of \(X_\kappa\) comes from an \(n\)-simplex of
+some \(X_\alpha\). Let \(x_\beta\) be the image of the latter in \(X_\beta\), for \(\beta\ge\alpha\), and put
+\[
+  f(x)=\lim\nolimits_{\mathcal U}f_\beta(x_\beta).
+\]
+This does not depend on the choices, and it is compatible with the face and degeneracy operators. So \(f\colon X_\kappa\to Y\) is a map of simplicial
+sets. In the same way \(h_\alpha(z)=\lim_{\mathcal U}h_{\alpha\beta}(z)\) defines a map \(h_\alpha\colon X_\alpha\times\Delta^1\to Y\). It is a
+homotopy from \(f_\alpha\) to the restriction of~\(f\).
+
+For spectra one uses sequential spectra of pointed simplicial sets. One can assume that the \(X_\alpha\) are cofibrant; then their direct limit is
+cofibrant too. The spectrum \(Y\) is stably equivalent to an \(\Omega\)-spectrum of Kan complexes with at most \(\mu\) simplices in every dimension:
+take a spectrum with at most \(\mu\) cells that is stably equivalent to \(Y\), and apply to it the usual functor \(\varinjlim_k\Omega^k\mathrm{Ex}^\infty(-)_{n+k}\).
+Then \(f\) and \(h_\alpha\) can be defined by the same formulas in every level, and they are compatible with the structure maps.
+\end{proof}
+
+It is clear that \ref{D:b} implies \ref{D:c}, with \(Y=K(A_\mu,3)\) or \(Y=\Sigma HA_\mu\).
+
+\subsection{Homomorphisms given by ultrafilters}
+
+Let \(p\) be a prime number, let \(\Lambda\) be \(\ZZ\) or \(\ZZ_{(p)}\), let \(\mu\) be an infinite cardinal and \(S\) a set. We write \(\Lambda^S\) for the group of all functions
+\(S\to\Lambda\). For a \(\mu^+\)-complete ultrafilter \(\mathcal U\) on \(S\) let \(\mathcal U(m)\) be the value that \(m\in\Lambda^S\) takes on a set
+in~\(\mathcal U\). It exists because \(\Lambda\) is countable, and \(m\mapsto\mathcal U(m)\) is a homomorphism \(\Lambda^S\to\Lambda\). For different
+ultrafilters \(\mathcal U_1,\dots,\mathcal U_r\) these homomorphisms are linearly independent, because there is a set in \(\mathcal U_1\) that
+belongs to none of the others. The proof of the following lemma is that of Eda, who treats the case \(\mu=\aleph_0\) \cite[Lemmas 1 and~2, p.~188]{Eda1982}.
+
+\begin{lemma}\label{lem:ultra}
+Let \(T\) be a set with \(\mu\) elements and \(\psi\colon\Lambda^S\to\Lambda\) a homomorphism with the following property: if \((m_t)_{t\in T}\) is
+a family of functions on \(S\) with disjoint supports, then \(\psi(m_t)=0\) for all but finitely many \(t\), and
+\(\psi(\sum_tm_t)=\sum_t\psi(m_t)\). Then \(\psi\) is a linear combination of homomorphisms \(\mathcal U(-)\) for \(\mu^+\)-complete
+ultrafilters \(\mathcal U\) on~\(S\).
+\end{lemma}
+
+\begin{proof}
+Let \(\cN\) be the set of all \(B\subset S\) such that \(\psi(m)=0\) for all \(m\) with support in~\(B\). By assumption the union of at most \(\mu\) sets
+in \(\cN\) belongs to \(\cN\), since one can make the sets disjoint, and there is no infinite family of disjoint sets outside~\(\cN\). Call a set
+\(B\notin\cN\) small if it is not the union of two disjoint sets outside~\(\cN\). Every set outside \(\cN\) contains a small one; otherwise one could
+divide it again and again and would find infinitely many disjoint sets outside~\(\cN\). Let \(B_1,\dots,B_r\) be a maximal family of disjoint small sets.
+The complement of their union belongs to~\(\cN\). The sets \(D\subset S\) with \(B_i\setminus D\in\cN\) form an ultrafilter \(\mathcal U_i\),
+because \(B_i\) is small, and \(\mathcal U_i\) is \(\mu^+\)-complete. Let \(m\in\Lambda^S\). There is a set \(D_i\subset B_i\) in \(\mathcal U_i\) on
+which \(m\) has the constant value \(\mathcal U_i(m)\). If \(1_D\) denotes the characteristic function of a set \(D\), then
+\[
+  \psi(m)=\sum_i\psi(m\,1_{B_i})=\sum_i\psi(m\,1_{D_i})=\sum_i\mathcal U_i(m)\,\psi(1_{D_i})=\sum_i\mathcal U_i(m)\,\psi(1_{B_i}).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Eda {\cite[Corollary~2]{Eda1982}}; see also {\cite[Proposition~21]{Bergman2015}}]\label{cor:Z}
+The group \(\Hom(\ZZ^S,\ZZ)\) is free, and the \(\omega_1\)-complete ultrafilters on \(S\) form a basis.
+\end{corollary}
+
+\begin{proof}
+Let \(\psi\colon\ZZ^S\to\ZZ\) be a homomorphism, and let \(m_0,m_1,\dots\) be functions with disjoint supports. By Specker's theorem \cite[Satz~III, p.~134]{Specker1950} the homomorphism
+\(\ZZ^{\mathbf N}\to\ZZ\), \((a_i)\mapsto\psi(\sum_ia_im_i)\), is of the form \((a_i)\mapsto\sum_ia_ib_i\) with \(b_i=0\) for all but finitely
+many~\(i\). So \(\psi\) satisfies the assumption of Lemma~\ref{lem:ultra} with \(\mu=\aleph_0\).
+\end{proof}
+
+For a general \(\mu\) we first replace \(\ZZ\) by a module with operators. Let \(\Lambda=\ZZ_{(p)}\), let \(T\) be a set with \(\mu\) elements, and let \(M\)
+be the free \(\Lambda\)-module with the basis \(([t])_{t\in T}\). Let \(J\) be the set of the following endomorphisms of~\(M\): for all \(t,t'\in T\)
+the endomorphism \(e_{tt'}\) with \([t']\mapsto[t]\) and \([s]\mapsto0\) for \(s\ne t'\), and for one fixed \(t_0\in T\) the endomorphism
+\(\varepsilon\) with \([t]\mapsto[t_0]\) for all~\(t\). A \emph{\(J\)-module} is a \(\Lambda\)-module with an endomorphism for every element of~\(J\),
+and \(\Hom_J\) denotes the homomorphisms that commute with these endomorphisms. The module \(M^S\) of the functions \(S\to M\) is a \(J\)-module. With all
+endomorphisms of \(M\) in place of \(J\), the following lemma is a case of Eda's theorem \cite[Theorem~1.5 and Examples~2.4(5)]{Eda1990}. The proof
+shows that the \(\mu\) endomorphisms in \(J\) are enough.
+
+\begin{lemma}\label{lem:J}
+The \(\Lambda\)-module \(\Hom_J(M^S,M)\) is free, and the \(\mu^+\)-complete ultrafilters on \(S\) form a basis, where \(\mathcal U\) sends a function
+\(S\to M\) to the value that it takes on a set in~\(\mathcal U\).
+\end{lemma}
+
+\begin{proof}
+For \(m\in M^S\) let \(m_t\in\Lambda^S\) be the coefficient of~\([t]\). For every \(s\in S\) only finitely many \(m_t(s)\) are different from~\(0\), and
+every family \((m_t)_{t\in T}\) with this property belongs to an element of~\(M^S\). Let \(\varphi\in\Hom_J(M^S,M)\). Since \(\varphi\) commutes with
+the \(e_{tt'}\), there is one homomorphism \(\psi\colon\Lambda^S\to\Lambda\) with \(\varphi(a[t])=\psi(a)[t]\) for all \(a\in\Lambda^S\) and all~\(t\),
+and the coefficient of \([t]\) in \(\varphi(m)\) is \(\psi(m_t)\). Hence only finitely many \(\psi(m_t)\) are different from~\(0\). Since
+\(\varphi\) commutes with \(\varepsilon\), we have \(\psi(\sum_tm_t)=\sum_t\psi(m_t)\). So \(\psi\) satisfies the assumption of
+Lemma~\ref{lem:ultra}. Conversely, the homomorphism \(M^S\to M\) that is given by a \(\mu^+\)-complete ultrafilter commutes with the elements of~\(J\).
+\end{proof}
+
+\subsection{From modules with operators to groups}
+
+The following lemma is a variant of Corner's construction in \cite{Corner1989}. The idea is this. Corner has found five subgroups of a free
+abelian group \(F\) with the property that only the homomorphisms \(\id_F\otimes\psi\colon F\otimes N\to F\otimes N'\) are compatible with them. One
+of the subgroups can be changed in such a way that \(\psi\) also has to commute with the elements of~\(J\). Finally the five subgroups are written into one group
+by means of \(p\)-adic integers, so that every homomorphism of this group is compatible with them.
+
+\begin{lemma}\label{lem:corner}
+There is an additive functor \(\bA\) from the category of torsion-free \(J\)-modules to the category of abelian groups such that \(|\bA(M)|=\mu\) and
+such that \(\bA\colon\Hom_J(N,M)\to\Hom(\bA(N),\bA(M))\) is bijective for every torsion-free \(J\)-module~\(N\).
+\end{lemma}
+
+\begin{proof}
+Let \(\rho_*,\rho_0,\dots,\rho_4\) be \(p\)-adic integers that are algebraically independent over~\(\QQ\). We consider the groups
+\[
+  H_*=\ZZ_p\cap(\QQ+\QQ\rho_*),\qquad H_i=\ZZ_p\cap(\QQ+\QQ\rho_*+\QQ\rho_i),\qquad H=\ZZ_p\cap\bigl(\QQ+\QQ\rho_*+\textstyle\sum_i\QQ\rho_i\bigr),
+\]
+for \(0\le i\le4\). Every homomorphism from \(H_*\) or \(H_i\) to \(H\) is the multiplication with an element of~\(\Lambda\). Indeed, these groups are
+dense in \(\ZZ_p\) and have the \(p\)-adic topology as the topology induced by~\(\ZZ_p\), so the homomorphism is the multiplication with some
+\(c\in\ZZ_p\). We have \(c\in H\) and \(c\rho_*\in H\), and since the products \(\rho_*^2\) and \(\rho_i\rho_*\) are linearly independent of
+\(1,\rho_*,\rho_0,\dots,\rho_4\), this implies \(c\in\QQ\).
+
+Let \(F\) be a free abelian group of rank~\(\mu\). Corner shows that \(F\) has direct summands \(U,U_0,\dots,U_4\), where \(U\) has the rank \(\mu\)
+and \(U_0+U\) is a direct sum and a direct summand of \(F\), with the following property. If \(N\) and \(N'\) are \(\Lambda\)-modules and
+\(\varphi\colon F\otimes N\to F\otimes N'\) is a \(\Lambda\)-linear map with \(\varphi(U_i\otimes N)\subset U_i\otimes N'\) for \(1\le i\le4\) and
+\(\varphi(U_0\otimes N)\subset(U_0+U)\otimes N'\), then \(\varphi=\id_F\otimes\psi\) for a \(\Lambda\)-linear map \(\psi\colon N\to N'\)
+\cite[Lemma~\(\alpha\), p.~57, and Proposition~\(\beta\), p.~59]{Corner1989}. We choose a basis of \(U\) and different elements \(v_j,v_j'\) of this
+basis for all \(j\in J\). For a torsion-free \(J\)-module \(N\) let \(U_i(N)=U_i\otimes N\) for \(1\le i\le4\), and let
+\[
+  U_0(N)=U_0\otimes N+\sum_{j\in J}\{v_j\otimes x+v_j'\otimes jx\mid x\in N\}.
+\]
+These are direct summands of \(F\otimes N\). We define
+\[
+  \bA(N)=F\otimes N\otimes H_*+\sum_{i=0}^4U_i(N)\otimes H_i\ \subset\ F\otimes N\otimes H,
+\]
+where the tensor products with \(H_*\), \(H_i\) and \(H\) are formed over~\(\Lambda\). Clearly \(\bA\) is an additive functor, and \(|\bA(M)|=\mu\).
+
+Let \(\theta\colon\bA(N)\to\bA(M)\) be a homomorphism. The group \(F\otimes M\otimes H\) is a direct sum of copies of~\(H\). For \(x\in F\otimes N\) the
+components of the homomorphism \(H_*\to F\otimes M\otimes H\), \(h\mapsto\theta(x\otimes h)\), are therefore multiplications with elements
+of~\(\Lambda\), and only finitely many of them are not~\(0\), as one sees for \(h=1\). So \(\theta(x\otimes h)=\varphi(x)\otimes h\) for a homomorphism
+\(\varphi\colon F\otimes N\to F\otimes M\). It is \(\Lambda\)-linear, because \(F\otimes M\) is torsion-free. For \(x\in U_i(N)\) the same argument with \(H_i\) in place of \(H_*\) shows that
+\(\theta(x\otimes h)=\varphi(x)\otimes h\) for all \(h\in H_i\). In particular \(\varphi(x)\otimes\rho_i\) belongs to~\(\bA(M)\). If we compare the
+coefficients of \(\rho_i\) in \(\QQ\otimes\bA(M)\), we see that \(\varphi(x)\in\QQ\otimes U_i(M)\), and so \(\varphi(x)\in U_i(M)\), because \(U_i(M)\)
+is a direct summand of~\(F\otimes M\). Hence \(\varphi(U_i(N))\subset U_i(M)\) for \(0\le i\le4\), and Corner's result gives
+\(\varphi=\id_F\otimes\psi\) with a homomorphism \(\psi\colon N\to M\). For \(x\in N\) and \(j\in J\) the element
+\(v_j\otimes\psi(x)+v_j'\otimes\psi(jx)\) belongs to \(U_0(M)\), so \(\psi(jx)=j\psi(x)\). This shows that \(\theta=\bA(\psi)\) with
+\(\psi\in\Hom_J(N,M)\), and \(\psi\) is determined by~\(\theta\).
+\end{proof}
+
+We put \(A_\mu=\bA(M)\) if \(\mu\) is uncountable, and \(A_{\aleph_0}=\ZZ\).
+
+\subsection{The end of the proof of Theorem \ref{thm:D}}
+
+\begin{proof}[Proof of \ref{D:c}\(\Rightarrow\)\ref{D:a}]
+Let \(\kappa\) be an ordinal of uncountable cofinality for which there is no ultrafilter as in~\ref{D:a}. We describe the case of an
+uncountable~\(\mu\). In the case \(\mu=\aleph_0\) one replaces \(\Lambda\) and \(M\) by \(\ZZ\), \(J\) by the empty set, the functor \(\bA\) by the
+identity and Lemma~\ref{lem:J} by Corollary~\ref{cor:Z}.
+
+For \(\alpha<\kappa\) let \(S_\alpha=[\alpha,\kappa)\), and let \(S_\alpha^{(2)}\) be the set of the pairs \(\xi<\eta\) in~\(S_\alpha\). We have an exact
+sequence of \(J\)-modules
+\[
+  0\longrightarrow M\longrightarrow M^{S_\alpha}\xrightarrow{\ \delta\ }M^{S_\alpha^{(2)}}\longrightarrow C_\alpha\longrightarrow0,\qquad
+  (\delta g)(\xi,\eta)=g(\eta)-g(\xi),
+\]
+where \(M\) is embedded as the module of the constant functions. It splits: the map \(g\mapsto g(\alpha)\) splits the first inclusion, and the image of
+\(\delta\), which is isomorphic to \(\{g\mid g(\alpha)=0\}\), is a direct factor, because one recovers such a \(g\) from \(\delta g\) by
+\(g(\xi)=(\delta g)(\alpha,\xi)\). So \(C_\alpha\) is torsion-free, and the sequence remains exact if one applies \(\bA\) and then \(\Hom(-,A_\mu)\). Let
+\(G_\alpha=\bA(C_\alpha)\). With the restriction of functions the \(G_\alpha\) form a chain of abelian groups. By Lemmas \ref{lem:corner}
+and~\ref{lem:J} we obtain an exact sequence of inverse systems
+\begin{equation}\label{eq:Q}
+  0\longrightarrow\Hom(G_\alpha,A_\mu)\longrightarrow\Lambda^{(\mathcal B_1(\alpha))}\longrightarrow\Lambda^{(\mathcal B_0(\alpha))}\longrightarrow\Lambda
+  \longrightarrow0.
+\end{equation}
+Here \(\mathcal B_0(\alpha)\) is the set of the \(\mu^+\)-complete ultrafilters on \(\kappa\) that contain \(S_\alpha\), and \(\mathcal B_1(\alpha)\) is the set of the
+\(\mu^+\)-complete ultrafilters on \(\kappa^{(2)}=S_0^{(2)}\) that contain~\(S_\alpha^{(2)}\). We write \(\Lambda^{(\mathcal B)}\) for the free module with the
+basis~\(\mathcal B\). The sets \(\mathcal B_0(\alpha)\) and \(\mathcal B_1(\alpha)\) decrease when \(\alpha\) increases, the transition maps of \eqref{eq:Q} are the inclusions, and
+\(\Lambda\) is the constant system.
+
+(1) We have \(\varprojlim\Lambda^{(\mathcal B_0(\alpha))}=0\). For this group is the intersection of the \(\Lambda^{(\mathcal B_0(\alpha))}\), hence the free module with the
+basis \(\bigcap_\alpha \mathcal B_0(\alpha)\), and this set is empty by assumption.
+
+(2) We have \(\varprojlim^1\Lambda^{(\mathcal B_1(\alpha))}=0\). Let \(\mathcal B=\mathcal B_1(0)\). As \(\varprojlim^1\) of the constant system \(\Lambda^{(\mathcal B)}\) is \(0\), it suffices to
+show that \(\Lambda^{(\mathcal B)}\to\varprojlim\Lambda^{(\mathcal B\setminus \mathcal B_1(\alpha))}\) is surjective. An element of the right hand side is a function on the union of the
+increasing sets \(\mathcal B\setminus \mathcal B_1(\alpha)\) whose restriction to each of them has finite support. Since \(\kappa\) has uncountable cofinality, every
+countable subset of the union is contained in one of these sets. So the function has finite support, and it comes from~\(\Lambda^{(\mathcal B)}\).
+
+Let \(R_\alpha\) be the kernel of \(\Lambda^{(\mathcal B_0(\alpha))}\to\Lambda\). By (1) the connecting homomorphism \(\Lambda\to\varprojlim^1R_\alpha\) is
+injective, and by (2) the connecting homomorphism \(\varprojlim^1R_\alpha\to\varprojlim^2\Hom(G_\alpha,A_\mu)\) is injective. So
+\(\varprojlim^2\Hom(G_\alpha,A_\mu)\ne0\), and by Lemma~\ref{lem:lim2} the map \(\Ext(G_\kappa,A_\mu)\to\varprojlim\Ext(G_\alpha,A_\mu)\) with
+\(G_\kappa=\varinjlim G_\alpha\) is not surjective. As in the proof of Theorem~\ref{thm:EM} this is the map in \ref{D:c} for the chain of the simply
+connected spaces \(X_\alpha=K(G_\alpha,2)\), and the corresponding map for the chain of the spectra~\(HG_\alpha\).
+\end{proof}
+
+\subsection{Large cardinals}
+
+Let \(\delta\le\lambda\) be uncountable cardinals. The cardinal \(\lambda\) is called \emph{\(\delta\)-strongly compact} if every \(\lambda\)-complete
+filter on any set is contained in a \(\delta\)-complete ultrafilter. This notion is due to Bagaria and Magidor; see~\cite{Usuba2021}. For regular
+\(\lambda\) it is the \(L_{\delta\omega}\)-compactness of infinitary logic. This has been characterized by homomorphisms of abelian groups and modules,
+for \(\delta=\omega_1\) by Eda and Abe \cite[Theorem~1]{EdaAbe1987} and for all successor cardinals \(\delta\) by Eda \cite[Theorem~3.1]{Eda1990}.
+Part~\ref{card:compact} of the following corollary is another characterization of this kind.
+
+\begin{corollary}\label{cor:cardinals}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{card:small} Let \(\kappa\) be an ordinal of uncountable cofinality that is smaller than the first measurable cardinal, if there is one. Then
+there is a chain of simply connected spaces \((X_\alpha)_{\alpha<\kappa}\) for which \(H^3(X_\kappa;\ZZ)\to\varprojlim H^3(X_\alpha;\ZZ)\) is not
+surjective.
+\item\label{card:measurable} Let \(\kappa\) be a measurable cardinal. If \((X_\alpha)_{\alpha<\kappa}\) is a chain of pointed connected spaces and \(Y\) a
+pointed connected space with \(|\pi_n(Y)|<\kappa\) for all \(n\), then \([X_\kappa,Y]\to\varprojlim[X_\alpha,Y]\) is surjective.
+\item\label{card:compact} Let \(\mu<\lambda\) be infinite cardinals. The cardinal \(\lambda\) is \(\mu^+\)-strongly compact if and only if for every regular
+cardinal \(\kappa\ge\lambda\) and every chain \((X_\alpha)_{\alpha<\kappa}\) of simply connected spaces the map
+\(H^3(X_\kappa;A_\mu)\to\varprojlim H^3(X_\alpha;A_\mu)\) is surjective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+An ultrafilter as in Theorem~\ref{thm:D}\ref{D:a} contains no set with only one element. On a set that is smaller than the first measurable
+cardinal there is no such \(\omega_1\)-complete ultrafilter. This proves~\ref{card:small}. A measurable cardinal \(\kappa\) has a \(\kappa\)-complete
+ultrafilter that contains no set with only one element, and hence no set with fewer than \(\kappa\) elements. The supremum of the cardinals
+\(|\pi_n(Y)|\) and \(\aleph_0\) is a cardinal \(\mu<\kappa\), because \(\kappa\) is regular and uncountable. So \ref{card:measurable} follows from
+Theorem~\ref{thm:D}. If \(\kappa\) is regular, then an ultrafilter contains all \([\alpha,\kappa)\) if and only if all its elements have the
+cardinality~\(\kappa\). By a theorem of Usuba \cite[Theorem~1.2]{Usuba2021} the cardinal \(\lambda\) is \(\delta\)-strongly compact if and only if there is
+such a \(\delta\)-complete ultrafilter on every regular cardinal \(\kappa\ge\lambda\). This proves~\ref{card:compact}.
+\end{proof}
+
+If \(\mu\ge|\kappa|\), then a \(\mu^+\)-complete ultrafilter on \(\kappa\) contains a set with one element, so \ref{D:a} is false. This gives the
+consequence of Theorem~\ref{thm:D} for \(\mu=|\kappa|\) that was mentioned in the introduction.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArlinChristensen2023}
+K. Arlin and J. D. Christensen, \emph{Detecting isomorphisms in the homotopy category}, Algebr. Geom. Topol. \textbf{23} (2023), no.~7,
+2975--2991, \href{https://doi.org/10.2140/agt.2023.23.2975}{doi:10.2140/agt.2023.23.2975}.
+
+\bibitem{BazzoniStovicek2013}
+S. Bazzoni and J. \v{S}\v{t}ov\'{\i}\v{c}ek, \emph{On the abelianization of derived categories and a negative solution to Rosick\'y's problem},
+Compos. Math. \textbf{149} (2013), no.~1, 125--147,
+\href{https://doi.org/10.1112/S0010437X12000413}{doi:10.1112/S0010437X12000413}; numbers cited from
+\href{https://arxiv.org/abs/1102.3240v1}{arXiv:1102.3240v1}.
+
+\bibitem{Bergfalk2021}
+J. Bergfalk, \emph{The first omega alephs: from simplices to trees of trees to higher walks}, Adv. Math. \textbf{393} (2021), 108083,
+\href{https://doi.org/10.1016/j.aim.2021.108083}{doi:10.1016/j.aim.2021.108083}.
+
+\bibitem{BergfalkLambieHanson2019}
+J. Bergfalk and C. Lambie-Hanson, \emph{The cohomology of the ordinals~I: basic theory and consistency results}, preprint, 2019,
+\href{https://arxiv.org/abs/1902.02736v2}{arXiv:1902.02736v2}.
+
+\bibitem{Bergman2015}
+G. M. Bergman, \emph{Homomorphisms on infinite direct products of groups, rings and monoids}, Pacific J. Math. \textbf{274} (2015), no.~2,
+451--495, \href{https://doi.org/10.2140/pjm.2015.274.451}{doi:10.2140/pjm.2015.274.451}.
+
+\bibitem{BraunGobel2012}
+G. Braun and R. G\"obel, \emph{Splitting kernels into small summands}, Israel J. Math. \textbf{188} (2012), 221--230,
+\href{https://doi.org/10.1007/s11856-011-0121-6}{doi:10.1007/s11856-011-0121-6}.
+
+\bibitem{CasacubertaRosicky2020}
+C. Casacuberta and J. Rosick\'y, \emph{Combinatorial homotopy categories}, in: Bousfield classes and Ohkawa's theorem, Springer Proc. Math.
+Stat. \textbf{309}, Springer, Singapore, 2020, 89--101, \href{https://doi.org/10.1007/978-981-15-1588-0_4}{doi:10.1007/978-981-15-1588-0\_4}.
+
+\bibitem{Christensen1998}
+J. D. Christensen, \emph{Ideals in triangulated categories: phantoms, ghosts and skeleta}, Adv. Math. \textbf{136} (1998), no.~2, 284--339,
+\href{https://doi.org/10.1006/aima.1998.1735}{doi:10.1006/aima.1998.1735}.
+
+\bibitem{Corner1989}
+A. L. S. Corner, \emph{Fully rigid systems of modules}, Rend. Sem. Mat. Univ. Padova \textbf{82} (1989), 55--66,
+\url{http://www.numdam.org/item/RSMUP_1989__82__55_0/}.
+
+\bibitem{Eda1982}
+K. Eda, \emph{A Boolean power and a direct product of abelian groups}, Tsukuba J. Math. \textbf{6} (1982), no.~2, 187--193,
+\href{https://doi.org/10.21099/tkbjm/1496159530}{doi:10.21099/tkbjm/1496159530}.
+
+\bibitem{Eda1990}
+K. Eda, \emph{Slender modules, endo-slender abelian groups and large cardinals}, Fund. Math. \textbf{135} (1990), no.~1, 5--24,
+\href{https://doi.org/10.4064/fm-135-1-5-24}{doi:10.4064/fm-135-1-5-24}.
+
+\bibitem{EdaAbe1987}
+K. Eda and Y. Abe, \emph{Compact cardinals and abelian groups}, Tsukuba J. Math. \textbf{11} (1987), no.~2, 353--360,
+\href{https://doi.org/10.21099/tkbjm/1496160585}{doi:10.21099/tkbjm/1496160585}.
+
+\bibitem{Franke2001}
+J. Franke, \emph{On the Brown representability theorem for triangulated categories}, Topology \textbf{40} (2001), no.~4, 667--680,
+\href{https://doi.org/10.1016/S0040-9383(99)00034-8}{doi:10.1016/S0040-9383(99)00034-8}.
+
+\bibitem{Grothendieck107}
+A. Grothendieck, \emph{Closed models}, manuscript notes, undated, Fonds Alexandre Grothendieck, Universit\'e de Montpellier, cote~107,
+\url{https://grothendieck.umontpellier.fr/archives-grothendieck/}.
+
+\bibitem{Heller1981}
+A. Heller, \emph{On the representability of homotopy functors}, J. London Math. Soc. (2) \textbf{23} (1981), no.~3, 551--562,
+\href{https://doi.org/10.1112/jlms/s2-23.3.551}{doi:10.1112/jlms/s2-23.3.551}.
+
+\bibitem{HoveyPalmieriStrickland1997}
+M. Hovey, J. H. Palmieri and N. P. Strickland, \emph{Axiomatic stable homotopy theory}, Mem. Amer. Math. Soc. \textbf{128} (1997), no.~610,
+\href{https://doi.org/10.1090/memo/0610}{doi:10.1090/memo/0610}.
+
+\bibitem{Margolis1983}
+H. R. Margolis, \emph{Spectra and the Steenrod algebra}, North-Holland Mathematical Library \textbf{29}, North-Holland, Amsterdam, 1983.
+
+\bibitem{Milnor1962}
+J. Milnor, \emph{On axiomatic homology theory}, Pacific J. Math. \textbf{12} (1962), no.~1, 337--341,
+\href{https://doi.org/10.2140/pjm.1962.12.337}{doi:10.2140/pjm.1962.12.337}.
+
+\bibitem{Mitchell1972}
+B. Mitchell, \emph{Rings with several objects}, Adv. Math. \textbf{8} (1972), no.~1, 1--161,
+\href{https://doi.org/10.1016/0001-8708(72)90002-3}{doi:10.1016/0001-8708(72)90002-3}.
+
+\bibitem{Mitchell1973}
+B. Mitchell, \emph{The cohomological dimension of a directed set}, Canad. J. Math. \textbf{25} (1973), no.~2, 233--238,
+\href{https://doi.org/10.4153/CJM-1973-023-0}{doi:10.4153/CJM-1973-023-0}.
+
+\bibitem{MuroRaventos2016}
+F. Muro and O. Ravent\'os, \emph{Transfinite Adams representability}, Adv. Math. \textbf{292} (2016), 111--180,
+\href{https://doi.org/10.1016/j.aim.2016.01.009}{doi:10.1016/j.aim.2016.01.009}.
+
+\bibitem{NguyenRaptisSchrade2022}
+H. K. Nguyen, G. Raptis and C. Schrade, \emph{Higher weak (co)limits, adjoint functor theorems, and higher Brown representability}, Doc. Math.
+\textbf{27} (2022), 1369--1420, \href{https://doi.org/10.4171/dm/900}{doi:10.4171/dm/900}.
+
+\bibitem{Rosicky2005}
+J. Rosick\'y, \emph{Generalized Brown representability in homotopy categories}, Theory Appl. Categ. \textbf{14} (2005), no.~19, 451--479,
+\url{http://www.tac.mta.ca/tac/volumes/14/19/14-19abs.html}.
+
+\bibitem{Rosicky2008}
+J. Rosick\'y, \emph{Generalized Brown representability in homotopy categories: erratum}, Theory Appl. Categ. \textbf{20} (2008), no.~2, 18--24,
+revised 2009, \url{http://www.tac.mta.ca/tac/volumes/20/2/20-02abs.html}.
+
+\bibitem{Specker1950}
+E. Specker, \emph{Additive Gruppen von Folgen ganzer Zahlen}, Portugal. Math. \textbf{9} (1950), 131--140, \url{https://purl.pt/2194}.
+
+\bibitem{Sullivan2005}
+D. P. Sullivan, \emph{Geometric topology: localization, periodicity and Galois symmetry. The 1970 MIT notes}, edited by A.~Ranicki,
+K-Monographs in Mathematics, Springer, Dordrecht, 2005, \href{https://doi.org/10.1007/1-4020-3512-8}{doi:10.1007/1-4020-3512-8}.
+
+\bibitem{Usuba2021}
+T. Usuba, \emph{A note on \(\delta\)-strongly compact cardinals}, Topology Appl. \textbf{301} (2021), 107538,
+\href{https://doi.org/10.1016/j.topol.2020.107538}{doi:10.1016/j.topol.2020.107538}.
+
+\bibitem{Warner2022}
+G. Warner, \emph{Topics in topology and homotopy theory}, preprint, 2022, \href{https://arxiv.org/abs/2007.02467v2}{arXiv:2007.02467v2}.
+
+\end{thebibliography}
+
+\end{document}

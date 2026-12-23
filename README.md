@@ -30,6 +30,7 @@ L²-invariants, much of it in answer to questions of Grothendieck's Les Dérivat
 | [WB-0203](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0203.md) | [Grothendieck's total presheaves on an EI-category are all representable exactly when strict ascent terminates](https://hexagonmath.org/2612.01506) | deposited, version 1 | [`work/WB-0203/v1`](work/WB-0203/v1/README.md) |
 | [WB-0211](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0211.md) | [Contractibility detects exactness on filtered colimits of Kan face categories](https://hexagonmath.org/2612.01544) | deposited, version 1 | [`work/WB-0211/v1`](work/WB-0211/v1/README.md) |
 | [WB-0235](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0235.md) | [Grothendieck's integral divided-power de Rham algebra determines the homotopy type of a nilpotent space of finite type, by Mandell's theorem](https://hexagonmath.org/2612.06340) | deposited, version 1 | [`work/WB-0235/v1`](work/WB-0235/v1/README.md) |
+| [WB-0236](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0236.md) | [Uncountable chains of pointed connected spaces need not have weak colimits that preserve homotopy groups, as conjectured by Arlin and Christensen](https://hexagonmath.org/2612.06486) | deposited, version 1 | [`work/WB-0236/v1`](work/WB-0236/v1/README.md) |
 
 ## How this repository works
 

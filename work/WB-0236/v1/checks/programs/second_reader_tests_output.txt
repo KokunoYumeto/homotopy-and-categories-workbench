@@ -1,0 +1,4 @@
+T1 ok: 104 bounded systems without solution; the unbounded ones are solvable
+T2 ok: classes over (u,0) = |N|^m / |{(y(b))_b}| for K<=4
+T3 ok: free homotopy classes of maps from the wedge of m circles to Y_{1,0} over (u,0), by conjugation in the group
+T4 ok: 18798 compatibility identities; 1500 posets: the system for (z_a),w is solvable exactly if there is a greatest element
