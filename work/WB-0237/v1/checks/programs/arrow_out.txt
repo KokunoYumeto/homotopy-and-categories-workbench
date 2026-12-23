@@ -1,0 +1,4 @@
+categories with two non-isomorphic objects, hom sets up to (3, 3, 2, 2) : 4897
+with exactly three classes of endofunctors: 4 by the sizes of (aa,bb,ab,ba): {(1, 1, 0, 1): 1, (1, 1, 1, 0): 1, (1, 2, 1, 1): 1, (2, 1, 1, 1): 1}
+exceptions to the paper's argument: [] 15.8 s
+exit 0

@@ -1,0 +1,3 @@
+1. multiplications: {'letters a,b': (13, 3188645, 18522, [(4, 3), (3, 4)]), 'letters x,y,a,b': (8, 7686401, 544, [(4, 3), (3, 4)])} 22.6 s
+2. w(ab)=w(a)w(b), length <= 10: words, solutions, all of the expected form, expected number: (14648437, 162, True, 162) 112.4 s
+3. Lemma 2.5, length <= 8: words, generating, disagreements: (585936, 81650, 0) 122.9 s

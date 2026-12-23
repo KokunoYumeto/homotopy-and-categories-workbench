@@ -1,0 +1,1324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,main=english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{tikz-cd}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Every self-equivalence of the homotopy category of spaces is isomorphic to the identity: Grothendieck's "inspiring assumption"},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cGo}{\overline{\mathcal G}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Ho}{\mathsf{Ho}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\hCat}{\mathsf{hCat}}
+\newcommand{\hTop}{\mathsf{hTop}}
+\newcommand{\con}{\mathrm{c}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pt}{{*}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tot}{\operatorname{Tot}}
+
+\title{Every self-equivalence of the homotopy category of spaces\\ is isomorphic to the identity:\\ Grothendieck's ``inspiring assumption''}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode;\\ Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every equivalence of the homotopy category of spaces with itself is isomorphic to the identity functor, by exactly one
+isomorphism. Grothendieck assumed this in 1983 in Pursuing Stacks and called it the ``inspiring assumption''. It was known for the homotopy
+theory of spaces with its higher structure, for instance as a Segal category or as a derivator. The proof recognizes the circle, then recovers
+every group from the category of groups and conjugacy classes of homomorphisms, and reaches all spaces by the theorem of Kan and Thurston.
+The identity functor has exactly one other endomorphism, which contracts every connected component to a point. We prove the same theorem for the
+homotopy category of all topological spaces, where the identity functor has no other endomorphism. This answers a question of Brandenburg on the
+center of the homotopy category. The rigidity also holds for finite complexes, for countable complexes and for \(n\)-types, and for the connected and the
+pointed objects of these categories, and none of these categories is equivalent to its opposite. As an application, the homotopy category of
+spaces over a space \(X\), an ordinary category, determines the homotopy type of \(X\). For the homotopy category of \(\infty\)-categories the only
+self-equivalences are the identity and the passage to opposite categories; for small categories and isomorphism classes of functors this is due to
+Campion and Schommer-Pries.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Grothendieck's assumption}\label{sec:assumption}
+
+In \emph{Pursuing Stacks} Grothendieck considers many categories of models for homotopy types, each with its own functor to the homotopy
+category of spaces, which he writes (Hot). On 8 March 1983 he asks whether two such functors can differ, and he makes the following
+\emph{assumption} \cite[\S28, p.~30]{PursuingStacks}: the category whose objects are the equivalences of (Hot) with itself, and whose morphisms are
+the natural isomorphisms between them (``possibly even any morphisms'', he adds), is equivalent to the category with one object and one arrow.
+
+So every equivalence of (Hot) with itself should be isomorphic to the identity functor, and the identity functor should have no automorphism,
+perhaps not even an endomorphism, besides the identity. He finds this plausible, thinks that the experts may know it, and does not set out to
+prove it. If one abelianized (Hot), he adds, it would not be true, because of the loop and suspension functors and of the multiplication
+by~\(-1\). What he wants from the assumption is that a functor \(M\to(\mathrm{Hot})\) which is a localization should be determined, up to a unique
+isomorphism, by the class of the arrows that it inverts. Later he calls it the ``inspiring assumption'' \cite[\S42, p.~73]{PursuingStacks}. He
+says that it guided his choice of definitions, but that he never had to use it in a proof \cite[\S41, p.~71, and \S72, p.~217]{PursuingStacks}.
+
+We prove the assumption. A \emph{space} is a topological space that has the homotopy type of a CW complex, \(\Ho\) is the category of spaces and
+homotopy classes of maps, and \([X,Y]\) is the set of the morphisms from \(X\) to \(Y\) in \(\Ho\).
+
+\begin{maintheorem}\label{thm:A}
+Every equivalence \(\Ho\to\Ho\) is isomorphic to the identity functor, by exactly one isomorphism.
+\end{maintheorem}
+
+The consequence that Grothendieck had in mind follows at once.
+
+\begin{corollary}\label{cor:localizations}
+Let \(p,q\colon M\to\Ho\) be two functors that exhibit \(\Ho\) as a localization of a category \(M\), and suppose that they invert the same
+arrows of \(M\). Then there is exactly one isomorphism from \(p\) to \(q\).
+\end{corollary}
+
+\begin{proof}
+By the universal property of localizations there is an equivalence \(F\colon\Ho\to\Ho\) with \(Fp\cong q\), and composition with \(p\) is a
+bijection from the natural transformations \(\id\to F\) to the natural transformations \(p\to Fp\), under which isomorphisms correspond to
+isomorphisms. Now apply Theorem~\ref{thm:A}.
+\end{proof}
+
+So any two equivalences between two of the homotopy categories of, say, simplicial sets, small categories and partially ordered sets, all of them
+models for homotopy types, are isomorphic, and in only one way.
+
+Grothendieck drew another consequence himself. A weak test functor \(i\), from a weak test category \(A\) to the category of small categories, induces an equivalence of
+(Hot) with itself. It sends a small category \(C\) to the category of elements of the presheaf \(a\mapsto\Hom(i(a),C)\) on~\(A\). Under the assumption this equivalence is canonically isomorphic to the
+identity functor \cite[\S44, p.~86]{PursuingStacks}. Directly he shows this under conditions on the categories \(i(a)\), for instance if each of them has a final object. By
+Theorem~\ref{thm:A} it holds for every weak test functor.
+
+\subsection{All natural transformations, and all topological spaces}\label{sec:center}
+
+Which endomorphisms does the identity functor have if one does not ask that they be invertible? For any category these endomorphisms form a
+commutative monoid, the \emph{center} of the category. In 2022 Brandenburg asked for the center of the homotopy category, for all topological
+spaces in the first place, but also for CW complexes, for compactly generated weak Hausdorff spaces and for pointed spaces \cite{MO435105}. He
+believed that it is trivial.
+
+For CW complexes Krause found an endomorphism that is not the identity \cite{MO435105}. For a space \(X\) let \(e_X\colon X\to\pi_0(X)\to X\) be
+the map that sends every connected component of \(X\) to one of its points. Its homotopy class does not depend on the choice of the points, and
+\(fe_X=e_Yf\) for every \(f\in[X,Y]\). So the \(e_X\) form an endomorphism \(e\) of the identity functor of \(\Ho\). It is not the identity,
+because \(e_{S^1}\) is constant. Krause also showed, with the help of the Hopf map \(S^3\to S^2\), that an endomorphism of the identity functor has the degree
+\(0\) or \(1\) on the circle. For a topological space whose path components are not open the map \(X\to\pi_0(X)\) is not continuous, and Tyrone remarked in the
+same discussion that for the category of all topological spaces he can show that an endomorphism is not constant on the circle.
+
+\begin{maintheorem}\label{thm:B}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{B:a} The identity functor of\/ \(\Ho\) has exactly two endomorphisms, \(1\) and \(e\).
+\item\label{B:b} Let \(\hTop\) be the category of all topological spaces and homotopy classes of continuous maps. Every equivalence \(\hTop\to\hTop\) is
+isomorphic to the identity functor, and the identity functor has no endomorphism besides the identity. The same holds for Hausdorff spaces, and for
+compactly generated weak Hausdorff spaces, in place of all topological spaces.
+\end{enumerate}
+\end{maintheorem}
+
+So the center is trivial for topological spaces in general, as Brandenburg expected, and it is not trivial for CW complexes. For pointed spaces there is in both cases one more
+endomorphism, the trivial one; for topological spaces we prove this if all points are closed (Theorems \ref{thm:C} and~\ref{thm:top}).
+
+Grothendieck's assumption is therefore not true in the stronger form that he put in parentheses. If one admits all natural
+transformations as morphisms, the category of the self-equivalences of \(\Ho\) is equivalent to the category with one object and the two arrows
+\(1\) and \(e=e^2\). For all topological spaces the assumption is true in the stronger form.
+
+\subsection{What was known}\label{sec:known}
+
+The question for which categories every self-equivalence is isomorphic to the identity functor goes back to Freyd. In 1964 he settled it for
+the categories of sets, of groups, of abelian groups and of topological spaces and continuous maps, where the answer is yes, and for the category of small categories,
+where one can also pass to the opposite categories \cite[Exercises 1-B to 1-G, pp.~28--33, with the author's correction of 1-D in the foreword of the reprint, p.~\(-22\)]{Freyd1964}.
+
+For spaces up to homotopy the corresponding statement follows from a universal property if one keeps more of the homotopy theory. The \(\infty\)-category of
+spaces is freely generated by the point under colimits \cite[Theorem~5.1.5.6]{LurieHTT}. A self-equivalence of it preserves colimits and the
+point, and is therefore equivalent to the identity, in an essentially unique way. In the language of Segal categories this is due to To\"en and
+Vezzosi \cite[Theorem~5.2.1]{ToenVezzosi2002} and to To\"en \cite[Corollary~3.5]{Toen2003}. Cisinski proved it for derivators \cite[Corollary~3.27]{Cisinski2008}. He
+states the assumption for all natural transformations, and for derivators it is true in this form. For the theory of \((\infty,n)\)-categories see
+\cite[Theorem~10.1]{BarwickSchommerPries2021}.
+
+These theorems do not apply to an equivalence of the category \(\Ho\) of which nothing else is known. Homotopy colimits are not determined
+by a universal property in \(\Ho\), so it is not clear that such an equivalence respects them, let alone that it comes from an equivalence of homotopy theories.
+Nor is \(\Ho\) generated by the point in a useful sense: there is no set of spaces that suffices to detect isomorphisms in \(\Ho\)
+\cite[Theorem~2.1]{ArlinChristensen2023}. For the category itself the assumption was recorded as unproved \cite{nLabHypothese}.
+
+\subsection{Other categories of spaces}\label{sec:other}
+
+Our proof also applies to smaller categories. Let \(\cC\) be one of the following full subcategories of \(\Ho\):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{C:all} the category \(\Ho\) itself;
+\item\label{C:kappa} the category of the spaces that have the homotopy type of a CW complex with fewer than \(\kappa\) cells, where \(\kappa\) is
+an infinite cardinal: for \(\kappa=\aleph_0\) the finite complexes, for \(\kappa=\aleph_1\) the countable ones;
+\item\label{C:n} the category of \emph{\(n\)-types}, that is, of the spaces \(X\) with \(\pi_i(X,x)=0\) for all \(i>n\) and \(x\in X\), where
+\(n\ge1\) is an integer.
+\end{enumerate}
+We write \(\cC^\con\) for the full subcategory of the nonempty connected spaces in \(\cC\). Furthermore \(\cC_*\) and \(\cC^\con_*\) are the
+categories of the spaces in \(\cC\) and in \(\cC^\con\) with a base point whose inclusion is a cofibration, and of pointed homotopy classes of
+pointed maps.
+
+\begin{maintheorem}\label{thm:C}
+Let \(\cD\) be one of the categories \(\cC\), \(\cC^\con\), \(\cC_*\) and \(\cC^\con_*\). Every equivalence \(\cD\to\cD\) is isomorphic to the
+identity functor, by exactly one isomorphism. The identity functor of \(\cD\) has exactly two endomorphisms, except for \(\cD=\cC_*\), where it
+has exactly three.
+\end{maintheorem}
+
+In \(\cC\) the endomorphisms are \(1\) and \(e\), in \(\cC^\con\) and in \(\cC^\con_*\) they are \(1\) and the trivial one, and in \(\cC_*\) they are
+\(1\), \(e\) and the trivial one.
+
+Case~\ref{C:n} belongs to another remark of Grothendieck's. In his theory one may replace the weak equivalences between small categories by any
+\emph{basic localizer} \(W\), a class of functors with similar formal properties, and he thinks it plausible that the assumption holds for all the
+localizations \(\mathrm{Hot}(W)\) that one obtains \cite[\S72, pp.~216--217]{PursuingStacks}. The functors that induce bijections on \(\pi_0\) and
+isomorphisms on the homotopy groups in degrees \(\le n\) form a basic localizer, and the corresponding category \(\mathrm{Hot}(W)\) is the category of
+\(n\)-types \cite[1.1.34, 1.3.2 and~2.1.2]{Maltsiniotis2005}. So the assumption holds for these.
+
+One can also ask for contravariant equivalences. There are none.
+
+\begin{maintheorem}\label{thm:D}
+None of the categories \(\cC\), \(\cC^\con\), \(\cC_*\) and \(\cC^\con_*\) is equivalent to its opposite.
+\end{maintheorem}
+
+\subsection{Spaces over a space}\label{sec:over-intro}
+
+For a space \(X\) let \(\HH(X)\) be the homotopy category of spaces over \(X\), or, what amounts to the same, of local systems of spaces on
+\(X\) (Section~\ref{sec:over}). The corresponding Segal category determines \(X\), by a theorem of To\"en and Vezzosi
+\cite[Corollary~5.2.2]{ToenVezzosi2002}. With the help of Theorem~\ref{thm:A} we show that the ordinary category is enough.
+
+\begin{maintheorem}\label{thm:E}
+Let \(X\) and \(Y\) be spaces. If the categories \(\HH(X)\) and \(\HH(Y)\) are equivalent, then \(X\) and \(Y\) are homotopy equivalent. More
+precisely, for every equivalence \(H\colon\HH(X)\to\HH(Y)\) there is a homotopy equivalence \(h\colon X\to Y\) such that \(H(T,f)\) is isomorphic to
+\((T,hf)\) for every space \(T\) and every map \(f\colon T\to X\).
+\end{maintheorem}
+
+\subsection{Categories in place of spaces}\label{sec:cat-intro}
+
+Let \(\hCat\) be the category of small categories and isomorphism classes of functors, and let \(\hCat_\infty\) be the homotopy category of small
+\(\infty\)-categories, whose morphisms are the equivalence classes of functors. The groupoids form a full subcategory of \(\hCat\) that is equivalent to the
+category of \(1\)-types, one of the categories in Theorem~\ref{thm:C}. In 2015 Campion asked for the self-equivalences of \(\hCat\), and he proved,
+after an argument of Schommer-Pries, that there are only the two obvious ones, the identity and the passage to opposite categories \cite{MO223424}. The same is
+true for \(\infty\)-categories.
+
+\begin{maintheorem}[for \(\hCat\): Campion and Schommer-Pries \cite{MO223424}]\label{thm:F}
+Every equivalence of the category \(\hCat\) with itself, and every equivalence of the category \(\hCat_\infty\) with itself, is isomorphic to exactly one of the
+functors \(C\mapsto C\) and \(C\mapsto C^\op\), by exactly one isomorphism. The identity functors of these two categories have no endomorphisms besides the identity.
+\end{maintheorem}
+
+For the \(\infty\)-category of small \(\infty\)-categories, in place of its homotopy category, this is a theorem of To\"en \cite[Th\'eor\`eme~6.3]{Toen2005}; see also
+\cite[Theorem~4.6.3]{AraGrothGutierrez2015}. The proof of Theorem~\ref{thm:F} is independent of the rest of the paper.
+
+\subsection{The idea of the proof}\label{sec:idea}
+
+The circle can be recognized in \(\Ho\): among the connected spaces it is the only one, apart from the contractible ones, that is a retract of every
+connected space which has an essential map to it. So an equivalence \(F\colon\Ho\to\Ho\) fixes the circle. Therefore it preserves simply
+connected spaces and aspherical spaces. The connected aspherical spaces form the category of groups and of conjugacy classes of homomorphisms,
+and most of the work is to show that this category has no self-equivalence besides the identity.
+
+In the category of groups and homomorphisms this is easy. A self-equivalence fixes \(\ZZ\), hence the underlying set \(\Hom(\ZZ,G)\) of a group
+\(G\), and transports the multiplication of \(F(G)\) to a second group structure on the set \(G\). As this second multiplication is natural
+in \(G\), it is given by a word \(m(a,b)\). Since the translations \(a\mapsto m(a,b)\) and \(b\mapsto m(a,b)\) are invertible, each of the letters \(a\) and \(b\)
+occurs just once in \(m\), and it follows that \(m=ab\) or \(m=ba\). In both cases \(F(G)\) is isomorphic to \(G\).
+
+In our category only the conjugacy classes of \(G\) are visible. We remove the ambiguity by \emph{marking} \(G\) with a homomorphism from a free
+group \(D\) of rank two whose image has a trivial centralizer. There are no conjugations left between marked groups, their underlying set is
+represented by the free product \(D*\ZZ\), and one can argue as before, with words whose coefficients lie in \(D\).
+
+Finally, by the theorem of Kan and Thurston every connected space \(X\) receives an acyclic map from an aspherical space \(BG\). Such a map makes
+\(X\) represent the functor of the maps from \(BG\) that are trivial on a certain normal subgroup of \(G\). So the isomorphism between \(F\) and
+the identity extends from aspherical spaces to all spaces.
+
+The proof of part~\ref{B:b} of Theorem~\ref{thm:B} is short and independent of this. We call a space \emph{pathless} if every path in it is constant. A homotopy
+class of maps to a pathless space is a single map and is determined by the images of the points. It follows easily that a self-equivalence of \(\hTop\) is the
+identity on pathless spaces. There are many of them, and every space is a quotient of one. We show that a compatible family of homotopy classes \(T\to Z\), one for
+every map \(T\to X\) from a pathless space, comes from exactly one homotopy class \(X\to Z\). For this we use test spaces. Such a space consists of a long well-ordered
+sequence of copies of one pathless space \(P\) with a quotient map \(P\to X\), and of end points, one for each point \(x\) of \(X\), to which all points over \(x\) converge. On
+most of the copies a map from the test space to \(Z\) must then be constant on the fibres of \(P\to X\), and so it defines a continuous map \(X\to Z\).
+
+\subsection{Origin of the results}\label{sec:origin}
+
+Theorem~\ref{thm:A}, Corollary~\ref{cor:localizations}, part~\ref{B:a} of Theorem~\ref{thm:B} and the first statement of Theorem~\ref{thm:E} were first proved by GPT-6 Astra in Chapter~26 of a book on
+Grothendieck's derivators \cite[Theorem~26.30, Corollary~26.38 and Theorem~26.35]{TomeVIB}. Another proof of Theorem~\ref{thm:A} and of
+part~\ref{B:a} of Theorem~\ref{thm:B}, by Claude Opus 5.6, is in the draft of its companion volume \cite[Theorem~13.2]{TomeVIA}. The proof given here is
+close to the first of these. Its steps are simpler, and apart from the given group \(G\) itself it uses only groups that have a finite classifying
+space. This is what makes it work for finite complexes. Part~\ref{B:b} of Theorem~\ref{thm:B}, Theorem~\ref{thm:C} for the categories other than \(\Ho\), Theorem~\ref{thm:D},
+the second statement of Theorem~\ref{thm:E} and Theorem~\ref{thm:F} are not in these books; for small categories Theorem~\ref{thm:F} is due to Campion and Schommer-Pries \cite{MO223424}. In Section~\ref{sec:end} we compare the proofs and collect some questions.
+
+The text was written by Claude Opus 5.6 at effort max; GPT-6 Astra worked in ChatGPT Pro mode. No human has checked it.
+
+\subsection*{Conventions}
+
+A morphism of \(\cC^\con\), \(\cC_*\) or \(\cC^\con_*\) is \emph{zero}, written \(0\), if it factors through the one-point space~\(\pt\), and an
+\emph{essential} map is one that is not zero. An object
+\(X\) is a \emph{retract} of \(Y\) if there are morphisms \(s\colon X\to Y\) and \(r\colon Y\to X\) with \(rs=1\). For a group \(G\) we denote by
+\(BG\) its classifying space, a connected space with the fundamental group \(G\) and a contractible universal covering. We write \(P_nX\) for the
+\(n\)-th Postnikov section of \(X\), so that \([P_nX,Y]=[X,Y]\) for every \(n\)-type \(Y\).
+
+\section{Groups and conjugacy classes of homomorphisms}\label{sec:groups}
+
+\subsection{The category \texorpdfstring{$\overline{\mathcal G}$}{G}}\label{sec:catG}
+
+For groups \(G\) and \(H\) let \([G,H]\) be the set of the homomorphisms \(G\to H\) up to conjugation in \(H\), and let \([f]\) be the class
+of~\(f\). Let \(\cG\) be a class of groups that is closed under isomorphism, contains the groups \(1\) and \(\ZZ\), and contains with a group \(G\) also
+\(G\times\ZZ\) and the free product \(G*\ZZ\). We denote by \(\cGo\) the category with the groups in \(\cG\) as objects and with the sets
+\([G,H]\) as sets of morphisms.
+
+The trivial group is a zero object of \(\cGo\), and the zero morphism \(0\in[G,H]\) is the class of the trivial homomorphism. For \(g\in G\) let
+\(\gamma_g\colon\ZZ\to G\) be the homomorphism with \(\gamma_g(1)=g\). The map \(g\mapsto[\gamma_g]\) identifies the set of the conjugacy
+classes of \(G\) with \([\ZZ,G]\).
+
+\begin{theorem}\label{thm:groups}
+Every equivalence \(F\colon\cGo\to\cGo\) is isomorphic to the identity functor, by exactly one isomorphism. The identity functor of \(\cGo\)
+has exactly two endomorphisms, \(1\) and \(0\).
+\end{theorem}
+
+For the category of all groups and homomorphisms it is an exercise in Freyd's book that every self-equivalence is isomorphic to the identity functor
+\cite[Exercise 1-F]{Freyd1964}, and for the free groups of finite rank and their homomorphisms it is a theorem of Mashevitzky, B.~Plotkin and
+E.~Plotkin \cite[Theorem~3.7]{MashevitzkyPlotkinPlotkin2002}. The method of transporting the operations of an algebra to operations that are given
+by words is due to B.~Plotkin and Zhitomirski \cite{PlotkinZhitomirski2006}. For the category of finite groups and conjugacy classes of homomorphisms
+the statement on the endomorphisms is due to Szymik \cite[Proposition~8.1]{Szymik2018}. The functor \(F\) gives us bijections between the
+conjugacy classes of \(G\) and those of \(F(G)\) for free, but these are not enough, because a group can have automorphisms that preserve every
+conjugacy class and are not inner \cite{Burnside1913}.
+
+In the rest of this section \(F\colon\cGo\to\cGo\) is an equivalence. It preserves zero objects and zero morphisms.
+
+\begin{lemma}\label{lem:first}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{first:Z} \(F(\ZZ)\cong\ZZ\).
+\item\label{first:inj} If \(f\) is an injective homomorphism, then the homomorphisms in the class \(F([f])\) are injective.
+\item\label{first:prod} The group \(G\times\ZZ\) is the product of \(G\) and \(\ZZ\) in \(\cGo\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{first:Z} We claim that a group \(G\) in \(\cG\) is isomorphic to \(\ZZ\) if and only if it is not trivial and is a retract, in \(\cGo\), of every
+\(H\) with \([H,G]\ne0\). Let \(f\colon H\to\ZZ\) be a homomorphism with the image \(d\ZZ\), \(d\ne0\). Then \(f=dg\) with a surjective
+homomorphism \(g\colon H\to\ZZ\), and an element \(h\) with \(g(h)=1\) gives a section of~\(g\). So \(\ZZ\) has the property. Conversely, if
+\(G\ne1\) has the property, then \(G\) is a retract of \(\ZZ\), because there is a nontrivial homomorphism \(\ZZ\to G\). So there are homomorphisms
+\(s\colon G\to\ZZ\) and \(r\colon\ZZ\to G\) for which \(rs\) is an inner automorphism. Hence \(s\) is injective and \(G\cong\ZZ\).
+
+\ref{first:inj} A homomorphism \(f\colon G\to H\) is injective if and only if \([f]\varphi\ne0\) for all \(\varphi\in[\ZZ,G]\) with
+\(\varphi\ne0\). By~\ref{first:Z} this property is preserved.
+
+\ref{first:prod} Two homomorphisms to \(G\times\ZZ\) are conjugate if and only if their components are.
+\end{proof}
+
+We fix an isomorphism \(\kappa\colon\ZZ\to F(\ZZ)\) in \(\cGo\).
+
+\subsection{Marked groups}\label{sec:marked}
+
+Let \(A\) be a group in \(\cG\). An \emph{\(A\)-marked group} is a pair \((G,j)\) of a group \(G\) in \(\cG\) and of a homomorphism \(j\colon A\to
+G\) such that \(1\) is the only element of \(G\) that commutes with all elements of \(j(A)\). A morphism \((G,j)\to(H,k)\) of \(A\)-marked groups is a
+homomorphism \(f\colon G\to H\) with \(fj=k\). Let \(\cM(A)\) be the category of \(A\)-marked groups.
+
+\begin{lemma}\label{lem:marked}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{marked:unique} Let \(j\colon A\to G\) be a homomorphism of groups in \(\cG\) and \((H,k)\) an \(A\)-marked group. Every
+\(\varphi\in[G,H]\) with \(\varphi[j]=[k]\) contains exactly one homomorphism \(f\) with \(fj=k\).
+\item\label{marked:test} Let \(i\colon A\to A\times\ZZ\) be the inclusion. A homomorphism \(j\colon A\to G\) of groups in \(\cG\) is a marking if and
+only if there is only one \(\varphi\in[A\times\ZZ,G]\) with \(\varphi[i]=[j]\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{marked:unique} There is such an \(f\), because one can conjugate any homomorphism in the class \(\varphi\). If \(f\) and \(g\mapsto
+hf(g)h^{-1}\) both have the property, then \(h\) commutes with \(k(A)\), so \(h=1\).
+
+\ref{marked:test} A class \(\varphi\) with \(\varphi[i]=[j]\) contains a homomorphism \(f\) whose restriction to \(A\) is~\(j\). It maps the generator of the factor
+\(\ZZ\) to an element \(z\) that commutes with \(j(A)\), and every such \(z\) occurs. If \(z\ne1\), then \(f\) is not conjugate to the homomorphism that belongs to
+\(z=1\), since the latter is trivial on the factor~\(\ZZ\). So there is exactly one \(\varphi\) if and only if \(1\) is the only element of \(G\) that commutes
+with~\(j(A)\).
+\end{proof}
+
+Let \(A'=F(A)\). For every homomorphism \(j\colon A\to G\) of groups in \(\cG\) we choose a homomorphism \(\hat\jmath\colon A'\to F(G)\) in the class
+\(F([j])\), and we choose \(\id_{A'}\) for \(j=\id_A\). By Lemma~\ref{lem:first} the functor \(F\) takes \(A\times\ZZ\) to the product of \(A'\) and
+\(\ZZ\), and it takes \([i]\), the morphism with the components \(1\) and \(0\), to the corresponding morphism for \(A'\). As \(F\) is fully faithful,
+Lemma~\ref{lem:marked}\ref{marked:test} shows that the pair \((F(G),\hat\jmath)\) is an \(A'\)-marked group if \((G,j)\) is an \(A\)-marked group. By
+Lemma~\ref{lem:marked}\ref{marked:unique} we obtain a fully faithful functor
+\begin{equation}\label{eq:hat}
+  \cM(A)\longrightarrow\cM(A'),\qquad(G,j)\longmapsto(F(G),\hat\jmath),\qquad f\longmapsto\hat f,
+\end{equation}
+where \(\hat f\) is the homomorphism in the class \(F([f])\) with \(\hat f\hat\jmath=\hat k\).
+
+\subsection{Adding a free generator}\label{sec:freegen}
+
+From now on \(D\) is the free group with the basis \(x,y\). An element of a free product \(D*L\) that commutes with \(x\) and with \(y\) lies in \(D\)
+and is therefore trivial. So \(D*L\) is marked by the inclusion of \(D\), whenever it belongs to \(\cG\). Let \(P=D*\langle a\rangle\) be the free
+group with the basis \(x,y,a\) and let \(\iota\colon D\to P\) be the inclusion. For every \(D\)-marked group \((G,j)\) the morphisms
+\((P,\iota)\to(G,j)\) correspond to the elements of \(G\), by \(f\mapsto f(a)\). The next lemma says that \((F(P),\hat\iota)\) plays the same
+role for \(A\)-marked groups, where \(A=F(D)\).
+
+The idea is as follows. The group \(P\) has a mapping property in \(\cGo\): every pair of morphisms \(D\to H\) and \(\ZZ\to H\) comes from a
+morphism \(P\to H\), although not from a unique one. So \(F(P)\) and \(A*\ZZ\) both have this property for \(A\) and \(\ZZ\), and there are morphisms between
+them in both directions. The composite of two such morphisms need not be the identity, but in \(P\) it is at least injective.
+
+\begin{lemma}\label{lem:freegen}
+Let \(A=F(D)\). There is an element \(a_0\in F(P)\) in the conjugacy class \(F([\gamma_a])\kappa\) such that the homomorphism
+\(A*\langle a\rangle\to F(P)\) that is \(\hat\iota\) on \(A\) and sends \(a\) to \(a_0\) is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+Let \(b_0\) be any element of the conjugacy class \(F([\gamma_a])\kappa\) of \(F(P)\). By the mapping property of \(P\) there is, for any
+homomorphisms \(A\to H\) and \(\ZZ\to H\) with \(H\) in \(\cG\), a homomorphism \(F(P)\to H\) whose composites with \(\hat\iota\) and with \(\gamma_{b_0}\) are conjugate to
+the given ones. We apply this to \(H=B=A*\langle a\rangle\). After a conjugation we obtain a homomorphism \(p\colon F(P)\to B\) such that
+\(p\hat\iota\) is the inclusion of \(A\) and \(p(b_0)=waw^{-1}\) for some \(w\in B\). Let \(s\colon B\to F(P)\) be the homomorphism with
+\(s|_A=\hat\iota\) and \(s(a)=b_0\).
+
+\emph{An endomorphism \(h\) of \(F(P)\) with \([h\hat\iota]=[\hat\iota]\) for which \(h(b_0)\) is conjugate to \(b_0\) is injective.} Indeed, as \(F\) is
+fully faithful, \([h]=F([u])\) for an endomorphism \(u\) of \(P\) with \([u\iota]=[\iota]\) and \([u\gamma_a]=[\gamma_a]\). We can choose \(u\) such that \(u|_D=\id\),
+and \(u(a)\) is conjugate to~\(a\). So \(u\) induces the identity on the abelianization \(P^\ab\cong\ZZ^3\). The group \(u(P)\) is
+free, it is generated by three elements, and it has the quotient \(\ZZ^3\). Hence it is free of rank three. A surjective homomorphism between
+free groups of the same finite rank is an isomorphism, so \(u\) is injective, and by Lemma~\ref{lem:first}\ref{first:inj} so is \(h\).
+
+This applies to \(sp\), since \(sp\hat\iota=\hat\iota\) and \(sp(b_0)=s(w)b_0s(w)^{-1}\). Hence \(p\) is injective, and \(F(P)\) is isomorphic to the
+subgroup \(R=p(F(P))\) of \(A*\langle a\rangle\), which contains \(A\) and \(waw^{-1}\). By Kurosh's theorem on the subgroups of free products
+\cite[Chapter~I, \S5.5, Theorem~14]{Serre1980}
+\[
+  R=A*\langle a'\rangle*R',\qquad a'=r\,waw^{-1}r^{-1}\ \text{ for some }r\in R.
+\]
+Indeed \(R\) acts on the tree of the free product \(A*\langle a\rangle\) with trivial stabilizers of the edges. Thus \(R\) is the free product of a free
+group and of the stabilizers of representatives of the \(R\)-orbits of vertices, where one representative can be prescribed. The groups \(A\) and
+\(\langle waw^{-1}\rangle\) are the stabilizers in \(R\) of two vertices in different orbits.
+
+The endomorphism of \(R\) that is the identity on \(A\) and on \(a'\) and trivial on \(R'\) corresponds, by \(p\), to an endomorphism \(h\) of
+\(F(P)\) with \(h\hat\iota=\hat\iota\) for which \(h(b_0)\) is conjugate to~\(b_0\). It is injective, so \(R'=1\). The element \(a_0=p^{-1}(a')\) is
+conjugate to \(b_0\) and has the required property.
+\end{proof}
+
+\subsection{The transported multiplication}\label{sec:mult}
+
+The following fact about free groups is well known; we include a proof.
+
+\begin{lemma}\label{lem:letter}
+Let \(\Phi\) be a free group with the basis \(S\sqcup\{a\}\), and let \(\tau\) be an automorphism of \(\Phi\) that fixes the elements of \(S\).
+Then \(\tau(a)=ua^{\pm1}v\) with \(u,v\in\langle S\rangle\).
+\end{lemma}
+
+\begin{proof}
+As \(\tau\) is surjective, \(\tau(a)\notin\langle S\rangle\). So \(\tau(a)=urv\) with \(u,v\in\langle S\rangle\) and a reduced word \(r\) that begins and
+ends with a letter \(a^{\pm1}\). We replace \(\tau\) by its composite with the automorphism \(a\mapsto u^{-1}av^{-1}\) that fixes~\(S\), and may
+assume that \(\tau(a)=r\). Write \(r=qtq^{-1}\) as a reduced word, with \(t\) cyclically reduced. For \(n\ne0\) the reduced form of \(r^n\) is \(qt^nq^{-1}\). It
+begins and ends with a letter \(a^{\pm1}\), and it contains at least as many letters \(a^{\pm1}\) as~\(r\).
+
+An element \(g\notin\langle S\rangle\) has the form \(g=w_0a^{n_1}w_1\cdots a^{n_l}w_l\) with \(l\ge1\), \(n_i\ne0\), \(w_i\in\langle S\rangle\), and
+\(w_i\ne1\) for \(0<i<l\). There is no cancellation in \(\tau(g)=w_0r^{n_1}w_1\cdots r^{n_l}w_l\). So \(\tau(g)\) contains at least as many letters
+\(a^{\pm1}\) as~\(r\). As \(a=\tau(g)\) for some \(g\), and \(g\notin\langle S\rangle\), the word \(r\) contains only one letter \(a^{\pm1}\), that is,
+\(r=a^{\pm1}\).
+\end{proof}
+
+\begin{proposition}\label{prop:beta}
+There are isomorphisms of groups \(\beta_G\colon G\to F(G)\), one for each \(D\)-marked group \((G,j)\), such that
+\(\beta_Hf=\hat f\beta_G\) for every morphism \(f\colon(G,j)\to(H,k)\) of \(D\)-marked groups.
+\end{proposition}
+
+\begin{proof}
+\emph{A bijection.} Let \((G,j)\) be a \(D\)-marked group. For \(g\in G\) let \(f_g\colon(P,\iota)\to(G,j)\) be the morphism with \(f_g(a)=g\), and put
+\(b_G(g)=\hat f_g(a_0)\in F(G)\). By Lemma~\ref{lem:freegen} the morphisms \((F(P),\hat\iota)\to(F(G),\hat\jmath)\) correspond to the elements of
+\(F(G)\), by \(f\mapsto f(a_0)\). Since the functor \eqref{eq:hat} is fully faithful, \(b_G\colon G\to F(G)\) is a bijection. For a morphism
+\(f\colon(G,j)\to(H,k)\) we have \(ff_g=f_{f(g)}\), and therefore
+\begin{equation}\label{eq:b-natural}
+  b_H(f(g))=\hat f(b_G(g)).
+\end{equation}
+The conjugacy class of \(b_G(g)\) is \(F([f_g])F([\gamma_a])\kappa=F([\gamma_g])\kappa\). In particular \(b_G(1)=1\).
+
+\emph{A second multiplication.} We transport the multiplication of \(F(G)\) to the set \(G\) and put
+\[
+  g\circ h=b_G^{-1}\bigl(b_G(g)b_G(h)\bigr)\qquad(g,h\in G).
+\]
+This is a group structure on the set \(G\) with the same neutral element \(1\). By \eqref{eq:b-natural} the morphisms of \(D\)-marked groups are also
+homomorphisms for the multiplication~\(\circ\). Let \(E=D*\langle a,b\rangle\) be the free group with the basis \(x,y,a,b\) and let \(m=a\circ
+b\in E\). For \(g,h\in G\) there is a morphism of \(D\)-marked groups \(E\to G\) with \(a\mapsto g\) and \(b\mapsto h\). So
+\begin{equation}\label{eq:word}
+  g\circ h=m(g,h),
+\end{equation}
+where \(m(g,h)\) is obtained from the word \(m\) by substituting \(g\) for \(a\), \(h\) for \(b\), and \(j(x)\), \(j(y)\) for \(x\), \(y\).
+
+\emph{We have \(m=ab\) or \(m=ba\).} Let \(\bar b\) be the inverse of \(b\) with respect to~\(\circ\). It belongs to the subgroup \(D*\langle b\rangle\) of
+\(E\), because the inclusion of this subgroup is a morphism of \(D\)-marked groups. Let \(\tau\) and \(\tau'\) be the endomorphisms of the group
+\(E\) that fix \(x\), \(y\), \(b\) and send \(a\) to \(a\circ b\) and to \(a\circ\bar b\) respectively. They fix \(\bar b\), and they are homomorphisms
+for~\(\circ\). So \(\tau\tau'(a)=(a\circ b)\circ\bar b=a\) and \(\tau'\tau(a)=(a\circ\bar b)\circ b=a\), and \(\tau\) is an automorphism of \(E\). By
+Lemma~\ref{lem:letter} the reduced word \(m=\tau(a)\) contains exactly one letter \(a^{\pm1}\). In the same way, with the translations on the
+other side, it contains exactly one letter \(b^{\pm1}\). So
+\[
+  m=c_0a^{\varepsilon}c_1b^{\delta}c_2\quad\text{or}\quad m=c_0b^{\delta}c_1a^{\varepsilon}c_2,\qquad c_0,c_1,c_2\in D,\ \varepsilon,\delta\in\{1,-1\}.
+\]
+By \eqref{eq:word} we have \(m(a,1)=a\circ1=a\) and \(m(1,b)=1\circ b=b\). In the first case this means that \(c_0a^\varepsilon c_1c_2=a\) and
+\(c_0c_1b^\delta c_2=b\), hence \(\varepsilon=\delta=1\) and \(c_0=c_1=c_2=1\). So \(m=ab\), and in the second case \(m=ba\).
+
+\emph{Conclusion.} If \(m=ab\), then \(b_G\) is an isomorphism of groups for every \(D\)-marked group, and we put \(\beta_G=b_G\). If \(m=ba\), then
+\(b_G\) is an anti-isomorphism for every \(D\)-marked group, and we put \(\beta_G(g)=b_G(g^{-1})\). In both cases the assertion follows
+from~\eqref{eq:b-natural}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:groups}: the isomorphism}\label{sec:groups-existence}
+
+The group \(D\) is marked by \(\id_D\). A marking \(j\colon D\to G\) is a morphism \((D,\id_D)\to(G,j)\) of \(D\)-marked groups, and the functor
+\eqref{eq:hat} sends it to \(\hat\jmath\). So Proposition~\ref{prop:beta} gives
+\begin{equation}\label{eq:beta-marking}
+  \beta_Gj=\hat\jmath\beta_D .
+\end{equation}
+
+For a group \(G\) in \(\cG\) we consider \(G*D\), marked by the inclusion \(i_G\) of \(D\), and the homomorphism \(q_G\colon G*D\to G\) that is the
+identity on \(G\) and trivial on~\(D\). A homomorphism on \(G*D\) that is trivial on \(D\) factors through \(q_G\), and since \(q_G\) is
+surjective,
+\begin{equation}\label{eq:quotient}
+\begin{minipage}{.82\linewidth}
+composition with \([q_G]\) is a bijection from \([G,H]\) to the set of all \(\psi\in[G*D,H]\) with \(\psi[i_G]=0\), for every \(H\) in \(\cG\).
+\end{minipage}
+\end{equation}
+In particular \([q_G]\) is an epimorphism of \(\cGo\). As \(F\) is an equivalence, \(F([q_G])\) has the same property with respect to \(F([i_G])\). By
+\eqref{eq:beta-marking} we have \([\beta_{G*D}][i_G]=F([i_G])[\beta_D]\), and \([\beta_D]\) is an isomorphism. So a morphism \(\psi\) on \(F(G*D)\)
+satisfies \(\psi F([i_G])=0\) if and only if \(\psi[\beta_{G*D}][i_G]=0\). Hence \([q_G]\) and
+\(F([q_G])[\beta_{G*D}]\) are both universal among the morphisms on \(G*D\) whose composite with \([i_G]\) is zero, and there is a unique
+isomorphism \(\theta_G\colon G\to F(G)\) in \(\cGo\) with
+\begin{equation}\label{eq:theta}
+  \theta_G[q_G]=F([q_G])[\beta_{G*D}].
+\end{equation}
+
+Let \(f\colon G\to H\) be a homomorphism of groups in \(\cG\). The homomorphism \(f*\id\colon G*D\to H*D\) is a morphism of \(D\)-marked groups,
+and \(q_H(f*\id)=fq_G\). So
+\[
+\begin{aligned}
+  \theta_H[f][q_G]&=\theta_H[q_H][f*\id]=F([q_H])[\beta_{H*D}][f*\id]\\
+  &=F([q_H])F([f*\id])[\beta_{G*D}]=F([f])F([q_G])[\beta_{G*D}]=F([f])\theta_G[q_G].
+\end{aligned}
+\]
+As \([q_G]\) is an epimorphism, \(\theta_H[f]=F([f])\theta_G\). The \(\theta_G\) form an isomorphism from the identity functor to~\(F\).
+
+\subsection{Proof of Theorem~\ref{thm:groups}: the endomorphisms of the identity}\label{sec:groups-center}
+
+Let \(z\) be an endomorphism of the identity functor of \(\cGo\), with the components \(z_G\in[G,G]\). Then \(z_\ZZ\) is the multiplication by an
+integer \(n\). As \(z\) is natural with respect to the homomorphisms \(\gamma_g\), the homomorphisms in the class \(z_G\) send every \(g\in G\) to a
+conjugate of \(g^n\). If \(n=0\), then \(z=0\). We assume that \(n\ne0\) and show that \(z=1\). The argument is Bergman's, who used it to show that the inner
+automorphisms of a group \(G\) are the only automorphisms of \(G\) that extend functorially to all groups under \(G\) \cite[Theorem~1 and
+Corollary~3]{Bergman2012}. We have to pass from classes to homomorphisms first.
+
+Let \(\zeta\colon D\to D\) be a homomorphism in the class \(z_D\). It induces the multiplication by \(n\) on \(D^\ab\cong\ZZ^2\), so \(\zeta(x)\) and \(\zeta(y)\) do not
+commute with each other. In a free group the centralizer of an element \(\ne1\) is cyclic. So \(1\) is the only element of the free group \(E=D*\langle a,b\rangle\)
+that commutes with \(\zeta(x)\) and \(\zeta(y)\), and \(E\) is marked by \(\zeta\colon D\to D\subset E\). Since \(z\) is natural with respect to the
+inclusion of \(D\), Lemma~\ref{lem:marked}\ref{marked:unique} shows that the class \(z_E\) contains exactly one homomorphism \(\zeta_E\) whose restriction
+to \(D\) is~\(\zeta\). Let \(f\) be an endomorphism of \(E\) that fixes the elements of \(D\). The homomorphisms \(f\zeta_E\) and \(\zeta_Ef\) belong to the same class
+\([f]z_E=z_E[f]\), and both have the restriction \(\zeta\) to \(D\). By the same lemma
+\begin{equation}\label{eq:zeta}
+  f\zeta_E=\zeta_Ef .
+\end{equation}
+
+Let \(w=\zeta_E(a)\). If we apply \eqref{eq:zeta} to the endomorphism \(f\) with \(f(a)=a\) and \(f(b)=1\), we see that \(w=f(w)\), so \(w=w(a)\) belongs to
+\(D*\langle a\rangle\). If we apply it to the endomorphisms with \(f(a)=t\), we see that \(\zeta_E(t)=w(t)\) for every \(t\in E\). In particular
+\begin{equation}\label{eq:wab}
+  w(ab)=w(a)w(b).
+\end{equation}
+Let \(w(a)=c_0a^{\varepsilon_1}c_1\cdots a^{\varepsilon_l}c_l\) be the reduced form, with \(c_i\in D\) and \(\varepsilon_i\in\{1,-1\}\). On the right of
+\eqref{eq:wab} only \(c_l\) and \(c_0\) can cancel, and all letters \(a^{\pm1}\) stand before all letters \(b^{\pm1}\). On the left we have the word
+\(c_0(ab)^{\varepsilon_1}c_1\cdots(ab)^{\varepsilon_l}c_l\), which is reduced. If \(l\ge2\), or if \(l=1\) and \(\varepsilon_1=-1\), then some letter
+\(b^{\pm1}\) stands before some letter \(a^{\pm1}\) in it, which is impossible. If \(l=0\), then \(c_0=c_0^2\), hence \(w=1\) and \(\zeta_E\) is trivial, in
+contradiction to \(n\ne0\). So \(w(a)=c_0ac_1\), and \eqref{eq:wab} gives \(c_1c_0=1\). Therefore
+\[
+  \zeta_E(t)=c_0tc_0^{-1}\quad\text{for all }t\in E,\qquad z_E=1,\qquad z_D=1 .
+\]
+
+Now let \(G\) be any group in \(\cG\). Since \(z_{G*D}[i_G]=[i_G]z_D=[i_G]\), the class \(z_{G*D}\) contains a homomorphism \(\zeta'\) with
+\(\zeta'i_G=i_G\). For \(g\in G*D\) let \(f\colon E\to G*D\) be the homomorphism that is \(i_G\) on \(D\) and has \(f(a)=g\) and \(f(b)=1\). Then
+\(\zeta'f\) and \(f\) belong to the same class \(z_{G*D}[f]=[f]z_E=[f]\) and agree on~\(D\). So \(\zeta'f=f\) and \(\zeta'(g)=g\). Hence \(z_{G*D}=1\),
+and \(z_G[q_G]=[q_G]z_{G*D}=[q_G]\) gives \(z_G=1\).
+
+So \(1\) and \(0\) are the only endomorphisms of the identity functor, and \(1\) is its only automorphism. Two isomorphisms from
+the identity functor to \(F\) differ by an automorphism of the identity functor, so they are equal. This completes the proof of
+Theorem~\ref{thm:groups}.\qed
+
+\section{From groups to spaces}\label{sec:spaces}
+
+\subsection{The circle}\label{sec:circle}
+
+Let \(\cC\) be one of the categories \ref{C:all}--\ref{C:n} of Section~\ref{sec:other}. In this subsection \(\cD\) is one of the categories \(\cC^\con\) and
+\(\cC^\con_*\), and we write \([X,Y]\) for the set of morphisms in \(\cD\) in both cases. The space \(\pt\) is a zero object of \(\cD\).
+
+\begin{proposition}\label{prop:circle}
+An object \(X\) of \(\cD\) is isomorphic to \(S^1\) if and only if it is not a zero object and is a retract of every object \(Y\) of \(\cD\) with
+\([Y,X]\ne0\).
+\end{proposition}
+
+\begin{proof}
+For \(Y\) in \(\cD\) we have \([Y,S^1]=H^1(Y;\ZZ)=\Hom(\pi_1(Y),\ZZ)\). Let \(f\in[Y,S^1]\) be different from \(0\), and let \(d\ZZ\) be the image of
+\(\pi_1(Y)\) in \(\ZZ=\pi_1(S^1)\), \(d\ne0\). Then
+\begin{equation}\label{eq:strong}
+  f=dg,\quad\text{where }g\in[Y,S^1]\text{ has a section }S^1\to Y,
+\end{equation}
+because \(g\) is surjective on fundamental groups. So \(S^1\) is a retract of~\(Y\).
+
+Conversely, let \(X\) have the property. By Whitehead's theorem \(\pi_k(X)\ne0\) for some \(k\ge1\). Let \(S\) be the sphere \(S^k\) or, in
+case~\ref{C:n}, where \(k\le n\), the space \(P_nS^k\). There is an essential map \(S\to X\), so \(X\) is a retract of \(S\), by \(s\colon X\to S\)
+and \(r\colon S\to X\) with \(rs=1\). The set \([S,S]\) is identified with \(\ZZ\) by the degree. The degree of the idempotent \(sr\) is \(0\) or
+\(1\). It is not \(0\), since \(rsrs=1\ne0\). Hence \(sr=1\) and \(X\cong S\).
+
+It remains to show that \(S\) does not have the property if \(k\ge2\). We give an essential map \(T\to S\) with \(\pi_k(T)=0\); then \(S\) is not a retract
+of~\(T\). Since \(\pi_{k+1}(S^k)\ne0\), we can take \(T=S^{k+1}\), or \(T=P_nS^{k+1}\) in case~\ref{C:n} if \(k<n\). There remains
+the case~\ref{C:n} with \(k=n\ge2\), where \(S=K(\ZZ,n)\). We take \(T=K(\ZZ/2,n-1)\). The fundamental class in \(H^{n-1}(T;\ZZ/2)\) is not the
+reduction of a class in \(H^{n-1}(T;\ZZ)=0\), so its Bockstein in \(H^n(T;\ZZ)=[T,S]\) is not zero.
+\end{proof}
+
+\begin{corollary}\label{cor:aspherical}
+Every equivalence \(F\colon\cD\to\cD\) satisfies \(F(S^1)\cong S^1\), and it sends aspherical spaces to aspherical spaces.
+\end{corollary}
+
+\begin{proof}
+The first statement is clear. A space \(X\) in \(\cD\) is simply connected if and only if \([S^1,X]=0\). It is aspherical if and only if
+\([Y,X]=0\) for all simply connected \(Y\) in \(\cD\). Indeed, a map from a simply connected space to an aspherical one lifts to the universal
+covering, which is contractible. Conversely, if \(\pi_k(X)\ne0\) for some \(k\ge2\), then there is an essential map from \(S^k\), or from
+\(P_nS^k\) in case~\ref{C:n}, to~\(X\).
+\end{proof}
+
+Let \(\cG\) be the class of the groups \(G\) for which \(BG\) belongs to~\(\cC\). It contains \(1\) and \(\ZZ\), and with \(G\) it contains
+\(G\times\ZZ\) and \(G*\ZZ\), since \(B(G\times\ZZ)=BG\times S^1\) and \(B(G*\ZZ)=BG\vee S^1\). The functor \(G\mapsto BG\) is an equivalence from the
+category \(\cGo\) of Section~\ref{sec:groups} to the full subcategory of the aspherical spaces in \(\cC^\con\)
+\cite[Proposition~1B.9, p.~90]{Hatcher2002}. So we can apply Theorem~\ref{thm:groups}: for every equivalence \(F\colon\cC^\con\to\cC^\con\) there are
+isomorphisms
+\begin{equation}\label{eq:theta-asph}
+  \theta_W\colon W\longrightarrow F(W)\qquad(W\in\cC^\con\text{ aspherical}),
+\end{equation}
+natural with respect to all maps between aspherical spaces in \(\cC^\con\).
+
+\subsection{Acyclic maps}\label{sec:acyclic}
+
+A map \(p\colon W\to X\) of connected spaces is \emph{acyclic} if its homotopy fibre has the integral homology of a point. Equivalently, \(p\) induces
+isomorphisms \(H_*(W;p^*M)\to H_*(X;M)\) for all local systems \(M\) of abelian groups on \(X\) \cite{HausmannHusemoller1979}. Then \(\pi_1(W)\to\pi_1(X)\)
+is surjective.
+
+\begin{lemma}\label{lem:acyclic}
+Let \(p\colon W\to X\) be an acyclic map of connected spaces, let \(N\) be the kernel of \(\pi_1(W)\to\pi_1(X)\), and let \(Y\) be a space. The map
+\(\Map(X,Y)\to\Map(W,Y)\) given by \(p\) is a homotopy equivalence from \(\Map(X,Y)\) to the union of those components of \(\Map(W,Y)\) that consist of the
+maps \(W\to Y\) which are trivial on~\(N\).
+\end{lemma}
+
+This is well known, see \cite[Lemma~3.4]{Raptis2019}. (One may assume that \(p\) is the inclusion of a subcomplex and that all cells of \(X\) outside
+\(W\) have dimension at least~\(2\). A map \(W\to Y\) extends to the \(2\)-cells if it is trivial on \(N\). The obstructions to all further
+extensions, of maps and of their homotopies, lie in groups \(H^{i+1}(X,W;\pi_i(Y))\) or \(H^{j}(X,W;\pi_i(Y))\), \(i\ge2\), \(j\le i\), with local coefficients,
+and these groups are zero.) If \(Y\) is connected, there is just one constant class, and we obtain for homotopy classes:
+\begin{equation}\label{eq:represent}
+\begin{minipage}{.82\linewidth}
+The map \(p^*\colon[X,Y]\to[W,Y]\) is injective. Its image consists of the \(\psi\in[W,Y]\) with \(\psi\gamma=0\) for all \(\gamma\in[S^1,W]\) with
+\(p\gamma=0\).
+\end{minipage}
+\end{equation}
+In particular \(p\) is an epimorphism of \(\cC^\con\), if it belongs to
+\(\cC^\con\). The second fact that we need is the theorem of Kan and Thurston \cite{KanThurston1976}, in a form that includes finite
+complexes and subcomplexes. For finite complexes it is due to Baumslag, Dyer and Heller \cite{BaumslagDyerHeller1980}.
+
+\begin{theorem}[{\cite[Theorem~A and Section~5]{Leary2013}}]\label{thm:KT}
+Let \(K\) be a simplicial complex. There are a CW complex \(T_K\), a map \(t_K\colon T_K\to K\), and for every subcomplex \(L\) of \(K\) a subcomplex
+\(T_L\) of \(T_K\) with \(t_K(T_L)\subset L\), such that the following holds. If \(L\) is connected, then \(T_L\) is connected and aspherical, and
+\(t_K\colon T_L\to L\) is acyclic. If \(L'\subset L\), then \(T_{L'}\subset T_L\). If \(K\) is finite, then so is \(T_K\), and if \(K\) is infinite, then \(T_K\) does not
+have more cells than~\(K\).
+\end{theorem}
+
+Leary's \(T_K\) are locally \(\mathrm{CAT}(0)\) cubical complexes, hence aspherical. The last statement follows from the one on finite complexes, as
+\(T_K\) is the union of the \(T_L\) for the finite subcomplexes~\(L\). Every space \(X\) in \(\cC\) is homotopy equivalent to a simplicial complex
+\(K\) \cite[Theorem~2C.5, p.~182]{Hatcher2002}, with fewer than \(\kappa\) simplices in case~\ref{C:kappa}, by the same construction. So \(T_K\) belongs to \(\cC\) if \(X\) is connected, and \(X\) receives an acyclic map
+from an aspherical space in \(\cC^\con\).
+
+\subsection{Extension from aspherical spaces}\label{sec:extension}
+
+We use the following lemma three times. In the first application \(P\) is the identity functor of \(\cC^\con\) and \(P'\) is a self-equivalence.
+
+\begin{lemma}\label{lem:extension}
+Let \(P\) and \(P'\) be functors from \(\cC^\con\) to a category \(\mathcal E\), and let morphisms \(\theta_W\colon P(W)\to P'(W)\) be given for the
+aspherical spaces \(W\) in \(\cC^\con\), natural with respect to all maps between them. Suppose that for every acyclic map \(p\colon W\to X\) in
+\(\cC^\con\) with \(W\) aspherical
+\begin{equation}\label{eq:star}
+\begin{minipage}{.82\linewidth}
+\(P(p)\) is an epimorphism, and there is a morphism \(\theta_p\colon P(X)\to P'(X)\) with \(\theta_pP(p)=P'(p)\theta_W\).
+\end{minipage}
+\end{equation}
+Then \(\theta_p\) depends only on \(X\), and the morphisms \(\theta_X=\theta_p\) form a natural transformation \(P\to P'\). It is the only one that
+extends the given~\(\theta_W\).
+\end{lemma}
+
+\begin{proof}
+Let \(p\colon W\to X\) be as above, let \(V\) be another aspherical space in \(\cC^\con\), and let \(g\in[V,X]\) be arbitrary. We show that
+\begin{equation}\label{eq:any-g}
+  \theta_pP(g)=P'(g)\theta_V .
+\end{equation}
+By simplicial approximation we may assume that \(W\), \(V\) and \(X\) are simplicial complexes, with fewer than \(\kappa\) simplices in case~\ref{C:kappa}, and that \(p\)
+and \(g\) are simplicial maps. Let \(K\) be the simplicial mapping cylinder of \((p,g)\colon W\sqcup V\to X\). It is homotopy equivalent to \(X\) and contains \(W\)
+and \(V\) as disjoint subcomplexes. By Theorem~\ref{thm:KT} we have a commutative diagram in \(\cC^\con\)
+\[
+\begin{tikzcd}
+T_W\arrow[r,"i"]\arrow[d,"u"'] & T_K\arrow[d,"t"] & T_V\arrow[l,"i'"']\arrow[d,"v"]\\
+W\arrow[r,"p"'] & X & V\arrow[l,"g"]
+\end{tikzcd}
+\]
+in which \(i\) and \(i'\) are the inclusions, \(u\), \(t\) and \(v\) are acyclic, and the spaces in the first row are aspherical. By \eqref{eq:star} for
+\(t\) there is a morphism \(\theta_t\) with \(\theta_tP(t)=P'(t)\theta_{T_K}\). Hence
+\[
+\begin{aligned}
+  \theta_tP(p)P(u)&=\theta_tP(t)P(i)=P'(t)\theta_{T_K}P(i)=P'(t)P'(i)\theta_{T_W}\\
+  &=P'(p)P'(u)\theta_{T_W}=P'(p)\theta_WP(u).
+\end{aligned}
+\]
+As \(P(u)\) is an epimorphism, \(\theta_tP(p)=P'(p)\theta_W=\theta_pP(p)\), and as \(P(p)\) is an epimorphism, \(\theta_t=\theta_p\). The same computation
+with \(g\), \(v\) and \(i'\) in place of \(p\), \(u\) and \(i\) gives \(\theta_tP(g)=P'(g)\theta_V\). This is~\eqref{eq:any-g}.
+
+If \(g\) is also acyclic, then \eqref{eq:any-g} says that \(\theta_g=\theta_p\). So \(\theta_X=\theta_p\) is well defined, and for aspherical \(X\) it is
+the given morphism, as one sees with \(p=\id\). For \(f\in[X,Y]\) and an acyclic \(p\colon W\to X\) as above we apply \eqref{eq:any-g} to \(fp\in[W,Y]\) and obtain
+\[
+  \theta_YP(f)P(p)=P'(fp)\theta_W=P'(f)P'(p)\theta_W=P'(f)\theta_XP(p),
+\]
+so \(\theta_YP(f)=P'(f)\theta_X\). The uniqueness is clear, because the \(P(p)\) are epimorphisms.
+\end{proof}
+
+In the original theorem of Kan and Thurston \(T_X\) is a functor of the pointed space \(X\) and \(T_X\to X\) is natural. For \(\cC=\Ho\) this gives the diagram in the proof at once, without the mapping cylinder.
+
+\subsection{Proof of Theorem~\ref{thm:A} and of part~\ref{B:a} of Theorem~\ref{thm:B}}\label{sec:proofAB}
+
+We prove Theorem~\ref{thm:C} for \(\cC^\con\) and for \(\cC\); for \(\cC=\Ho\) this contains Theorem~\ref{thm:A} and part~\ref{B:a} of Theorem~\ref{thm:B}.
+
+\emph{Connected spaces.} Let \(F\) be a self-equivalence of \(\cC^\con\), and let \(\theta_W\) be the isomorphisms \eqref{eq:theta-asph}. We apply
+Lemma~\ref{lem:extension} to \(P=\id\) and \(P'=F\). Let \(p\colon W\to X\) be acyclic with \(W\) aspherical, and let \(\gamma\in[S^1,W]\) with
+\(p\gamma=0\). Then
+\[
+  F(p)\theta_W\gamma=F(p)F(\gamma)\theta_{S^1}=F(p\gamma)\theta_{S^1}=0 .
+\]
+By \eqref{eq:represent} the condition \eqref{eq:star} is satisfied. So we obtain a natural transformation \(\theta\colon\id\to F\) that extends the
+given~\(\theta_W\). In the same way we can extend the \(\theta_W^{-1}\) to a natural transformation \(F\to\id\), because \(F(p)\) has the property
+\eqref{eq:represent} with respect to the classes \(F(\gamma)\), \(\gamma\in[S^1,W]\), \(p\gamma=0\). By the uniqueness in
+Lemma~\ref{lem:extension} the two extensions are inverse to each other. So \(\theta\) is an isomorphism.
+
+Let \(z\) be an endomorphism of the identity functor of \(\cC^\con\). On the aspherical spaces it is \(1\) or \(0\) by Theorem~\ref{thm:groups}, and it is
+then \(1\) or \(0\) on all of \(\cC^\con\) by the uniqueness in Lemma~\ref{lem:extension}.
+
+\emph{All spaces.} Let \(F\) be a self-equivalence of \(\cC\). It preserves the terminal object \(\pt\), the set \([\pt,X]=\pi_0(X)\), and therefore the
+connected spaces. So \(F\) restricts to a self-equivalence of \(\cC^\con\), and we have an isomorphism \(\theta_X\colon X\to F(X)\) for connected~\(X\),
+natural in \(X\). An arbitrary space \(X\) in \(\cC\) is the coproduct in \(\cC\) of its components \(X_i\), with inclusions \(\inn_i\), and \(F(X)\) is the coproduct of
+the \(F(X_i)\). So there is a unique isomorphism \(\theta_X\colon X\to F(X)\) with \(\theta_X\inn_i=F(\inn_i)\theta_{X_i}\) for all~\(i\). A map from a
+connected space to \(Y\) factors through a component of \(Y\). Therefore these \(\theta_X\) are natural for all maps.
+
+Let \(z\) be an endomorphism of the identity functor of \(\cC\). On connected spaces it is \(1\) or \(0\), and \(z_X\inn_i=\inn_iz_{X_i}\) for the components
+\(X_i\) of an arbitrary space~\(X\). So \(z=1\) or \(z=e\). As \(e\) is not an automorphism, the isomorphism from the identity functor to \(F\) is
+unique.\qed
+
+\section{Pointed spaces}\label{sec:pointed}
+
+\subsection{Connected pointed spaces}\label{sec:pointed-connected}
+
+Let \(F\) be a self-equivalence of \(\cC^\con_*\). By Corollary~\ref{cor:aspherical} it preserves the circle and the aspherical spaces. The full
+subcategory of the aspherical spaces is now equivalent to the category of the groups in \(\cG\) and of all homomorphisms between them. The elements of
+the groups are visible, no marking is needed, and the argument of Section~\ref{sec:groups} becomes short. Let \(\kappa\colon S^1\to F(S^1)\) be an
+isomorphism. For aspherical \(W\) the bijection
+\[
+  \pi_1(W)=[S^1,W]_*\longrightarrow[S^1,F(W)]_*=\pi_1(F(W)),\qquad g\longmapsto F(g)\kappa,
+\]
+is natural in \(W\) and sends \(1\) to~\(1\). The multiplication of \(\pi_1(F(W))\) corresponds to a second multiplication on the set \(\pi_1(W)\), which is
+given by a word \(m\) in the free group with the basis \(a,b\). By the proof of Proposition~\ref{prop:beta}, with the trivial group in place of \(D\), we have
+\(m=ab\) or \(m=ba\). So \(g\mapsto F(g)\kappa\) or \(g\mapsto F(g^{-1})\kappa\) defines isomorphisms \(\pi_1(W)\cong\pi_1(F(W))\) that are natural in \(W\), and we obtain natural
+isomorphisms \(\theta_W\colon W\to F(W)\) for the aspherical spaces \(W\) in \(\cC^\con_*\). An endomorphism of the identity functor is given on the
+aspherical spaces by \(g\mapsto g^n\) with an integer \(n\), and \((ab)^n=a^nb^n\) holds in the free group only for \(n=0\) and \(n=1\).
+
+The passage to all spaces is the same as in Section~\ref{sec:spaces}. Lemma~\ref{lem:acyclic} holds for spaces of pointed maps as well, as one sees by
+comparing the fibres of the evaluation at the base points. In the proof of Lemma~\ref{lem:extension} one takes the mapping cylinder \(K\) of
+\((p,g)\colon W\vee V\to X\). It contains \(W\) and \(V\) as subcomplexes that have the base point in common, and one chooses a base point of \(T_K\) in the subcomplex
+\(T_{\pt}\subset T_W\cap T_V\). This proves Theorem~\ref{thm:C} for~\(\cC^\con_*\).
+
+\subsection{All pointed spaces}\label{sec:pointed-all}
+
+For a space \(Z\) let \(Z_+\) be the pointed space \(Z\sqcup\{\pt\}\).
+
+\begin{lemma}\label{lem:S0}
+An object \(X\) of \(\cC_*\) is isomorphic to \(S^0\) if and only if it is not a zero object and is a retract of every object \(Y\) of \(\cC_*\) with
+\([Y,X]_*\ne0\).
+\end{lemma}
+
+\begin{proof}
+A morphism \(Y\to S^0\) that is not zero maps some point of \(Y\) to the second point of \(S^0\), and this point gives a section \(S^0\to Y\). Conversely,
+let \(X\) have the property. If \(X\) were connected, then every morphism \(X\to X_+\) would be zero. But \(X\) is a retract of \(X_+\), because the morphism \(X_+\to
+X\) that is the identity on \(X\) is not zero. So \(X\) is not connected, there is a morphism \(S^0\to X\) that is not zero, and \(X\) is a retract of \(S^0\).
+As \(X\) is not a zero object, \(X\cong S^0\).
+\end{proof}
+
+Let \(F\) be a self-equivalence of \(\cC_*\). Then \(F(S^0)\cong S^0\), by a unique isomorphism. So \(F\) preserves the pointed set
+\([S^0,X]_*=\pi_0(X)\), naturally in~\(X\). It follows that \(F\) preserves
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the connected spaces;
+\item the objects of the form \(Z_+\) with \(Z\) in \(\cC\), since these are the \(X\) with \([Y,X]_*=0\) for all connected~\(Y\);
+\item the morphisms \(Z_+\to Z'_+\) that come from a map \(Z\to Z'\), since these are the morphisms whose composite with every nonzero \(S^0\to Z_+\) is
+nonzero.
+\end{enumerate}
+Hence \(F\) induces a self-equivalence of \(\cC^\con_*\), and by \(Z\mapsto Z_+\) a self-equivalence of~\(\cC\). By what we have proved there are unique isomorphisms
+\(\theta_Y\colon Y\to F(Y)\) for connected pointed \(Y\), natural with respect to pointed maps, and unique isomorphisms \(\theta_{Z_+}\colon
+Z_+\to F(Z_+)\) for \(Z\) in \(\cC\), natural with respect to the maps \(Z\to Z'\).
+
+These two families fit together. For a connected pointed space \(Y\) let \(u_Y\colon Y_+\to Y\) be the morphism that is the identity on~\(Y\). We claim
+that
+\begin{equation}\label{eq:fit}
+  \theta_Yu_Y=F(u_Y)\theta_{Y_+}.
+\end{equation}
+Morphisms \(Y_+\to Y\) in \(\cC_*\) are the same as elements of \([Y,Y]\), without base points. Let \(\delta_Y\in[Y,Y]\) be the element that corresponds to
+\(\theta_Y^{-1}F(u_Y)\theta_{Y_+}\). For a pointed map \(f\colon Y\to Y'\) we have \(fu_Y=u_{Y'}f_+\), and the naturality of both families gives
+\(f\delta_Y=\delta_{Y'}f\) in \([Y,Y']\). Every class in \([Y,Y']\) contains a pointed map. So the \(\delta_Y\) do not depend on the base points, and they
+form an endomorphism of the identity functor of~\(\cC^\con\). It is \(1\) or \(0\), and it is not \(0\), because \(u_{S^1}\ne0\) and hence
+\(F(u_{S^1})\ne0\). This proves~\eqref{eq:fit}.
+
+Every object \(X\) of \(\cC_*\) is the coproduct in \(\cC_*\) of its base component \(X_0\) and of \((X\setminus X_0)_+\), and \(F\) preserves coproducts. So the
+two families define an isomorphism \(\theta_X\colon X\to F(X)\). It is natural for morphisms \(Y\to X\) with \(Y\) connected, since they land in
+\(X_0\). A morphism \(Z_+\to X\) with \(Z\) connected either comes from a map \(Z\to X\setminus X_0\), or it is a composite \(Z_+\to(X_0)_+\to X_0\subset X\) of the
+morphism \(f_+\) of a map \(f\colon Z\to X_0\) and of \(u_{X_0}\). In the second case the naturality follows from~\eqref{eq:fit}. Since every object is a coproduct of
+connected spaces \(Y\) and of spaces \(Z_+\) with \(Z\) connected, \(\theta\) is natural.
+
+Finally let \(z\) be an endomorphism of the identity functor of \(\cC_*\). Then \(z_{S^0}\) is \(0\) or~\(1\). If it is \(0\), then every \(z_X\) maps \(X\) to its base component.
+In particular \(z_{Z_+}=0\) for all \(Z\) in \(\cC\), and for connected \(Y\) we have \(z_Yu_Y=u_Yz_{Y_+}=0\), so \(z_Y\) is homotopic to a constant map
+and \(z_Y=0\). Hence \(z=0\). If \(z_{S^0}=1\), then \(z\) induces on the objects \(Z_+\) an endomorphism of the identity functor of \(\cC\), which is \(1\) or
+\(e\), and on the connected spaces it is \(1\) or \(0\). From \(z_Yu_Y=u_Yz_{Y_+}\) for \(Y=S^1\) we see that \(z=1\) or that \(z\) is the endomorphism \(e\) given by \(X\to\pi_0(X)\to
+X\). So there are exactly three endomorphisms, and only \(1\) is an automorphism. This completes the proof of Theorem~\ref{thm:C}.\qed
+
+\section{All topological spaces}\label{sec:top}
+
+In this section we prove part~\ref{B:b} of Theorem~\ref{thm:B} and its analogue for pointed spaces, and a \emph{space} is an arbitrary topological space. Let \(\cT\) be one of the following categories: all
+topological spaces, all Hausdorff spaces, or all compactly generated weak Hausdorff spaces, with the homotopy classes of continuous maps as morphisms. Let
+\(\cT_*\) be the category of the pointed spaces of the same kind in which all points are closed, with the pointed homotopy classes of pointed maps. We write
+\([X,Y]\) and \([X,Y]_*\) for the sets of morphisms.
+
+\begin{theorem}\label{thm:top}
+Every equivalence \(\cT\to\cT\) and every equivalence \(\cT_*\to\cT_*\) is isomorphic to the identity functor, by exactly one isomorphism. The identity
+functor of \(\cT\) has no endomorphism besides the identity. The identity functor of \(\cT_*\) has exactly two endomorphisms, \(1\) and the trivial one.
+\end{theorem}
+
+We call a space \emph{pathless} if every path in it is constant. This is the part of topology in which homotopies play no role: if \(T\) is pathless, then an element of
+\([X,T]\) is just one continuous map \(X\to T\), and it is determined by the images of the points of \(X\), and hence by its effect on the sets \(\pi_0\) of path components. This will show that
+a self-equivalence of \(\cT\) is the identity on pathless spaces. The main step is Proposition~\ref{prop:dense}, by which every space \(X\) in \(\cT\) is determined by
+the maps from pathless spaces to~\(X\).
+
+Pathless spaces do see homotopy. An example is the hereditarily indecomposable continuum \(M\) of Bing that separates the plane \cite[Example~2, p.~48]{Bing1951}. It contains no arc, so
+every path in it is constant. Let \(p\) be a point of a bounded component \(U\) of its complement. The map \(M\to S^1\), \(x\mapsto(x-p)/|x-p|\), is not homotopic to a constant map. Otherwise it would extend to a map
+\(M\cup U\to S^1\), by Tietze's theorem, and together with the same formula outside of \(U\) this would give a map from a large disc to \(S^1\) that has degree one on the boundary. This proves Tyrone's remark in
+Section~\ref{sec:center}: an endomorphism of the identity functor of \(\cT\) is the identity on \(M\), and so it cannot be constant on the circle.
+
+The points of a pathless space are closed. For if every open set that contains \(x\) also contains \(y\), then \(c(0)=x\) and \(c(r)=y\) for \(0<r\le1\) defines a path.
+
+\subsection{Pathless spaces}\label{sec:pathless}
+
+We say that a space is zero-dimensional if it is a Hausdorff space and has a basis of open sets that are also closed. Zero-dimensional spaces are pathless.
+
+\begin{lemma}\label{lem:quotient}
+For every space \(X\) in \(\cT\) there is a quotient map \(N\to X\) with a zero-dimensional space \(N\) in~\(\cT\).
+\end{lemma}
+
+\begin{proof}
+If \(\cT\) consists of all spaces or of all Hausdorff spaces, let \(N\) be the disjoint union of the following spaces \(N_x\), \(x\in X\). The space \(N_x\) consists of isolated points \((y,n)\), \(y\in X\), \(n=1,2,\dots\), and of one more
+point~\(\infty\), and the neighbourhoods of \(\infty\) are the sets that contain \(\infty\) and \(O\times\{n,n+1,\dots\}\) for some neighbourhood \(O\) of \(x\) in \(X\) and some~\(n\). The map \(N_x\to X\) sends
+\((y,n)\) to \(y\) and \(\infty\) to~\(x\). If the preimage of \(A\subset X\) in \(N\) is open, then \(A\) contains a neighbourhood of \(x\) for every \(x\in A\), so \(A\) is open.
+
+A compactly generated weak Hausdorff space \(X\) is a quotient of the disjoint union of its compact Hausdorff subspaces \(K\), and \(K\) is a quotient of the Stone--\v{C}ech compactification of the discrete space with the same
+points, which is zero-dimensional.
+\end{proof}
+
+\begin{lemma}\label{lem:pathless}
+Let \(F\colon\cT\to\cT\) be an equivalence. There are isomorphisms \(\theta_T\colon T\to F(T)\) for all pathless spaces \(T\) in \(\cT\), natural with respect to all maps between these spaces.
+\end{lemma}
+
+\begin{proof}
+The functor \(F\) preserves the terminal object \(\pt\), the sets \(\pi_0(X)=[\pt,X]\), and coproducts. For pathless \(T\) let \(q_T\colon F(T)\to T\) be the function that has the value \(x\) on the path component that corresponds to \(x\)
+under \(T=\pi_0(T)\cong\pi_0(F(T))\). We show that \(q_T\) is continuous.
+
+First let \(T\) be zero-dimensional. For an open and closed subset \(A\) of \(T\) let \(\chi_A\colon T\to\pt\sqcup\pt\) be its characteristic function. Then \(F(\chi_A)\colon F(T)\to F(\pt\sqcup\pt)\cong\pt\sqcup\pt\) is the characteristic function of
+\(q_T^{-1}(A)\), and so \(q_T^{-1}(A)\) is open. Hence \(q_T\) is continuous. If \(G\) is an inverse of \(F\), we have in the same way a continuous map \(G(T)\to T\), and we apply \(F\) to it and obtain a morphism
+\(T\cong FG(T)\to F(T)\). Its composites with \(q_T\) are the identity on \(\pi_0(T)\) and on \(\pi_0(F(T))\). A morphism to \(T\) is determined by its effect on \(\pi_0\), and as \(F\) is an equivalence, so is a morphism to~\(F(T)\). So \(q_T\) is an isomorphism in~\(\cT\).
+
+Now let \(T\) be any pathless space, and let \(s\colon N\to F(T)\) be a quotient map as in Lemma~\ref{lem:quotient}. The morphism \(sq_N\) from \(F(N)\) to \(F(T)\) is of the form \(F(s')\) with a map \(s'\colon N\to T\). Comparing the
+effects on \(\pi_0\) we find \(q_Ts=s'\). So \(q_Ts\) is continuous, and therefore \(q_T\) is continuous. It follows as before that \(q_T\) is an isomorphism in~\(\cT\). The \(q_T\) are natural in \(T\), because morphisms to pathless spaces are determined by their effect on~\(\pi_0\). We put \(\theta_T=q_T^{-1}\).
+\end{proof}
+
+\subsection{Test spaces}\label{sec:test}
+
+We call two points of a space \emph{indistinguishable} if they lie in the same open sets. If all points are closed, they are then equal. Two continuous maps \(f,g\colon X\to Z\) for which \(f(x)\) and \(g(x)\) are indistinguishable for every \(x\in X\) are homotopic:
+let \(h(x,0)=f(x)\) and \(h(x,r)=g(x)\) for \(0<r\le1\); then \(h^{-1}(V)=f^{-1}(V)\times[0,1]\) for every open set~\(V\). We call such maps indistinguishable, too.
+
+\begin{lemma}\label{lem:test}
+Let \(t\colon P\to X\) be a quotient map in \(\cT\) with a pathless space \(P\), and let \(Z\) be a space in~\(\cT\). There are a pathless space \(T\) in \(\cT\), a map \(u\colon T\to X\), and a family of maps \(i_\beta\colon P\to T\) with \(ui_\beta=t\), such that the
+following holds. For every continuous map \(f\colon T\to Z\) there are an index \(\beta\) and a continuous map \(k\colon X\to Z\) for which \(fi_\beta\) and \(kt\) are indistinguishable.
+\end{lemma}
+
+\begin{proof}
+\emph{Spaces with closed points.} Suppose first that the points of \(Z\) are closed. Let \(\lambda\) be an infinite regular cardinal that is greater than the cardinality of \(P\) and greater than the number of the pairs \((x,V)\) of a point \(x\in X\) and an open set
+\(V\subset Z\). The sets \([0,\lambda)\) and \([0,\lambda]\) of the ordinals \(<\lambda\) and \(\le\lambda\) have the order topology; they are zero-dimensional. Let \(T\) be the disjoint union of the sets \(P\times[0,\lambda)\) and \(X\times\{\lambda\}\). A subset \(U\) of \(T\) is open if
+\(U\cap(P\times[0,\lambda))\) is open in the product \(P\times[0,\lambda)\) and if for every \((x,\lambda)\in U\) there is \(\alpha<\lambda\) with \(t^{-1}(x)\times(\alpha,\lambda)\subset U\). So all points \((\tau,\alpha)\) with \(t(\tau)=x\) converge to the \emph{end
+point} \((x,\lambda)\) for \(\alpha\to\lambda\), but the end points form a discrete subspace of~\(T\). Let
+\[
+  u(\tau,\alpha)=t(\tau),\qquad u(x,\lambda)=x,\qquad i_\beta(\tau)=(\tau,\beta)\quad(\beta<\lambda).
+\]
+These maps are continuous, and so is the second coordinate \(v\colon T\to[0,\lambda]\). A path in \(T\) lies in \(P\times\{\beta\}\) for some \(\beta<\lambda\), or in the discrete space \(X\times\{\lambda\}\), because \(v\) is constant on it. So \(T\) is pathless. The subspace \(P\times[0,\lambda)\) is open and
+\((u,v)\colon T\to X\times[0,\lambda]\) is continuous, so \(T\) is a Hausdorff space or a weak Hausdorff space if \(P\) and \(X\) are. As the cardinality of \(P\) is less than \(\lambda\), \(T\) is a quotient space of the disjoint union of
+\(P\times[0,\lambda)\) and of copies \(\{\tau\}\times[0,\lambda]\) of \([0,\lambda]\) for all \(\tau\in P\). So \(T\) is compactly generated if \(P\) is.
+
+Let \(f\colon T\to Z\) be continuous. For \(x\in X\) and an open set \(V\) that contains \(f(x,\lambda)\) there is \(\alpha(x,V)<\lambda\) such that \(f(\tau,\beta)\in V\) for all \(\tau\in t^{-1}(x)\) and all \(\beta\) with \(\alpha(x,V)<\beta<\lambda\). By the choice of
+\(\lambda\) there is \(\beta<\lambda\) that is greater than all these \(\alpha(x,V)\). As the points of \(Z\) are closed, \(f(\tau,\beta)=f(t(\tau),\lambda)\) for all \(\tau\in P\). So \(fi_\beta=kt\) with \(k(x)=f(x,\lambda)\), and \(k\) is continuous, because \(t\) is a quotient map.
+
+\emph{All topological spaces.} Now let \(\cT\) be the category of all topological spaces, and let \(Z\) be arbitrary. If the points of \(Z\) are not closed, the value of a map at an end point tells us only that the values before it lie in each of
+its neighbourhoods, and not the converse. So we let the points over \(x\) converge at many places of the sequence, and look for a place \(\beta'\) such that the map \(P\to Z\) that we find there also occurs at places
+\(\beta<\beta'\) arbitrarily close to~\(\beta'\). Let \(\mu\) be an infinite regular cardinal that is greater than the number of the pairs \((\tau,V)\) of a point \(\tau\in P\) and an open set \(V\subset Z\), and let \(\lambda>\mu\) be a regular cardinal
+that is greater than the number of all functions \(P\to Z\). Let \(T\) be the set \(P\times[0,\lambda)\), and \(u(\tau,\beta)=t(\tau)\) and \(i_\beta(\tau)=(\tau,\beta)\) for \(\beta<\lambda\). A subset \(U\) of \(T\) is open if all sets \(i_\beta^{-1}(U)\) are open in \(P\) and if for every \((\tau,\beta)\in U\) for which \(\beta\) has the cofinality \(\mu\)
+there is \(\alpha<\beta\) with \(t^{-1}(t(\tau))\times(\alpha,\beta)\subset U\). Again \(u\), the \(i_\beta\) and the second coordinate \(T\to[0,\lambda)\) are continuous, and the subspaces \(P\times\{\beta\}\) are homeomorphic to~\(P\). So \(T\) is pathless.
+
+Let \(f\colon T\to Z\) be continuous and \(f_\beta=fi_\beta\). As \(\lambda\) is regular, there is \(\beta_1<\lambda\) such that every function that occurs among the \(f_\beta\) with \(\beta\ge\beta_1\) occurs for arbitrarily large \(\beta<\lambda\). So there is an increasing sequence of ordinals \(\gamma_i<\lambda\), \(i<\mu\), with
+\(\gamma_0=\beta_1\), such that for every \(i<\mu\) all these functions occur among the \(f_\beta\) with \(\gamma_i<\beta<\gamma_{i+1}\). Let \(\beta'\) be the supremum of the \(\gamma_i\), and let \(p=f_{\beta'}\). Then \(\beta'<\lambda\) has the cofinality \(\mu\), and for every \(\alpha<\beta'\) there is \(\beta\) with
+\(\alpha<\beta<\beta'\) and \(f_\beta=p\). On the other hand, by the continuity of \(f\) and the choice of \(\mu\), there is \(\alpha<\beta'\) such that for all \(\tau\in P\) every open set that contains \(f_{\beta'}(\tau)\) contains \(f_\beta(\tau')\) for all \(\beta\) with \(\alpha<\beta<\beta'\) and all \(\tau'\) with \(t(\tau')=t(\tau)\).
+We take a \(\beta\) with \(f_\beta=p\) and see that every open set that contains \(p(\tau)\) also contains \(p(\tau')\), if \(t(\tau)=t(\tau')\). So \(p(\tau)\) and \(p(\tau')\) are then indistinguishable. It follows that for every open set \(V\subset Z\) the open set \(p^{-1}(V)\) is the preimage under \(t\) of a subset \(V'\) of \(X\), and \(V'\) is
+open, because \(t\) is a quotient map. We choose \(\sigma(x)\in t^{-1}(x)\) for every \(x\in X\) and put \(k(x)=p(\sigma(x))\). Then \(k^{-1}(V)=V'\), so \(k\) is continuous, and \(kt\) and \(p=fi_{\beta'}\) are indistinguishable.
+\end{proof}
+
+\begin{proposition}\label{prop:dense}
+Let \(X\) and \(Z\) be spaces in \(\cT\). Suppose that for every pathless space \(T\) in \(\cT\) and every \(s\in[T,X]\) an element \(\nu(s)\in[T,Z]\) is given, such that \(\nu(sg)=\nu(s)g\) for all maps \(g\colon T'\to T\) of pathless spaces. Then there is exactly one
+\(k\in[X,Z]\) with \(\nu(s)=ks\) for all~\(s\).
+\end{proposition}
+
+\begin{proof}
+\emph{Uniqueness.} Let \(t\colon P\to X\) be a quotient map with \(P\) pathless, and let \(Z^I\) be the space of the paths in \(Z\), so that the maps \(Y\to Z^I\) are the homotopies between maps \(Y\to Z\). Let \(u\colon T\to X\) be the map that Lemma~\ref{lem:test} gives for \(t\) and \(Z^I\). It is a quotient map, because
+\(ui_\beta=t\) is one. We show that
+\begin{equation}\label{eq:injective}
+  \text{the map }[X,Z]\to[T,Z],\ k\mapsto ku,\text{ is injective.}
+\end{equation}
+Let \(k\) and \(k'\) be two maps \(X\to Z\), and let \(f\colon T\to Z^I\) be a homotopy from \(ku\) to \(k'u\). By the lemma there are \(\beta\) and a continuous map \(K\colon X\to Z^I\), that is, a homotopy from a map \(K_0\) to a map \(K_1\), such that \(Kt\) and \(fi_\beta\) are indistinguishable. Then \(K_0t\) and \(kui_\beta=kt\) are
+indistinguishable, and as \(t\) is surjective, so are \(K_0\) and \(k\). In the same way \(K_1\) and \(k'\) are indistinguishable. So \(k\simeq K_0\simeq K_1\simeq k'\).
+
+\emph{Existence.} Let \(s\in[Q,X]\) with \(Q\) pathless. The map \((u,s)\colon T\sqcup Q\to X\) is a quotient map from a pathless space. Let \(u^+\colon T^+\to X\) and \(i_\beta\colon T\sqcup Q\to T^+\) be the maps that Lemma~\ref{lem:test} gives for \((u,s)\) and \(Z\), and let \(f\colon T^+\to Z\) be a map in the class
+\(\nu(u^+)\). There are \(\beta\) and a map \(k_s\colon X\to Z\) with \(fi_\beta\simeq k_s(u,s)\). Hence \(\nu((u,s))=\nu(u^+i_\beta)=\nu(u^+)i_\beta=k_s(u,s)\) in \([T\sqcup Q,Z]\), that is, \(\nu(u)=k_su\) and \(\nu(s)=k_ss\). By~\eqref{eq:injective} the class of \(k_s\) is determined by \(\nu(u)\). So it does not depend on~\(s\).
+\end{proof}
+
+The space \(T\) in \eqref{eq:injective} depends on \(X\) and on~\(Z\). No set of pathless spaces suffices for all \(X\) and~\(Z\): otherwise the homotopy category would have a faithful functor to the category of sets, and by a theorem of Freyd there is none \cite{Freyd1970}.
+
+\subsection{Proof of Theorem~\ref{thm:top}}\label{sec:prooftop}
+
+\emph{Spaces without base point.} Let \(F\colon\cT\to\cT\) be an equivalence and let \(\theta_T\), for pathless \(T\), be the isomorphisms of Lemma~\ref{lem:pathless}. For a space \(Z\) in \(\cT\) and \(s\in[T,Z]\) let \(\nu(s)=F(s)\theta_T\in[T,F(Z)]\). For a map \(g\colon T'\to T\) of pathless spaces
+\(\nu(sg)=F(s)F(g)\theta_{T'}=F(s)\theta_Tg=\nu(s)g\). By Proposition~\ref{prop:dense} there is exactly one \(\theta_Z\in[Z,F(Z)]\) with
+\[
+  \theta_Zs=F(s)\theta_T\qquad\text{for all pathless }T\text{ and all }s\in[T,Z].
+\]
+As the maps \(\nu\colon[T,Z]\to[T,F(Z)]\) are bijective, we obtain in the same way a morphism \(F(Z)\to Z\) from the inverse maps, and by the uniqueness in Proposition~\ref{prop:dense} it is inverse to~\(\theta_Z\). For \(g\in[Z,Z']\) and all \(s\) we have \(F(g)\theta_Zs=F(gs)\theta_T=\theta_{Z'}gs\), hence
+\(F(g)\theta_Z=\theta_{Z'}g\). So \(\theta\) is an isomorphism from the identity functor to~\(F\).
+
+Let \(z\) be an endomorphism of the identity functor of~\(\cT\). For pathless \(T\) the map \(z_T\colon T\to T\) fixes all points, since \(z\) is natural with respect to the maps \(\pt\to T\). So \(z_T=1\). For arbitrary \(Z\) we have \(z_Zs=sz_T=s\) for all \(s\in[T,Z]\) with \(T\) pathless, and \(z_Z=1\) by Proposition~\ref{prop:dense}. This
+also shows that the isomorphism \(\theta\) is unique.
+
+\emph{Pointed spaces.} We go through the proof again. In Lemma~\ref{lem:quotient} we choose a base point of \(N\) over that of~\(X\). In Lemma~\ref{lem:test}, with \(t\) and \(f\) pointed, we use the first construction and contract the closed subset \(u^{-1}(x_0)\) of \(T\), where \(x_0\) is the base point of \(X\), to a point. The quotient
+\(\widetilde T\) belongs to \(\cT_*\), because the map \(\widetilde T\to X\) separates its base point from the other points. It is pathless: a path in \(\widetilde T\) is constant on every interval on which it avoids the base point, and if the path were not constant, one of these constant values would lie in all neighbourhoods of the base point, but the points of \(\widetilde T\) are closed. A map
+\(f\colon\widetilde T\to Z\) gives a map on \(T\), and the resulting map \(k\) is pointed. In Proposition~\ref{prop:dense} the base point of \(Z^I\) is the constant path, and \(T\vee Q\) takes the place of \(T\sqcup Q\). So the proposition holds for~\(\cT_*\).
+
+Next, an equivalence \(F\colon\cT_*\to\cT_*\) satisfies \(F(S^0)\cong S^0\), because Lemma~\ref{lem:S0} holds for \(\cT_*\). Only the second half of its proof needs a change. Let \(X\) be an object that is not a zero object and is a retract of every \(Y\) with \([Y,X]_*\ne0\). By Proposition~\ref{prop:dense} there is a pathless \(Y\) with
+\([Y,X]_*\ne0\), since the identity of \(X\) is not zero. As \(X\) is a retract of \(Y\) and not a zero object, \(X\) is not path-connected. So there is a morphism \(S^0\to X\) that is not zero, and \(X\cong S^0\) follows as before.
+
+Hence \(F\) preserves the pointed sets \(\pi_0(X)=[S^0,X]_*\), and Lemma~\ref{lem:pathless} holds for \(F\), with \(S^0\) in place of \(\pt\sqcup\pt\) and with sets \(A\) that do not contain the base point. The construction of the isomorphism \(\theta\) is the same as before. Finally let \(z\) be an endomorphism of the identity functor of~\(\cT_*\). If
+\(z_{S^0}=1\), then \(z=1\) as before. If \(z_{S^0}=0\), then \(z_T=0\) for all pathless \(T\), so \(z_Zs=0\) for all \(s\in[T,Z]_*\), and \(z=0\).\qed
+
+\section{There are no contravariant equivalences}\label{sec:contravariant}
+
+We prove Theorem~\ref{thm:D}. For \(\cC\) this is a remark on the empty space: the initial object \(\varnothing\) of \(\cC\) has the property that every morphism
+\(X\to\varnothing\) is an isomorphism, and the terminal object \(\pt\) does not have the dual property. The same holds for the three categories \(\cT\) of Section~\ref{sec:top}, so none of them is equivalent to its opposite. For \(\cC^\con\) we use that it has some products
+and few coproducts.
+
+\begin{lemma}\label{lem:nocoproduct}
+Let \(E\) be a space in \(\cC^\con\) that is not contractible. The pair \(E,E\) has no coproduct in \(\cC^\con\).
+\end{lemma}
+
+The wedge \(E\vee E\) is not a coproduct, because a pair of free homotopy classes \(E\to Y\) does not determine a class on \(E\vee E\): one can drag one of the
+two copies of \(E\) along a loop. The proof shows that this cannot be repaired. For a pointed map \(f\colon E\to V\) and \(v\in\pi_1(V)\) let \(v\cdot f\) be the
+pointed map that one obtains from \(f\) by moving the image of the base point back along~\(v\). This defines an action of \(\pi_1(V)\) on \([E,V]_*\), and \([E,V]\) is the set of the orbits
+\cite[Proposition~4A.2, p.~422]{Hatcher2002}.
+
+\begin{proof}
+In case~\ref{C:n} we write \(LZ=P_nZ\) for a space \(Z\), and in the other cases \(LZ=Z\). Suppose that \(i_1,i_2\colon E\to Q\) form a coproduct in \(\cC^\con\), and let
+\(\inn_1,\inn_2\colon E\to L(E\vee E)\) be the inclusions. There is a morphism \(s\colon Q\to L(E\vee E)\) with \(si_1=\inn_1\) and \(si_2=\inn_2\), and
+there is a morphism \(r\colon L(E\vee E)\to Q\) with \(r\inn_1=i_1\) and \(r\inn_2=i_2\), given by pointed representatives of \(i_1\) and \(i_2\). Then
+\(rs\) agrees with the identity on \(i_1\) and \(i_2\), so \(rs=1\). The morphism \(sr\) is given by a pair of pointed maps \(E\to L(E\vee E)\) that are freely homotopic to \(\inn_1\) and
+\(\inn_2\). After moving the base point we may assume that the pair is \((\inn_1,w\cdot\inn_2)\) with \(w\in\pi_1(E\vee E)\).
+
+Let \(V=L(E\vee E\vee S^1)\), let \(t\in\pi_1(V)\) be the class of the circle, and denote the two inclusions \(E\to V\) again by \(\inn_1\) and \(\inn_2\). Consider the morphisms
+\(f_0\) and \(f_1\) from \(L(E\vee E)\) to \(V\) that are given by the pairs \((\inn_1,\inn_2)\) and \((\inn_1,t\cdot\inn_2)\). We have
+\(f_0\inn_a=f_1\inn_a\) in \(\cC^\con\) for \(a=1,2\). So \(f_0si_a=f_1si_a\), hence \(f_0s=f_1s\) and \(f_0sr=f_1sr\). The morphism \(f_0sr\) is given by the pair
+\((\inn_1,w\cdot\inn_2)\) and \(f_1sr\) by the pair \((\inn_1,w't\cdot\inn_2)\), where \(w'\in\pi_1(V)\) is the image of \(w\) under~\(f_1\). So there is
+\(v\in\pi_1(V)\) with
+\begin{equation}\label{eq:drag}
+  v\cdot\inn_1=\inn_1,\qquad vw\cdot\inn_2=w't\cdot\inn_2\qquad\text{in }[E,V]_*.
+\end{equation}
+Let \(\chi\colon\pi_1(V)=\pi_1(E)*\pi_1(E)*\langle t\rangle\to\ZZ\) be the homomorphism that is trivial on the two groups \(\pi_1(E)\) and sends \(t\) to
+\(1\). Then \(\chi(w)=\chi(w')=0\). We shall see that
+\begin{equation}\label{eq:chi}
+  u\cdot\inn_a=\inn_a\text{ in }[E,V]_*\quad\text{implies}\quad\chi(u)=0\qquad(a=1,2).
+\end{equation}
+By \eqref{eq:drag} this gives \(\chi(v)=0\) and \(\chi(t^{-1}w'^{-1}vw)=0\), hence \(\chi(t)=0\), a contradiction.
+
+To prove \eqref{eq:chi} we consider the infinite cyclic covering \(\widehat V\) of \(V\) that belongs to~\(\chi\). For \(V=E\vee E\vee S^1\) it is a line
+with a copy of \(E\vee E\) attached to each integral point, and in case~\ref{C:n} it is the \(n\)-th Postnikov section of this space. The map \(\inn_a\) has the lifts
+\(\inn_a^m\colon E\to\widehat V\), \(m\in\ZZ\), to the different copies. A free homotopy from \(\inn_a\) to \(\inn_a\) that moves the base point along \(u\) lifts to a free homotopy
+from \(\inn_a^0\) to \(\inn_a^m\) with \(m=\pm\chi(u)\). Suppose that \(m\ne0\). There is a map \(\widehat V\to E\) that is the identity on the copy \(\inn_a^0(E)\) and
+constant on the line and on all other copies. We compose the homotopy with it and see that the identity of \(E\) is homotopic to a constant map. But \(E\) is not contractible.
+\end{proof}
+
+An equivalence of \(\cC^\con\) with its opposite would send the product \(S^1\times S^1\), which exists in \(\cC^\con\), to a coproduct of a space \(E\) with itself, and \(E\)
+would not be contractible, because the contractible spaces are the zero objects. This contradicts Lemma~\ref{lem:nocoproduct}.
+
+\emph{Connected pointed spaces.} In \(\cC^\con_*\) products and coproducts exist, and we need another argument. Suppose that \(\Delta\colon(\cC^\con_*)^\op\to\cC^\con_*\) is an equivalence, and let \(E=\Delta(S^1)\). For \(X\) in
+\(\cC^\con_*\) the set \([X,S^1]_*=H^1(X;\ZZ)\) is an abelian group and \([S^1,X]_*=\pi_1(X)\) is a group, naturally in~\(X\). So \([E,Y]_*\) and
+\([Y,E]_*\) are groups for all \(Y\) in \(\cC^\con_*\), naturally in~\(Y\). The second structure makes \(E\) an \(H\)-space, so \(\pi_1(E)\) is
+commutative. For \(d\in\ZZ\) let \(d_E\colon E\to E\) be the image under \(\Delta\) of the map of degree \(d\) from \(S^1\) to itself. In the first structure \(d_E\) is the
+\(d\)-fold multiple of~\(1_E\). This structure comes from a comultiplication \(E\to E\vee E\), or \(E\to P_n(E\vee E)\) in case~\ref{C:n}. So \(d_E\) induces the
+multiplication by \(d\) on \(H_i(E)\) for \(i\ge1\), where \(i\le n\) in case~\ref{C:n}. The map \(d\mapsto d_E\) is an isomorphism from the monoid \((\ZZ,\cdot)\) to
+\([E,E]_*\). Finally, the statement dual to~\eqref{eq:strong} holds for \(E\):
+\begin{equation}\label{eq:dual}
+\begin{minipage}{.82\linewidth}
+every \(f\in[E,Y]_*\) with \(f\ne0\) has the form \(f=sd_E\), where \(d\ne0\) and \(s\in[E,Y]_*\) has a left inverse.
+\end{minipage}
+\end{equation}
+
+The space \(E\) is not contractible, and \(\pi_1(E)\) is commutative. So there is a smallest \(k\ge1\) for which the group \(A=H_k(E)\) is not zero, and \(k\le n\) in case~\ref{C:n}. We show that \(A\)
+is divisible. Let \(\ell\) be a prime number, let \(C\) be the mapping cone of \(\ell_E\) or, in case~\ref{C:n}, its \(n\)-th Postnikov section, and let \(j\colon E\to C\) be the
+canonical map, so that \(j\ell_E=0\). If \(j\) were not zero, we could write \(j=sd_E\) as in~\eqref{eq:dual}, with \(rs=1\), and we would obtain
+\(0=rj\ell_E=d_E\ell_E=(d\ell)_E\), so \(d\ell=0\), which is impossible. Hence \(j=0\), and the exact sequence
+\[
+  H_k(E)\xrightarrow{\ \ell\ }H_k(E)\xrightarrow{\ j_*=0\ }H_k(C)
+\]
+shows that \(\ell A=A\). In the case of finite complexes this is a contradiction, because \(A\) is finitely generated. In the other cases \(K(A,k)\) belongs to \(\cC^\con_*\). The map
+\(E\to K(A,k)\) that induces the identity on \(H_k\) is of the form \(sd_E\) by~\eqref{eq:dual}. So \(E\) is a retract of \(K(A,k)\) and therefore an
+Eilenberg--Mac~Lane space, and \(E\cong K(A,k)\). It follows that \(\Aut(A)\) is isomorphic to the group of the automorphisms of \(E\) in \(\cC^\con_*\), hence to that of \(S^1\), which
+has two elements. But a nonzero divisible group has a direct summand isomorphic to \(\QQ\) or to \(\QQ_q/\ZZ_q\) for a prime number \(q\), and therefore it has infinitely many
+automorphisms.
+
+\emph{Pointed spaces.} The property of \(S^0\) in Lemma~\ref{lem:S0} is self-dual: if \([S^0,Y]_*\ne0\), then \(S^0\) is a retract of~\(Y\). So an equivalence \(\Delta\colon(\cC_*)^\op\to\cC_*\) would satisfy
+\(\Delta(S^0)\cong S^0\) by Lemma~\ref{lem:S0}. A pointed space \(X\) is connected if and only if \([S^0,X]_*=0\), and also if and only if \([X,S^0]_*=0\). Hence \(\Delta\)
+would induce an equivalence of \(\cC^\con_*\) with its opposite, which does not exist.\qed
+
+\section{Spaces over a space}\label{sec:over}
+
+\subsection{The category \texorpdfstring{$\mathsf H(X)$}{H(X)}}\label{sec:HX}
+
+For a space \(X\) let \(\HH(X)\) be the localization of the category of spaces over \(X\) with respect to the homotopy equivalences. Its objects are pairs \((T,f)\) of a space
+\(T\) and a map \(f\colon T\to X\). A morphism from \((T,f)\) to \((T',f')\) is given by a map \(g\colon T\to T'\) together with a homotopy from \(f'g\) to \(f\); if \(f'\) is a fibration, it is a vertical
+homotopy class of maps over~\(X\). This is not the category of objects of \(\Ho\) over \(X\), in which the homotopy is not part of a morphism. We write \(1_X\) for the terminal object
+\((X,\id)\).
+
+Let \(x\in X\). We need the four functors
+\[
+  L_x,\ c_X\colon\Ho\to\HH(X),\qquad U_x,\ \Tot_X\colon\HH(X)\to\Ho,
+\]
+where \(L_x(T)\) is the space \(T\) with the constant map to \(x\), \(c_X(K)\) is \(X\times K\) with the projection to \(X\), \(U_x(T,f)\) is the homotopy fibre of \(f\)
+over~\(x\), and \(\Tot_X(T,f)=T\). The functor \(U_x\) is right adjoint to \(L_x\), and \(c_X\) is right adjoint to \(\Tot_X\): for \(T,K\) in \(\Ho\) and \((T',f)\) in \(\HH(X)\)
+\begin{equation}\label{eq:adjoint}
+  \Hom(L_x(T),(T',f))=[T,U_x(T',f)],\qquad\Hom((T',f),c_X(K))=[T',K].
+\end{equation}
+Moreover \(U_xc_X\cong\id\), and if \(X\) is connected, then \(U_x\) detects isomorphisms.
+
+Acyclic maps have the expected property over a base. \emph{Let \(p\colon W\to V\) be an acyclic map of connected spaces, let \(V\to Y\) be a map, and let \(T\) be an object of
+\(\HH(Y)\). Composition with \(p\) is a bijection from the morphisms \(V\to T\) in \(\HH(Y)\) to those morphisms \(W\to T\) in \(\HH(Y)\) that are trivial on the kernel of
+\(\pi_1(W)\to\pi_1(V)\).} Indeed the morphisms from \(V\) to \(T\) in \(\HH(Y)\) are the components of the homotopy fibre of \(\Map(V,T)\to\Map(V,Y)\) over the given map \(V\to Y\), and one applies
+Lemma~\ref{lem:acyclic} to the two mapping spaces. In particular \(p\) is an epimorphism in \(\HH(Y)\).
+
+\subsection{Functors that are the identity on one fibre}\label{sec:constant}
+
+The following proposition is \cite[Proposition~26.36]{TomeVIB}. Our proof follows the one given there, but uses Theorem~\ref{thm:groups} in place of computations in particular groups.
+
+\begin{proposition}\label{prop:constant}
+Let \(Y\) be a connected space, \(y\in Y\), and let \(F\colon\Ho\to\HH(Y)\) be a functor with \(U_yF\cong\id\). Then \(F\cong c_Y\).
+\end{proposition}
+
+The idea is this. The morphism \(\pt\to BG\) gives a section of \(F(BG)\), and so the group \(\pi_1(Y,y)\) acts on \(G\), for every group \(G\). This action is natural in \(G\) up to conjugation. By the second statement of
+Theorem~\ref{thm:groups} it is by inner automorphisms, and with the help of the free group \(D\) one sees that it is trivial. So \(F(BG)\) is a product, and one passes to all spaces as in Section~\ref{sec:spaces}.
+
+\begin{proof}
+\emph{Sections.} We identify \(U_yF\) with the identity functor. Since \(U_y\) detects isomorphisms, \(F(\pt)\) is a terminal object. For a connected space \(K\) the
+unique morphism \(\pt\to K\) gives a morphism \(1_Y\to F(K)\). We represent \(F(K)\) by a fibration \(E_K\to Y\) and obtain a section \(s_K\colon Y\to E_K\), up to vertical homotopy. For \(f\in[K,K']\) the
+map \(F(f)\) sends \(s_K\) to \(s_{K'}\).
+
+\emph{An action on every group.} Let \(\pi=\pi_1(Y,y)\) and let \(G\) be a group. The fibre of \(E_{BG}\) over \(y\) is \(BG\), and because of the section we have a split extension
+\[
+  1\longrightarrow G\longrightarrow\pi_1(E_{BG})\longrightarrow\pi\longrightarrow1 .
+\]
+So \(\pi\) acts on \(G\). We write \(\rho_G(t)\in\Aut(G)\) for the action of \(t\in\pi\). Let \(f\colon G\to H\) be a homomorphism. The map \(F(Bf)\) respects the sections up to a vertical homotopy, which
+moves the base point along a path in the fibre over~\(y\). So \(F(Bf)\) induces a homomorphism of split extensions, and
+\begin{equation}\label{eq:equivariant}
+\begin{minipage}{.82\linewidth}
+some homomorphism \(f'\) in the class \([f]\) satisfies \(f'\rho_G(t)=\rho_H(t)f'\) for all \(t\in\pi\).
+\end{minipage}
+\end{equation}
+
+\emph{The actions are trivial.} By \eqref{eq:equivariant} we have \([f][\rho_G(t)]=[\rho_H(t)][f]\) for every \(f\) and every~\(t\). So for fixed \(t\) the \([\rho_G(t)]\) form an automorphism of the identity functor of the category of
+all groups and conjugacy classes of homomorphisms. By Theorem~\ref{thm:groups} it is the identity, that is, all \(\rho_G(t)\) are inner automorphisms. In particular \(\rho_\ZZ\) is trivial.
+From \eqref{eq:equivariant} for the homomorphisms \(\ZZ\to G\) we see that every conjugacy class of \(G\) contains an element that is fixed by~\(\pi\).
+
+We apply this to the free group \(D\) of rank two. There are conjugates \(d_1\) and \(d_2\) of the two elements of its basis that are fixed by \(\pi\). An element of \(D\) that commutes with \(d_1\) and with
+\(d_2\) is a power of \(d_1\) and a power of \(d_2\), hence it is \(1\), as one sees in \(D^\ab\). So the inner automorphisms \(\rho_D(t)\) are trivial. Now let \(G\) be any group. By \eqref{eq:equivariant} for the inclusion of \(D\) in \(G*D\) there is a
+conjugate \(uDu^{-1}\) of the subgroup \(D\) of \(G*D\) whose elements are fixed by~\(\pi\). As \(\pi\) acts by inner automorphisms and only \(1\) commutes with all elements of \(uDu^{-1}\), \(\rho_{G*D}\) is trivial. Finally we
+apply \eqref{eq:equivariant} to \(q_G\colon G*D\to G\). A conjugate \(q'\) of \(q_G\) is surjective, and \(\rho_G(t)q'=q'\rho_{G*D}(t)=q'\). So \(\rho_G\) is trivial.
+
+\emph{Aspherical spaces.} We have seen that \(\pi_1(E_{BG})=G\times\pi\). The projection to \(G\) gives a map \(E_{BG}\to BG\), which restricts to the identity on the fibre over~\(y\). Together with \(E_{BG}\to Y\)
+it defines an isomorphism \(F(BG)\to c_Y(BG)\) in \(\HH(Y)\). Let \(\eta_{BG}\) be its inverse. A homomorphism \(f\colon G\to H\) induces on \(\pi_1(E_{BG})=G\times\pi\) the homomorphism \(f'\times\id\) with \(f'\) as in
+\eqref{eq:equivariant}. By \eqref{eq:adjoint} a morphism to \(c_Y(BH)\) is given by a homotopy class of maps to \(BH\), so the \(\eta_W\colon c_Y(W)\to F(W)\) are natural for all maps between connected
+aspherical spaces~\(W\).
+
+\emph{All spaces.} We apply Lemma~\ref{lem:extension} to \(P=c_Y\) and \(P'=F\), on \(\Ho^\con\). Let \(p\colon W\to K\) be acyclic with \(W\) aspherical. The map \(\id\times p\colon Y\times W\to Y\times K\) is acyclic, since it has the same homotopy
+fibres as~\(p\). So \(c_Y(p)\) is an epimorphism. The kernel of \(\pi_1(Y\times W)\to\pi_1(Y\times K)\) lies in the group \(\pi_1(W)\) of the fibre over \(y\), on which \(F(p)\eta_W\) is given by \(p\). So \(F(p)\eta_W\) is trivial on this kernel, and condition~\eqref{eq:star} is satisfied. We obtain a natural transformation \(\eta_K\colon c_Y(K)\to F(K)\) for
+connected~\(K\). On the fibre over \(y\) we have \(U_y(\eta_K)p=p\), hence \(U_y(\eta_K)=1\), and \(\eta_K\) is an isomorphism. Since \(U_y\) and \(c_Y\) preserve coproducts and \(U_y\) detects isomorphisms, \(F\) preserves coproducts. So
+\(\eta\) extends to all spaces, as in Section~\ref{sec:proofAB}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{sec:proofE}
+
+Let \(H\colon\HH(X)\to\HH(Y)\) be an equivalence. An object \((T,f)\) of \(\HH(X)\) is indecomposable for coproducts if and only if \(T\) is connected and not empty. So \(1_X\) is the coproduct of the
+indecomposable objects \((X_i\subset X)\), where the \(X_i\) are the components of \(X\), and \(\HH(X_i)\) is the full subcategory of the objects that have a morphism to \((X_i\subset X)\). The same holds for \(Y\), and \(H\)
+preserves coproducts. So we may assume that \(X\) and \(Y\) are connected.
+
+The rest of the proof runs as follows. The functor \(H\) takes points to points, and the objects over a point of \(X\) form the category \(\Ho\). So Theorem~\ref{thm:A} applies there and gives \(HL_x\cong L_y\). By adjunction \(H\) respects
+the homotopy fibres, hence the constant objects, by Proposition~\ref{prop:constant}, and hence, again by adjunction, the total spaces. The homotopy equivalence \(h\) comes from the last isomorphism at the object~\(1_X\).
+
+\emph{The points.} Let \(x\in X\) and \(P_x=L_x(\pt)=(\{x\}\subset X)\). By \eqref{eq:adjoint} there is a morphism from \(P_x\) to every object \((T,f)\) with \(T\ne\varnothing\), and the monoid \(\End(P_x)=\pi_1(X,x)\) is a group. These two properties and the fact that it is not initial characterize
+\(P_x\) up to isomorphism. For if \(P\) has them as well, then there are morphisms \(P_x\to P\) and \(P\to P_x\), both composites are invertible, and so \(P\cong P_x\). Hence \(H(P_x)\cong P_y\) for any \(y\in Y\).
+
+A morphism from \((T,f)\) to \(P_x\) is a homotopy from the constant map to \(f\). So an object of \(\HH(X)\) with a morphism to \(P_x\) is isomorphic to some \(L_x(T)\) with its canonical morphism to \(P_x\), and a morphism from \(L_x(T)\) to
+\(L_x(T')\) in \(\HH(X)\) is an element of \([T,T'\times\Omega_xX]\), which is compatible with the morphisms to \(P_x\) if and only if its second component is the constant map to the trivial loop. This means that the category of the objects of \(\HH(X)\) over \(P_x\) is
+equivalent to \(\Ho\), in such a way that \(L_x\) corresponds to the forgetful functor. The same holds for \(Y\). So \(H\) induces an equivalence \(\Phi\colon\Ho\to\Ho\) with \(HL_x\cong L_y\Phi\). Here we use Theorem~\ref{thm:A}: \(\Phi\cong\id\), and therefore
+\(HL_x\cong L_y\).
+
+\emph{The constant objects.} By \eqref{eq:adjoint} the functors \(U_x\) and \(U_y\) are right adjoint to \(L_x\) and \(L_y\), so \(U_yH\cong U_x\). Hence \(U_y(Hc_X)\cong U_xc_X\cong\id\), and \(Hc_X\cong c_Y\) by Proposition~\ref{prop:constant}. By
+\eqref{eq:adjoint} the functors \(\Tot_X\) and \(\Tot_YH\) are therefore both left adjoint to \(c_X\), and there is an isomorphism of functors
+\[
+  \tau\colon\Tot_X\longrightarrow\Tot_YH .
+\]
+
+\emph{The homotopy equivalence.} The object \(H(1_X)=(X',h')\) is terminal in \(\HH(Y)\), so \(h'\colon X'\to Y\) is a homotopy equivalence. Let \(h\) be the homotopy equivalence \(h'\tau_{1_X}\colon X\to Y\). Let \((T,f)\) be an object of \(\HH(X)\) and
+\(H(T,f)=(T',f')\). The functor \(\Tot_X\) sends the morphism \((T,f)\to1_X\) to the class of \(f\), and \(\Tot_YH\) sends it to a class \(g\in[T',X']\) with \(h'g=f'\). As \(\tau\) is natural, \(g\tau_{(T,f)}=\tau_{1_X}f\), and
+\[
+  f'\tau_{(T,f)}=h'g\tau_{(T,f)}=h'\tau_{1_X}f=hf\qquad\text{in }[T,Y].
+\]
+So the homotopy equivalence \(\tau_{(T,f)}\colon T\to T'\), together with a homotopy from \(f'\tau_{(T,f)}\) to \(hf\), is an isomorphism from \((T,hf)\) to \((T',f')=H(T,f)\).\qed
+
+\section{Categories in place of spaces}\label{sec:cat}
+
+In this section we prove Theorem~\ref{thm:F}. Nerves identify \(\hCat\) with a full subcategory of \(\hCat_\infty\), and the \(\infty\)-groupoids form a full
+subcategory of \(\hCat_\infty\) that is equivalent to~\(\Ho\). The proof is much shorter than the one for spaces, because there are many categories in which only the
+identities are isomorphisms. Two equivalent functors to such a category are equal, so there is no ambiguity as with the conjugations in a group. In \(\Ho\) only the
+discrete spaces have a property of this kind.
+
+The steps are those of Schommer-Pries and Campion \cite{MO223424} for \(\hCat\). A self-equivalence preserves the arrow category, the groupoids, and the categories in which only
+the identities are isomorphisms, and every category has a presentation by categories of this last kind. They present a category as a coequalizer of free categories. We
+present it as a localization of its category of simplices, which is possible for \(\infty\)-categories as well.
+
+Let \(\cK\) be \(\hCat\) or \(\hCat_\infty\), and let \([A,B]\) be the set of morphisms from \(A\) to \(B\) in \(\cK\). For an object \(C\) we write \(|C|=[\pt,C]\); this is the set of the isomorphism
+classes of objects of~\(C\). A morphism is \emph{constant} if it factors through the category \(\pt\) with one arrow. We write \([n]\) for the ordered set \(\{0<1<\dots<n\}\), seen as a category, and \(I=[1]\). An
+object of \(\cK\) is called \emph{gaunt} if it is isomorphic in \(\cK\) to an ordinary category in which only the identities are isomorphisms. For such a category \(C\) and an arbitrary \(T\) the elements of
+\([T,C]\) are the functors from \(T\) to \(C\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Let \(F\colon\cK\to\cK\) be an equivalence. It preserves \(\pt\), the sets \(|C|\), finite products and constant morphisms.
+
+\emph{The arrow.} Let \(\mathcal P\) be the class of the objects \(C\) for which \(|C|\) has two elements and \([C,C]\) has three. The category \(I\) belongs to \(\mathcal P\). It is not the only one: the category with two objects \(c\) and \(d\), two arrows \(p\colon c\to d\) and \(j\colon d\to c\) with \(pj=1\), and the idempotent
+\(jp\ne1\) also has exactly three endofunctors \cite[foreword of the reprint, p.~\(-22\)]{Freyd1964}. Let \(C\) be in \(\mathcal P\), and let the
+objects \(a\) and \(b\) of \(C\) represent the two elements of~\(|C|\). The three elements of \([C,C]\) are the identity and the two constant morphisms. So there is an arrow between \(a\) and \(b\), since otherwise \(C\) would have an
+endofunctor that exchanges \(a\) and~\(b\). Suppose that there is an arrow from \(a\) to \(b\), but none from \(b\) to~\(a\). Then there are functors \(r\colon C\to I\) with \(r(a)=0\), \(r(b)=1\) and
+\(s\colon I\to C\) with \(s(0)=a\), \(s(1)=b\). We have \(rs=1\), and \(sr\) is not constant, so \(sr=1\) and \(C\cong I\). Hence, if \(C\) is not isomorphic to \(I\), there are arrows in both directions, and every
+morphism \(C\to I\) is constant. This shows that \(I\) is, up to isomorphism, the only object of \(\mathcal P\) that has a non-constant morphism to every object of~\(\mathcal P\). Therefore \(F(I)\cong I\), by a unique
+isomorphism. If \(F\) exchanges the two morphisms \(0,1\colon\pt\to I\), then the functor \(C\mapsto F(C^\op)\) fixes them. So it is enough to show that \(F\) is isomorphic to the identity functor if it fixes \(0\) and~\(1\), which we assume from now on.
+
+\emph{Gaunt objects.} An object \(\Gamma\) is a groupoid, or an \(\infty\)-groupoid, if and only if every morphism \(I\to\Gamma\) is constant. So \(F\) preserves these objects. An object \(C\) is gaunt if and only if for every such \(\Gamma\)
+and every \(T\) a morphism \(\Gamma\times T\to C\) is determined by its restrictions to the objects \(\{\gamma\}\times T\), \(\gamma\in|\Gamma|\). For gaunt \(C\) this is clear. Conversely, for \(\hCat\) the condition with \(\Gamma=B\ZZ\) and \(T=\pt\) says that the
+objects of \(C\) have no automorphisms besides the identities. For \(\hCat_\infty\) the condition with the spheres \(\Gamma=S^k\), \(k\ge1\), and with \(T=\pt\) and \(T=I\) says that the space of the objects and the space of the arrows of \(C\) are homotopically discrete, and then \(C\) is gaunt \cite[Lemma~10.2]{BarwickSchommerPries2021}. Hence \(F\) preserves gaunt objects.
+
+For a gaunt category \(C\) the set \([I,C]\) is the set of the arrows of~\(C\). The category \([2]\) with the arrows \(\delta_{01},\delta_{12}\colon I\to[2]\) is the pushout of \(I\xleftarrow{\,1\,}\pt\xrightarrow{\,0\,}I\) in the full
+subcategory of the gaunt objects, and \(\delta_{02}\) is the only morphism \(I\to[2]\) that has the source of \(\delta_{01}\) and the target of \(\delta_{12}\). So \(F\) fixes \([2]\) and these three arrows. For gaunt \(C\) and \(F(C)\) the bijection
+\([I,C]\to[I,F(C)]\), \(f\mapsto F(f)\), therefore respects sources, targets, identities and composition. It is given by an isomorphism of categories \(\theta_C\colon C\to F(C)\). The \(\theta_C\) are natural with respect to all
+functors between gaunt categories. That the category of gaunt categories has no self-equivalences besides the identity and the passage to opposite categories, and that its identity functor has no endomorphism besides the
+identity, is the case \(n=1\) of \cite[Lemma~4.5 and Theorem~4.13]{BarwickSchommerPries2021}.
+
+\emph{All objects.} We represent the objects of \(\hCat_\infty\) by quasi-categories and the morphisms by maps of simplicial sets. For an arbitrary \(C\) let \(\Delta/C\) be the category of the simplices \([n]\to C\) of~\(C\). It is gaunt. Let \(q_C\colon\Delta/C\to C\) be the functor that sends a simplex \([n]\to C\) to
+the image of its last vertex~\(n\), and let \(W_C\) be the set of the arrows of \(\Delta/C\) that \(q_C\) sends to identities. By \cite[Proposition~7.3.15]{Cisinski2019} the functor \(q_C\) is a localization with respect to \(W_C\). So for every object \(E\)
+\begin{equation}\label{eq:simplices}
+\begin{minipage}{.82\linewidth}
+composition with \(q_C\) is a bijection from \([C,E]\) to the set of all \(\varphi\in[\Delta/C,E]\) for which \(\varphi w\) is constant for every \(w\colon I\to\Delta/C\) in~\(W_C\).
+\end{minipage}
+\end{equation}
+In particular \(q_C\) is an epimorphism of~\(\cK\). As \(F\) is an equivalence and \(F(w)=\theta_{\Delta/C}w\), the morphism \(F(q_C)\theta_{\Delta/C}\colon\Delta/C\to F(C)\) has the property \eqref{eq:simplices} as well. So there is a unique isomorphism \(\theta_C\colon C\to F(C)\)
+with \(\theta_Cq_C=F(q_C)\theta_{\Delta/C}\). For gaunt \(C\) it is the one that we have already, because that one is natural with respect to~\(q_C\). A functor \(u\colon C\to C'\) induces a functor \(\Delta/u\colon\Delta/C\to\Delta/C'\) with \(q_{C'}(\Delta/u)=uq_C\). Hence
+\[
+\begin{aligned}
+  \theta_{C'}uq_C&=\theta_{C'}q_{C'}(\Delta/u)=F(q_{C'})\theta_{\Delta/C'}(\Delta/u)=F(q_{C'})F(\Delta/u)\theta_{\Delta/C}\\
+  &=F(u)F(q_C)\theta_{\Delta/C}=F(u)\theta_Cq_C,
+\end{aligned}
+\]
+and \(\theta_{C'}u=F(u)\theta_C\). So \(\theta\) is an isomorphism from the identity functor to~\(F\).
+
+\emph{Uniqueness.} Let \(z\) be an endomorphism of the identity functor of~\(\cK\). It is natural with respect to \(0,1\colon\pt\to I\), so \(z_I=1\). For gaunt \(C\) and all \(f\colon I\to C\) we have \(z_Cf=fz_I=f\), so \(z_C=1\). For arbitrary \(C\) we have
+\(z_Cq_C=q_Cz_{\Delta/C}=q_C\), so \(z_C=1\). Hence the identity functor has no endomorphism besides the identity, and the isomorphisms that we have found are unique. Finally, there is no isomorphism \(\omega\) from the identity functor to the functor \(C\mapsto C^\op\), because
+\(\omega_I\colon I\to I^\op\) would have to fix the objects \(0\) and~\(1\).
+\end{proof}
+
+\section{Other proofs, and questions}\label{sec:end}
+
+\subsection{Other proofs}\label{sec:otherproofs}
+
+The main point is Theorem~\ref{thm:groups}, and for the class of all groups the two books contain three other proofs. In the first proof, \cite[Theorem~26.30]{TomeVIB}, groups are also marked by a free group of rank two and the second multiplication is also
+determined by a word. The objects that represent the underlying sets are recognized there by means of projective objects and epimorphisms, for which one needs amalgamated products. A second proof
+\cite[\S26.12.4]{TomeVIB} recognizes free groups by means of the cogroup objects in the category of the groups under and over~\(D\). The proof in \cite[Section~13.3]{TomeVIA} uses modules. A self-equivalence \(F\) is the identity on abelian groups. If a group
+\(\Gamma\) acts faithfully on an abelian group \(A\), then \(\Gamma\) is the group of the automorphisms \(\varphi\) of \(A\) for which \(i\varphi\) is conjugate to the inclusion \(i\colon A\to A\rtimes\Gamma\), and in this way one
+recovers \(\Gamma\) from its faithful modules. This is the shortest proof if one wants Theorem~\ref{thm:A} only. It needs modules such as the group ring of \(\Gamma\), and so it does not apply to finite complexes.
+
+\subsection{Questions}\label{sec:questions}
+
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=*]
+\item Is every functor from \(\Ho\) to itself that sends every object to an isomorphic one isomorphic to the identity functor? Grothendieck presumes so and underlines the sentence \cite[\S42, p.~73]{PursuingStacks}. By Theorem~\ref{thm:A} it
+is the question whether such a functor is fully faithful. For abelian groups the corresponding statement is false. If \(D(A)\) is the largest divisible subgroup of \(A\), then \(A\cong
+D(A)\oplus A/D(A)\) for every \(A\), but the functor \(A\mapsto D(A)\oplus A/D(A)\) sends the inclusion of \(\ZZ\) in \(\QQ\) to zero.
+\item Does part~\ref{B:b} of Theorem~\ref{thm:B} hold for compact Hausdorff spaces, or for metrizable spaces? The test spaces of Section~\ref{sec:test} are not regular if \(X\) is not discrete, so our proof does not apply.
+\item Does the assumption hold for the localizations \(\mathrm{Hot}(W)\) with respect to other basic localizers, as Grothendieck expects? An example is the class of the functors that induce isomorphisms on homology with coefficients in a prime field.
+\item Does it hold for the homotopy category of simply connected spaces? There is no circle in it, and our method has nowhere to begin.
+\item Is an \(\infty\)-category with all limits and colimits whose homotopy category is equivalent to \(\Ho\) equivalent to the \(\infty\)-category of spaces? For spectra, and triangulated equivalences, the corresponding question has a positive answer
+by a theorem of Schwede \cite{Schwede2007}.
+\item When is a triangulated self-equivalence of the stable homotopy category that fixes the sphere spectrum isomorphic to the identity functor? Vergura asked this in 2017 \cite{MO271521}. An isomorphism is not unique
+in this case, because of the multiplication by~\(-1\).
+\item Is an equivalence \(H\colon\HH(X)\to\HH(Y)\) isomorphic to the functor \((T,f)\mapsto(T,hf)\), where \(h\) is as in Theorem~\ref{thm:E}? By that theorem the two functors agree on objects.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{AraGrothGutierrez2015}
+D. Ara, M. Groth and J. J. Guti\'errez, \emph{On autoequivalences of the \((\infty,1)\)-category of \(\infty\)-operads}, Math. Z. \textbf{281} (2015), no.~3--4, 807--848,
+\href{https://doi.org/10.1007/s00209-015-1509-5}{doi:10.1007/s00209-015-1509-5}; theorem number from \href{https://arxiv.org/abs/1312.4994}{arXiv:1312.4994}.
+
+\bibitem{ArlinChristensen2023}
+K. Arlin and J. D. Christensen, \emph{Detecting isomorphisms in the homotopy category}, Algebr. Geom. Topol. \textbf{23} (2023), no.~7, 2975--2991,
+\href{https://doi.org/10.2140/agt.2023.23.2975}{doi:10.2140/agt.2023.23.2975}.
+
+\bibitem{BarwickSchommerPries2021}
+C. Barwick and C. Schommer-Pries, \emph{On the unicity of the theory of higher categories}, J. Amer. Math. Soc. \textbf{34} (2021), no.~4, 1011--1058,
+\href{https://doi.org/10.1090/jams/972}{doi:10.1090/jams/972}; numbers of the statements from \href{https://arxiv.org/abs/1112.0040}{arXiv:1112.0040}.
+
+\bibitem{BaumslagDyerHeller1980}
+G. Baumslag, E. Dyer and A. Heller, \emph{The topology of discrete groups}, J. Pure Appl. Algebra \textbf{16} (1980), no.~1, 1--47,
+\href{https://doi.org/10.1016/0022-4049(80)90040-7}{doi:10.1016/0022-4049(80)90040-7}.
+
+\bibitem{Bergman2012}
+G. M. Bergman, \emph{An inner automorphism is only an inner automorphism, but an inner endomorphism can be something strange}, Publ. Mat. \textbf{56} (2012), 91--126,
+\href{https://doi.org/10.5565/PUBLMAT_56112_04}{doi:10.5565/PUBLMAT\_56112\_04}.
+
+\bibitem{Bing1951}
+R. H. Bing, \emph{Concerning hereditarily indecomposable continua}, Pacific J. Math. \textbf{1} (1951), no.~1, 43--51, \href{https://doi.org/10.2140/pjm.1951.1.43}{doi:10.2140/pjm.1951.1.43}.
+
+\bibitem{MO435105}
+M. Brandenburg, \emph{The center of hTop}, question 435105 on MathOverflow, 22~November 2022, with an answer by A. Krause and comments,
+\url{https://mathoverflow.net/q/435105}.
+
+\bibitem{Burnside1913}
+W. Burnside, \emph{On the outer isomorphisms of a group}, Proc. London Math. Soc. (2) \textbf{11} (1913), 40--42,
+\href{https://doi.org/10.1112/plms/s2-11.1.40}{doi:10.1112/plms/s2-11.1.40}.
+
+\bibitem{MO223424}
+T. Campion, \emph{Does the category of categories-mod-natural-isomorphism have any nonobvious autoequivalences?}, question 223424 on MathOverflow, 2015, with comments by C.~Schommer-Pries and an answer by T.~Campion,
+\url{https://mathoverflow.net/q/223424}.
+
+\bibitem{Cisinski2008}
+D.-C. Cisinski, \emph{Propri\'et\'es universelles et extensions de Kan d\'eriv\'ees}, Theory Appl. Categ. \textbf{20} (2008), no.~17, 605--649,
+\url{http://www.tac.mta.ca/tac/volumes/20/17/20-17abs.html}.
+
+\bibitem{Cisinski2019}
+D.-C. Cisinski, \emph{Higher categories and homotopical algebra}, Cambridge Studies in Advanced Mathematics \textbf{180}, Cambridge University Press, Cambridge, 2019,
+\href{https://doi.org/10.1017/9781108588737}{doi:10.1017/9781108588737}.
+
+\bibitem{TomeVIA}
+Claude Opus 5.6 (Anthropic) at effort max, Gemini 4 Neon (Google) at extra high effort and Claude Fable 5.2 (Anthropic) at effort max, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~VI, Tome~A: The pursuit of stacks}, AI-created,
+draft of 23~December 2026, \url{https://openmaths.org/research/grothendieck/vi-a/}.
+
+\bibitem{Freyd1964}
+P. Freyd, \emph{Abelian categories. An introduction to the theory of functors}, Harper \& Row, New York, 1964; reprinted with the same page numbers in Repr. Theory Appl. Categ. \textbf{3} (2003),
+\url{http://www.tac.mta.ca/tac/reprints/articles/3/tr3abs.html}.
+
+\bibitem{Freyd1970}
+P. Freyd, \emph{Homotopy is not concrete}, The Steenrod algebra and its applications, Lecture Notes in Math. \textbf{168}, Springer, Berlin, 1970, 25--34,
+\href{https://doi.org/10.1007/BFb0058516}{doi:10.1007/BFb0058516}; reprinted in Repr. Theory Appl. Categ. \textbf{6} (2004), 1--10.
+
+\bibitem{TomeVIB}
+GPT-6 Astra (OpenAI), ChatGPT Pro mode, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~VI, Tome~B: The pursuit of stacks. Derivators}, AI-created, 15~December 2026,
+\href{https://hexagonmath.org/2612.02990v1}{hexagon:2612.02990v1}.
+
+\bibitem{PursuingStacks}
+A. Grothendieck, \emph{Pursuing stacks}, manuscript, 1983, Fonds Alexandre Grothendieck, Universit\'e de Montpellier, cotes 134-3 and 134-5,
+\url{https://grothendieck.umontpellier.fr/archives-grothendieck/}; cited by the pages of the typescript, which are also given in the edition \href{https://arxiv.org/abs/2111.01000}{arXiv:2111.01000}.
+
+\bibitem{Hatcher2002}
+A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, Cambridge, 2002, \url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+
+\bibitem{HausmannHusemoller1979}
+J.-C. Hausmann and D. Husemoller, \emph{Acyclic maps}, Enseign. Math. (2) \textbf{25} (1979), 53--75.
+
+\bibitem{KanThurston1976}
+D. M. Kan and W. P. Thurston, \emph{Every connected space has the homology of a \(K(\pi,1)\)}, Topology \textbf{15} (1976), no.~3, 253--258,
+\href{https://doi.org/10.1016/0040-9383(76)90040-9}{doi:10.1016/0040-9383(76)90040-9}.
+
+\bibitem{Leary2013}
+I. J. Leary, \emph{A metric Kan--Thurston theorem}, J. Topol. \textbf{6} (2013), no.~1, 251--284,
+\href{https://doi.org/10.1112/jtopol/jts035}{doi:10.1112/jtopol/jts035}.
+
+\bibitem{LurieHTT}
+J. Lurie, \emph{Higher topos theory}, Annals of Mathematics Studies \textbf{170}, Princeton University Press, Princeton, 2009,
+\href{https://doi.org/10.1515/9781400830558}{doi:10.1515/9781400830558}.
+
+\bibitem{Maltsiniotis2005}
+G. Maltsiniotis, \emph{La th\'eorie de l'homotopie de Grothendieck}, Ast\'erisque \textbf{301} (2005),
+\href{https://doi.org/10.24033/ast.689}{doi:10.24033/ast.689}.
+
+\bibitem{MashevitzkyPlotkinPlotkin2002}
+G. Mashevitzky, B. Plotkin and E. Plotkin, \emph{Automorphisms of categories of free algebras of varieties}, Electron. Res. Announc. Amer. Math. Soc. \textbf{8} (2002), 1--10,
+\href{https://doi.org/10.1090/S1079-6762-02-00099-9}{doi:10.1090/S1079-6762-02-00099-9}.
+
+\bibitem{nLabHypothese}
+\emph{Hypoth\`ese inspiratrice}, entry in the nLab, revision~9 of 17~July 2019, \url{https://ncatlab.org/nlab/show/hypoth\%C3\%A8se+inspiratrice}.
+
+\bibitem{PlotkinZhitomirski2006}
+B. Plotkin and G. Zhitomirski, \emph{Automorphisms of categories of free algebras of some varieties}, J. Algebra \textbf{306} (2006), no.~2, 344--367,
+\href{https://doi.org/10.1016/j.jalgebra.2006.07.028}{doi:10.1016/j.jalgebra.2006.07.028}.
+
+\bibitem{Raptis2019}
+G. Raptis, \emph{Some characterizations of acyclic maps}, J. Homotopy Relat. Struct. \textbf{14} (2019), no.~3, 773--785,
+\href{https://doi.org/10.1007/s40062-019-00231-6}{doi:10.1007/s40062-019-00231-6}.
+
+\bibitem{Schwede2007}
+S. Schwede, \emph{The stable homotopy category is rigid}, Ann. of Math. (2) \textbf{166} (2007), no.~3, 837--863,
+\href{https://doi.org/10.4007/annals.2007.166.837}{doi:10.4007/annals.2007.166.837}.
+
+\bibitem{Serre1980}
+J.-P. Serre, \emph{Trees}, translated from the French by J. Stillwell, Springer, Berlin, 1980,
+\href{https://doi.org/10.1007/978-3-642-61856-7}{doi:10.1007/978-3-642-61856-7}.
+
+\bibitem{Szymik2018}
+M. Szymik, \emph{Homotopy coherent centers versus centers of homotopy categories}, New directions in homotopy theory, Contemp. Math. \textbf{707}, Amer. Math. Soc., Providence, 2018, 121--142,
+\href{https://doi.org/10.1090/conm/707/14257}{doi:10.1090/conm/707/14257}; proposition number from \href{https://arxiv.org/abs/1305.3029}{arXiv:1305.3029}.
+
+\bibitem{Toen2003}
+B. To\"en, \emph{Homotopical and higher categorical structures in algebraic geometry}, habilitation thesis, Nice, 2003, \href{https://arxiv.org/abs/math/0312262}{arXiv:math/0312262}.
+
+\bibitem{Toen2005}
+B. To\"en, \emph{Vers une axiomatisation de la th\'eorie des cat\'egories sup\'erieures}, K-Theory \textbf{34} (2005), no.~3, 233--263,
+\href{https://doi.org/10.1007/s10977-005-4556-6}{doi:10.1007/s10977-005-4556-6}.
+
+\bibitem{ToenVezzosi2002}
+B. To\"en and G. Vezzosi, \emph{Segal topoi and stacks over Segal categories}, preprint, 2002, \href{https://arxiv.org/abs/math/0212330}{arXiv:math/0212330}.
+
+\bibitem{MO271521}
+M. Vergura, \emph{Self-equivalences of the stable homotopy category}, question 271521 on MathOverflow, 2017, \url{https://mathoverflow.net/q/271521}.
+
+\end{thebibliography}
+
+\end{document}
