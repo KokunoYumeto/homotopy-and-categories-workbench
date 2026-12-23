@@ -1,0 +1,14 @@
+RP2 weight 0 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [])] ok
+RP2 weight 1 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [])] ok
+RP2 weight 2 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [2])] ok
+RP2 weight 3 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [2])] ok
+RP2 weight 4 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [2])] ok
+S2 weight 0 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [])] ok
+S2 weight 1 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (0, [])] ok
+S2 weight 2 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (1, [])] ok
+S2 weight 3 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (1, [])] ok
+S2 weight 4 H^0,H^1,H^2 as (rank, torsion): [(1, []), (0, []), (1, [])] ok
+identities of Proposition 3.1: True
+Remark 3.5, gcd of C(p^i, a), 0 < a < p^i, is p: True
+Example 6.2, the identity for products: True
+ALL OK

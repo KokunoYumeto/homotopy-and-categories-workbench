@@ -1,0 +1,48 @@
+ok    C(2-1, n) = (-1)^n mod 2 for all n
+ok    C(4-1, n) = (-1)^n mod 2 for all n
+ok    C(8-1, n) = (-1)^n mod 2 for all n
+ok    C(16-1, n) = (-1)^n mod 2 for all n
+ok    C(3-1, n) = (-1)^n mod 3 for all n
+ok    C(9-1, n) = (-1)^n mod 3 for all n
+ok    C(27-1, n) = (-1)^n mod 3 for all n
+ok    C(81-1, n) = (-1)^n mod 3 for all n
+ok    C(5-1, n) = (-1)^n mod 5 for all n
+ok    C(25-1, n) = (-1)^n mod 5 for all n
+ok    C(125-1, n) = (-1)^n mod 5 for all n
+ok    C(625-1, n) = (-1)^n mod 5 for all n
+ok    C(7-1, n) = (-1)^n mod 7 for all n
+ok    C(49-1, n) = (-1)^n mod 7 for all n
+ok    C(343-1, n) = (-1)^n mod 7 for all n
+ok    gcd of C(j+m, j), m = 1..200, is 1 for j = 0..60
+ok    C(R,s)C(s,n) = C(R,n)C(R-n,s-n) for n <= s <= R <= 40
+ok    H^0, H^1, H^2 of C_0(RP2; F_2) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(RP2; F_2) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_2(RP2; F_2) = [1, 1, 1]
+ok    H^0, H^1, H^2 of C_3(RP2; F_2) = [1, 1, 1]
+ok    H^0, H^1, H^2 of C_0(RP2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(RP2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_2(RP2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_3(RP2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_0(S2; F_2) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(S2; F_2) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_2(S2; F_2) = [1, 0, 1]
+ok    H^0, H^1, H^2 of C_3(S2; F_2) = [1, 0, 1]
+ok    H^0, H^1, H^2 of C_0(S2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(S2; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_2(S2; F_3) = [1, 0, 1]
+ok    H^0, H^1, H^2 of C_3(S2; F_3) = [1, 0, 1]
+ok    H^0, H^1, H^2 of C_0(S1; F_2) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(S1; F_2) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_2(S1; F_2) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_3(S1; F_2) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_0(S1; F_3) = [1, 0, 0]
+ok    H^0, H^1, H^2 of C_1(S1; F_3) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_2(S1; F_3) = [1, 1, 0]
+ok    H^0, H^1, H^2 of C_3(S1; F_3) = [1, 1, 0]
+ok    [x]_1 [x]_1 is a coboundary in weight 2
+ok    [x]_1 [x]_2 is not a coboundary in weight 3
+ok    T [x]_1 is a coboundary in weight 2
+ok    T^[2] [x]_1 is not a coboundary in weight 3
+ok    phi is multiplicative, commutes with d and with monotone maps, and phi^2 = 1 (60 random cases)
+ok    phi moves cocycles, and only by coboundaries, on RP2, S2, S1 in weights 1 to 3
+all checks passed

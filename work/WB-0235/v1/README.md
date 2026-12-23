@@ -1,0 +1,7 @@
+# Grothendieck's integral divided-power de Rham algebra determines the homotopy type of a nilpotent space of finite type, by Mandell's theorem
+
+WB-0235, version 1: [hexagon:2612.06340](https://hexagonmath.org/2612.06340), deposited 23 December 2026.
+
+We show that Grothendieck's divided-power de Rham algebra of a nilpotent space of finite type, taken over $\mathbf{Z}$ with its weight grading, determines the homotopy type of the space. This answers a question from his unpublished notes of the 1970s, asked there for simply connected spaces; the divided powers are not needed. For every commutative ring $k$ and simplicial set $X$, this strictly commutative algebra over $\Gamma_k(T)$, whose cohomology Cartan computed for $k=\mathbf{Z}$, determines the $E_\infty$-algebra $C^*(X;k)$, hence $\mathbf{R}\Gamma(X,k)$ with its cup product, as Grothendieck asserted. Mandell's theorem then gives the homotopy type. Two further questions of the notes are settled: the functor to Grothendieck's virtual de Rham complexes is not an equivalence, because the cohomology of the algebra of a sphere, with zero differential, is not in its image; and automorphisms of the algebra, even in characteristic $2$, give no Steenrod squares, although the algebra determines the Steenrod operations.
+
+Files: the paper (`divided_power_cochains.tex` and its PDF); `STATEMENTS.tsv`, `CHECK_EVENTS.tsv` (every check, with model, effort and date), `SOURCES.tsv`; `PROVENANCE.md` (every contributor and the state of every citation); programs and what they print in `checks/`.

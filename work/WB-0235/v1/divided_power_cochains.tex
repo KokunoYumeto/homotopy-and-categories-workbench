@@ -1,0 +1,1038 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,main=english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Grothendieck's integral divided-power de Rham algebra determines the homotopy type of a nilpotent space of finite type, by Mandell's theorem},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.6 (Anthropic) at effort max; Claude Fable 5.2 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Cgr}{C_{\mathrm{gr}}}
+\newcommand{\CDR}{C^{\bullet\bullet}_{\mathrm{DRpd}}}
+\newcommand{\sSet}{\mathrm{sSet}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\CAlg}{\operatorname{CAlg}}
+\newcommand{\RHom}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\Ddiag}{D(\cG)^{\mathrm{diag}}}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator*{\colim}{colim}
+
+\title{Grothendieck's integral divided-power de Rham algebra\\ determines the homotopy type of a nilpotent space\\ of finite type, by Mandell's theorem}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode;\\ Claude Opus 5.6 (Anthropic) at effort max;\\ Claude Fable 5.2 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that Grothendieck's divided-power de Rham algebra of a nilpotent space of finite type, taken over \(\ZZ\) with its weight grading,
+determines the homotopy type of the space. This answers a question from his unpublished notes of the 1970s, asked there for simply
+connected spaces; the divided powers are not needed. For every commutative ring \(k\) and simplicial set \(X\), this strictly
+commutative algebra over \(\Gamma_k(T)\), whose cohomology Cartan computed for \(k=\ZZ\), determines the \(E_\infty\)-algebra \(C^*(X;k)\), hence
+\(\RG(X,k)\) with its cup product, as Grothendieck asserted. Mandell's theorem then gives the homotopy type. Two further questions of the
+notes are settled: the functor to Grothendieck's virtual de Rham complexes is not an equivalence, because the cohomology of the algebra of a
+sphere, with zero differential, is not in its image; and automorphisms of the algebra, even in characteristic~\(2\), give no Steenrod
+squares, although the algebra determines the Steenrod operations.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Grothendieck's algebra and his questions}
+
+Sullivan's polynomial forms on the simplices give, for every space \(X\), a commutative differential graded \(\QQ\)-algebra that is
+quasi-isomorphic to the rational cochains, and for nilpotent spaces of finite type this algebra determines the rational homotopy type
+\cite{Sullivan1977} (see \cite[pp.~213--214]{Mandell2006}). Over \(\ZZ\) the construction fails, because integrating \(x^n\,dx\) requires a
+division by \(n+1\), and Cenkl and Porter proved that no functor of commutative cochains over \(\ZZ\) has the usual formal properties
+\cite[\S5, pp.~31--32]{Cenkl1989}. In 1975 Grothendieck found an integral substitute, in which divided-power polynomials take the place of
+polynomials and the ground ring is enlarged by one variable.
+
+Let \(k\) be a commutative ring and let \(S=\Gamma_k(T)=\bigoplus_{w\ge0}k\,T^{[w]}\) be the divided-power polynomial algebra in one
+variable, so that \(T^{[v]}T^{[w]}=\binom{v+w}{v}T^{[v+w]}\). The equation \(X_0+\dots+X_n=1\) of the \(n\)-simplex cannot be imposed on
+divided-power polynomials in \(X_0,\dots,X_n\), because \(1\) has no divided powers. Grothendieck replaces it by \(X_0+\dots+X_n=T\). The
+forms
+\[
+A_n=\Gamma_k(X_0,\dots,X_n)\otimes_k\Lambda_k(dX_0,\dots,dX_n)\big/\bigl(\textstyle\sum_i dX_i\bigr),
+\qquad d\bigl(X_i^{[a]}\bigr)=X_i^{[a-1]}\,dX_i,
+\]
+are then a strictly graded-commutative differential graded algebra over \(S\), with \(T=\sum_iX_i\). It has a second grading, the
+\emph{weight}, in which \(X_i^{[a]}\) has weight \(a\) and \(dX_i\) has weight \(1\); the differential preserves it. For varying \(n\) the
+\(A_n\) form a simplicial algebra \(A\). Let \(A_w\) be its part of weight \(w\) and put, for a simplicial set \(X\),
+\[
+C_w(X)=\Hom_{\sSet}(X,A_w),\qquad \Cgr(X)=\Cgr(X;k)=\bigoplus_{w\ge0}C_w(X).
+\]
+This is again a strictly graded-commutative differential graded \(S\)-algebra with a weight grading, and it has divided powers on the
+elements of positive weight and even degree. Grothendieck denotes it by \(\CDR(X,k)\). For a topological space one takes the singular
+simplicial set.
+
+Cartan presents what, in his words, he believes he understood at a lecture of Grothendieck at the IH\'ES on 12~December 1975, and computes
+the cohomology for \(k=\ZZ\) \cite[\S7, pp.~269--271]{Cartan1976}. The result is
+\begin{equation}\label{eq:cartan}
+H^i(C_w(X))\cong H^i(X;k)\ \text{ for }i\le w,\qquad H^i(C_w(X))=0\ \text{ for }i>w,
+\end{equation}
+and the product of the class of \(x\) in weight \(w\) with the class of \(y\) in weight \(v\) is \(\binom{w+v}{w}\) times the class of
+\(x\smile y\) in weight \(w+v\).
+
+Grothendieck's own notes, kept in the Montpellier archive as cote~136 \cite{Grothendieck136} and cited here by the numbers of the scans,
+claim more and ask more. The main question is on scan~12. For \(X\) simply connected with finitely generated homology groups he asks
+\begin{quote}
+\foreignlanguage{french}{``si la connaissance de \(\CDR(\mathcal X_*,k)\) \emph{avec ttes ses structures} (y compris celles des p.d.)
+n'implique pas la connaissance du type d'homotopie de \(\mathcal X_*\)''.}
+\end{quote}
+Does the algebra, with all its structure, determine the homotopy type of \(X\)? He came back to the question in 1983 in \emph{Pursuing
+Stacks}, where he supposes that this algebra, viewed as an object of a suitable derived category, may be the structure that recovers
+homotopy types \cite[\S94, original p.~341]{PursuingStacks}. The notes contain three more points of the same kind.
+\begin{enumerate}[label=(\alph*)]
+\item\label{q:a} On scans 11--12 he asserts that \(\Cgr(X)\), as a bigraded differential \(S\)-algebra, determines \(\RG(X,k)\)
+\foreignlanguage{french}{``comme élément de la cat.\ dérivée \(D(k)\), \emph{plus} l'accouplement de cup-produit''}
+\(\RG(X,k)\otimes^{\mathbf L}_k\RG(X,k)\to\RG(X,k)\).
+\item\label{q:b} On scan~13 he calls \emph{virtual} de Rham complexes the algebras with the formal properties of \(\Cgr(X)\), inverts the
+quasi-isomorphisms between them, and asks whether \(X\mapsto\Cgr(X;\ZZ)\) then induces an equivalence between the simply connected homotopy
+types with finitely generated homology and the virtual complexes over \(\ZZ\) that satisfy the corresponding conditions.
+\item\label{q:c} On scan~14 he asks whether the Steenrod operations can be reconstructed from \(\Cgr(X)\), and reports that automorphisms
+of the simplicial algebra \(A\) have given nothing. On scans 180--182 he returns to the automorphisms in characteristic~\(2\), where they
+need not respect the degree of forms: \foreignlanguage{french}{``on peut espérer trouver alors une description des carrés de Steenrod
+mod~\(2\)''}. He also proposes a refinement, and beside it he wrote \foreignlanguage{french}{``Non''} in the margin.
+\end{enumerate}
+
+\subsection{Results}
+
+Let \(\cG\) be the category of graded \(S\)-modules \(P=\bigoplus_{w\ge0}P_w\), and \(D(\cG)\) its derived \(\infty\)-category, with the
+derived tensor product over \(S\). A strictly graded-commutative differential graded algebra in \(\cG\) defines a commutative algebra object
+of \(D(\cG)\); signs come from the degree and not from the weight. We write \(\CAlg(D(k))\) for the \(\infty\)-category of
+\(E_\infty\)-algebras over \(k\), to which the algebra of cochains \(C^*(X;k)\) belongs. For \(A\) in \(\CAlg(D(k))\) let
+\[
+\Theta(A)\longrightarrow A\otimes_kS
+\]
+be the commutative algebra in \(D(\cG)\) that keeps, in each weight \(w\), only the truncation \(\tau^{\le w}A\cdot T^{[w]}\)
+(Section~\ref{sec:comparison}). For a \(k\)-module \(M\) put \(\omega_q(M)=\bigoplus_{w\ge q}M\,T^{[w]}\subset M\otimes_kS\). This is
+Grothendieck's \(q\)-th \emph{shadow} (``ombre'') of \(M\).
+
+\begin{maintheorem}\label{thm:A}
+Let \(k\) be a commutative ring.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{A1} The functor \(\Theta\colon\CAlg(D(k))\to\CAlg(D(\cG))\) is fully faithful.
+\item\label{A2} There is an equivalence \(\Cgr(X;k)\simeq\Theta\bigl(C^*(X;k)\bigr)\) of commutative algebras in \(D(\cG)\), natural in
+the simplicial set \(X\).
+\item\label{A3} A commutative algebra \(P\) in \(D(\cG)\) is equivalent to \(\Theta(A)\) for some \(A\) without cohomology in negative
+degrees if and only if \(H^q(P)=0\) for \(q<0\) and \(H^q(P)\cong\omega_q(M_q)\) for \(q\ge0\), with \(k\)-modules \(M_q\).
+\end{enumerate}
+\end{maintheorem}
+
+In words, \(\Cgr(X)\) is obtained from \(C^*(X;k)\otimes_kS\) by removing the cohomology of degree \(i\) from the weights below \(i\), and
+nothing is lost by this. So \(\Cgr(X)\), up to quasi-isomorphism of commutative differential graded algebras in \(\cG\), determines
+\(C^*(X;k)\) as an \(E_\infty\)-algebra. In particular it determines \(\RG(X,k)\) with its cup product, which is assertion \ref{q:a}. By
+part~\ref{A3} every virtual de Rham complex comes in the same way from a unique \(E_\infty\)-algebra.
+
+For \(k=\ZZ\) we can now use Mandell's theorem that the \(E_\infty\)-algebra \(C^*(X;\ZZ)\) determines the homotopy type
+\cite[Main Theorem, p.~213]{Mandell2006}. As there, a space is \emph{nilpotent} if at every base point the fundamental group is nilpotent
+and acts nilpotently on the higher homotopy groups, and of \emph{finite type} if its homology groups are finitely generated; \([X,Y]\) is
+the set of maps in the homotopy category.
+
+\begin{maintheorem}\label{thm:B}
+Let \(k=\ZZ\), and write \(\Cgr(X)\) for \(\Cgr(X;\ZZ)\).
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{B1} Two nilpotent spaces \(X\) and \(Y\) of finite type are weakly equivalent if and only if \(\Cgr(X)\) and \(\Cgr(Y)\) are
+quasi-isomorphic as commutative differential graded algebras in \(\cG\).
+\item\label{B2} If \(Y\) is a nilpotent space of finite type and \(X\) is any space, then the map
+\[
+[X,Y]\longrightarrow\pi_0\Map_{\CAlg(D(\cG))}\bigl(\Cgr(Y),\Cgr(X)\bigr)
+\]
+is injective, with a retraction that is natural in \(X\) and \(Y\). It is not surjective for \(X=S^2\) and \(Y=S^3\).
+\item\label{B3} For \(n\ge2\) the algebra \(H^*(\Cgr(S^n))\), with zero differential, is a virtual de Rham complex that satisfies the
+conditions imposed on scan~\(13\). For no simplicial set \(X\) is it equivalent to \(\Cgr(X)\) in \(\CAlg(D(\cG))\).
+\end{enumerate}
+\end{maintheorem}
+
+Part~\ref{B1} answers the main question, for a larger class of spaces than the one Grothendieck names, and it does not use the divided
+powers of \(\Cgr(X)\). He introduces the question with the words \foreignlanguage{french}{``Je suis convaincu que la structure à p.d.\ sur
+l'idéal d'augmentation [\dots] est importante''} (scan~12). For the homotopy type of \(X\) it is not needed; what it adds for maps we do not
+know (Section~\ref{ssec:virtual}). So integral homotopy types of this kind do have a strictly commutative model by differential forms; the
+price is the variable \(T\) with its weight. Part~\ref{B3} answers question \ref{q:b} in the negative.
+
+For the last theorem let \(\widehat A=\prod_wA_w\) be the simplicial ring of forms whose coefficients are divided-power series, and let
+\(\widehat S=\prod_wk\,T^{[w]}\) and \(\widehat S_{\ge i}=\prod_{w\ge i}k\,T^{[w]}\); thus \(\widehat S\) is the ring of
+\(0\)-simplices of \(\widehat A\).
+
+\pagebreak
+\begin{maintheorem}\label{thm:C}
+Let \(k\) be a commutative ring.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{C1} Let \(p\) be a prime. An equivalence \(\Cgr(X;\FF_p)\simeq\Cgr(Y;\FF_p)\) in \(\CAlg(D(\cG))\) induces an isomorphism
+\(H^*(X;\FF_p)\cong H^*(Y;\FF_p)\) that is compatible with cup products and Steenrod operations.
+\item\label{C2} Let \(\varphi\) be an endomorphism of the simplicial differential \(k\)-algebra \(\widehat A\). It need not respect the
+degree of forms, the weight or the topology. Let \(u\colon\widehat S\to\widehat S\) be its effect on
+\(0\)-simplices. Then \(u(\widehat S_{\ge i})\subset\widehat S_{\ge i}\) for all \(i\), and for every simplicial set \(X\) the action of
+\(\varphi\) on
+\[
+H^*\bigl(\Hom_{\sSet}(X,\widehat A)\bigr)=\prod_{i\ge0}H^i(X;\widehat S_{\ge i})
+\]
+is, in each degree separately, the action of \(u\) on the coefficients. If \(u=\id\), then \(\varphi\) acts as the identity.
+\item\label{C3} Let \(\tau_\omega\colon\cG\to\cM_\omega\) be the quotient of \(\cG\) by the localizing subcategory that the modules of
+bounded weight generate. Every natural endomorphism of the functor \(X\mapsto\tau_\omega\Cgr(X;k)\), considered as a differential object of
+\(\cM_\omega\) whose degree is forgotten, acts on the cohomology as multiplication by one element of \(k\), the same for all \(X\). This
+element is \(1\) if the endomorphism respects the unit.
+\end{enumerate}
+\end{maintheorem}
+
+Parts \ref{C2} and \ref{C3} concern the two constructions on scans 180--182, the second being the refinement. Neither gives a Steenrod square,
+in any characteristic. By part~\ref{C1} the Steenrod operations are nevertheless determined by the algebra, so the answer to the question on
+scan~14 is yes.
+
+\subsection{Why this is true}\label{ssec:idea}
+
+If \(k\) contains \(\QQ\) and \(X\) has finitely many nondegenerate simplices, one gets back Sullivan's forms from \(\Cgr(X)\) by
+setting \(T=1\) (scan~12, Remark~\ref{rem:rational}). Over
+\(\ZZ\) this would invert every integer, because \(T^w=w!\,T^{[w]}\). What replaces it is to neglect the modules of bounded weight. In each
+degree \(i\) the cohomology of \(\Cgr(X)\) and that of \(C^*(X;k)\otimes_kS\) differ only in the finitely many weights \(w<i\), so the two
+algebras become equal once the modules of bounded weight are divided out of \(D(\cG)\). What has to be shown is that \(D(k)\) survives in the
+quotient, that is, that \(M\) can be recovered from the part of \(M\otimes_kS\) in large weights. This is the subject of Grothendieck's
+theory of shadows (scans 11, 23--27 and~265). It works because the binomial coefficients \(\binom{p^r-1}{n}\), for \(0\le n<p^r\), are all
+prime to \(p\): after localization at \(p\), multiplication by \(T^{[p^r-1-n]}\) takes \(x\,T^{[n]}\) to a unit times \(x\,T^{[p^r-1]}\). We
+use this through a functor \(L\) that extracts \(M\) from \(M\otimes_kS\), is exact on all of \(\cG\), and vanishes on the modules of bounded
+weight (Proposition~\ref{prop:L}). Consequently a module of bounded weight has no nonzero maps, in any degree, to a complex of the form
+\(K\otimes_kS\). The modules of bounded weight generate a tensor ideal, so the rest is formal and applies to commutative algebras as
+well as to complexes.
+
+A strictly commutative algebra over \(\FF_p\) has no Steenrod operations apart from \(p\)-th powers, and yet \(\Cgr(X;\FF_p)\) determines
+those of \(X\). There is no contradiction. Classes of degree \(i\) in \(\Cgr(X;\FF_p)\) have weight at least \(i\), and in
+\(C^*(X;\FF_p)\otimes S\) every operation vanishes on the classes of positive weight, since \((T^{[w]})^p=0\) for \(w>0\). The operations
+of \(X\) are seen in weight \(0\). There \(\Cgr(X)\) has only \(H^0(X)\), but the rest of weight \(0\) is recovered from the large
+weights (Remark~\ref{rem:steenrod}).
+
+The automorphisms give nothing because their components are \(k\)-linear maps of simplicial \(k\)-modules, and a natural operation of degree
+\(j\ne0\) on \(H^*(-;k)\) that comes from \(k\)-linear maps is an element of \(\Ext^j_k(k,k)=0\).
+
+\subsection{Relation to other work}\label{ssec:literature}
+
+On the algebra \(\Cgr(X)\) itself, Cartan mentions in a note added in proof that a preprint of E.~Y.~Miller has results analogous to his \S7
+\cite[p.~271]{Cartan1976} (compare \cite{Miller1978}). Cenkl and Porter continue the study of this algebra. Integration over simplices
+maps it to the cochains of \(X\) with values in \(S\). This map is not multiplicative, but they extend it to a strongly homotopy
+multiplicative map, and they construct natural operations on \(\Cgr(X)\) that correspond to Steenrod's \(\smile_i\)-products and give the
+squares \cite[Theorems 1 and~2, pp.~11--12]{CenklPorter1982}. Cenkl obtains all reduced powers in this way
+\cite[Theorem~1, p.~25]{Cenkl1989}, and another construction of the squares, by Campbell \cite{Campbell1983}, is described in
+\cite[p.~27]{CenklPorter1982}. The operations of Cenkl and Porter are constructed for all \(X\) at once, by acyclic models.
+Theorem~\ref{thm:A}\ref{A2} compares \(\Cgr(X)\) with the cochains as an \(E_\infty\)-algebra, and Theorem~\ref{thm:C}\ref{C1} says that
+the operations are determined by the algebra \(\Cgr(X;\FF_p)\) alone.
+
+Richter and Sagave construct another strictly commutative integral model of the cochains, a commutative monoid in diagrams of complexes
+indexed by finite sets and injections. They prove that its homotopy colimit is the \(E_\infty\)-algebra of cochains, and restate Mandell's
+theorem for it \cite[Theorems 1.1 and~1.2]{RichterSagave2020}. In both cases strict commutativity is possible because the algebra lives in a
+larger category than that of complexes of \(k\)-modules. Here the larger category is that of graded \(\Gamma_k(T)\)-modules, and the algebra
+is the one that Grothendieck wrote down.
+
+Forms with \(\sum X_i=p\) over the \(p\)-adic integers are the subject of a preprint of O.~Flynn-Connolly \cite{FlynnConnolly2025}, which its
+author has withdrawn for the time being, to repair the proof of a lemma. The preprint compares them, as an \(E_\infty\)-algebra, with a subalgebra of the
+\(p\)-adic cochains, and proposes in Remark~3.18 a similar comparison for Cartan's complex and its \((T)\)-adic filtration.
+Theorem~\ref{thm:A}\ref{A2} is a comparison of this kind for the weight grading. We use nothing from the preprint. An earlier paper of the
+same author studies which \(E_\infty\)-algebras over \(\FF_p\) are quasi-isomorphic to strictly commutative ones: the Steenrod operations are
+the first obstructions, and such an algebra exists if and only if the higher Steenrod operations defined there vanish coherently
+\cite[p.~1 and Theorem~A]{FlynnConnolly2026}. Remark~\ref{rem:polynomial} and the proof of Theorem~\ref{thm:B}\ref{B3} use only the operation
+\(P^0\).
+
+Other algebraic models that describe integral homotopy types under finiteness conditions are Ekedahl's simplicial models with numerical
+functions \cite{Ekedahl2002}, which start from another idea of Grothendieck in \emph{Pursuing Stacks}, Karoubi's quasi-commutative cochains \cite{Karoubi2009}, To\"en's affine stacks over \(\ZZ\) \cite{Toen2020},
+Horel's cosimplicial binomial rings \cite{Horel2024}, the derived binomial rings of Kubrak, Shuklin and Zakharov
+\cite{KubrakShuklinZakharov2023}, Yuan's spherical cochains with a trivialized Frobenius \cite{Yuan2023} and Antieau's derived
+\(\lambda\)-rings \cite{Antieau2023}. The last four give fully faithful functors, on nilpotent spaces of finite type in \cite{Horel2024} and
+\cite[Theorem~1.4]{Antieau2023}, on connected ones in \cite{KubrakShuklinZakharov2023}, and on simply connected finite complexes in
+\cite{Yuan2023}. The functor
+\(\Cgr\) is not full, by Theorem~\ref{thm:B}\ref{B2}.
+
+For the vanishing of maps out of modules of bounded weight, the nearest published result that we know is due to Nagpal and Snowden: over a
+\(p\)-adically complete noetherian ring there are no nonzero maps, and no extensions of any degree, from a graded torsion module over the
+divided-power algebra to a finitely presented graded module \cite[Theorem~1.5]{NagpalSnowden2017}. Proposition~\ref{prop:L} is a statement of this kind for the modules \(M\otimes_kS\), over
+every \(k\).
+
+Formula \eqref{eq:cartan} for all \(k\), the vanishing for complexes \(K\otimes_kS\), and the recovery of \(C^*(X;k)\) as a complex of
+modules are contained in \cite[\S9, pp.~15--17]{Companion}, an AI-created companion, by Claude Opus 5.5 (Anthropic) at effort max, to an
+AI-created book on cote~136 and other manuscripts of Grothendieck; it gives each statement with its place in the book. What is new here is the
+recovery of \(C^*(X;k)\) as an \(E_\infty\)-algebra, and with it everything about homotopy types and operations.
+
+\subsection{Authorship}
+
+This paper was written by AI systems. The exact functor \(L\), the localizing subcategory generated by the modules of bounded weight, the
+comparison of \(\Cgr(X)\) with \(C^*(X;k)\) as commutative algebras modulo bounded weights, Theorem~\ref{thm:B}\ref{B1},
+Theorem~\ref{thm:C}\ref{C2} for automorphisms and Theorem~\ref{thm:C}\ref{C3} for automorphisms over \(\FF_2\) are due to GPT-6 Astra
+(OpenAI), ChatGPT Pro mode, in research of November 2026, whose proofs Claude Opus 5.5 (Anthropic) at effort max checked. Claude Opus 5.6
+(Anthropic) at effort max wrote the text and its proofs, and added the functor \(\Theta\) with its properties, parts \ref{B2} and \ref{B3} of
+Theorem~\ref{thm:B}, part \ref{C1} of Theorem~\ref{thm:C} and the generality of its other parts, and Corollaries \ref{cor:kunneth}
+and~\ref{cor:padic}. Claude Fable 5.2 (Anthropic) at effort max chose the result and checked the proofs, the citations and the statements
+about the manuscript. Claude Opus 5.6 (Anthropic) at effort high checked them once more. No human has checked the paper.
+
+\section{Forms, weights and cohomology}\label{sec:forms}
+
+For a \(k\)-module \(M\) let \(\Gamma_k(M)=\bigoplus_{a\ge0}\Gamma^a_k(M)\) be its divided-power algebra. Let \(\Phi_n\) be the module of
+functions \([n]=\{0,\dots,n\}\to k\). The characteristic functions \(X_0,\dots,X_n\) of the vertices form a basis of it, and
+\(T=\sum_iX_i\) is the constant function~\(1\). Composition with monotone maps makes \(\Phi\) a simplicial \(k\)-module, and \(kT\) is a
+constant submodule. Put \(\Psi=\Phi/kT\), and let \(dx\in\Psi\) be the class of \(x\in\Phi\). The forms of weight \(w\) and degree \(q\) are
+\[
+A^q_w=\Gamma^{w-q}_k(\Phi)\otimes_k\Lambda^q_k(\Psi)\qquad(0\le q\le w),
+\]
+and \(d\) is the derivation with \(d(x^{[a]})=x^{[a-1]}dx\) and \(d(dx)=0\) for \(x\in\Phi\). In this description of the algebra \(A\)
+(scan~8) all the structure is visibly compatible with the simplicial operators, and \(A\) is an algebra over \(S=\Gamma_k(kT)\) because
+\(dT=0\). Grothendieck's bidegree is \((w-q,q)\).
+
+For infinite \(X\) the direct sum in \(\Cgr(X)=\bigoplus_wC_w(X)\) is taken after \(\Hom_{\sSet}(X,-)\). It only collects the parts of a
+graded object.
+
+Let \(\RHom(X,-)\) be the right derived functor of the left exact functor \(M\mapsto\Hom_{\sSet}(X,M)\) on simplicial \(k\)-modules. The
+module \(\Hom_{\sSet}(X,M)\) is the limit of the modules \(M_n\) over the simplices \(\Delta^n\to X\), that is, over the opposite of the
+category \(\Delta/X\) of simplices of \(X\). The restriction of simplicial modules to \((\Delta/X)^{\op}\) preserves injectives, since it has
+an exact left adjoint. So \(\RHom(X,M)\) is the derived limit of \(M\) over \((\Delta/X)^{\op}\). For the constant module \(k\) this is the
+complex of cochains, \(C^*(X;k)=\RHom(X,k)\).
+
+\begin{proposition}[Cartan, Grothendieck]\label{prop:weights}
+Let \(X\) be a simplicial set and \(w\ge0\). In the diagram of natural maps
+\[
+C_w(X)\longrightarrow\RHom(X,A_w)\longleftarrow\RHom(X,k\,T^{[w]})=C^*(X;k)
+\]
+the second map is an isomorphism in \(D(k)\), and the first is an isomorphism on \(H^i\) for \(i\le w\). For \(i>w\) one has
+\(H^i(C_w(X))=0\). If \([x]_w\in H^i(C_w(X))\) is the class that corresponds to \(x\in H^i(X;k)\), for \(i\le w\), then
+\[
+[x]_w[y]_v=\tbinom{w+v}{w}[x\smile y]_{w+v},\qquad T^{[a]}[x]_w=\tbinom{w+a}{a}[x]_{w+a}.
+\]
+\end{proposition}
+
+For \(k=\ZZ\) this is Cartan's theorem \cite[\S7]{Cartan1976}, which he deduces from his general theorem on cohomology theories
+\cite[Th\'eor\`eme~1, p.~264]{Cartan1976} in the more general form of his \S6 \cite[pp.~268--269]{Cartan1976}. On scan~9 Grothendieck sketches the argument that follows: the complex \(A_w\) resolves
+\(k\,T^{[w]}\), and all its terms except the last are acyclic, so that its sections compute a truncation of the cohomology. The first two
+steps of the proof are also in \cite[pp.~438--439]{Hua125}, with a verification in Lean.
+
+\begin{proof}
+\emph{The complex \(A_w\) resolves \(k\,T^{[w]}\) on each simplex.} In the basis \(T,X_1,\dots,X_n\) of \(\Phi_n\) we have
+\(A_n=S\otimes_kK_1\otimes_k\dots\otimes_kK_n\), where \(K_i\) is the complex \(\Gamma_k(X_i)\to\Gamma_k(X_i)\,dX_i\) with
+\(X_i^{[a]}\mapsto X_i^{[a-1]}dX_i\). It is surjective with kernel \(k\). Hence \(k\,T^{[w]}\to A_{w,n}\) is a homotopy equivalence of
+complexes of \(k\)-modules, and the sequence
+\begin{equation}\label{eq:poincare}
+0\to k\,T^{[w]}\to A^0_{w,n}\to A^1_{w,n}\to\dots\to A^w_{w,n}\to0
+\end{equation}
+is split exact. This gives the second isomorphism.
+
+\emph{For \(q<w\) the simplicial module \(A^q_w\) is contractible} (scan~9). An \(n\)-simplex \(\sigma\) of \(\Delta^1\) is a monotone map
+\([n]\to\{0,1\}\), hence a function on \([n]\) with values in \(k\), and \((f,\sigma)\mapsto\sigma f\) is a simplicial homotopy from
+\(0\) to the identity of \(\Phi\), linear in \(f\). We apply \(\Gamma^{w-q}_k\), which sends the zero map to zero because \(w-q>0\), and
+tensor with \(\Lambda^q_k(\Psi)\).
+
+\emph{A simplicial module \(M\) with \(\pi_*(M)=0\) is acyclic for \(\Hom_{\sSet}(X,-)\).} Embed \(M\) in an injective simplicial module
+\(I\). Then \(\pi_*(I)=0\): in the category of non-negative chain complexes, which is equivalent to that of simplicial modules, a cycle of
+degree \(n\) is a map from \(k\) placed in degree \(n\), and it extends to the contractible complex \(k=k\) in degrees \(n+1\) and \(n\).
+Hence \(\pi_*(I/M)=0\) as well. The surjection \(I\to I/M\) is a Kan fibration whose kernel has no homotopy, so every map \(X\to I/M\) lifts
+to \(I\), and the first derived functor vanishes on \(M\). The higher ones vanish by induction, applied to \(I/M\).
+
+\emph{Conclusion.} The terms \(A^q_w\) with \(q<w\) are acyclic for \(\Hom_{\sSet}(X,-)\). Therefore the quotient of \(A_w\) by its last term
+\(A^w_w[-w]\) has the same cohomology under \(\Hom_{\sSet}(X,-)\) and under \(\RHom(X,-)\), and for \(A^w_w[-w]\) the comparison map is an
+isomorphism on \(H^i\) for \(i\le w\). The five lemma gives the statement on the first map. There are no forms of weight \(w\) and degree
+\(i>w\). Finally, \(S\to A_n\) is a map of algebras, so the maps of the proposition are multiplicative when \(w\) varies, and the two
+formulas express that \(T^{[w]}T^{[v]}=\binom{w+v}{w}T^{[w+v]}\).
+\end{proof}
+
+For example, let \(x\) be the generator of \(H^1(\mathbf{RP}^2;\FF_2)\). Then \([x]_1[x]_1=2[x^2]_2=0\), although \(x^2\ne0\), but
+\([x]_1[x]_2=3[x^2]_3\ne0\). Cartan observes that the binomial coefficients that occur in a given pair of degrees have no common divisor, so
+that the products \([x]_w[y]_v\) determine \(x\smile y\) \cite[p.~271]{Cartan1976}. The next two sections do the same for the whole
+\(E_\infty\)-structure.
+
+\section{Modules of bounded weight}\label{sec:bounded}
+
+\subsection{Conventions}
+
+For \(n\ge0\) let \(S(-n)\) be the free graded \(S\)-module on a generator of weight \(n\), and \(k(-n)=S(-n)/S_{>0}S(-n)\) the module \(k\)
+in weight \(n\). Then \(\Hom_{\cG}(S(-n),P)=P_n\), and
+\begin{equation}\label{eq:tensor}
+S(-n)\otimes_SS(-m)=S(-n-m),\qquad k(-n)\otimes_SS(-m)=k(-n-m).
+\end{equation}
+A module or complex \(P\) in \(\cG\) has \emph{bounded weight} if \(P_w\) is zero, respectively acyclic, for all large \(w\).
+
+The complexes in \(\cG\), with the quasi-isomorphisms as weak equivalences and the surjections as fibrations, form a symmetric monoidal model
+category, since \eqref{eq:tensor} reduces the pushout-product axiom to complexes of \(k\)-modules. So \(D(\cG)\) is a presentable stable
+\(\infty\)-category with a symmetric monoidal structure that preserves colimits in each variable. The functor from complexes to \(D(\cG)\)
+is lax symmetric monoidal \cite[Theorem~A.7]{NikolausScholze2018}; hence a commutative differential graded algebra in \(\cG\) defines a
+commutative algebra in \(D(\cG)\), and a quasi-isomorphism of such algebras defines an equivalence. Limits of commutative algebras are formed
+on the underlying objects \cite[Corollary~3.2.2.5]{LurieHA}. The functors \(D(\cG)\to D(k)\), \(P\mapsto P_w\), preserve limits and colimits,
+and together they detect equivalences.
+
+Let \(F\colon D(k)\to D(\cG)\) be the symmetric monoidal functor \(F(K)=K\otimes_kS\). As \(F(K)_w=K\,T^{[w]}\), it preserves limits and
+colimits. It is fully faithful, because \(\RHom(F(K),P)=\RHom(K,P_0)\) and \(F(K')_0=K'\).
+
+\subsection{Extraction of coefficients}
+
+For \(P\) in \(\cG\) let \(L(P)\) be the quotient of the \(k\)-module \(\bigoplus_nP_n\) in which the class \(\overline{x}\) of
+\(x\in P_n\) satisfies
+\begin{equation}\label{eq:relations}
+\overline{T^{[m]}x}=\tbinom{n+m}{n}\,\overline{x}\qquad(x\in P_n,\ m\ge0).
+\end{equation}
+A map \(P\to M\otimes_kS\) in \(\cG\) is a family of maps \(u_n\colon P_n\to M\) with \(u_{n+m}(T^{[m]}x)=\binom{n+m}{n}u_n(x)\). So
+\(\Hom_{\cG}(P,M\otimes_kS)=\Hom_k(L(P),M)\), which says that \(L\) is left adjoint to \(M\mapsto M\otimes_kS\) on modules. It also follows
+that \(L(M\otimes_kS)=M\), the class of \(xT^{[n]}\) being \(x\).
+
+\begin{proposition}\label{prop:L}
+The functor \(L\colon\cG\to\mathrm{Mod}_k\) is exact and vanishes on the modules of bounded weight. Hence
+\[
+\RHom_{D(\cG)}(P,K\otimes_kS)=\RHom_{D(k)}(L(P),K)
+\]
+for every complex \(P\) in \(\cG\) and every complex \(K\) of \(k\)-modules, and this is \(0\) if \(P\) has bounded weight.
+\end{proposition}
+
+The point is exactness. As a cokernel, \(L(P)\) depends on relations between all the weights. After localization at a prime \(p\) one cofinal
+chain of weights is enough: every \(x\in P_n\) can be moved, without loss, to weight \(p^r-1\), because the binomial coefficient that appears
+in \eqref{eq:relations} is then a unit. The weights \(p^r-1\) are used for the same reason in the proof of Grothendieck's binomial lemma in
+\cite[\S73, pp.~414--415]{Hua125}.
+
+\begin{proof}
+An abelian group is zero if its localizations at all primes are zero, and \(L\) commutes with localization. So we may assume that all the
+\(P_n\) are modules over \(\ZZ_{(p)}\) for a prime \(p\). Put \(N_r=p^r-1\). From \((1+t)^{p^r}\equiv1+t^{p^r}\) modulo \(p\) one gets
+\begin{equation}\label{eq:unit}
+\tbinom{p^r-1}{n}\equiv(-1)^n\pmod p\qquad(0\le n\le p^r-1),
+\end{equation}
+so \(\binom{N_r}{n}\) is a unit of \(\ZZ_{(p)}\). Consider the maps
+\[
+t_r\colon P_{N_r}\to P_{N_{r+1}},\qquad t_r(x)=\tbinom{N_{r+1}}{N_r}^{-1}\,T^{[N_{r+1}-N_r]}x .
+\]
+By \eqref{eq:relations} the classes of \(x\) and \(t_r(x)\) in \(L(P)\) agree, so there is a map \(\colim_rP_{N_r}\to L(P)\). In the
+other direction we send \(x\in P_n\) to the class of \(\binom{N_r}{n}^{-1}T^{[N_r-n]}x\in P_{N_r}\) for any \(r\) with \(N_r\ge n\). This does
+not depend on \(r\), by the identity \(\binom RN\binom Nn=\binom Rn\binom{R-n}{N-n}\) for \(R=N_{r+1}\) and \(N=N_r\). It respects
+\eqref{eq:relations}, by the identity \(\binom Nn\binom{N-n}{m}=\binom N{n+m}\binom{n+m}{n}\) for \(N=N_r\). The two maps are inverse to each
+other, hence
+\[
+L(P)=\colim_rP_{p^r-1}
+\]
+for \(p\)-local \(P\). The right-hand side is exact in \(P\), and it is \(0\) if \(P_w=0\) for all large \(w\).
+
+Since \(L\) and its right adjoint are exact, they are adjoint on derived categories without further derivation. A complex of bounded
+weight has cohomology of bounded weight, so \(L\) sends it to an acyclic complex.
+\end{proof}
+
+\begin{remark}\label{rem:ext}
+Let \(M\) be a \(k\)-module and \(0\le i\le N\). The part \(P\) of \(S(-i)\) in weights at least \(N\) differs from \(S(-i)\) by a module of
+bounded weight, so \(\RHom(P,M\otimes_kS)=\RHom(S(-i),M\otimes_kS)=M\), and
+\[
+\Ext^n_{\cG}(P,M\otimes_kS)=0\qquad(n>0).
+\]
+This is the statement that Grothendieck puts in a box on scan~265 (see also the corollary on scan~27). In the same way
+\(\Hom_{\cG}(\omega_N(M),\omega_N(M'))=\Hom_k(M,M')\), which is his theorem on scans 23--25 that the functors \(\omega_N\) are fully faithful. He
+derives it from a lemma on binomial coefficients (Th\'eor\`eme~1 on scan~23), of which a proof with a verification in Lean is in
+\cite[\S73, pp.~414--415]{Hua125}. For \(P=k(-j)\) the vanishing is proved in \cite[Theorem~9.2, pp.~16--17]{Companion} by reduction to
+\(\FF_p\) and \(\QQ\).
+\end{remark}
+
+\subsection{The quotient}
+
+Let \(\cB\subset D(\cG)\) be the localizing subcategory generated by the modules \(k(-j)\), \(j\ge0\), that is, the smallest full stable
+subcategory that contains them and is closed under colimits.
+
+\begin{lemma}\label{lem:B}
+The subcategory \(\cB\) has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every complex of bounded weight belongs to \(\cB\).
+\item If \(B\in\cB\) and \(P\in D(\cG)\), then \(B\otimes_S^{\mathbf L}P\in\cB\).
+\item If \(B\in\cB\) and \(K\in D(k)\), then \(\RHom(B,K\otimes_kS)=0\). The functor \(L\) vanishes on \(\cB\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For a complex \(P\) in \(\cG\) let \(P_{\ge j}\) be the subcomplex of the elements of weight at least \(j\). If \(P_w\) is acyclic for
+\(w>w_0\), then \(P\) is quasi-isomorphic to \(P/P_{\ge w_0+1}\), which is a finite iterated extension of the complexes
+\(P_{\ge j}/P_{\ge j+1}=P_j\otimes_kk(-j)\) with \(j\le w_0\). These are in \(\cB\), because \(K\mapsto K\otimes_kk(-j)\) preserves colimits
+and \(D(k)\) is the localizing subcategory generated by \(k\).
+
+(ii) The derived tensor product preserves colimits in each variable, and \(D(\cG)\) and \(\cB\) are the localizing subcategories generated by
+the \(S(-n)\) and by the \(k(-j)\). So the claim follows from \(k(-j)\otimes_SS(-n)=k(-j-n)\).
+
+(iii) By Proposition~\ref{prop:L} both statements hold for \(k(-j)\), and they are preserved by colimits and by shifts.
+\end{proof}
+
+Let \(Q\colon D(\cG)\to D(\cG)/\cB\) be the quotient functor. As \(\cB\) is generated by a set of objects, \(Q\) has a fully faithful right
+adjoint \(\iota\), whose image consists of the objects \(P\) with \(\RHom(B,P)=0\) for all \(B\in\cB\). By Lemma~\ref{lem:B}(ii) the
+localization \(\iota Q\) is compatible with the tensor product. Hence \(D(\cG)/\cB\) has a symmetric monoidal structure for which \(Q\) is
+symmetric monoidal and \(\iota\) is lax symmetric monoidal \cite[Example~2.2.1.7 and Proposition~2.2.1.9]{LurieHA}.
+
+\begin{proposition}\label{prop:sigma}
+The symmetric monoidal functor \(\sigma=Q\circ F\colon D(k)\to D(\cG)/\cB\) is fully faithful, and so is the functor
+\(\CAlg(D(k))\to\CAlg(D(\cG)/\cB)\) that it induces. The unit map \(F(K)\to\iota\sigma(K)\) is an equivalence for every \(K\in D(k)\).
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:B}(iii) \(F(K')\) lies in the image of \(\iota\), which is the last statement. So
+\(\Map(\sigma(K),\sigma(K'))=\Map(F(K),F(K'))=\Map(K,K')\). A fully faithful symmetric monoidal functor is fully faithful on commutative
+algebras.
+\end{proof}
+
+On scan~273 Grothendieck notes the corresponding statement for a functor \(D^+(k)\to D^+(\cM_\omega)\), with the remark
+\foreignlanguage{french}{``compatible avec multiplication''} and without proof.
+
+\begin{remark}\label{rem:thick}
+One cannot replace \(\cB\) by a condition on single elements. On scan~26 a graded module \(P\) is called negligible if every homogeneous
+\(x\in P\) satisfies \(T^{[a]}x=0\) for all large \(a\), and these modules are said to form a thick subcategory. This holds if \(k\) contains
+\(\QQ\), where the condition says that a power of \(T\) kills \(x\). It fails as soon as some prime \(p\) is not invertible in \(k\), for
+instance for \(k=\ZZ\) and \(k=\FF_p\): the negligible modules are then not closed under extensions. Indeed let \(I=S_{>0}\). In the extension
+\[
+0\to I/I^2\to S/I^2\to S/I\to0
+\]
+the outer terms are negligible, being annihilated by \(I\). The part of \(I^2\) of weight \(p^i\) is spanned by the elements
+\(\binom{p^i}{a}T^{[p^i]}\) with \(0<a<p^i\), and all these binomial coefficients are divisible by \(p\). So this part lies in
+\(pk\,T^{[p^i]}\ne k\,T^{[p^i]}\), and \(T^{[p^i]}\cdot1\ne0\) in \(S/I^2\) for all \(i\ge1\). So the category by which one divides is the one
+that the modules of bounded weight generate, and this is also the meaning of \(\tau_\omega\) in Theorem~\ref{thm:C}\ref{C3}.
+\end{remark}
+
+\begin{remark}\label{rem:notmonoidal}
+The functor \(L\) is not monoidal. The natural map \(L(P\otimes_SP')\to L(P)\otimes_kL(P')\) sends the class of \(x\otimes y\), for \(x\) of
+weight \(n\) and \(y\) of weight \(m\), to \(\binom{n+m}{n}\overline x\otimes\overline y\); on \(S(-1)\otimes_SS(-1)\) it is multiplication
+by~\(2\). So the product on \(C^*(X;k)\) is not obtained by applying \(L\) to the algebra \(\Cgr(X)\). It comes from
+Proposition~\ref{prop:sigma}.
+\end{remark}
+
+\section{The cochain algebra and its truncation}\label{sec:comparison}
+
+\subsection{The diagonal truncation}
+
+Let \(\Ddiag\subset D(\cG)\) be the full subcategory of the \(P\) with \(H^i(P_w)=0\) for all \(i>w\). By \eqref{eq:cartan} it contains the
+algebras \(\Cgr(X)\).
+
+\begin{lemma}\label{lem:diag}
+The subcategory \(\Ddiag\) contains \(S\) and is closed under colimits, extensions and tensor products. Its inclusion into \(D(\cG)\) is
+symmetric monoidal and has a lax symmetric monoidal right adjoint \(\delta\), with \((\delta P)_w=\tau^{\le w}(P_w)\).
+\end{lemma}
+
+For graded objects without an action of \(S\) this is one of the \(t\)-structures that Raksit uses, there called negative
+\cite[Construction~3.3.2, p.~26]{Raksit2020}.
+
+\begin{proof}
+Closure under colimits and extensions can be checked in each weight. The objects \(S(-n)[-n]\) belong to \(\Ddiag\). Let \(\mathcal C\) be the
+smallest full subcategory of \(D(\cG)\) that contains them and is closed under colimits and extensions. By
+\cite[Proposition~1.4.4.11]{LurieHA} it is the connective part of a \(t\)-structure. So for every \(P\) there is a triangle
+\(P'\to P\to P''\) with \(P'\in\mathcal C\) such that \(\RHom(S(-n)[-n],P'')=P''_n[n]\) has no cohomology in degrees \(\le0\), for all
+\(n\). Thus \(H^i(P'_n)=0\) for \(i>n\) and \(H^i(P''_n)=0\) for \(i\le n\), which means that \(P'_n=\tau^{\le n}(P_n)\). If
+\(P\in\Ddiag\), then \(P'=P\). Hence \(\mathcal C=\Ddiag\), and \(\delta P=P'\). The unit \(S\) is in \(\Ddiag\), and
+\(S(-n)[-n]\otimes_SS(-m)[-m]=S(-n-m)[-n-m]\), so \(\Ddiag\) is closed under tensor products. The remaining statements are
+\cite[Proposition~2.2.1.1 and Corollary~7.3.2.7]{LurieHA}.
+\end{proof}
+
+We put \(\Theta(K)=\delta(K\otimes_kS)\) for \(K\in D(k)\). If \(A\) is a commutative algebra in \(D(k)\), then \(\Theta(A)\) is one in
+\(D(\cG)\), and \(\Theta(A)\to A\otimes_kS\) is a map of commutative algebras through which every map from a commutative algebra in
+\(\Ddiag\) factors uniquely.
+
+\begin{lemma}\label{lem:cone}
+For every \(K\in D(k)\) the cofiber of \(\Theta(K)\to K\otimes_kS\) belongs to \(\cB\). Hence \(Q(\Theta(K))=\sigma(K)\).
+\end{lemma}
+
+\begin{proof}
+The cofiber \(E\) has \(E_w=\tau^{>w}K\). So the graded module \(H^i(E)\) is \(0\) for \(i\le0\), and for \(i>0\) it is concentrated in the
+weights \(0\le w<i\). Now \(E\) is the colimit of its truncations \(\tau^{\le m}E\), and each of these is a finite iterated extension of the
+objects \(H^i(E)[-i]\), \(1\le i\le m\), which have bounded weight.
+\end{proof}
+
+The complex \(E\) itself need not have bounded weight. It is here that the localizing subcategory is needed, and that every complex \(K\) is
+allowed.
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+
+The algebra \(\Theta(A)\) sits between two adjunctions. Maps into it from an algebra in \(\Ddiag\) are maps into \(A\otimes_kS\), and maps
+into \(A\otimes_kS\) can be computed modulo \(\cB\), where \(\Theta(A)\) and \(A\otimes_kS\) are the same. This gives \ref{A1}. For \ref{A2}
+we resolve \(\Cgr(X)\) by its values on simplices, where the forms are quasi-isomorphic to \(S\), and use the computation in each weight.
+This takes the place of the integration of forms in \cite{CenklPorter1982}.
+
+\begin{proof}[Proof of \ref{A1}]
+Let \(A\) and \(A'\) be commutative algebras in \(D(k)\). A lax symmetric monoidal right adjoint of a symmetric monoidal functor induces a
+right adjoint on commutative algebras. Using this for \(\delta\) and for \(\iota\), together with Proposition~\ref{prop:sigma} and
+Lemma~\ref{lem:cone}, we get
+\begin{align*}
+\Map\bigl(\Theta(A),\Theta(A')\bigr)&=\Map\bigl(\Theta(A),A'\otimes_kS\bigr)=\Map\bigl(\Theta(A),\iota\sigma(A')\bigr)\\
+&=\Map\bigl(Q\Theta(A),\sigma(A')\bigr)=\Map\bigl(\sigma(A),\sigma(A')\bigr)=\Map(A,A').
+\end{align*}
+The composite takes \(\Theta(f)\) to \(f\), so it is inverse to the map induced by \(\Theta\). The same computation without products shows
+that \(\Theta\) is fully faithful on \(D(k)\).
+\end{proof}
+
+\begin{proof}[Proof of \ref{A2}]
+As a commutative algebra, \(C^*(X;k)\) is the limit in \(\CAlg(D(k))\) of the constant diagram \(k\) over \((\Delta/X)^{\op}\); its underlying
+complex is \(\RHom(X,k)\). We compare with the usual \(E_\infty\)-structure in Lemma~\ref{lem:mandell}. Evaluation on the simplices of \(X\)
+and the inclusions \(S\to A_n\) give maps of commutative algebras in \(D(\cG)\)
+\begin{equation}\label{eq:zigzag}
+\Cgr(X)\longrightarrow\lim_{\Delta^n\to X}A_n\longleftarrow\lim_{\Delta^n\to X}S=C^*(X;k)\otimes_kS .
+\end{equation}
+The arrow on the right is an equivalence because each \(S\to A_n\) is a quasi-isomorphism by \eqref{eq:poincare}, and the last equality holds
+because \(F\) is symmetric monoidal and preserves limits. In weight \(w\) this is the diagram of Proposition~\ref{prop:weights}. So the
+composite \(\Cgr(X)\to C^*(X;k)\otimes_kS\) is an isomorphism on \(H^i\) in the weights \(w\ge i\), and \(\Cgr(X)\) belongs to \(\Ddiag\).
+Therefore the composite factors through an equivalence \(\Cgr(X)\simeq\Theta(C^*(X;k))\).
+
+The construction is natural in \(X\). Indeed \(\Cgr\) is a functor on \(\sSet^{\op}\) whose value on \(\Delta^n\) is \(A_n\), and
+the limit \(\lim_{\Delta^n\to X}A_n\) is the value at \(X\) of the right Kan extension of its restriction to
+\(\Delta^{\op}\); the same holds for the constant functor \(S\). The maps in \eqref{eq:zigzag} are the unit of the Kan extension and the map
+induced by \(S\to A\).
+\end{proof}
+
+\begin{proof}[Proof of \ref{A3}]
+For \(A\) without cohomology in negative degrees, \(H^q(\Theta(A))=\omega_q(H^q(A))\) by construction. Conversely let \(P\) be a commutative
+algebra with \(H^q(P)\cong\omega_q(M_q)\) for \(q\ge0\) and \(H^q(P)=0\) for \(q<0\). Then \(P\) belongs to \(\Ddiag\). The image of the
+functor \(\sigma\) is closed under shifts, extensions and colimits, because \(\sigma\) is fully faithful and preserves colimits. As
+\(\omega_q(M_q)\) and \(M_q\otimes_kS\) differ by a module of bounded weight, \(Q(H^q(P))=\sigma(M_q)\). The object \(P\) is the colimit of its
+truncations \(\tau^{\le m}P\), and these are finite iterated extensions of the \(H^q(P)[-q]\) with \(0\le q\le m\). So \(Q(P)\) lies in the
+image of \(\sigma\). As \(\sigma\) identifies \(D(k)\) with a full subcategory of \(D(\cG)/\cB\) that is closed under tensor products, there
+is a commutative algebra \(A\) in \(D(k)\) with \(Q(P)\simeq\sigma(A)\). The unit of the localization is then a map of commutative algebras
+\[
+g\colon P\longrightarrow\iota Q(P)\simeq A\otimes_kS
+\]
+with cofiber in \(\cB\). The exact functor \(L\) vanishes on \(\cB\), so \(L(g)\) is an equivalence, and on \(H^q\) it is an isomorphism
+\(v_q\colon M_q=L(H^q(P))\to H^q(A)\). The map \(H^q(g)\colon\omega_q(M_q)\to H^q(A)\otimes_kS\) corresponds to \(v_q\) under the adjunction,
+which means that it sends \(m\,T^{[w]}\) to \(v_q(m)\,T^{[w]}\). Thus \(g\) is an isomorphism on \(H^q\) in the weights \(w\ge q\), and since
+\(P\) is in \(\Ddiag\) it factors through an equivalence \(P\simeq\Theta(A)\).
+\end{proof}
+
+\subsection{Complements}
+
+\begin{remark}\label{rem:formula}
+As a complex of \(k\)-modules, \(C^*(X;k)\) can be read off directly: applying \(L\) to \(\Theta(C^*(X;k))\to C^*(X;k)\otimes_kS\) we see that
+\[
+L(\Cgr(X))=\Bigl(\bigoplus_wC_w(X)\Bigr)\Big/\Bigl(T^{[m]}x-\tbinom{w+m}{m}x\ :\ x\in C_w(X)\Bigr)
+\]
+is naturally quasi-isomorphic to \(C^*(X;k)\). As an \(E_\infty\)-algebra \(C^*(X;k)\) is the part of weight \(0\) of \(\iota Q(\Cgr(X))\).
+\end{remark}
+
+\begin{remark}\label{rem:rational}
+Suppose that \(k\) contains \(\QQ\). Then \(S=k[T]\), and \(k(-j)\) is the cofiber of \(T\colon S(-j-1)\to S(-j)\). So the image of \(\iota\)
+consists of the \(P\) for which all maps \(T\colon P_w\to P_{w+1}\) are equivalences, \(\sigma\) is an equivalence, and \(Q(P)\) corresponds to
+\(P/(T-1)=\colim_wP_w\). For \(X\) with finitely many nondegenerate simplices \(\Cgr(X)/(T-1)\) is Sullivan's algebra, as on scan~12, and
+Theorem~\ref{thm:A} becomes its comparison with \(C^*(X;k)\).
+\end{remark}
+
+\begin{remark}\label{rem:steenrod}
+Let \(k=\FF_p\). The Steenrod operations of an \(E_\infty\)-algebra over \(\FF_p\) satisfy the Cartan formula, and on the commutative ring \(S\),
+placed in degree \(0\), only \(P^0\) is nonzero; it is the \(p\)-th power map \cite[Corollaries 2.4 and~2.7, pp.~164--165]{May1970}. For the
+algebra \(C^*(X;\FF_p)\otimes S\) this gives
+\[
+P^i\bigl(x\otimes T^{[w]}\bigr)=P^i(x)\otimes\bigl(T^{[w]}\bigr)^p=\frac{(pw)!}{(w!)^p}\,P^i(x)\otimes T^{[pw]},
+\]
+which is \(0\) for \(w>0\), since the multinomial coefficient is divisible by \(p!\). So all operations vanish on classes of positive weight.
+This agrees with the strict commutativity of \(\Cgr(X)\), whose classes of positive degree have positive weight. It also agrees with the
+formula of Cenkl and Porter for \(\Sq^i(x)\): there \(x\) is represented by cocycles of two weights \(v\) and \(w\), and \(\Sq^i(x)\) appears
+with the factor \(\binom{v+w}{v}\) \cite[Corollary, p.~12]{CenklPorter1982}, which is even for \(v=w>0\). The operations on
+\(H^*(X;\FF_p)\) appear in weight \(0\) of \(\iota Q(\Cgr(X))=C^*(X;\FF_p)\otimes S\). In particular \(C^*(X;\FF_p)\) is not the algebra that one gets from \(\Cgr(X)\)
+by forgetting the weights: the functor \(P\mapsto\bigoplus_wP_w\) does not vanish on \(\cB\), and does not factor through \(Q\).
+\end{remark}
+
+\begin{remark}\label{rem:polynomial}
+The divided powers of \(T\) are essential. If \(S\) is replaced by the polynomial ring \(\FF_p[T]\), then \(\Theta(C^*(X;\FF_p))\) is
+replaced by the filtered algebra \(\bigoplus_w\tau^{\le w}C^*(X;\FF_p)\,T^w\). The substitution \(T=1\) is exact on graded
+\(\FF_p[T]\)-modules and multiplicative, and it takes this algebra to \(C^*(X;\FF_p)\). So a strictly commutative model over \(\FF_p[T]\) would
+give one of \(C^*(X;\FF_p)\). If \(H^i(X;\FF_p)\ne0\) for some \(i>0\), there is none: the operation \(P^0\) is the identity on the cohomology
+of \(X\), and it vanishes in the positive degrees of a strictly commutative algebra, where only the \(p\)-th powers remain (see the proof of
+Theorem~\ref{thm:B}\ref{B3}).
+\end{remark}
+
+On scan~14 Grothendieck says that he has not developed a K\"unneth formula for \(\Cgr(X\times Y)\), since \(\Cgr(X)\) and \(\Cgr(Y)\) can
+probably not be assumed flat over \(S\). With the derived tensor product, and up to modules that are generated by those of bounded weight,
+there is one.
+
+\begin{corollary}\label{cor:kunneth}
+Let \(X\) be a simplicial set whose integral homology groups are finitely generated. Then for every simplicial set \(Y\) and every commutative
+ring \(k\) the cofiber of the product map
+\[
+\Cgr(X;k)\otimes_S^{\mathbf L}\Cgr(Y;k)\longrightarrow\Cgr(X\times Y;k)
+\]
+belongs to \(\cB\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:A}\ref{A2} and Lemma~\ref{lem:cone} the functor \(Q\) turns this map into the image under \(\sigma\) of the product map
+\(C^*(X;k)\otimes_k^{\mathbf L}C^*(Y;k)\to C^*(X\times Y;k)\). The latter is an equivalence. Indeed the chains of \(X\) are homotopy
+equivalent to a complex \(R\) of finitely generated free abelian groups in degrees \(\ge0\). The complex \(R^\vee=\Hom(R,\ZZ)\) consists of
+free abelian groups. Such a complex is \(K\)-flat over \(\ZZ\): the cone of a \(K\)-projective resolution of it by free abelian groups is an
+acyclic complex of free abelian groups, hence contractible. So
+\(R^\vee\otimes k\) is \(K\)-flat over \(k\), and
+\((R^\vee\otimes k)\otimes_kC^*(Y;k)=\Hom(R,C^*(Y;k))\), because \(C^*(Y;k)\) lives in degrees \(\ge0\) and only finitely many \(R_i\)
+contribute to each degree.
+\end{proof}
+
+\section{Homotopy types}\label{sec:homotopy}
+
+\subsection{Proof of Theorem~\ref{thm:B}, parts \ref{B1} and \ref{B2}}
+
+Mandell works with the category of algebras over a cofibrant \(E_\infty\)-operad \(\cE\) in complexes of abelian groups, and with an
+\(\cE\)-algebra structure on the normalized cochains that is natural in the simplicial set \cite[p.~217]{Mandell2006}. The following lemma
+allows us to use his theorems for \(\CAlg(D(\ZZ))\).
+
+\begin{lemma}\label{lem:mandell}
+Inverting the quasi-isomorphisms of \(\cE\)-algebras gives the \(\infty\)-category \(\CAlg(D(\ZZ))\), and the functor \(X\mapsto C^*(X;\ZZ)\)
+that Mandell's cochains define is equivalent to \(X\mapsto\lim_{\Delta^n\to X}\ZZ\).
+\end{lemma}
+
+\begin{proof}
+The first statement is a case of Hinich's rectification theorem \cite[Theorem~4.1.1]{Hinich2015}. We apply it to a simplicial
+\(E_\infty\)-operad \(\mathcal O\) whose spaces are Kan complexes, for example the Barratt--Eccles operad; its \(\infty\)-operad is the
+commutative one, because the spaces are contractible. We also need a quasi-isomorphism from \(\cE\) to the chains of \(\mathcal O\). It exists
+because \(\cE\) is cofibrant and the chains of \(\mathcal O\) map to the commutative operad by a surjective quasi-isomorphism. The theorem asks
+that \(\cE\) be homotopically sound \cite[2.4.3 and~2.4.6]{Hinich2015}. It is: a cofibrant operad is admissible \cite[2.3.2]{Hinich2015}, and it
+is a retract of an operad obtained by attaching free generators, whose complexes of operations are semi-free, hence cofibrant, over the group
+rings of the symmetric groups. Let \(N\) be the functor to \(\CAlg(D(\ZZ))\)
+defined by Mandell's cochains. The map \(N(X)\to\lim_{\Delta^n\to X}N(\Delta^n)\) is an equivalence, since it is one on the underlying
+complexes. Every \(N(\Delta^n)\) is equivalent to \(N(\Delta^0)=\ZZ\), which is an initial object of \(\CAlg(D(\ZZ))\). So the restriction of
+\(N\) to \(\Delta^{\op}\) is the constant functor \(\ZZ\).
+\end{proof}
+
+\begin{proof}[Proof of \ref{B1} and \ref{B2}]
+A weak equivalence of simplicial sets induces a quasi-isomorphism on \(\Cgr\), by \eqref{eq:cartan}. Conversely, if \(\Cgr(X;\ZZ)\) and
+\(\Cgr(Y;\ZZ)\) are quasi-isomorphic as commutative differential graded algebras in \(\cG\), they are equivalent in \(\CAlg(D(\cG))\). By
+Theorem~\ref{thm:A} the \(E_\infty\)-algebras \(C^*(X;\ZZ)\) and \(C^*(Y;\ZZ)\) are then equivalent, and \(X\) and \(Y\) are weakly equivalent
+by Mandell's Main Theorem \cite[p.~213]{Mandell2006}.
+
+For \ref{B2}, Theorem~\ref{thm:A} identifies the target of the map with the set of maps from \(C^*(Y;\ZZ)\) to \(C^*(X;\ZZ)\) in the homotopy
+category of \(E_\infty\)-algebras. Mandell constructs a natural retraction from this set to \([X,Y]\) \cite[Theorem~0.1, p.~214]{Mandell2006},
+and shows that for \(X=S^2\) and \(Y=S^3\), where \([X,Y]\) has one element, the set is uncountable \cite[p.~216]{Mandell2006}.
+\end{proof}
+
+\subsection{Virtual de Rham complexes, and part \ref{B3}}\label{ssec:virtual}
+
+On scan~13 Grothendieck defines a \emph{virtual de Rham complex} over \(k\) as a commutative differential graded algebra \(C\) in \(\cG\) with
+the formal properties of \(\Cgr(X)\): the part \(C^q_w\) is zero unless \(0\le q\le w\); there are divided powers on the ideal of elements of positive
+weight, compatible with those of \(S\) and with \(d(x^{[n]})=x^{[n-1]}dx\); and \(H^q(C)\cong\omega_q(M_q)\) for all \(q\), with \(k\)-modules
+\(M_q\). As usual, the divided powers are those of elements of even degree. The conditions in his question for \(k=\ZZ\) are \(M_0=\ZZ\),
+\(M_1=0\), and that all \(M_q\) are finitely generated. By Theorem~\ref{thm:A}\ref{A3} a virtual complex \(C\) is equivalent to \(\Theta(A)\)
+for a unique \(E_\infty\)-algebra \(A\) over \(k\), with \(H^q(A)=M_q\).
+
+The cohomology algebra of \(\Cgr(S^n)\) corresponds in this way to the cohomology algebra of \(S^n\), which is strictly commutative. The proof of
+part~\ref{B3} compares the operation \(\Sq^0\) on it, which vanishes in positive degrees, with \(\Sq^0\) on the cohomology of a space, which is
+the identity (compare \cite[p.~1]{FlynnConnolly2026}).
+
+\begin{proof}[Proof of \ref{B3}]
+Let \(E=\ZZ\oplus\ZZ e\) with \(e\) of degree \(n\), \(e^2=0\) and zero differential, and let
+\[
+V(n)=S\oplus\omega_n(\ZZ)\,e\ \subset\ E\otimes S .
+\]
+By Proposition~\ref{prop:weights} this is the cohomology algebra of \(\Cgr(S^n;\ZZ)\). It is a virtual de Rham complex with \(M_0=M_n=\ZZ\) and
+all other \(M_q=0\). To define the divided powers, let \(\gamma_m\) denote those of \(S_{>0}\). If \(n\) is even, put
+\[
+\gamma_m(s+j)=\gamma_m(s)+\gamma_{m-1}(s)\,j\qquad(s\in S_{>0},\ j\in\omega_n(\ZZ)\,e,\ m\ge1).
+\]
+Since \(j^2=0\) and \(s\,\gamma_{m-1}(s)=m\,\gamma_m(s)\), the axioms for \(V(n)\) follow from those for \(S\). If \(n\) is odd, all elements of
+even degree are in \(S\).
+
+The inclusion \(V(n)\to E\otimes S\) is an isomorphism on \(H^i\) in the weights \(w\ge i\), and \(V(n)\) belongs to \(\Ddiag\). Hence
+\(V(n)\simeq\Theta(E)\). Suppose that \(V(n)\simeq\Cgr(X;\ZZ)\) in \(\CAlg(D(\cG))\) for a simplicial set \(X\). By Theorem~\ref{thm:A} there is
+an equivalence \(C^*(X;\ZZ)\simeq E\) of \(E_\infty\)-algebras. As \(\FF_2\) is a perfect complex over \(\ZZ\), tensoring with it gives
+\(C^*(X;\FF_2)\simeq E\otimes\FF_2\). The
+operation \(\Sq^0\) is the identity on the cohomology of every simplicial set \cite[Proposition~8.1, p.~200]{May1970}. On the
+cohomology of a strictly commutative differential graded algebra over \(\FF_2\) it is zero in positive degrees, because the action of the
+\(E_\infty\)-operad factors through the augmentation and leaves only the squares \(x\mapsto x^2=\Sq^{|x|}(x)\)
+\cite[Definitions~2.2, p.~161]{May1970}. This is a contradiction, since \(H^n(E\otimes\FF_2)\ne0\) and \(n>0\).
+\end{proof}
+
+The argument excludes \(V(1)\) as well. By \ref{B2} the functor from nilpotent homotopy types of finite type to Grothendieck's derived category
+of virtual complexes is faithful, since that category maps to the homotopy category of \(\CAlg(D(\cG))\), and by \ref{B1} it distinguishes
+nonequivalent spaces. We do not know whether it is full: the additional maps of \(E_\infty\)-algebras in \ref{B2} need not come from maps of
+virtual complexes with their divided powers.
+
+\subsection{\texorpdfstring{\(p\)}{p}-adic homotopy types}
+
+With coefficients in an algebraic closure of \(\FF_p\) there is no loss on maps.
+
+\begin{corollary}\label{cor:padic}
+Let \(p\) be a prime. The functor \(X\mapsto\Cgr(X;\overline{\FF}_p)\), from the homotopy category of connected \(p\)-complete nilpotent spaces
+of finite \(p\)-type to the opposite of the homotopy category of \(\CAlg(D(\cG))\), is fully faithful.
+\end{corollary}
+
+\begin{proof}
+For \(C^*(X;\overline{\FF}_p)\) and \(E_\infty\)-algebras over \(\overline{\FF}_p\) this is the Main Theorem of \cite{Mandell2001}. We apply
+Theorem~\ref{thm:A} with \(k=\overline{\FF}_p\); Lemma~\ref{lem:mandell} holds over every \(k\), with the same proof.
+\end{proof}
+
+\section{Cohomology operations}\label{sec:operations}
+
+\subsection{The Steenrod operations are determined}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\ref{C1}]
+By Theorem~\ref{thm:A} the given equivalence comes from an equivalence \(C^*(X;\FF_p)\simeq C^*(Y;\FF_p)\) of \(E_\infty\)-algebras. The
+Steenrod operations on the cohomology of an \(E_\infty\)-algebra over \(\FF_p\) are natural, and for the algebra of cochains of a simplicial
+set they are the usual ones \cite[\S\S2 and~8]{May1970}.
+\end{proof}
+
+\subsection{Endomorphisms of the simplicial algebra of forms}
+
+Let \(\widehat A^q=\prod_{w\ge q}A^q_w\). In simplicial degree \(n\) there are no forms of degree \(q>n\), so \(\widehat A\) is the direct sum of
+the \(\widehat A^q\) in each simplicial degree. Let \(\widehat Z^i\subset\widehat A^i\) be the simplicial submodule of cocycles. We write
+\([X,M]\) for the homotopy classes of maps from \(X\) to a simplicial module \(M\).
+
+Cartan determines the homotopy groups of the cocycles in \(\bigoplus_wA_w\), for \(k=\ZZ\), from the sequences \eqref{eq:cocycles} below
+\cite[p.~270]{Cartan1976}. We need his result for \(\widehat A\) and all \(k\), and as a statement on homotopy types. That
+\(\Lambda^i_k(\Psi)\), the module of forms of weight and degree \(i\), is an Eilenberg--MacLane object of type \((k,i)\) is also in
+Grothendieck's notes (scans 227--229).
+
+\begin{lemma}\label{lem:cocycles}
+Let \(X\) be a simplicial set and \(i\ge0\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(H^i(\Hom_{\sSet}(X,\widehat A))=[X,\widehat Z^i]\).
+\item The normalized chain complex of \(\widehat Z^i\) is chain homotopy equivalent to the module \(\widehat S_{\ge i}\) placed in degree~\(i\).
+For \(i\ge1\) the connecting map \(\pi_i(\widehat Z^i)\to\pi_{i-1}(\widehat Z^{i-1})\) of the exact sequence
+\begin{equation}\label{eq:cocycles}
+0\to\widehat Z^{i-1}\to\widehat A^{i-1}\xrightarrow{\ d\ }\widehat Z^i\to0
+\end{equation}
+is injective, and identifies \(\pi_i(\widehat Z^i)\) with the part \(\widehat S_{\ge i}\) of \(\widehat S_{\ge i-1}\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All statements are assembled from the single weights. Let \(Z^i_w\subset A^i_w\) be the cocycles of weight \(w\), so that
+\(\widehat Z^i=\prod_{w\ge i}Z^i_w\). By \eqref{eq:poincare} the sequences \(0\to Z^{i-1}_w\to A^{i-1}_w\to Z^i_w\to0\), for \(1\le i\le w\), are
+exact and split in each simplicial degree, and \(Z^0_w=k\,T^{[w]}\) is constant. The middle term is contractible, as shown in the proof of
+Proposition~\ref{prop:weights}. Hence \(\pi_*(Z^i_w)\) is \(k\) in degree \(i\), and zero elsewhere. As the terms of \(Z^i_w\) are
+projective \(k\)-modules, its normalized complex is homotopy equivalent to \(k\) in degree~\(i\). Taking products over \(w\ge i\) we get the
+first statement of (ii). For the second, \(d\) vanishes on the factor \(A^{i-1}_{i-1}\) of \(\widehat A^{i-1}\), and on the other factors the
+connecting map is an isomorphism.
+
+For (i) let \(i\ge1\). The surjection \(d\colon\prod_{w\ge i}A^{i-1}_w\to\widehat Z^i\) is a Kan fibration with contractible source. So a map
+\(X\to\widehat Z^i\) lifts to a form of degree \(i-1\) if and only if it is homotopic to \(0\). For \(i=0\) both sides are
+\(\Hom(\pi_0(X),\widehat S)\).
+\end{proof}
+
+By the lemma \(\widehat Z^i\) is an Eilenberg--MacLane object of type \((\widehat S_{\ge i},i)\), and the cohomology of
+\(\Hom_{\sSet}(X,\widehat A)\) in degree \(i\) is \(H^i(X;\widehat S_{\ge i})\).
+
+Now let \(\varphi\) be as in Theorem~\ref{thm:C}\ref{C2}. It cannot lower the degree of a form. Its components that raise the degree are
+\(k\)-linear maps between Eilenberg--MacLane objects of different degrees, and we shall see that such maps are null-homotopic. The component
+that preserves the degree is determined by its effect on homotopy groups, which the sequences \eqref{eq:cocycles} reduce to degree \(0\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\ref{C2}]
+A form of degree \(q\) on the \(n\)-simplex is a finite sum of forms \(f\,dX_{i_1}\cdots dX_{i_q}\) with \(f\in\widehat A^0_n\). As \(\varphi\)
+is multiplicative and commutes with \(d\), its image is a sum of terms \(\varphi(f)\,d\varphi(X_{i_1})\cdots d\varphi(X_{i_q})\), which have no
+components of degree less than \(q\). So \(\varphi=\sum_{j\ge0}\varphi^{(j)}\), where \(\varphi^{(j)}\) raises the degree by \(j\). Each
+\(\varphi^{(j)}\) is \(k\)-linear and commutes with the simplicial operators. Comparing components in \(\varphi d=d\varphi\) we see that it
+commutes with \(d\). Hence it restricts to maps of simplicial \(k\)-modules \(\varphi^{(j)}\colon\widehat Z^i\to\widehat Z^{i+j}\).
+
+Let \(j>0\). By Lemma~\ref{lem:cocycles}(ii) the map that \(\varphi^{(j)}\) induces on normalized chain complexes is, up to chain homotopy, a
+map from a complex concentrated in degree \(i\) to a complex concentrated in degree \(i+j\), and therefore null-homotopic. Chain homotopies
+correspond to simplicial homotopies \cite[Satz~3.31, p.~225]{DoldPuppe1961}. So \(\varphi^{(j)}\) induces the zero map
+\([X,\widehat Z^i]\to[X,\widehat Z^{i+j}]\).
+
+For \(j=0\) the same lemma shows that \(\varphi^{(0)}\colon\widehat Z^i\to\widehat Z^i\) is determined up to homotopy by the map it induces on
+\(\pi_i(\widehat Z^i)=\widehat S_{\ge i}\). The sequences \eqref{eq:cocycles} are preserved by \(\varphi^{(0)}\), so this map is the restriction
+of the map on \(\pi_0(\widehat Z^0)\). Here \(\widehat Z^0\) is the constant simplicial module \(\widehat S=\widehat A_0\), on which
+\(\varphi^{(0)}\) is \(u\). Hence \(u\) maps \(\widehat S_{\ge i}\) to itself, and \(\varphi^{(0)}\) acts on
+\([X,\widehat Z^i]=H^i(X;\widehat S_{\ge i})\) through \(u\).
+
+A cohomology class of \(\Hom_{\sSet}(X,\widehat A)\) is represented by a family of cocycles \(z^i\colon X\to\widehat Z^i\), \(i\ge0\). The component
+of degree \(m\) of \(\varphi(z)\) is the sum of \(\varphi^{(0)}(z^m)\) and of the coboundaries \(\varphi^{(m-i)}(z^i)\) for \(i<m\).
+\end{proof}
+
+With direct sums in place of products, the proof applies to the endomorphisms of \(A=\bigoplus_wA_w\). For \(X_i\mapsto NX_i\) with an
+integer \(N\) the statement is due to Cartan, who uses it to separate the weights \cite[pp.~270--271]{Cartan1976}.
+
+\begin{example}\label{ex:parity}
+There are automorphisms that do not respect the degree. Let \(k=\FF_2\), and let \(U_r=X_0+\dots+X_r\in\Phi_n\) for \(0\le r<n\). Together with
+\(T\) they form a basis of \(\Phi_n\), and a monotone map takes \(U_r\) to one of the functions \(U_s\), to \(T\), or to \(0\). (These
+coordinates are Grothendieck's, scans 196--198; compare \cite[\S2.1]{Kageyama2022}.) Put
+\[
+\varphi\bigl(U_r^{[a]}\bigr)=U_r^{[a]}+a\,U_r^{[a-1]}\,dU_r,\qquad\varphi(dU_r)=dU_r,\qquad\varphi\bigl(T^{[a]}\bigr)=T^{[a]} .
+\]
+This is compatible with products: for \(a,b\ge1\), the coefficients of \(U_r^{[a+b-1]}dU_r\) in \(\varphi(U_r^{[a]}U_r^{[b]})\) and in
+\(\varphi(U_r^{[a]})\varphi(U_r^{[b]})\) differ by
+\[
+(a+b)\tbinom{a+b}{a}-a\tbinom{a+b-1}{b}-b\tbinom{a+b-1}{a}=2\,\frac{(a+b-1)!}{(a-1)!\,(b-1)!}\equiv0\pmod2 .
+\]
+It also commutes with \(d\) and with the simplicial operators, and \(\varphi^2=\id\). On \(\Delta^2\) it moves the cocycle
+\(z=d\bigl(U_0U_1^{[2]}\bigr)=U_1^{[2]}dU_0+U_0U_1dU_1\) to \(z+U_1\,dU_0\,dU_1\). As \(u=\id\), Theorem~\ref{thm:C}\ref{C2} says that
+\(\varphi\) acts as the identity on the cohomology of every \(X\).
+\end{example}
+
+Grothendieck classifies the homomorphisms between simplicial algebras of this kind on scans 162--172, and the automorphisms of the completed
+algebra \(\widehat A\) on scans 174--180; the calculations are on scans 184--212. (From scan 164 on these notes are on the even-numbered scans; the odd ones show typed pages of
+another text.) If \(2\) is not
+a zero divisor in \(k\), all automorphisms respect the degree of forms, and he concludes on scan~180 that they give only the evident operations: \(X_i\mapsto\lambda X_i\) acts on
+\(H^i(X;k)\,T^{[i]}\) as \(\lambda^i\). In general the automorphisms are generated by those that respect the degree and by a group of
+automorphisms like the one above, whose elements send \(X_0^{[a]}\) to \(X_0^{[a]}+B_a\,dX_0\) with \(2B_a=0\); for a statement with these
+groups see \cite[p.~20]{Companion}. The latter fix \(\widehat S\), because \(X_0\) restricts to \(T\) and \(dX_0\) to \(0\) on a vertex. So by
+the theorem they act as the identity on cohomology, and the former act through the substitutions \(u\).
+
+\subsection{Natural endomorphisms in the quotient}
+
+On scan~182 Grothendieck passes to the quotient category \(\cM_\omega\), forgets the degree of forms, and asks for the automorphisms of the
+resulting functor. Let \(\cN\subset\cG\) be the smallest Serre subcategory that is closed under direct sums and contains the modules of bounded
+weight, and let \(\tau_\omega\colon\cG\to\cM_\omega=\cG/\cN\). The functor \(L\) is exact, preserves colimits and vanishes on modules of bounded
+weight; so it vanishes on \(\cN\), and \(L=\overline L\,\tau_\omega\) with an exact functor \(\overline L\) on \(\cM_\omega\). We use
+\(\overline L\) to turn a natural endomorphism into a natural transformation between functors of cochains, where there is no choice.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\ref{C3}]
+The functor \(\tau_\omega\) commutes with direct sums. So a natural endomorphism \(\varphi\) of
+\(\tau_\omega\Cgr(X)=\bigoplus_q\tau_\omega\Cgr^q(X)\) that commutes with \(d\) has components
+\(\tau_\omega\Cgr^q(X)\to\tau_\omega\Cgr^{q+j}(X)\), natural in \(X\), which for each \(j\in\ZZ\) form a map of complexes, up to signs,
+\[
+\varphi^{(j)}\colon\tau_\omega\Cgr(X)\longrightarrow\tau_\omega\Cgr(X)[j].
+\]
+We apply \(\overline L\). By Remark~\ref{rem:formula} this gives a natural transformation \(C^*(-;k)\to C^*(-;k)[j]\) of functors from
+\(\sSet^{\op}\) to \(D(k)\). As \(C^*(-;k)\) is the right Kan extension of its restriction to \(\Delta^{\op}\), the transformation is determined
+by this restriction, which is a natural transformation between the constant functors \(k\) and \(k[j]\). The category \(\Delta^{\op}\) has an
+initial object, hence a contractible classifying space, and such transformations are maps \(k\to k[j]\) in \(D(k)\). There are none except
+\(0\) for \(j\ne0\), because \(\Ext^j_k(k,k)=0\), and for \(j=0\) they are the elements \(c\) of \(k\). So \(\overline L(\varphi)\) acts on
+\(H^*(X;k)\) as multiplication by \(c\), for all \(X\).
+
+It remains to go back to \(\cM_\omega\). By Proposition~\ref{prop:weights} \(H^q(\tau_\omega\Cgr(X))=\tau_\omega(H^q(X;k)\otimes_kS)\). For
+\(N\in\cN\) and a \(k\)-module \(M'\) the groups \(\Hom_{\cG}(N,M'\otimes_kS)\) and \(\Ext^1_{\cG}(N,M'\otimes_kS)\) vanish by
+Proposition~\ref{prop:L}. Therefore
+\[
+\Hom_{\cM_\omega}\bigl(\tau_\omega(M\otimes_kS),\tau_\omega(M'\otimes_kS)\bigr)=\Hom_{\cG}(M\otimes_kS,M'\otimes_kS)=\Hom_k(M,M'),
+\]
+and the bijection is given by \(\overline L\). So \(\varphi\) itself acts as multiplication by \(c\). If \(\varphi\) respects the unit, then
+\(c=1\).
+\end{proof}
+
+The proof uses neither the multiplicativity of \(\varphi\) nor any restriction on \(k\). In the same way one sees that the functor
+\(X\mapsto Q(\Cgr(X;k))\) to commutative algebras in \(D(\cG)/\cB\) has no natural endomorphism except the identity, since \(k\) is initial in
+\(\CAlg(D(k))\). The Steenrod operations belong to the \(E_\infty\)-structure of each algebra \(C^*(X;\FF_p)\), and \(\Cgr(X;\FF_p)\) contains
+them in that form.
+
+\begin{thebibliography}{99}
+
+\bibitem{Antieau2023}
+B. Antieau, \emph{Spherical Witt vectors and integral models for spaces}, preprint, 2023,
+\href{https://arxiv.org/abs/2308.07288}{arXiv:2308.07288}.
+
+\bibitem{Campbell1983}
+H. E. A. Campbell, \emph{An intrinsic construction of Steenrod squares for mod~\(2\) de~Rham forms}, J. Pure Appl. Algebra \textbf{30}
+(1983), no.~1, 1--4, \href{https://doi.org/10.1016/0022-4049(83)90034-8}{doi:10.1016/0022-4049(83)90034-8}.
+
+\bibitem{Cartan1976}
+H. Cartan, \emph{Th\'eories cohomologiques}, Invent. Math. \textbf{35} (1976), 261--271,
+\href{https://doi.org/10.1007/BF01390140}{doi:10.1007/BF01390140}.
+
+\bibitem{Cenkl1989}
+B. Cenkl, \emph{Cohomology operations from higher products in the de~Rham complex}, Pacific J. Math. \textbf{140} (1989), no.~1, 21--33,
+\href{https://doi.org/10.2140/pjm.1989.140.21}{doi:10.2140/pjm.1989.140.21}.
+
+\bibitem{CenklPorter1982}
+B. Cenkl and R. Porter, \emph{Cup-\(i\) product and higher homotopies in the de~Rham complex}, Pub. Mat. UAB \textbf{26} (1982), no.~3, 9--29,
+\href{https://doi.org/10.5565/PUBLMAT_26382_01}{doi:10.5565/PUBLMAT\_26382\_01}.
+
+\bibitem{Companion}
+Claude Opus 5.5 (Anthropic) at effort max, \emph{Companion to The algebraic geometry of Alexander Grothendieck and its development. Book~II,
+Tome~A: The Climb to the Motives}, AI-created, version~3, 21~December 2026,
+\href{https://hexagonmath.org/2612.03300v3}{hexagon:2612.03300v3}. The book it accompanies is AI-created by GPT-6 Astra (OpenAI), ChatGPT Pro
+mode, Claude Opus 5.5 (Anthropic) at effort max and at effort high, and Claude Fable 5.2 (Anthropic) at effort max
+(hexagon:2612.02921).
+
+\bibitem{DoldPuppe1961}
+A. Dold and D. Puppe, \emph{Homologie nicht-additiver Funktoren. Anwendungen}, Ann. Inst. Fourier (Grenoble) \textbf{11} (1961), 201--312,
+\href{https://doi.org/10.5802/aif.114}{doi:10.5802/aif.114}.
+
+\bibitem{Ekedahl2002}
+T. Ekedahl, \emph{On minimal models in integral homotopy theory}, Homology Homotopy Appl. \textbf{4} (2002), no.~2, 191--218,
+\href{https://doi.org/10.4310/HHA.2002.v4.n2.a9}{doi:10.4310/HHA.2002.v4.n2.a9}.
+
+\bibitem{FlynnConnolly2025}
+O. Flynn-Connolly, \emph{A \(p\)-adic de~Rham complex}, preprint, version~1, 2025,
+\href{https://arxiv.org/abs/2501.10164v1}{arXiv:2501.10164v1} (withdrawn in version~2, 2026).
+
+\bibitem{FlynnConnolly2026}
+O. Flynn-Connolly, \emph{An obstruction theory for strictly commutative algebras in positive characteristic}, Algebr. Geom. Topol. \textbf{26}
+(2026), 761--790, \href{https://doi.org/10.2140/agt.2026.26.761}{doi:10.2140/agt.2026.26.761}; pages cited from
+\href{https://arxiv.org/abs/2404.16681v3}{arXiv:2404.16681v3}.
+
+\bibitem{Grothendieck136}
+A. Grothendieck, \emph{Complexe de De~Rham \`a puissance divis\'ee}, manuscript notes, undated, Fonds Alexandre Grothendieck, Universit\'e de
+Montpellier, cote~136, \url{https://grothendieck.umontpellier.fr/archives-grothendieck/}.
+
+\bibitem{PursuingStacks}
+A. Grothendieck, \emph{Pursuing stacks}, manuscript, 1983, \href{https://arxiv.org/abs/2111.01000v2}{arXiv:2111.01000v2}.
+
+\bibitem{Hinich2015}
+V. Hinich, \emph{Rectification of algebras and modules}, Doc. Math. \textbf{20} (2015), 879--926,
+\href{https://doi.org/10.4171/dm/508}{doi:10.4171/dm/508}.
+
+\bibitem{Horel2024}
+G. Horel, \emph{Binomial rings and homotopy theory}, J. Reine Angew. Math. \textbf{813} (2024), 283--305,
+\href{https://doi.org/10.1515/crelle-2024-0039}{doi:10.1515/crelle-2024-0039}.
+
+\bibitem{Hua125}
+M. Hua, \emph{Grothendieck Montpellier. \'Enonc\'es des lectures modernis\'ees d\'emontr\'es}, 2026,
+\href{https://hexagonmath.org/2611.00125v4}{hexagon:2611.00125v4}.
+
+\bibitem{Kageyama2022}
+R. Kageyama, \emph{Higher holonomy via a simplicial viewpoint}, preprint, 2022,
+\href{https://arxiv.org/abs/2211.03289}{arXiv:2211.03289}.
+
+\bibitem{Karoubi2009}
+M. Karoubi, \emph{Cochaines quasi-commutatives en topologie alg\'ebrique}, Pure Appl. Math. Q. \textbf{5} (2009), no.~1, 1--68,
+\href{https://doi.org/10.4310/PAMQ.2009.v5.n1.a1}{doi:10.4310/PAMQ.2009.v5.n1.a1}.
+
+\bibitem{KubrakShuklinZakharov2023}
+D. Kubrak, G. Shuklin and A. Zakharov, \emph{Derived binomial rings~I: integral Betti cohomology of log schemes}, preprint, 2023,
+\href{https://arxiv.org/abs/2308.01110}{arXiv:2308.01110}.
+
+\bibitem{LurieHA}
+J. Lurie, \emph{Higher algebra}, version of 18~September 2017, \url{https://www.math.ias.edu/~lurie/papers/HA.pdf}.
+
+\bibitem{Mandell2001}
+M. A. Mandell, \emph{\(E_\infty\) algebras and \(p\)-adic homotopy theory}, Topology \textbf{40} (2001), no.~1, 43--94,
+\href{https://doi.org/10.1016/S0040-9383(99)00053-1}{doi:10.1016/S0040-9383(99)00053-1}.
+
+\bibitem{Mandell2006}
+M. A. Mandell, \emph{Cochains and homotopy type}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{103} (2006), 213--246,
+\href{https://doi.org/10.1007/s10240-006-0037-6}{doi:10.1007/s10240-006-0037-6}.
+
+\bibitem{May1970}
+J. P. May, \emph{A general algebraic approach to Steenrod operations}, in: The Steenrod Algebra and its Applications, Lecture Notes in Math.
+\textbf{168}, Springer, Berlin, 1970, 153--231, \href{https://doi.org/10.1007/BFb0058524}{doi:10.1007/BFb0058524}.
+
+\bibitem{Miller1978}
+E. Y. Miller, \emph{De~Rham cohomology with arbitrary coefficients}, Topology \textbf{17} (1978), no.~2, 193--203,
+\href{https://doi.org/10.1016/S0040-9383(78)90025-3}{doi:10.1016/S0040-9383(78)90025-3}.
+
+\bibitem{NagpalSnowden2017}
+R. Nagpal and A. Snowden, \emph{The module theory of divided power algebras}, Illinois J. Math. \textbf{61} (2017), no.~3--4, 287--353,
+\href{https://doi.org/10.1215/ijm/1534924829}{doi:10.1215/ijm/1534924829}.
+
+\bibitem{NikolausScholze2018}
+T. Nikolaus and P. Scholze, \emph{On topological cyclic homology}, Acta Math. \textbf{221} (2018), no.~2, 203--409,
+\href{https://doi.org/10.4310/ACTA.2018.v221.n2.a1}{doi:10.4310/ACTA.2018.v221.n2.a1}.
+
+\bibitem{Raksit2020}
+A. Raksit, \emph{Hochschild homology and the derived de~Rham complex revisited}, preprint, 2020,
+\href{https://arxiv.org/abs/2007.02576v3}{arXiv:2007.02576v3}.
+
+\bibitem{RichterSagave2020}
+B. Richter and S. Sagave, \emph{A strictly commutative model for the cochain algebra of a space}, Compos. Math. \textbf{156} (2020), no.~8,
+1718--1743, \href{https://doi.org/10.1112/S0010437X20007319}{doi:10.1112/S0010437X20007319}.
+
+\bibitem{Sullivan1977}
+D. Sullivan, \emph{Infinitesimal computations in topology}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{47} (1977), 269--331,
+\href{https://doi.org/10.1007/BF02684341}{doi:10.1007/BF02684341}.
+
+\bibitem{Toen2020}
+B. To\"en, \emph{Le probl\`eme de la sch\'ematisation de Grothendieck revisit\'e}, \'Epijournal G\'eom. Alg\'ebrique \textbf{4} (2020), Art.~14,
+21~pp., \href{https://doi.org/10.46298/epiga.2020.volume4.6060}{doi:10.46298/epiga.2020.volume4.6060}.
+
+\bibitem{Yuan2023}
+A. Yuan, \emph{Integral models for spaces via the higher Frobenius}, J. Amer. Math. Soc. \textbf{36} (2023), no.~1, 107--175,
+\href{https://doi.org/10.1090/jams/998}{doi:10.1090/jams/998}.
+
+\end{thebibliography}
+
+\end{document}
