@@ -1,0 +1,9 @@
+Part A: groups of order at most 4
+indecomposable types: 78 [4 s]
+triples of groups: 64, different: 0, homotopy types without S^{n+3}: 538 [5 s]
+Part B: H_n = Z/2 (the 3-part splits off), H_{n+1} = Z/2, H_{n+2} = Z/2, H_{n+3} = Z
+{(2,): 7, (4,): 7, (2, 2): 10} together 24 [6 s]
+Part C: cyclic groups of the orders 2, 4, 8, 16
+numbers of Picard 2-categories: {8: 1, 9: 63} for the orders 2, 2, 2: 8 [6 s]
+Part D: product of the orders at most 256
+triples of groups: 117, the order of K agrees for every pair (s, t) [9 s]

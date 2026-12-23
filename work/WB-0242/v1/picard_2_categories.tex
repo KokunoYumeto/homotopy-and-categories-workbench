@@ -1,0 +1,814 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,ngerman,main=english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\setlist{beginpenalty=10000}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Picard 2-categories are classified by their homotopy groups and four homomorphisms: a case of a question of Grothendieck, and a problem of Baues},
+  pdfauthor={Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\pic}{\operatorname{pic}}
+\newcommand{\BW}{\operatorname{BW}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\KO}{\mathrm{KO}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\too}{\longrightarrow}
+% the group of the elements x with 2x=0
+\newcommand{\tors}[1]{{}_2#1}
+
+\title{Picard \(2\)-categories are classified by\\ their homotopy groups and four homomorphisms:\\ a case of a question of Grothendieck, and a problem of Baues}
+\author{Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Picard \(2\)-category is a symmetric monoidal bicategory in which everything is invertible, or equivalently a spectrum whose homotopy groups vanish outside the degrees \(0\), \(1\), \(2\). We show that it is determined up to equivalence by its homotopy groups \(M\), \(N\), \(P\) and four homomorphisms: the multiplications \(s\colon M/2M\to N\) and \(t\colon N/2N\to P\) by~\(\eta\), and the Toda brackets \(u=\langle-,2,\eta\rangle\), from the elements \(x\) of \(M\) with \(2x=0\) to \(P/t(N)\), and \(v=\langle-,\eta,2\rangle\), from the kernel of \(s\) to~\(P/2P\). The only relations are \(2u(x)=t(s(x))\) and \(v(2y)=t(s(y))\), and all systems with these relations occur. We also determine the symmetric monoidal functors up to isomorphism, and duality interchanges \(s\) with \(t\) and \(u\) with~\(v\).
+
+Grothendieck asked for the structure of the Picard \(n\)-stacks that are not strict. For \(n=1\) the answer over a point is a theorem of S\'inh, and we give it for \(n=2\). Baues and Hennes classified the same homotopy types, and the \((n-1)\)-connected polyhedra of dimension at most \(n+3\) for \(n\ge4\), by homology groups. Baues calls the classification by homotopy groups and \(k\)-invariants an open problem. We give it for the homotopy types and for the finite polyhedra: such a polyhedron is determined by \(\pi_n\), \(\pi_{n+1}\), \(\pi_{n+2}\) with the four homomorphisms and by the rank of~\(H_{n+3}\). We also complete a list of Baues: there are eight homotopy types with the groups \(\Z/6\), \(\Z/2\), \(\Z/2\), not seven.
+
+For the graded central simple algebras over a field of characteristic \(\ne2\), \(s\) is the type and \(v\) is the signed discriminant. For the \(K\)-theory of a Dedekind domain, \(u\) sends an ideal \(I\) with \(I^2=(c)\) to the symbol~\(\{-1,c\}\).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+
+A \emph{Picard category} is a symmetric monoidal category in which all objects and all arrows are invertible. The Picard categories were classified in the thesis of Ho\`ang Xu\^an S\'inh, which Grothendieck directed \cite[Ch.~II, Propositions 3.59 and~3.73]{Sinh1975}. Up to equivalence a Picard category is determined by the group \(M\) of the isomorphism classes of its objects, the group \(N\) of the automorphisms of the unit object, and the homomorphism \(s\colon M/2M\to N\) that sends the class of an object \(X\) to the symmetry \(X\otimes X\to X\otimes X\). Every such homomorphism occurs; the thesis shows this for a free group~\(M\), and for all groups see Proposition~\ref{prop:sinh}(a). If \(s=0\), the Picard category is called strict, and then it comes from a complex of abelian groups \cite[Expos\'e~XVIII, 1.4]{SGA4XVIII}.
+
+In handwritten notes of about 1974, which contain a first plan for a theory of \(n\)-stacks, Grothendieck asks what can be said about the structure of the Picard \(n\)-stacks that are not strict. He writes that he sees the answer for \(n=1\), and that he does not know it for \(n\ge2\) \cite[scan~30]{Grothendieck135}. We answer the question for \(n=2\) over a point.
+
+A \emph{Picard \(2\)-category} is a symmetric monoidal bicategory in which all objects, \(1\)-morphisms and \(2\)-morphisms are invertible. By a theorem of Gurski, Johnson and Osorno \cite[Theorem~6.1]{GurskiJohnsonOsorno2019} the Picard \(2\)-categories are the same as the spectra whose homotopy groups vanish outside the degrees \(0\), \(1\) and~\(2\). For \(n\ge4\) they are also the same as the \((n-1)\)-connected spaces whose homotopy groups vanish above the degree~\(n+2\). For a Picard \(2\)-category \(\cD\) with the unit object \(\one\) let
+\[
+  M=\pi_0(\cD),\qquad N=\pi_1(\cD),\qquad P=\pi_2(\cD)
+\]
+be the group of the equivalence classes of objects, the group of the isomorphism classes of \(1\)-morphisms \(\one\to\one\), and the group of the \(2\)-morphisms \(\id_{\one}\to\id_{\one}\). We write all three additively. Translation identifies the isomorphism classes of the automorphisms of any object with \(N\), and the automorphisms of any \(1\)-morphism with~\(P\).
+
+\subsection{The four homomorphisms}\label{sec:four}
+
+For an object \(X\) let \(c_X\colon X\otimes X\to X\otimes X\) be the symmetry. The class of \(c_X\) in \(N\) depends only on the class of \(X\) and gives a homomorphism \(s\colon M/2M\to N\). The automorphisms of \(\one\) form a Picard category with the homotopy groups \(N\) and~\(P\), and in the same way it gives a homomorphism \(t\colon N/2N\to P\). In homotopy theory both are the multiplication by the element \(\eta\) of order \(2\) in the first stable homotopy group of the spheres.
+
+It has been known for some time that \(s\) and \(t\) do not determine the Picard \(2\)-category; see for example \cite[Section~1]{GurskiJohnsonOsornoStephan2017}. Two more homomorphisms are needed, and they connect \(P\) with~\(M\). Let \(\tors M\) be the group of the \(x\in M\) with \(2x=0\), and let \(\Ker(s)\) be the group of the \(x\in M\) with \(s(x)=0\). The homomorphisms are
+\[
+  u\colon\tors M\too P/t(N),\qquad v\colon\Ker(s)\too P/2P .
+\]
+In homotopy theory they are the Toda brackets \(u(x)=\langle x,2,\eta\rangle\) and \(v(x)=\langle x,\eta,2\rangle\). In \(\cD\) itself both come from the part of the structure that \(s\) and \(t\) do not see, the isomorphism from \(c_X\circ c_X\) to the identity.
+\begin{itemize}[leftmargin=6mm]
+\item Let \(X\) be an object with \(s(X)=0\). We choose an isomorphism \(\theta\) from \(c_X\) to the identity. It gives an isomorphism from \(c_X\circ c_X\) to the identity, and another one belongs to the structure of~\(\cD\). They differ by an element of~\(P\). If one changes \(\theta\) by \(p\in P\), this element changes by~\(2p\). Its class in \(P/2P\) is~\(v(X)\).
+\item Let \(X\) be an object for which there is an equivalence \(a\colon X\otimes X\to\one\). The symmetry \(c_{X\otimes X}\) of \(X\otimes X\) with itself is an even permutation of four factors~\(X\), and therefore the structure of \(\cD\) gives an isomorphism from it to the identity. By naturality \(a\) gives another one. They differ by an element of \(P\), and its class modulo \(t(N)\) is~\(u(X)\).
+\end{itemize}
+The precise definitions are in Section~\ref{sec:invariants}.
+
+\subsection{Results}\label{sec:results}
+
+\begin{theorem}[Classification]\label{thm:main}
+The Picard \(2\)-categories are classified by their homotopy groups and the four homomorphisms, in the following sense.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The four homomorphisms of a Picard \(2\)-category satisfy
+\begin{equation}\label{eq:relations}
+  2u(x)=t(s(x))\ \text{ for }x\in\tors M,\qquad v(2y)=t(s(y))\bmod 2P\ \text{ for }y\in M .
+\end{equation}
+\item Let \(M\), \(N\), \(P\) be abelian groups, and let
+\[
+  s\colon M/2M\to N,\quad t\colon N/2N\to P,\quad u\colon\tors M\to P/t(N),\quad v\colon\Ker(s)\to P/2P
+\]
+be homomorphisms that satisfy~\eqref{eq:relations}. Then there is a Picard \(2\)-category with these homotopy groups and these four homomorphisms.
+\item Let \(\cD\) and \(\cD'\) be Picard \(2\)-categories. Three homomorphisms \(m\colon M\to M'\), \(n\colon N\to N'\), \(p\colon P\to P'\) between their homotopy groups are induced by a symmetric monoidal functor \(\cD\to\cD'\) if and only if they are compatible with \(s\), \(t\), \(u\) and~\(v\). In particular, \(\cD\) and \(\cD'\) are equivalent if and only if there are isomorphisms \(m\), \(n\), \(p\) that are compatible with \(s\), \(t\), \(u\) and~\(v\).
+\item Let only \(M\), \(N\), \(P\), \(s\) and \(t\) be given. There is a Picard \(2\)-category with these data if and only if
+\begin{equation}\label{eq:existence}
+  t(s(x))\in2P\qquad\text{for all }x\in M\text{ with }2x=0 .
+\end{equation}
+The pairs \((u,v)\) that occur then form a torsor under \(\Hom(\tors M,\tors P/t(N))\oplus\Hom(\Ker(s)/2M,P/2P)\).
+\end{enumerate}
+\end{theorem}
+
+Because \(2t(N)=0\), the element \(2u(x)\) of \(P\) in \eqref{eq:relations} is well defined, and in~(d) \(t(N)\) is a subgroup of~\(\tors P\). The groups can be arbitrary; no finiteness condition is needed. In the rest of the paper a \emph{system} is a collection \((M,N,P,s,t,u,v)\) as in~(b), and a morphism of systems is a triple \((m,n,p)\) that is compatible with the four homomorphisms: \(ns=s'm\), \(pt=t'n\), and \(p\) maps \(u(x)\) to \(u'(m(x))\) and \(v(x)\) to~\(v'(m(x))\).
+
+A Picard \(2\)-category is \emph{strict} if it comes from a complex of abelian groups. Over \(\Z\) every complex is quasi-isomorphic to the direct sum of its homology groups. So a strict Picard \(2\)-category is a product of three Picard \(2\)-categories with one homotopy group each, and its four homomorphisms are zero. With part~(c) of the theorem we obtain an answer to Grothendieck's question in the following form.
+
+\begin{corollary}\label{cor:strict}
+A Picard \(2\)-category is equivalent to a strict one if and only if \(s\), \(t\), \(u\) and \(v\) are zero.
+\end{corollary}
+
+The symmetric monoidal functors between two Picard categories with the groups \(M\), \(N\) and \(M'\), \(N'\) are known, too: those that induce given homomorphisms \(M\to M'\) and \(N\to N'\) form, up to isomorphism, a torsor under \(\Ext(M,N')\), if there are any; see for example \cite[Theorem~2.4]{Szegedy2023} and Proposition~\ref{prop:sinh}(b). The symmetric monoidal functors from \(\cD\) to \(\cD'\) form again a Picard \(2\)-category \(\Fun(\cD,\cD')\), and we determine its homotopy groups. For \(a\in\Ext(M,N')\) and \(x\in\tors M\) let \(x^*a\in\Ext(\Z/2,N')=N'/2N'\) be the inverse image under the homomorphism \(\Z/2\to M\) that sends \(1\) to~\(x\). For \(b\in\Ext(N,P')\) and \(x\in M\) we define \(s(x)^*b\in P'/2P'\) in the same way, since \(2s(x)=0\).
+
+\begin{theorem}[Functors]\label{thm:functors}
+Let \(\cD\) and \(\cD'\) be Picard \(2\)-categories with the systems \((M,N,P,s,t,u,v)\) and \((M',N',P',s',t',u',v')\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The group \(\pi_2\Fun(\cD,\cD')\) is \(\Hom(M,P')\). The group \(\pi_1\Fun(\cD,\cD')\) is an extension of the group of the pairs \((m',n')\in\Hom(M,N')\oplus\Hom(N,P')\) with \(n's=t'm'\) by the group \(\Ext(M,P')\).
+\item The group \(\pi_0\Fun(\cD,\cD')\) is an extension of the group of the morphisms of systems by the group \(K\) of the classes of functors that induce zero on the homotopy groups. There are subgroups \(K\supset K_1\supset K_2\) with
+\begin{align*}
+  K/K_1&\cong\{b\in\Ext(N,P')\mid s(x)^*b=0\text{ for all }x\in M\},\\
+  K_1/K_2&\cong\{a\in\Ext(M,N')\mid t'(x^*a)=0\text{ for all }x\in\tors M\},\\
+  K_2&\cong\Hom(M/2M,P')\big/\bigl(t'\circ\Hom(M,N')+\Hom(N,P')\circ s\bigr).
+\end{align*}
+\item The composite of two functors that induce zero on the homotopy groups is isomorphic to zero.
+\end{enumerate}
+\end{theorem}
+
+So the homotopy category of the Picard \(2\)-categories is an extension of the category of systems by an ideal of square zero. Functors between Picard \(2\)-categories occur for example as topological field theories: an invertible extended field theory of dimension \(2\) with values in a symmetric monoidal bicategory is a functor from a Picard \(2\)-category of bordisms to the Picard \(2\)-category of the invertible objects; see \cite[Section~4]{DebrayGunningham2018}.
+
+The two brackets \(u\) and \(v\) are dual to each other. This is made precise in Section~\ref{sec:duality}: if \(T\) is an injective abelian group, for example \(\Q/\Z\), then the functors from \(\cD\) to a certain Picard \(2\)-category with \(\pi_2=T\) form a Picard \(2\)-category \(\cD^T\) with the homotopy groups \(\Hom(P,T)\), \(\Hom(N,T)\), \(\Hom(M,T)\), and its four homomorphisms are the duals of \(t\), \(s\), \(v\) and \(u\) (Proposition~\ref{prop:duality}).
+
+Theorem~\ref{thm:main} has a consequence for finite polyhedra. For a system \(S=(M,N,P,s,t,u,v)\) of finitely generated groups let
+\begin{equation}\label{eq:d}
+  d(S)=\dim\Ker(t)+\dim\Ker(u)-\dim\bar s(\Ker(u)),
+\end{equation}
+where \(\Ker(t)\) is a subgroup of \(N/2N\), \(\bar s\) is the composite \(M\xrightarrow{s}N\to N/2N\), and the dimensions are those of vector spaces over~\(\F_2\).
+
+\begin{theorem}[Polyhedra]\label{thm:polyhedra}
+Let \(n\ge4\). For a finite \((n-1)\)-connected polyhedron \(X\) of dimension at most \(n+3\) let \(S(X)\) be the system of its homotopy groups \(\pi_n(X)\), \(\pi_{n+1}(X)\), \(\pi_{n+2}(X)\), and let \(k(X)\) be the rank of the free group \(H_{n+3}(X)\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Two polyhedra \(X\) and \(X'\) of this kind are homotopy equivalent if and only if \(S(X)\cong S(X')\) and \(k(X)=k(X')\).
+\item Let \(S\) be a system of finitely generated groups, and let \(k\) be an integer. There is a polyhedron \(X\) of this kind with \(S(X)\cong S\) and \(k(X)=k\) if and only if \(k\ge d(S)\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Examples}\label{sec:intro-examples}
+
+In Section~\ref{sec:algebras} we consider the central simple algebras over a field \(k\) of characteristic \(\neq2\) with a grading by \(\Z/2\), with graded bimodules as \(1\)-morphisms. Here \(M\) is the Brauer--Wall group \(\BW(k)\), \(N=\Z/2\) and \(P=k^\times\). The four homomorphisms are classical invariants: \(s\) is the type of the algebra, \(t(1)=-1\), \(v\) is the signed discriminant, and \(u\) is determined by~\(s\). In Section~\ref{sec:KO} we look at the case \(M=\Z/8\), \(N=P=\Z/2\), \(s\ne0\), \(t\ne0\), in which there is only one Picard \(2\)-category. It is that of the real superalgebras, and also that of the invertible \(\KO\)-modules.
+
+In Section~\ref{sec:K-theory} we look at the first three \(K\)-groups of a ring. For a commutative ring \(R\) with \(K_0(R)=\Z\) the four homomorphisms are determined by the element \(-1\) of \(K_1(R)\) and the symbols \(\{-1,a\}\) in \(K_2(R)\). For a Dedekind domain \(A\) with the field of fractions \(F\) the bracket \(u\) has a simple meaning. If \(I\) is an ideal and \(I^2=cA\), then \(u([I]-[A])\) becomes the symbol \(\{-1,c\}\) in \(K_2(F)\) modulo the symbols \(\{-1,\varepsilon\}\) with units \(\varepsilon\) of~\(A\). For \(A=\Z[\sqrt{34}]\) this is not zero.
+
+In Section~\ref{sec:cyclic} we count the Picard \(2\)-categories with cyclic homotopy groups. If \(M\), \(N\), \(P\) are cyclic groups whose orders are powers of \(2\) and greater than~\(1\), there are nine, and eight if all three orders are equal to~\(2\). Baues has a list of the indecomposable homotopy types with cyclic homotopy groups \cite[Theorem~10.5.3]{Baues1996}, and we say which types have to be added.
+
+\subsection{Earlier work}\label{sec:earlier}
+
+For \(n\ge4\) Baues and Hennes classified the \((n-1)\)-connected polyhedra of dimension at most \(n+3\) and the \((n-1)\)-connected \((n+2)\)-types by their homology groups with additional structure \cite{BauesHennes1991}, \cite[Theorem~8.1.6]{Baues1996}. They also found all indecomposable finite polyhedra of this kind; Drozd has given another proof of this, with matrix problems \cite[Theorem~5.4]{Drozd2004}. Baues remarks that there should be a similar result in terms of the homotopy groups and the \(k\)-invariants, and that it remains an open problem \cite[p.~255]{Baues1996}. He has it for \(N=0\) \cite[Theorem~3.6.5]{Baues1996}. Theorems \ref{thm:main} and~\ref{thm:polyhedra} are such a result.
+
+M\o ller and Scherer explain that one cannot expect a classification of all spaces with three homotopy groups, because it would need the cohomology of all spaces with two homotopy groups. The only example that they found in the literature is the list of Baues in \cite[Section~10.5]{Baues1996}, which we complete in Section~\ref{sec:cyclic}; see \cite[Introduction and Section~3]{MollerScherer2010}.
+
+Gurski, Johnson, Osorno and Stephan describe \(s\) and \(t\) for strict models of Picard \(2\)-categories \cite{GurskiJohnsonOsornoStephan2017}. For a classification, they write, one still has to describe the connection of \(\pi_2\) with \(\pi_0\) and to calculate the third cohomology group of the \(1\)-truncation with coefficients in \(\pi_2\) \cite[Section~1]{GurskiJohnsonOsornoStephan2017}. For this group Baues has a split exact sequence, and he adds that one also has to know how the self-equivalences of the \(1\)-truncation act on it \cite[(10.5.5)]{Baues1996}. Corollary~\ref{cor:k-invariants} describes the group in a form that is adapted to \(s\) and~\(t\), and Step~3 in Section~\ref{sec:proof} deals with the action. Debray and Gunningham also point out that \(s\) and \(t\) are not sufficient \cite[Section~4.3]{DebrayGunningham2018}. Aldrovandi and Gunjal describe monoidal bicategories, and in particular the symmetric ones, as extensions of \(\pi_0\) by the Picard category of the automorphisms of the unit object, with explicit cocycles \cite[Theorem~3.9 and Section~6]{AldrovandiGunjal2024}.
+
+Some special cases were known. If \(k\) is an algebraically closed field of characteristic \(\ne2\), there is only one Picard \(2\)-category with \(M=N=\Z/2\), \(P=k^\times\) and \(s\ne0\), \(t\ne0\), by a lemma of Reutter and Schommer-Pries \cite[Lemma~5.26]{ReutterSchommerPries2025}. For \(M=\Z/8\) and \(N=P=\Z/2\) the uniqueness is stated by Gaiotto and Johnson-Freyd \cite[Section~6.4]{GaiottoJohnsonFreyd2019} and proved by Debray, Ye and Yu \cite[Lemma~3.47]{DebrayYeYu2026}. Gaiotto and Johnson-Freyd modify the second \(k\)-invariant by an automorphism of the \(1\)-truncation; they explain this for the complex superalgebras, with the topology of~\(\C^\times\) \cite[Section~5.4]{GaiottoJohnsonFreyd2019}. The same idea is used in Section~\ref{sec:proof}. We have not found Theorems \ref{thm:main}, \ref{thm:functors} and~\ref{thm:polyhedra} in the literature.
+
+A first version of Theorem~\ref{thm:main} was written for the draft of a book \cite[Chapter~10]{TomeVIA}. This paper was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max. No human has checked it.
+
+\subsection{The proof}\label{sec:idea}
+
+We work with spectra. Let \(Y_1\) be the spectrum with the homotopy groups \(M\) and \(N\) that belongs to~\(s\). A spectrum \(Y\) with the homotopy groups \(M\), \(N\), \(P\) is given by a \(k\)-invariant \(Y_1\to\Sigma^3HP\). Its restriction to \(\Sigma HN\) is~\(t\). Two \(k\)-invariants with the same restriction differ by a map from \(HM\) to \(\Sigma^3HP\). The group of these maps is known; it is \(\Hom(\tors M,P)\oplus\Hom(M/2M,P/2P)\). The point is to see this splitting by means of two small complexes with three cells, \(\Sph/2\cup e^3\) and \(\Sph/\eta\cup e^3\), because the same complexes compute \(u\) and \(v\) (Lemma~\ref{lem:HM-to-HP} and Step~1 in Section~\ref{sec:proof}). A part of the group does not change~\(Y\). The homomorphisms \(M/2M\to P/2P\) that vanish on \(\Ker(s)\) become zero on \(Y_1\), and the homomorphisms \(\tors M\to t(N)\) are absorbed by automorphisms of~\(Y_1\). What remains is \(u\) and~\(v\). For Theorem~\ref{thm:polyhedra} we show that the third homology group of \(Y\) is killed by~\(4\). Because the units of \(\Z/4\) are \(\pm1\), a surjective homomorphism from a free group of finite rank to such a group is determined by the rank, up to automorphisms of the free group.
+
+\subsection{Conventions}\label{sec:conventions}
+
+\([X,Y]\) is the group of the homotopy classes of maps between two spectra, \(HM\) is the spectrum with \(M\) as its only homotopy group, in degree~\(0\), and \(\Sph\) is the sphere spectrum. We use \(\pi_1(\Sph)=\{0,\eta\}\) and \(\pi_2(\Sph)=\{0,\eta^2\}\). The \emph{\(1\)-truncation} of a spectrum \(Y\) without homotopy groups in negative degrees is the spectrum with the same homotopy groups in the degrees \(0\) and \(1\) and no others. We write \(\Ext\) for the group \(\Ext^1\) of abelian groups.
+
+\section{The four homomorphisms}\label{sec:invariants}
+
+\subsection{Definition}\label{sec:definition}
+
+Let \(Y\) be a spectrum whose homotopy groups vanish outside the degrees \(0\), \(1\) and~\(2\), and let \(M\), \(N\), \(P\) be these groups. Since \(2\eta=0\), the multiplication by \(\eta\) gives homomorphisms
+\[
+  s\colon M/2M\too N,\qquad t\colon N/2N\too P .
+\]
+For the other two we use the cofibres \(\Sph/2\) and \(\Sph/\eta\) of the maps \(2\colon\Sph\to\Sph\) and \(\eta\colon\Sigma\Sph\to\Sph\).
+\begin{itemize}[leftmargin=6mm]
+\item The group \(\pi_2(\Sph/2)\) is cyclic of order~\(4\). A generator \(\tilde\eta\) goes to \(\eta\) under the projection \(\Sph/2\to\Sigma\Sph\), and \(2\tilde\eta\) is the image of~\(\eta^2\). Indeed, there is an exact sequence \(0\to\pi_2(\Sph)\to\pi_2(\Sph/2)\to\pi_1(\Sph)\to0\). If an element \(\tilde\eta\) over \(\eta\) had order~\(2\), it could be extended to a map \(\Sigma^2\Sph/2\to\Sph/2\). In the cohomology modulo~\(2\) of the cofibre, which has cells in the degrees \(0\), \(1\), \(3\), \(4\), the operation \(\Sq^1\Sq^2\Sq^1\) would not be zero on the class of degree~\(0\). But \(\Sq^1\Sq^2\Sq^1=\Sq^2\Sq^2\), and there is no cell of degree~\(2\).
+\item The group \(\pi_2(\Sph/\eta)\) is infinite cyclic, with a generator \(\omega\) that goes to \(2\) under the projection \(\Sph/\eta\to\Sigma^2\Sph\). This follows from the exact sequence, since \(\eta\colon\pi_1(\Sph)\to\pi_2(\Sph)\) is surjective.
+\end{itemize}
+
+\begin{definition}\label{def:u-v}
+Let \(x\in M\) with \(2x=0\). We extend \(x\colon\Sph\to Y\) to a map \(\bar x\colon\Sph/2\to Y\). Two extensions differ by the composite of the projection \(\Sph/2\to\Sigma\Sph\) with an element \(n\) of~\(N\), and this changes the element \(\bar x(\tilde\eta)\) of \(P\) by~\(t(n)\). We define \(u(x)\) as the class of \(\bar x(\tilde\eta)\) in \(P/t(N)\).
+
+Let \(x\in M\) with \(s(x)=0\). We extend \(x\) to a map \(\hat x\colon\Sph/\eta\to Y\). Two extensions differ by the composite of the projection \(\Sph/\eta\to\Sigma^2\Sph\) with an element \(p\) of~\(P\), and this changes \(\hat x(\omega)\) by~\(2p\). We define \(v(x)\) as the class of \(\hat x(\omega)\) in \(P/2P\).
+\end{definition}
+
+So \(u(x)=\langle x,2,\eta\rangle\) and \(v(x)=\langle x,\eta,2\rangle\). If one replaces \(\tilde\eta\) by \(-\tilde\eta\) or \(\omega\) by \(-\omega\), then \(u\) and \(v\) remain the same; for \(u\) this follows from the first equation in the next lemma.
+
+\begin{lemma}\label{lem:relations}
+The maps \(u\colon\tors M\to P/t(N)\) and \(v\colon\Ker(s)\to P/2P\) are homomorphisms, and
+\[
+  2u(x)=t(s(x))\ \text{ for }x\in\tors M,\qquad v(2y)=t(s(y))\bmod 2P\ \text{ for }y\in M .
+\]
+\end{lemma}
+
+\begin{proof}
+If \(\bar x\) and \(\bar x'\) are extensions of \(x\) and \(x'\), then \(\bar x+\bar x'\) is an extension of \(x+x'\). So \(u\) is a homomorphism, and it is the same for~\(v\). The first equation holds because \(\bar x(2\tilde\eta)=\eta^2x=t(s(x))\).
+
+Since \(2\eta=0\), the map \(2\colon\Sph\to\Sph\) extends to a map \(h\colon\Sph/\eta\to\Sph\). For \(y\in M\) the composite \(yh\) is an extension of \(2y\), and so \(v(2y)\) is the class of \(y(h(\omega))\). We have to show that \(h(\omega)=\eta^2\). Let \(i\colon\Sph\to\Sph/2\) be the inclusion. The composite \(ih\) is zero on \(\Sph\), so it is the composite of the projection \(\Sph/\eta\to\Sigma^2\Sph\) with an element \(g\) of \(\pi_2(\Sph/2)\), and \(i(h(\omega))=2g\). Suppose that \(g\) is not a generator. Then \(g=i(g')\) with \(g'\in\pi_2(\Sph)\). We subtract from \(h\) the composite of the projection with \(g'\) and obtain an extension \(h'\) of \(2\) with \(ih'=0\). So \(h'=2h''\) for a map \(h''\colon\Sph/\eta\to\Sph\). It has degree \(1\) on \(\Sph\), and therefore \(\eta=0\), a contradiction. Hence \(g\) is a generator, \(i(h(\omega))=2g\) is not zero, and \(h(\omega)=\eta^2\).
+\end{proof}
+
+This proves part~(a) of Theorem~\ref{thm:main}. By construction, the maps between spectra are compatible with the four homomorphisms.
+
+\subsection{In the \texorpdfstring{\(2\)}{2}-category}\label{sec:in-the-category}
+
+Now let \(Y\) be the spectrum of a Picard \(2\)-category~\(\cD\). We show that the descriptions in Section~\ref{sec:four} are correct.
+
+An object \(X\) of \(\cD\) is the same as a map \(x\colon\Sph\to Y\). In other words, the \(2\)-truncation of \(\Sph\) belongs to the free Picard \(2\)-category \(\cF\) with one generating object~\(X_0\). By the theorem of Barratt, Priddy and Quillen \cite{Segal1974} it comes from the category of finite sets and bijections by group completion. So the symmetry \(c_{X_0}\) is the transposition of two elements, and because the transposition is odd it represents~\(\eta\). Therefore \(c_X\) represents \(\eta x=s(x)\). The transposition has the square~\(1\). This gives an isomorphism from \(c_{X_0}\circ c_{X_0}\) to the identity, that is, a null-homotopy of \(2\eta\) in~\(\Sph\). Its composite with \(x\) is the isomorphism \(\sigma_X\colon c_X\circ c_X\to\id\) that belongs to the structure of~\(\cD\) (the \emph{syllepsis}). The symmetry of \(X_0\otimes X_0\) with itself is an even permutation of four elements. So it represents \(0\) in \(\pi_1(\Sph)\), and in \(\cF\) there are two isomorphisms from it to the identity, which differ by~\(\eta^2\).
+
+\begin{proposition}\label{prop:categorical}
+Let \(X\) be an object of~\(\cD\), and let \(x\) be its class in~\(M\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let \(\theta\) be an isomorphism from \(c_X\) to the identity. The isomorphisms \(\theta*\theta\) and \(\sigma_X\) from \(c_X\circ c_X\) to the identity differ by an element of \(P\) whose class in \(P/2P\) is~\(v(x)\).
+\item Let \(a\colon X\otimes X\to\one\) be an equivalence. By naturality of the symmetry it gives an isomorphism \(\alpha\colon c_{X\otimes X}\to\id\). Let \(\beta\colon c_{X\otimes X}\to\id\) be the image of one of the two isomorphisms in~\(\cF\). Then \(\alpha\) and \(\beta\) differ by an element of \(P\) whose class in \(P/t(N)\) is~\(u(x)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+An isomorphism from \(c_X\) to the identity is a null-homotopy of the composite \(x\circ\eta\colon\Sigma\Sph\to Y\).
+
+(a) So \(\theta\) is an extension \(\hat x\) of \(x\) to \(\Sph/\eta\), and \(\theta*\theta\) is the null-homotopy of \(x\circ\eta\circ2\) that one obtains from it. The other null-homotopy \(\sigma_X\) is the composite of \(x\) with a null-homotopy of \(\eta\circ2\) in~\(\Sph\). The two together form a map \(\Sigma^2\Sph\to\Sph/\eta\to Y\), in which the first map goes to \(\pm2\) under the projection to \(\Sigma^2\Sph\). So it is \(\pm\omega\), and the difference is \(\pm\hat x(\omega)\).
+
+(b) The symmetry of \(X\otimes X\) with itself represents \(x\circ2\circ\eta\). The equivalence \(a\) is a null-homotopy of \(x\circ2\), that is, an extension \(\bar x\) of \(x\) to \(\Sph/2\), and \(\alpha\) is the null-homotopy of \(x\circ2\circ\eta\) that one obtains from it. The other one, \(\beta\), is the composite of \(x\) with a null-homotopy of \(2\circ\eta\) in~\(\Sph\). Together they form a map \(\Sigma^2\Sph\to\Sph/2\to Y\), in which the first map goes to \(\pm\eta\) under the projection to \(\Sigma\Sph\). So it is \(\pm\tilde\eta\), and the difference is \(\pm\bar x(\tilde\eta)\). The sign does not matter in \(P/t(N)\), because \(2\bar x(\tilde\eta)=t(s(x))\).
+\end{proof}
+
+\section{Maps between Eilenberg--Mac~Lane spectra}\label{sec:EM}
+
+\subsection{Two homotopy groups}\label{sec:two-groups}
+
+The integral homology groups of \(H\Z\) in the degrees \(0\), \(1\), \(2\), \(3\) are \(\Z\), \(0\), \(\Z/2\), \(0\). So those of \(HM\) are \(M\), \(0\), \(M/2M\), \(\tors M\), and this is natural in~\(M\). By the universal coefficient theorem
+\begin{equation}\label{eq:small-degrees}
+  [HM,\Sigma^iHN]=\Hom(M,N),\quad\Ext(M,N),\quad\Hom(M/2M,N)\qquad\text{for }i=0,\,1,\,2.
+\end{equation}
+The maps in the first two groups are \(\Z\)-linear, that is, they come from the derived category of abelian groups.
+
+Part~(a) of the next proposition is S\'inh's classification of the Picard categories in the language of spectra; compare \cite[Theorem~2.2]{JohnsonOsorno2012}. Part~(b) is about the functors; compare \cite[Theorem~2.4]{Szegedy2023}.
+
+\begin{proposition}\label{prop:sinh}
+The spectra with homotopy groups only in the degrees \(0\) and \(1\) are classified as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let \(Y\) be a spectrum with the homotopy groups \(M\) and \(N\) in the degrees \(0\) and \(1\) and no others. It is the fibre of a map \(\kappa\colon HM\to\Sigma^2HN\), and as an element of \(\Hom(M/2M,N)\) the map \(\kappa\) is the multiplication by~\(\eta\). So for every homomorphism \(s\colon M/2M\to N\) there is exactly one spectrum of this kind, up to equivalence, in which the multiplication by \(\eta\) is~\(s\).
+\item Let \(Y'\) be a second spectrum of this kind, with the groups \(M'\) and \(N'\) and the homomorphism~\(s'\). Homomorphisms \(m\colon M\to M'\) and \(n\colon N\to N'\) are induced by a map \(Y\to Y'\) if and only if \(ns=s'm\). The maps that induce zero on the homotopy groups are the composites \(Y\to HM\xrightarrow{a}\Sigma HN'\to Y'\), and \(a\in\Ext(M,N')\) is determined by the map.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let \(x\in M\). The map \(x\colon\Sph\to Y\) factors through the \(1\)-truncation \(\Sph_1\) of~\(\Sph\). By naturality it is enough to show that \(\kappa\) is the multiplication by \(\eta\) for \(\Sph_1\). In this case \(\kappa\) is an element of \(\Hom(\Z/2,\Z/2)\). It is not zero, because otherwise \(\Sph_1\) would be the direct sum of \(H\Z\) and \(\Sigma H\Z/2\), and \(\eta\) would act as zero.
+
+(b) There is a map \(Y\to Y'\) that induces \(m\) and \(n\) if and only if \(n\kappa=\kappa'm\) in \([HM,\Sigma^2HN']\), and this is \(ns=s'm\). If a map \(Y\to Y'\) induces zero on~\(\pi_0\), it can be lifted to \(\Sigma HN'\), in one way because \([Y,\Sigma^{-1}HM']=0\). If it is zero on \(\pi_1\), too, the lift factors through \(HM\), in one way because \([\Sigma^2HN,\Sigma HN']=0\).
+\end{proof}
+
+\subsection{Two complexes with three cells}\label{sec:test}
+
+For the maps from \(HM\) to \(\Sigma^3HP\) the universal coefficient theorem gives an exact sequence
+\begin{equation}\label{eq:uct}
+  0\too\Ext(M/2M,P)\too[HM,\Sigma^3HP]\too\Hom(\tors M,P)\too0 .
+\end{equation}
+It is known that this sequence splits naturally \cite[proof of Theorem~3.6.5]{Baues1996}. We need the splitting in a form that can be compared with \(u\) and~\(v\). Let \(C_1\) be the cofibre of \(\tilde\eta\colon\Sigma^2\Sph\to\Sph/2\), and let \(C_2\) be the cofibre of \(\omega\colon\Sigma^2\Sph\to\Sph/\eta\). So \(C_1\) has cells in the degrees \(0\), \(1\), \(3\), and \(C_2\) has cells in the degrees \(0\), \(2\), \(3\). Their integral homology groups are
+\begin{equation}\label{eq:homology-C}
+  H_0(C_1)=\Z/2,\quad H_3(C_1)=\Z,\qquad H_0(C_2)=\Z,\quad H_2(C_2)=\Z/2,
+\end{equation}
+and the others are zero. Hence
+\[
+  [C_1,HM]=\tors M,\qquad [C_2,HM]=M,\qquad [C_1,\Sigma^3HP]=P,\qquad [C_2,\Sigma^3HP]=P/2P .
+\]
+We write \(x_1\colon C_1\to HM\) for the map that belongs to an element \(x\) of \(\tors M\), and \(x_2\colon C_2\to HM\) for the map that belongs to an element \(x\) of~\(M\).
+
+\begin{lemma}\label{lem:HM-to-HP}
+For a map \(e\colon HM\to\Sigma^3HP\) let \(u_e(x)=ex_1\in P\) for \(x\in\tors M\), and \(v_e(x)=ex_2\in P/2P\) for \(x\in M\). This gives an isomorphism
+\[
+  [HM,\Sigma^3HP]\;\cong\;\Hom(\tors M,P)\oplus\Hom(M/2M,P/2P),\qquad e\mapsto(u_e,v_e).
+\]
+\end{lemma}
+
+\begin{proof}
+We look at the map that \(x_1\) induces on \(H_3\) and at the map that \(x_2\) induces on~\(H_2\). If we take the image of the generator, we obtain natural homomorphisms \(\tors M\to\tors M\) and \(M\to M/2M\). Natural homomorphisms of this kind are determined by their values for \(M=\Z/2\), \(x=1\) and for \(M=\Z\), \(x=1\). So the first one is the identity or zero, and the second one is the projection or zero. They are not zero. To see this, let \(M\) be \(\Z/2\) and \(\Z\), respectively. The operation \(\Sq^1\) is not zero on the class of degree \(0\) of \(\Sph/2\), and \(\Sq^2\) is not zero on the lowest class of \(C_1/\Sph=\Sigma(\Sph/\eta)\). Hence \(\Sq^2\Sq^1\) is not zero on the class \(x_1\) of~\(C_1\). In the same way \(\Sq^2\) is not zero on the class \(x_2\) of~\(C_2\).
+
+It follows that \(u_e\) is the image of \(e\) in the exact sequence~\eqref{eq:uct}. On the subgroup \(\Ext(M/2M,P)\) the map \(e\mapsto v_e\) is the homomorphism to \(\Hom(M/2M,\Ext(\Z/2,P))\) that takes \(e\) to \(x\mapsto x^*e\). It is an isomorphism, because \(M/2M\) is a direct sum of groups of order~\(2\). This proves the lemma.
+\end{proof}
+
+\section{Proof of the classification}\label{sec:proof}
+
+Part~(a) of Theorem~\ref{thm:main} is Lemma~\ref{lem:relations}. For the other parts we fix the following notation. By Proposition~\ref{prop:sinh} the homomorphism \(s\) is the same as a spectrum \(Y_1\) with the homotopy groups \(M\) and \(N\) and with a fibre sequence
+\[
+  \Sigma HN\xrightarrow{\,i\,}Y_1\xrightarrow{\,q\,}HM\xrightarrow{\,\kappa\,}\Sigma^2HN .
+\]
+A spectrum \(Y\) with the homotopy groups \(M\), \(N\), \(P\) and the homomorphisms \(s\) and \(t\) is the fibre of a map \(k\colon Y_1\to\Sigma^3HP\). The composite \(\tau=ki\colon\Sigma HN\to\Sigma^3HP\) is the \(k\)-invariant of the fibre of \(Y\to HM\), and by Proposition~\ref{prop:sinh}, applied to this fibre, it is the element \(t\) of \(\Hom(N/2N,P)\).
+
+The plan is this. In Step~1 we express \(u\) and \(v\) by~\(k\). If \(k\) is replaced by \(k+eq\) with a map \(e\colon HM\to\Sigma^3HP\), then \(u\) and \(v\) change by \(u_e\) and~\(v_e\). In Step~2 we find the maps \(e\) that change neither \(u\) nor~\(v\): they are sums of a map that factors through \(\tau\) and a map that factors through~\(\kappa\). Maps of the second kind are zero on~\(Y_1\), and maps of the first kind can be removed by an automorphism of~\(Y_1\). This gives part~(c) in Step~3. For part~(b) we need in addition one spectrum with the given \(s\) and~\(t\), and in Step~4 we build it from Moore spectra.
+
+\subsection*{Step 1: \texorpdfstring{\(u\)}{u} and \texorpdfstring{\(v\)}{v} as values of the \texorpdfstring{\(k\)}{k}-invariant}
+
+Since \(Y_1\) has no homotopy groups in the degrees \(2\) and~\(3\), every map from \(\Sph/2\) to \(Y_1\) extends in exactly one way to~\(C_1\), and every map from \(\Sph/\eta\) to \(Y_1\) extends in exactly one way to~\(C_2\). Let \(2x=0\), let \(\bar x\colon\Sph/2\to Y\) be an extension of~\(x\), and let \(\bar x_1\colon C_1\to Y_1\) be the extension of the composite \(\Sph/2\to Y\to Y_1\). There is a morphism from the triangle \(\Sigma^2\Sph\to\Sph/2\to C_1\to\Sigma^3\Sph\) to the triangle \(\Sigma^2HP\to Y\to Y_1\to\Sigma^3HP\) that contains \(\bar x\) and~\(\bar x_1\). Its first component is an element of~\(P\). This element is \(\bar x(\tilde\eta)\), and it is also \(k\bar x_1\in[C_1,\Sigma^3HP]=P\). In the same way, if \(s(x)=0\) and \(\hat x_2\colon C_2\to Y_1\) comes from an extension \(\hat x\colon\Sph/\eta\to Y\) of~\(x\), then \(k\hat x_2\in[C_2,\Sigma^3HP]=P/2P\) is the class of~\(\hat x(\omega)\). (Here the identification of \(\pi_2(Y)\) with \(P\) is fixed up to a sign that is the same for all~\(Y\).)
+
+Every map from \(\Sph/2\) or \(\Sph/\eta\) to \(Y_1\) comes from~\(Y\), because these spectra have no cells in degree~\(3\). So we have
+\begin{equation}\label{eq:u-v-by-k}
+  u(x)=k\bar x_1\bmod t(N),\qquad v(x)=k\hat x_2
+\end{equation}
+for every map \(\bar x_1\colon C_1\to Y_1\) with the class \(x\in\tors M\) in degree~\(0\), and for every map \(\hat x_2\colon C_2\to Y_1\) with the class \(x\in\Ker(s)\) in degree~\(0\). We have \(q\bar x_1=x_1\) and \(q\hat x_2=x_2\) in the notation of Section~\ref{sec:test}. Hence, if \(k\) is replaced by \(k+eq\) with \(e\colon HM\to\Sigma^3HP\), then \(s\) and \(t\) remain the same, \(u\) changes by \(u_e\) modulo~\(t(N)\), and \(v\) changes by the restriction of \(v_e\) to~\(\Ker(s)\).
+
+\subsection*{Step 2: two kinds of maps from \texorpdfstring{\(HM\)}{HM} to \texorpdfstring{\(\Sigma^3HP\)}{the third suspension of HP}}
+
+In this step \(\tau\) belongs to an arbitrary homomorphism \(t\colon N/2N\to P\) and \(\kappa\) to an arbitrary homomorphism \(s\colon M/2M\to N\). For \(a\in[HM,\Sigma HN]=\Ext(M,N)\) and \(b\in[\Sigma^2HN,\Sigma^3HP]=\Ext(N,P)\) we have
+\begin{equation}\label{eq:two-kinds}
+  u_{\tau a}(x)=t(x^*a),\quad v_{\tau a}=0,\qquad u_{b\kappa}=0,\quad v_{b\kappa}(x)=s(x)^*b ,
+\end{equation}
+where \(x^*a\in N/2N\) and \(s(x)^*b\in P/2P\) are as in Theorem~\ref{thm:functors}.
+
+The two zeros hold because \(C_1\) has no cell in degree \(2\) and \(C_2\) has no cell in degree~\(1\). By~\eqref{eq:homology-C} the integral chains of \(C_1\) are \(\Z/2\oplus\Z[3]\), and those of \(C_2\) are \(\Z\oplus(\Z/2)[2]\). So \(ax_1\in[C_1,\Sigma HN]\) is the element \(x^*a\) of~\(N/2N\). If it is the class of \(n\in N\), then \(ax_1\) is the composite of \(C_1\to C_1/\Sph=\Sigma(\Sph/\eta)\) with the map \(\Sigma(\Sph/\eta)\to\Sigma HN\) that is \(n\) on the lowest cell. The composite with \(\tau\) is \(t(n)\), because \(\Sph/\eta\to HN\) takes the generator of \(H_2(\Sph/\eta)\) to the class of \(n\) in \(N/2N=H_2(HN)\). Similarly \(\kappa x_2\in[C_2,\Sigma^2HN]=\tors N\) is \(s(x)\), and the composite with \(b\) is \(s(x)^*b\). This proves~\eqref{eq:two-kinds}.
+
+Next we show:
+\begin{enumerate}[label=(\roman*)]
+\item every homomorphism \(\tors M\to t(N)\) is \(u_{\tau a}\) for some \(a\in\Ext(M,N)\);
+\item every homomorphism \(M/2M\to P/2P\) that is zero on \(\Ker(s)\) is \(v_{b\kappa}\) for some \(b\in\Ext(N,P)\).
+\end{enumerate}
+For vector spaces over \(\F_2\) all liftings and extensions of linear maps exist. The restriction from \(\Ext(M,N)\) to \(\Ext(\tors M,N)=\Hom(\tors M,N/2N)\) is surjective. So we lift the homomorphism in~(i) along \(t\colon N/2N\to t(N)\), and extend the result to an element \(a\) of~\(\Ext(M,N)\). A homomorphism as in~(ii) factors through \(s(M)\subset\tors N\). We extend it to a homomorphism \(\tors N\to P/2P\), that is, to an element of \(\Ext(\tors N,P)\), and then to an element \(b\) of~\(\Ext(N,P)\).
+
+\subsection*{Step 3: proof of (c)}
+
+The condition is necessary, since the construction of the four homomorphisms is compatible with maps. Let \(m\), \(n\), \(p\) be compatible with them. We denote the spectra and maps that belong to \(\cD'\) by the same letters with a prime. By Proposition~\ref{prop:sinh} there is a map \(\varphi\colon Y_1\to Y_1'\) that induces \(m\) and~\(n\). Let
+\[
+  \delta=k'\varphi-pk\colon Y_1\too\Sigma^3HP'.
+\]
+On \(\Sigma HN\) it is \(\tau'n-p\tau=0\). So \(\delta=eq\) for a map \(e\colon HM\to\Sigma^3HP'\).
+
+For \(x\in\tors M\) we have \(u_e(x)=\delta\bar x_1=k'(\varphi\bar x_1)-p(k\bar x_1)\), and \(\varphi\bar x_1\) has the class \(m(x)\) in degree~\(0\). By~\eqref{eq:u-v-by-k} the class of \(u_e(x)\) modulo \(t'(N')\) is \(u'(m(x))-p(u(x))=0\). For \(x\in\Ker(s)\) we find in the same way \(v_e(x)=v'(m(x))-p(v(x))=0\). By Step~2 there are \(a\in\Ext(M,N')\) with \(u_{\tau'a}=u_e\) and \(b\in\Ext(N,P')\) with \(v_{b\kappa}=v_e\). Then \(e=\tau'a+b\kappa\) by \eqref{eq:two-kinds} and Lemma~\ref{lem:HM-to-HP}.
+
+Now \(\kappa q=0\), and hence \(\delta=\tau'aq=k'(i'aq)\). We replace \(\varphi\) by \(\varphi-i'aq\). This map induces \(m\) and \(n\), too, and it satisfies \(k'\varphi=pk\). Therefore it can be lifted to a map \(Y\to Y'\) that induces \(p\) on~\(\pi_2\). If \(m\), \(n\) and \(p\) are isomorphisms, this map is an equivalence. This proves~(c).
+
+\subsection*{Step 4: proof of (b) and (d)}
+
+The condition~\eqref{eq:existence} is necessary, since \(t(s(x))=2u(x)\). Let it be satisfied. We first construct one spectrum with \(M\), \(N\), \(P\), \(s\), \(t\).
+
+Let \(\Sph M\) be a Moore spectrum, that is, a spectrum without homotopy groups in negative degrees whose only integral homology group is \(M\), in degree~\(0\). We have \(\pi_1(\Sph M)=M/2M\), and there is an exact sequence
+\[
+  0\too M/2M\xrightarrow{\ \eta^2\ }\pi_2(\Sph M)\too\tors M\too0 .
+\]
+For an extension \(\bar x\colon\Sph/2\to\Sph M\) of \(x\in\tors M\) the element \(\bar x(\tilde\eta)\) goes to~\(x\), and \(2\bar x(\tilde\eta)=\eta^2x\). We choose a basis \((x_j)\) of the vector space \(\tors M\) over \(\F_2\) and elements \(p_j\in P\) with \(2p_j=t(s(x_j))\). Then there is a homomorphism \(w\colon\pi_2(\Sph M)\to P\) with \(w(\eta^2x)=t(s(x))\) for \(x\in M\) and \(w(\bar x_j(\tilde\eta))=p_j\).
+
+Let \(E\) be a direct sum of copies of \(\Sph/2\) with \(\pi_0(E)=M/2M\). Because \(2\eta=0\), there is a map \(\Sigma E\to\Sph M\) that is the identity of \(M/2M\) on~\(\pi_1\). There is also a map \(\Sigma E\to\Sigma\Sph N\) that is \(-s\) on~\(\pi_1\). Let \(Z\) be the cofibre of the map \(\Sigma E\to\Sph M\oplus\Sigma\Sph N\) with these two components. The long exact sequence gives \(\pi_0(Z)=M\) and
+\[
+  \pi_1(Z)=\bigl(M/2M\oplus N\bigr)\big/\{(x,-s(x))\}=N,\qquad
+  \pi_2(Z)=\bigl(\pi_2(\Sph M)\oplus N/2N\bigr)\big/\{(\eta^2x,-s(x))\}.
+\]
+The multiplication by \(\eta\) from \(\pi_0(Z)\) to \(\pi_1(Z)\) is~\(s\), and \((w,t)\) defines a homomorphism \(\pi_2(Z)\to P\). Let \(Z_1\) be the \(1\)-truncation of~\(Z\). We take the next \(k\)-invariant \(Z_1\to\Sigma^3H\pi_2(Z)\), compose it with \((w,t)\), and let \(Y\) be the fibre. There is a map from \(Z\) to \(Y\) that is the identity on \(\pi_0\) and \(\pi_1\) and \((w,t)\) on~\(\pi_2\). So \(Y\) has the homotopy groups \(M\), \(N\), \(P\) and the homomorphisms \(s\) and~\(t\).
+
+Let \((u_0,v_0)\) be the other two homomorphisms of~\(Y\), and let \((u,v)\) be a pair that satisfies~\eqref{eq:relations}. Then \(u-u_0\) has values in \(\tors P/t(N)\), and \(v-v_0\) is zero on~\(2M\). So \(u-u_0\) can be lifted to a homomorphism \(\tors M\to\tors P\), and \(v-v_0\) can be extended to a homomorphism \(M/2M\to P/2P\). By Lemma~\ref{lem:HM-to-HP} these two come from a map \(e\colon HM\to\Sigma^3HP\). By Step~1 the fibre of \(k+eq\) has the invariants \(s\), \(t\), \(u\),~\(v\). In a system as in~(b) the condition~\eqref{eq:existence} holds, because \(t(s(x))=2u(x)\). So (b) is proved. The last assertion of~(d) follows, since the differences of two solutions of~\eqref{eq:relations} are the elements of the group in~(d). This completes the proof of Theorem~\ref{thm:main}.
+
+\subsection*{The \texorpdfstring{\(k\)}{k}-invariants}
+
+The proof also gives the cohomology group in which the second \(k\)-invariant lies. An equivalent description is the split exact sequence of Baues \cite[(10.5.5)]{Baues1996}.
+
+\begin{corollary}\label{cor:k-invariants}
+Let \(Y_1\) be the spectrum with the homotopy groups \(M\) and \(N\) that belongs to~\(s\). For every abelian group \(P\) there is an exact sequence
+\begin{multline*}
+  0\too\Hom(\tors M,P)\oplus\Hom(\Ker(s)/2M,P/2P)\too[Y_1,\Sigma^3HP]\\
+  \too\Hom(N/2N,P)\too\Hom(\tors M,P/2P),
+\end{multline*}
+in which the last map sends \(t\) to \(x\mapsto t(s(x))\bmod2P\).
+\end{corollary}
+
+\begin{proof}
+The fibre sequence of \(Y_1\) gives the exact sequence
+\[
+  \Ext(N,P)\xrightarrow{\ b\mapsto b\kappa\ }[HM,\Sigma^3HP]\too[Y_1,\Sigma^3HP]\too\Hom(N/2N,P).
+\]
+By Lemma~\ref{lem:HM-to-HP} and Step~2 the first map has as its image the group of the homomorphisms \(M/2M\to P/2P\) that vanish on \(\Ker(s)\). So its cokernel is \(\Hom(\tors M,P)\oplus\Hom(\Ker(s)/2M,P/2P)\). An element \(t\) is in the image of the last map if and only if there is a spectrum with \(s\) and~\(t\), and by~(d) this is the condition that \(t(s(x))\in2P\) for \(x\in\tors M\).
+\end{proof}
+
+\section{Functors}\label{sec:functors}
+
+In this section we prove Theorem~\ref{thm:functors}. Let \(Y\) and \(Y'\) be the spectra of \(\cD\) and \(\cD'\), and let \(Y'\langle1\rangle\) be the fibre of \(Y'\to HM'\). It has the homotopy groups \(N'\) and \(P'\) in the degrees \(1\) and~\(2\). As in Section~\ref{sec:proof}, \(Y_1\) is the \(1\)-truncation of~\(Y\). The homotopy groups of \(\Fun(\cD,\cD')\) are the groups \([\Sigma^jY,Y']\) for \(j=0,1,2\).
+
+\begin{proof}[Proof of (a)]
+We have \([\Sigma^2Y,Y']=[\Sigma^2HM,\Sigma^2HP']=\Hom(M,P')\). Since \(\Sigma Y\) has no homotopy group in degree~\(0\) and \(Y'\) has none above degree~\(2\), we have \([\Sigma Y,Y']=[\Sigma Y_1,Y'\langle1\rangle]\). This is the group of the classes of maps between two spectra with two homotopy groups each, \(M\), \(N\) and \(N'\), \(P'\), with the homomorphisms \(s\) and~\(t'\). By Proposition~\ref{prop:sinh} it is the extension in~(a).
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+By Theorem~\ref{thm:main}\textup{(c)} the group \(\pi_0\Fun(\cD,\cD')=[Y,Y']\) is mapped onto the group of the morphisms of systems. Let \(K\) be the kernel. As in the proof of Proposition~\ref{prop:sinh}, a map \(Y\to Y'\) that induces zero on the homotopy groups factors in exactly one way as
+\[
+  Y\too Y_1\xrightarrow{\ f\ }Y'\langle1\rangle\too Y' .
+\]
+Here we use that \([Y,\Sigma^{-1}HM']=0\), that \([\Sigma^2HP,Y'\langle1\rangle]=\Hom(P,P')\), and that \([\Sigma^3HP,Y'\langle1\rangle]=0\). So \(K\) is the group of the \(f\in[Y_1,Y'\langle1\rangle]\) that induce zero on~\(\pi_1\). We filter it with the help of the fibre sequences
+\[
+  \Sigma HN\xrightarrow{\,i\,}Y_1\xrightarrow{\,q\,}HM\xrightarrow{\,\kappa\,}\Sigma^2HN,\qquad
+  \Sigma^2HP'\xrightarrow{\,j\,}Y'\langle1\rangle\too\Sigma HN'\xrightarrow{\,\tau'\,}\Sigma^3HP'.
+\]
+Let \(K_1\) be the subgroup of the \(f\) with \(fi=0\), and let \(K_2\) be the subgroup of the \(f\) that factor as \(Y_1\to HM\to\Sigma^2HP'\to Y'\langle1\rangle\).
+
+\emph{The quotient \(K/K_1\).} For \(f\in K\) the map \(fi\colon\Sigma HN\to Y'\langle1\rangle\) is zero on~\(\pi_1\). So \(fi=jb\) with an element \(b\) of \([\Sigma HN,\Sigma^2HP']=\Ext(N,P')\), which is determined by~\(f\) because \([\Sigma HN,HN']=0\). Conversely, for \(b\in\Ext(N,P')\) the map \(jb\) can be extended to \(Y_1\) if and only if the composite \(HM\xrightarrow{\kappa}\Sigma^2HN\xrightarrow{b}\Sigma^3HP'\xrightarrow{j}\Sigma Y'\langle1\rangle\) is zero, that is, if and only if \(b\kappa=\tau'a\) for some \(a\in\Ext(M,N')\). By~\eqref{eq:two-kinds} we have \(u_{b\kappa}=0\) and \(v_{\tau'a}=0\). So \(b\kappa=\tau'a\) implies \(u_{b\kappa}=0\) and \(v_{b\kappa}=0\), and hence \(b\kappa=0\) by Lemma~\ref{lem:HM-to-HP}. The condition is therefore \(v_{b\kappa}=0\), that is, \(s(x)^*b=0\) for all \(x\in M\).
+
+\emph{The quotient \(K_1/K_2\).} The elements of \(K_1\) are the composites \(gq\) with \(g\in[HM,Y'\langle1\rangle]\), and \(gq=0\) if and only if \(g=g'\kappa\) with \(g'\in[\Sigma^2HN,Y'\langle1\rangle]=\Hom(N,P')\). In particular, such a \(g\) factors through~\(j\). So \(K_1/K_2\) is the image of \([HM,Y'\langle1\rangle]\) in \([HM,\Sigma HN']=\Ext(M,N')\). It consists of the \(a\) with \(\tau'a=0\). By~\eqref{eq:two-kinds} and Lemma~\ref{lem:HM-to-HP} this means that \(t'(x^*a)=0\) for all \(x\in\tors M\).
+
+\emph{The group \(K_2\).} It is the quotient of \([HM,\Sigma^2HP']=\Hom(M/2M,P')\) by the maps \(d\) with \(jd=g'\kappa\) for some \(g'\in\Hom(N,P')\). Since \(jd=0\) if and only if \(d\) comes from \([HM,HN']=\Hom(M,N')\), these are the elements of \(t'\circ\Hom(M,N')+\Hom(N,P')\circ s\).
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+Let \(f\colon Y\to Y'\) and \(g\colon Y'\to Y''\) induce zero on the homotopy groups. By the factorization above, \(gf\) is a composite
+\[
+  Y\too Y_1\too Y'\langle1\rangle\too Y'\too Y'_1\too Y''\langle1\rangle\too Y'' .
+\]
+The composite of the two maps in the middle factors as \(Y'\langle1\rangle\to\Sigma HN'\to Y'_1\). The map \(Y_1\to Y'\langle1\rangle\to\Sigma HN'\) is zero on \(\pi_1\), and so it factors through an element \(a\) of \([HM,\Sigma HN']=\Ext(M,N')\). In the same way the map \(\Sigma HN'\to Y'_1\to Y''\langle1\rangle\) factors through an element \(b\) of \([\Sigma HN',\Sigma^2HP'']=\Ext(N',P'')\). So \(gf\) factors through \(ba\colon HM\to\Sigma^2HP''\). Both maps are \(\Z\)-linear, and therefore \(ba\) comes from the group \(\Ext^2(M,P'')\) of abelian groups, which is zero.
+\end{proof}
+
+\begin{example}\label{ex:moore}
+The theorem can be tested with the spectra \(\Sph/2\) and \(\Sph/\eta\), for which the maps to \(Y'\) are known from the exact sequences of the two cofibres. For the \(2\)-truncation of \(\Sph/2\) we have \(M=N=\Z/2\), \(P=\Z/4\), the homomorphisms \(s\) and \(t\) are injective, and \(u\) is the isomorphism from \(\Z/2\) to \(P/t(N)\). If the groups \(M'\), \(N'\), \(P'\) are finite, then there are \(|\tors M'|\cdot|t'(N')|\) morphisms of systems, \(K=K_1\) has the order of the kernel of \(t'\) on \(N'/2N'\), and \(K_2=0\). The product of these numbers is \(|\tors M'|\cdot|N'/2N'|\), and this is the order of \([\Sph/2,Y']\). For the \(2\)-truncation of \(\Sph/\eta\) we have \(M=\Z\), \(N=0\), \(P=\Z\), and \(v\) is surjective. There are \(|\Ker(s')|\cdot|2P'|\) morphisms of systems, and \(K=K_2\) has the order \(|\tors P'|/|t'(N')|\). The product is \(|\Ker(s')|\cdot|P'|/|t'(N')|\), and this is the order of \([\Sph/\eta,Y']\).
+\end{example}
+
+\section{Duality}\label{sec:duality}
+
+Let \(T\) be an injective abelian group, for example \(\Q/\Z\) or \(\C^\times\). The Brown--Comenetz spectrum \(I_T\) is defined by \([W,I_T]=\Hom(\pi_0(W),T)\) for all spectra~\(W\). For a Picard \(2\)-category \(\cD\) with the spectrum \(Y\) let \(\cD^T\) be the Picard \(2\)-category that belongs to the spectrum \(\Map(Y,\Sigma^2I_T)\). Its homotopy groups are
+\[
+  \pi_0(\cD^T)=\Hom(P,T),\qquad\pi_1(\cD^T)=\Hom(N,T),\qquad\pi_2(\cD^T)=\Hom(M,T).
+\]
+It can also be described as \(\Fun(\cD,\cE)\), where \(\cE\) is the Picard \(2\)-category that belongs to \(\Sigma^2I_T\) without its homotopy groups in negative degrees. For \(T=\C^\times\) this \(\cE\) is the Picard \(2\)-category of the complex superalgebras \cite[Proposition~4.20]{DebrayGunningham2018}, \cite[Lemma~5.26]{ReutterSchommerPries2025}.
+
+Since \(T\) is injective, we have natural isomorphisms
+\begin{align*}
+  \tors{\Hom(P,T)}&=\Hom(P/2P,T),\\
+  \Hom(M,T)\big/\bigl(\Hom(N,T)\circ s\bigr)&=\Hom(\Ker(s),T),\\
+  \{\varphi\in\Hom(P,T)\mid\varphi t=0\}&=\Hom(P/t(N),T),\\
+  \Hom(M,T)\big/2\Hom(M,T)&=\Hom(\tors M,T).
+\end{align*}
+So the dual homomorphisms \(v^*=\Hom(v,T)\) and \(u^*=\Hom(u,T)\) have the right sources and targets for the first and the second bracket of~\(\cD^T\).
+
+\begin{proposition}\label{prop:duality}
+The four homomorphisms of \(\cD^T\) are \(t^*\), \(s^*\), \(v^*\) and~\(u^*\), in this order.
+\end{proposition}
+
+\begin{proof}
+Let \(Y^T=\Map(Y,\Sigma^2I_T)\). For every spectrum \(W\) we have \([W,Y^T]=\Hom(\pi_2(W\otimes Y),T)\), and this is natural in~\(W\). In particular, an element \(\varphi\) of \(\Hom(P,T)\) is a map \(\Sph\to Y^T\), and \(\eta\varphi\) is the homomorphism \(n\mapsto\varphi(\eta n)=\varphi(t(n))\). So the first homomorphism is~\(t^*\), and in the same way the second one is~\(s^*\).
+
+For the third one let \(\varphi\in\Hom(P/2P,T)\). An extension of \(\varphi\) to \(\Sph/2\) is a homomorphism \(\bar\varphi\) from \(\pi_2(\Sph/2\otimes Y)\) to \(T\) that is \(\varphi\) on the subgroup \(P/2P\). Its composite with \(\tilde\eta\) is the homomorphism \(x\mapsto\bar\varphi(\tilde\eta\cdot x)\) on \(M=\pi_0(Y)\), where \(\tilde\eta\cdot x\in\pi_2(\Sph/2\otimes Y)\) is the product. We have to show that for \(x\in\Ker(s)\) the element \(\tilde\eta\cdot x\) is the image of \(v(x)\in P/2P\). Let \(\hat x\colon\Sph/\eta\to Y\) be an extension of~\(x\). By naturality it is enough to show that the images of \(\tilde\eta\in\pi_2(\Sph/2)\) and of \(\omega\in\pi_2(\Sph/\eta)\) in \(\pi_2(\Sph/2\otimes\Sph/\eta)\) are equal. The exact sequence
+\[
+  \pi_1(\Sph/2)\xrightarrow{\ \eta\ }\pi_2(\Sph/2)\too\pi_2(\Sph/2\otimes\Sph/\eta)\too\pi_0(\Sph/2)\xrightarrow{\ \eta\ }\pi_1(\Sph/2)
+\]
+shows that this group is the quotient of \(\pi_2(\Sph/2)=\Z/4\) by \(2\tilde\eta\), since the last map is an isomorphism. So it has order~\(2\), and \(\tilde\eta\) is not zero in it. The group \(\pi_2(\Sph/\eta)/2\) is a subgroup of it, and so \(\omega\) is not zero in it either. Hence the two images are equal.
+
+For the fourth homomorphism let \(\varphi\in\Hom(P/t(N),T)\). An extension of \(\varphi\) to \(\Sph/\eta\) is a homomorphism \(\hat\varphi\) from \(\pi_2(\Sph/\eta\otimes Y)\) to \(T\) that is \(\varphi\) on the subgroup \(P/t(N)\), and its composite with \(\omega\) is \(x\mapsto\hat\varphi(\omega\cdot x)\). For \(x\in\tors M\) the element \(\omega\cdot x\) is the image of \(u(x)\in P/t(N)\), by the same equality in \(\pi_2(\Sph/2\otimes\Sph/\eta)\), applied to an extension \(\bar x\colon\Sph/2\to Y\) of~\(x\).
+\end{proof}
+
+\section{Polyhedra}\label{sec:polyhedra}
+
+In this section we prove Theorem~\ref{thm:polyhedra}. For \(n\ge4\) the homotopy types of the finite \((n-1)\)-connected polyhedra of dimension at most \(n+3\) are the same as those of the finite spectra with cells in the degrees \(0\), \(1\), \(2\),~\(3\), by the theorem of Freudenthal. Let \(X\) be such a spectrum, and let \(Y\) be its \(2\)-truncation, which belongs to the system~\(S(X)\). The homotopy groups of the fibre of \(X\to Y\) are zero in the degrees \(\le2\). So the map \(H_i(X)\to H_i(Y)\) is an isomorphism for \(i\le2\) and surjective for \(i=3\). The idea of the proof is that \(H_3(Y)\) is a very small group: it is killed by~\(4\). Therefore a surjective homomorphism from a free group of finite rank to \(H_3(Y)\) is determined by the rank, up to automorphisms of the free group.
+
+\begin{lemma}\label{lem:H3}
+Let \(Y\) be the spectrum that belongs to a system \(S=(M,N,P,s,t,u,v)\). There is an exact sequence
+\[
+  0\too\Ker(t)\too H_3(Y)\too\Ker(u)\too0 .
+\]
+If \(\ell\in H_3(Y)\) goes to \(x\in\Ker(u)\), then \(2\ell\) is the class of \(s(x)\) in \(N/2N\). So \(4H_3(Y)=0\), and if the groups \(M\) and \(N\) are finitely generated, then \(H_3(Y)/2H_3(Y)\) has the dimension \(d(S)\) over~\(\F_2\).
+\end{lemma}
+
+\begin{proof}
+We use the notation of Section~\ref{sec:proof}. The two fibre sequences \(\Sigma^2HP\to Y\to Y_1\to\Sigma^3HP\) and \(\Sigma HN\to Y_1\to HM\) show that \(H_3(Y)\) is the kernel of the homomorphism \(k_*\colon H_3(Y_1)\to P\) and that there is an exact sequence \(N/2N\to H_3(Y_1)\to\tors M\to0\). The first map in this sequence is injective. Indeed, if we take \(\Q/\Z\) for~\(P\), then the condition~\eqref{eq:existence} always holds. So by Theorem~\ref{thm:main}\textup{(d)} every homomorphism \(N/2N\to\Q/\Z\) can be extended to a map \(Y_1\to\Sigma^3H\Q/\Z\), that is, to a homomorphism \(H_3(Y_1)\to\Q/\Z\).
+
+For \(x\in\tors M\) let \(\ell_x\in H_3(Y_1)\) be the image of the generator of \(H_3(C_1)\) under a map \(\bar x_1\colon C_1\to Y_1\) that has the class \(x\) in degree~\(0\). By the proof of Lemma~\ref{lem:HM-to-HP} it goes to~\(x\). By \eqref{eq:u-v-by-k} the element \(k_*(\ell_x)=k\bar x_1\) of \(P\) is in the class~\(u(x)\). The restriction of \(k_*\) to \(N/2N\) is~\(t\). This gives the exact sequence of the lemma. For every map \(k\colon Y_1\to\Sigma^3H\Q/\Z\) the first equation in~\eqref{eq:relations}, in the form \(2\bar x(\tilde\eta)=t(s(x))\), says that \(k_*(2\ell_x)=k_*(s(x))\). Hence \(2\ell_x\) is the class of \(s(x)\) in~\(N/2N\).
+
+So \(2H_3(Y)\) is the image of \(\Ker(u)\) under \(M\xrightarrow{s}N\to N/2N\), and the last assertion follows by counting.
+\end{proof}
+
+\begin{lemma}\label{lem:surjections}
+Let \(A\) be an abelian group with \(4A=0\), let \(F\) be a free abelian group of finite rank, and let \(p,p'\colon F\to A\) be surjective homomorphisms. Then there is an automorphism \(\theta\) of \(F\) with \(p=p'\theta\).
+\end{lemma}
+
+\begin{proof}
+By the theorem on elementary divisors there is a basis \((e_i)\) of \(F\) such that \(A\) is the direct sum of the cyclic groups generated by the elements \(p(e_i)\). Let \((e'_i)\) be a basis of the same kind for~\(p'\). We can number the elements so that \(p(e_i)\) and \(p'(e'_i)\) have the same order for every~\(i\). Let \(\beta\) be the automorphism of \(F\) that takes \(e_i\) to~\(e'_i\). Then \(p'\beta=\alpha p\) for an automorphism \(\alpha\) of~\(A\).
+
+Let \(F_0\) be generated by the \(e_i\) with \(p(e_i)\ne0\). We have \(p(F_0)=A\) and \(F_0/2F_0=A/2A\). We choose an endomorphism \(B\) of \(F_0\) with \(pB=\alpha p\) on~\(F_0\). It induces an automorphism of \(F_0/2F_0\). So its determinant is odd, that is, congruent to \(1\) or \(-1\) modulo~\(4\). For every \(d\) the homomorphism from \(\mathrm{SL}_d(\Z)\) to \(\mathrm{SL}_d(\Z/4)\) is surjective. Hence there is an automorphism \(B'\) of \(F_0\) that is congruent to \(B\) modulo~\(4\). Since \(4A=0\), we have \(pB'=\alpha p\) on~\(F_0\). We extend \(B'\) to \(F\) by the identity on the other \(e_i\). Then \(pB'=\alpha p=p'\beta\), and we can take \(\theta=\beta B'^{-1}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polyhedra}]
+(a) The condition is necessary. Let \(X\) and \(X'\) be two finite spectra with cells in the degrees \(0\) to~\(3\) and with isomorphic systems. By Theorem~\ref{thm:main} there is an equivalence \(\varphi\colon Y\to Y'\) of their \(2\)-truncations. Let \(F'\) be the fibre of \(X'\to Y'\). Since \(X\) has no cells of degree greater than~\(3\) and \(\pi_i(F')=0\) for \(i\le2\), there is a map \(g\colon X\to X'\) over~\(\varphi\), and we can add to it the composite of any map \(X\to F'\) with \(F'\to X'\). We have \([X,F']=H^3(X,\pi_3(F'))\), and this group is mapped onto \(\Hom(H_3(X),\pi_3(F'))\). The image of \(\pi_3(F')=H_3(F')\) in \(H_3(X')\) is the kernel of \(H_3(X')\to H_3(Y')\). As \(H_3(X)\) is free, it follows that \(H_3(g)\) can be any homomorphism \(H_3(X)\to H_3(X')\) that is compatible with~\(H_3(\varphi)\). If \(H_3(X)\) and \(H_3(X')\) have the same rank, we can take an isomorphism, by Lemma~\ref{lem:surjections}. Then \(g\) induces isomorphisms of all homology groups, and so it is an equivalence.
+
+(b) If there is such an~\(X\), then \(H_3(X)\) is mapped onto~\(H_3(Y)\), and Lemma~\ref{lem:H3} gives \(k\ge d(S)\). Conversely, let \(Y\) be the spectrum that belongs to~\(S\). Its homology groups are finitely generated. So it has a cell structure with finitely many cells in each degree. Let \(W\) be the union of the cells of the degrees \(0\) to~\(3\). By the theorem on elementary divisors the free group \(H_3(W)\) has a basis of which all elements but \(d(S)\) go to zero in~\(H_3(Y)\). The elements that go to zero come from \(\pi_3\) of the fibre of \(W\to Y\), and so from maps \(\Sigma^3\Sph\to W\). We attach a cell of degree~\(4\) along each of these maps. The result has the \(2\)-truncation~\(Y\), its group \(H_3\) is free of the rank~\(d(S)\), and \(H_i=0\) for \(i>3\). Therefore it is equivalent to a finite spectrum with cells in the degrees \(0\) to~\(3\). For larger \(k\) we add copies of~\(\Sigma^3\Sph\).
+\end{proof}
+
+\begin{example}\label{ex:24}
+Baues mentions that there are exactly \(24\) homotopy types of simply connected polyhedra \(X\) with the homology groups \(H_4(X)=\Z/6\), \(H_5(X)=\Z/2\), \(H_6(X)=\Z/2\), \(H_7(X)=\Z\) and no others in positive degrees \cite[p.~vii]{Baues1996}. We can count them with Theorem~\ref{thm:polyhedra}. The \(3\)-primary part splits off, and so we take \(M=\Z/2\). The exact sequences in the proof of Lemma~\ref{lem:H3} also show that \(H_1(Y)=N/s(M)\) and that \(H_2(Y)\) is an extension of \(\Ker(s)/2M\) by the cokernel of \(k_*\colon H_3(Y_1)\to P\). Both groups have to be of order~\(2\), and the condition \(d(S)\le1\) says that the kernel of \(k_*\) is cyclic.
+\begin{itemize}[leftmargin=6mm]
+\item If \(s=0\), then \(N=\Z/2\), \(H_3(Y_1)=(\Z/2)^2\), and \(k_*\) is surjective. There are \(4\) systems with \(P=\Z/2\) and \(3\) with \(P=(\Z/2)^2\).
+\item If \(s\ne0\) and \(N=\Z/4\), then \(H_3(Y_1)=(\Z/2)^2\), and the cokernel of \(k_*\) has order~\(2\). There are \(3\) systems for which \(k_*\) is injective, and \(4\) others.
+\item If \(s\ne0\) and \(N=(\Z/2)^2\), then \(H_3(Y_1)=\Z/4\oplus\Z/2\), and the cokernel of \(k_*\) has order~\(2\). There are \(3\) systems for which \(k_*\) is injective, \(5\) for which its kernel has order~\(2\), and \(2\) for which its kernel is cyclic of order~\(4\).
+\end{itemize}
+Together these are \(7+7+10=24\) systems.
+\end{example}
+
+\section{Cyclic homotopy groups}\label{sec:cyclic}
+
+\begin{proposition}\label{prop:cyclic}
+Let \(M\), \(N\), \(P\) be cyclic groups whose orders are powers of \(2\) and greater than~\(1\). Up to equivalence there are exactly nine Picard \(2\)-categories with these homotopy groups if at least one of the orders is greater than~\(2\), and exactly eight if all three orders are equal to~\(2\). They are given by the following table.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\(s\) & \(t\) & \(u\) & \(v\) & number\\
+\midrule
+\(0\) & \(0\) & any element of \(\Hom(\tors M,\tors P)\) & any element of \(\Hom(M/2M,P/2P)\) & \(4\)\\
+\(\ne0\) & \(0\) & any element of \(\Hom(\tors M,\tors P)\) & \(0\) & \(2\)\\
+\(0\) & \(\ne0\) & \(0\) & any element of \(\Hom(M/2M,P/2P)\) & \(2\)\\
+\(\ne0\) & \(\ne0\) & determined by \(s\) and \(t\) & determined by \(s\) and \(t\) & \(1\) or \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line the number is \(0\) if and only if all three orders are equal to~\(2\).
+\end{proposition}
+
+\begin{proof}
+There is only one homomorphism \(s\ne0\) from \(M/2M\) to~\(N\), and its image is~\(\tors N\). In the same way there is only one \(t\ne0\), and then \(t(N)=\tors P\). All automorphisms of the three groups act as the identity on \(M/2M\), \(\tors M\), \(\tors N\), \(\tors P\) and \(P/2P\). So we have to count the systems.
+
+If \(t=0\), then \(2u=0\) by~\eqref{eq:relations}, so \(u\) is a homomorphism from \(\tors M\) to~\(\tors P\). If \(t\ne0\), then \(u\) is unique if it exists, because \(\tors P/t(N)=0\). If \(s=0\), then \(v\) is a homomorphism from \(M/2M\) to~\(P/2P\). If \(s\ne0\), then \(\Ker(s)=2M\), and \(v\) is determined by~\eqref{eq:relations}. It remains to decide when there is a system with \(s\ne0\) and \(t\ne0\). By Theorem~\ref{thm:main}\textup{(d)} this is so if and only if \(t(s(x))\in2P\) for the element \(x\) of order~\(2\) in~\(M\). If \(|M|>2\), then \(x\in2M\) and \(s(x)=0\). If \(|M|=2\) and \(|N|>2\), then \(s(x)\in\tors N\subset2N\), and so \(t(s(x))=0\). If \(|M|=|N|=2\), then \(t(s(x))\) is the element of order \(2\) of \(P\), and it is in \(2P\) if and only if \(|P|>2\).
+\end{proof}
+
+If the three groups are finite cyclic groups of even order, their odd parts split off, and the numbers are those of the \(2\)-primary parts. For example, there are exactly eight Picard \(2\)-categories with the homotopy groups \(\Z/6\), \(\Z/2\), \(\Z/2\).
+
+We compare this with the list of Baues \cite[Theorem~10.5.3]{Baues1996}. It contains the indecomposable homotopy types with cyclic homotopy groups \(M\), \(N\), \(P\) in the degrees \(n\), \(n+1\), \(n+2\), where \(n\ge4\). We take three groups that are infinite cyclic or cyclic of an order \(2^k>1\). If a Picard \(2\)-category with these groups is a product, then one of the three groups splits off. By Theorem~\ref{thm:main} this happens for \(M\) if \(s\), \(u\) and \(v\) are zero, for \(N\) if \(s\) and \(t\) are zero, and for \(P\) if \(t\), \(u\) and \(v\) are zero.
+
+\begin{proposition}\label{prop:indecomposable}
+Let \(M\), \(N\), \(P\) be infinite cyclic groups or cyclic groups of an order \(2^k>1\). The indecomposable Picard \(2\)-categories with these homotopy groups are the following.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(P\) is infinite, there are none.
+\item If \(N\) is infinite and \(P\) is finite, there is one. It has \(s=0\), \(t\ne0\), \(u=0\), \(v\ne0\).
+\item If \(N\) and \(P\) are finite and \(M\) is infinite, there are two. One has \(s\ne0\) and \(t\ne0\), the other has \(s=0\), \(t\ne0\), \(v\ne0\).
+\item If all three groups are finite, there are three: one with \(s\ne0\), \(t\ne0\), one with \(s\ne0\), \(t=0\), \(u\ne0\), and one with \(s=0\), \(t\ne0\), \(v\ne0\). If all orders are equal to~\(2\), the first one does not exist, and there are two.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(d) follows from Proposition~\ref{prop:cyclic}. If \(P\) is infinite, then \(t=0\) and \(\tors P=0\), so that \(u=0\). For \(s=0\) the group \(N\) splits off. For \(s\ne0\) we have \(\Ker(s)=2M\), and so \(v=0\), and \(P\) splits off. If \(N\) is infinite, then \(s=0\), and we need \(t\ne0\). Then \(\tors P=t(N)\) and \(u=0\), and \(v\) is the nonzero homomorphism \(M/2M\to P/2P\). If \(M\) is infinite, then \(\tors M=0\) and \(u=0\). If in addition \(N\) and \(P\) are finite, then \(t=0\) implies \(v=0\) or \(s=0\), so that \(P\) or \(N\) splits off. For \(t\ne0\) there is one system with \(s\ne0\), and there are two with \(s=0\), of which one is indecomposable.
+\end{proof}
+
+The list of Baues agrees with parts (a) and~(b). For finite groups \(N\) and \(P\) it has one type if \(M\) is infinite, and otherwise it has two types, or one if \(|P|=2\) and either \(|N|\ge4\) or \(|M|=|N|=2\). By the proposition one has to add the type with \(s=0\), \(t\ne0\), \(v\ne0\). If \(|M|\), \(|N|\) and \(|P|\) are finite, \(|P|=2\) and \(|N|\ge4\), one also has to add the type with \(s\ne0\), \(t=0\), \(u\ne0\). So the number of homotopy types with the groups \(\Z/6\), \(\Z/2\), \(\Z/2\) is eight; in \cite[p.~vii and Remark~10.5.4]{Baues1996} it is seven.
+
+The additional types can also be found with the method of Baues. He derives the list from the decomposition theorem \cite[Theorem~10.2.9]{Baues1996}, in which the indecomposable types are described by words. This theorem is not affected; one only needs further words at two places of the proof \cite[p.~325]{Baues1996}. In the second case the group \(H_1=\Z/t\) is also possible when \(b_2\ne0\) and \(H_0\) is cyclic, namely for the words \(t\xi^s\eta\) and \(t\xi^s\eta_r\xi\). They give the types with \(s=0\), \(t\ne0\), \(v\ne0\). In the third case there is also the word \({}_r\eta t\xi\). Its homotopy groups are \(\Z/r\), \(\Z/2t\), \(\Z/2\), and it gives the type with \(s\ne0\), \(t=0\), \(u\ne0\).
+
+\begin{example}\label{ex:even-part}
+The simplest example of an additional type comes from the sphere spectrum. For the free Picard \(2\)-category \(\cF\) with one generating object we have \(M=\Z\) and \(N=P=\Z/2\), and \(s\) and \(t\) are not zero. So \(u=0\), and \(v\) is determined by \(v(2)=\eta^2\). By Proposition~\ref{prop:indecomposable} there is no other Picard \(2\)-category with these homotopy groups for which \(s\) and \(t\) are not zero. The objects of even degree form a Picard \(2\)-category \(\cF_0\) with the homotopy groups \(2\Z\), \(\Z/2\), \(\Z/2\) and the same~\(t\). Here \(s=0\), but \(v\) is not zero on the generator~\(2\). So \(\cF_0\) is not equivalent to the product of the group \(\Z\) with a Picard \(2\)-category that has only the homotopy groups \(N\) and~\(P\), although \(M\), \(N\), \(P\), \(s\) and \(t\) are the same for both. It is indecomposable. In the list there is only one type with the groups \(\Z\), \(\Z/2\), \(\Z/2\), that of the sphere, for which \(s\ne0\).
+\end{example}
+
+\section{Graded central simple algebras}\label{sec:algebras}
+
+Let \(k\) be a field of characteristic \(\ne2\). We consider the Picard \(2\)-category \(\cD_k\) of the central simple algebras over \(k\) with a grading by \(\Z/2\) \cite{Wall1964}. The \(1\)-morphisms are the invertible graded bimodules, the \(2\)-morphisms are the isomorphisms of degree~\(0\), and the symmetry of \(A\mathbin{\hat\otimes}B\) is \(a\otimes b\mapsto(-1)^{|a||b|}\,b\otimes a\). The group \(M\) is the Brauer--Wall group \(\BW(k)\). The group \(N=\Z/2\) consists of the graded lines, and \(P\) is \(k^\times\), which we write multiplicatively.
+
+\begin{proposition}\label{prop:brauer-wall}
+The four homomorphisms of \(\cD_k\) are the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(s\) is the type of the algebra, even or odd.
+\item \(t(1)=-1\).
+\item \(v\colon\Ker(s)\to k^\times/k^{\times2}\) is the signed discriminant, and its kernel is the Brauer group \(\Br(k)\).
+\item \(u(x)\in k^\times/\{\pm1\}\) is determined by \(u(x)^2=(-1)^{s(x)}\).
+\end{enumerate}
+\end{proposition}
+
+So \(\cD_k\) is determined up to equivalence by the groups \(\BW(k)\) and \(k^\times\) with the type, the element \(-1\) and the discriminant. Part~(i) is also in \cite[Lemma~5.6]{Kawasumi2026}. The condition~\eqref{eq:existence} says that an algebra of odd type can have order~\(2\) in \(\BW(k)\) only if \(-1\) is a square in~\(k\).
+
+\begin{proof}
+On the odd line the symmetry is~\(-1\), and this is~(ii). Let \(D=A\mathbin{\hat\otimes}A\) and let \(\sigma\) be its symmetry. As a \(1\)-morphism the symmetry is the bimodule \(D_\sigma\), that is \(D\) with one of the two actions composed with~\(\sigma\). It is isomorphic to \(D\) if and only if there is an invertible element \(g\in D\) of degree~\(0\) with \(\sigma(d)=gdg^{-1}\) for all \(d\in D\). Then the multiplication by \(g\) is an isomorphism~\(\theta\) as in Proposition~\ref{prop:categorical}. Because \(\sigma(g)=g\), the isomorphism from \(D_\sigma\otimes_DD_\sigma=D\) to \(D\) that belongs to \(\theta\) is the multiplication by \(g^2\in k^\times\). So \(v(A)\) is the class of~\(g^2\).
+
+If \(A\) has no grading, then \(\sigma\) is the exchange of the factors. For a matrix algebra it is the conjugation by \(g=\sum e_{ij}\otimes e_{ji}\), and \(g^2=1\). This element does not change under the automorphisms of the matrix algebra. So it exists for every central simple algebra~\(A\), and \(s(A)=0\), \(v(A)=1\).
+
+Now let \(A\) be the Clifford algebra of the quadratic form \(a_1x_1^2+\dots+a_rx_r^2\), with the odd generators \(e_i\), \(e_i^2=a_i\). Then the elements \(f_i=e_i\otimes1-1\otimes e_i\) anticommute, \(f_i^2=2a_i\), and for \(g=f_1\cdots f_r\) one calculates \(g(e_i\otimes1)g^{-1}=(-1)^r(1\otimes e_i)\). If \(r\) is odd, then \(g\) has the degree~\(1\), and \(D_\sigma\) is the tensor product of \(D\) with the odd line. So \(s(A)=1\). If \(r\) is even, then \(\sigma\) is the conjugation by~\(g\), and
+\[
+  g^2=(-1)^{r(r-1)/2}\,2^r\,a_1\cdots a_r\equiv(-1)^{r/2}a_1\cdots a_r\pmod{k^{\times2}}.
+\]
+This is the signed discriminant. By a theorem of Wall the type is a homomorphism on \(\BW(k)\), and the signed discriminant is a homomorphism on the subgroup of even type, whose kernel consists of the classes of the algebras without grading \cite[Theorem~3]{Wall1964}. The group \(\BW(k)\) is generated by the algebras without grading and the Clifford algebras with \(r\le2\) \cite[Lemma~7]{Wall1964}. So \(s\) is the type, and \(v\) is the signed discriminant. This proves (i) and~(iii). Part~(iv) is the first equation in~\eqref{eq:relations}, because an element of \(k^\times/\{\pm1\}\) is determined by its square.
+\end{proof}
+
+Baez asked for the Postnikov invariants of the Picard \(2\)-category of the algebras over a commutative ring, whose homotopy groups are the Brauer group, the Picard group and the units \cite{Baez2020}. Lurie answered there that it belongs to a module spectrum over \(H\Z\), so that these invariants are trivial. In our terms it is strict, and by Corollary~\ref{cor:strict} its four homomorphisms are zero. Yuan added that for superalgebras over \(\R\) the Postnikov tower does not split, since the superdimension of the zeroth Hochschild homology is a nonzero homomorphism from \(\pi_0\) to \(\pi_2\), and left open what the \(k\)-invariants are. This homomorphism is \(t\circ s\), because the zeroth Hochschild homology of \(A\) is a line of the degree~\(s(A)\). Over a field of characteristic \(\ne2\) Proposition~\ref{prop:brauer-wall} answers the question: the first \(k\)-invariant is~\(s\), and by Theorem~\ref{thm:main} the second one is determined, up to equivalence, by \(t\), \(u\) and~\(v\). For \(\C\) the homomorphisms \(s\) and \(t\) were calculated by Freed \cite[(1.42)]{Freed2012}.
+
+\section{Real superalgebras and KO}\label{sec:KO}
+
+The next proposition contains the case \(M=\Z/8\), which occurs in topology and in physics.
+
+\begin{proposition}\label{prop:KO}
+Let \(N=P=\Z/2\), and let \(s\) and \(t\) be different from zero.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a given \(M\) and \(s\) there is a Picard \(2\)-category with these data if and only if \(s\) is zero on~\(\tors M\).
+\item If \(M\) is cyclic of order \(2^k\) with \(k\ge2\), there is exactly one, up to equivalence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since \(t\) is an isomorphism and \(2P=0\), part~(a) is the condition~\eqref{eq:existence}. Part~(b) is in Proposition~\ref{prop:cyclic}.
+\end{proof}
+
+Let \(M=\Z/8\), and let \(Y_1\) be the spectrum with the homotopy groups \(\Z/8\) and \(\Z/2\) that belongs to \(s\ne0\). By Corollary~\ref{cor:k-invariants} the group \([Y_1,\Sigma^3H\Z/2]\) has four elements, and two of them restrict to the given \(t\ne0\). The difference of these two is \(eq\), where \(e\colon H\Z/8\to\Sigma^3H\Z/2\) is the map with \(u_e\ne0\) and \(v_e=0\). By Step~2 in Section~\ref{sec:proof} we have \(e=\tau a\), where \(a\) is the nonzero element of \(\Ext(\Z/8,\Z/2)\). So the automorphism \(1+iaq\) of \(Y_1\) interchanges the two \(k\)-invariants, and the two spectra are equivalent.
+
+Beardsley, Luecke and Morava study the spectrum \(\pic(\KO)\) of the invertible \(\KO\)-modules. Its homotopy groups in the degrees \(0\), \(1\), \(2\) are \(\Z/8\), \(\Z/2\), \(\Z/2\), and \(s\) and \(t\) are not zero. They calculate that there are two possibilities for the second \(k\)-invariant, and they leave open which of them is the right one \cite[Proposition~4.16 and Remark~4.17]{BeardsleyLueckeMorava2026}. The answer is that the choice does not matter: by what we have just seen, both give the same spectrum, as in the case of \(\mathrm{KU}\) \cite[Theorem~4.14]{BeardsleyLueckeMorava2026}. For the real superalgebras this was observed by Gaiotto and Johnson-Freyd \cite[Section~6.4]{GaiottoJohnsonFreyd2019}, and Debray, Ye and Yu prove the uniqueness in this case with the Adams spectral sequence \cite[Lemma~3.47 and Proposition~3.50]{DebrayYeYu2026}. So the following three Picard \(2\)-categories are equivalent:
+\begin{itemize}[leftmargin=6mm]
+\item the Picard \(2\)-category of the invertible \(\KO\)-modules, which belongs to the \(2\)-truncation of \(\pic(\KO)\);
+\item the Picard \(2\)-category that one obtains from the Picard \(2\)-category \(\cD_{\R}\) of the real superalgebras by identifying the \(2\)-morphisms that differ by a positive factor;
+\item the Picard \(2\)-category that belongs to the homotopy groups in the degrees \(0\), \(1\), \(2\) of the spectrum \(\Sigma^4I_{\Z}\), localized at~\(2\), where \(I_{\Z}\) is the Anderson dual of the sphere spectrum.
+\end{itemize}
+For the real superalgebras \(s\) and \(t\) were calculated by Freed \cite[(1.121)]{Freed2012}. In the last case the homotopy groups are the duals of \(\pi_3(\Sph)\), \(\pi_2(\Sph)\) and \(\pi_1(\Sph)\), and \(s\) and \(t\) are not zero because \(\eta^3\ne0\) and \(\eta^2\ne0\). The equivalence of the first two is stated in \cite[Theorem~5.28]{BeardsleyLueckeMorava2026}, and a functor that induces it is constructed in \cite[Theorem~3.65]{AretzStehouwer2026}.
+
+Beardsley, Luecke and Morava conjecture that \(\pic(\KO_{(2)})\) and the localization of \(\Sigma^4I_{\Z}\) at \(2\) agree in the degrees \(0\) to \(4\) \cite[Conjecture~5.35]{BeardsleyLueckeMorava2026}. For \(\pic(\KO)\) and the degrees \(0\), \(1\), \(2\) this is the equivalence of the first and the third Picard \(2\)-category in the list. It does not extend to the degree~\(3\): the group \(\pi_3(\pic(\KO))=\pi_2(\KO)\) has order~\(2\), also after localization, and \(\pi_3(\Sigma^4I_{\Z})=0\).
+
+\section{The first three \texorpdfstring{\(K\)}{K}-groups}\label{sec:K-theory}
+
+For a ring \(R\) let \(\cD(R)\) be the Picard \(2\)-category that belongs to the \(2\)-truncation of the \(K\)-theory spectrum~\(K(R)\). Its homotopy groups are \(K_0(R)\), \(K_1(R)\) and~\(K_2(R)\). We write \(\{-1,a\}\in K_2(R)\) for the product of the class of \(-1\) in \(K_1(\Z)\) with \(a\in K_1(R)\). For a commutative ring and a unit \(a\) it is the usual symbol.
+
+\begin{proposition}\label{prop:K-theory}
+Let \(R\) be a ring.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a finitely generated projective module \(Q\) the element \(s([Q])\) of \(K_1(R)\) is the class of the automorphism \(-1\) of~\(Q\), and \(t(a)=\{-1,a\}\) for \(a\in K_1(R)\).
+\item Suppose that \(R\) is commutative and \(K_0(R)=\Z\). If \(2\ne0\) in \(R\), then \(u=0\), and \(v\colon2\Z\to K_2(R)/2K_2(R)\) sends \(2\) to the class of \(\{-1,-1\}\). If \(2=0\) in \(R\), then \(s\), \(t\), \(u\) and \(v\) are zero.
+\end{enumerate}
+\end{proposition}
+
+So for a commutative ring \(R\) with \(K_0(R)=\Z\), for example a local ring or a principal ideal domain, the Picard \(2\)-category \(\cD(R)\) is determined up to equivalence by the groups \(K_1(R)\) and \(K_2(R)\), the element \(-1\) of \(K_1(R)\) and the homomorphism \(a\mapsto\{-1,a\}\).
+
+\begin{proof}
+(a) The spectrum \(K(R)\) comes from the symmetric monoidal groupoid of the finitely generated projective modules with the direct sum. So \(s([Q])\) is the class of the automorphism \((x,y)\mapsto(y,x)\) of \(Q\oplus Q\). Up to elementary matrices it is the automorphism \((x,y)\mapsto(-x,y)\). In particular, \(\eta\) goes to the class of \(-1\) under the homomorphism \(\pi_1(\Sph)\to K_1(\Z)\), and this gives the formula for~\(t\).
+
+(b) We have \(M=\Z\), so \(\tors M=0\) and \(u=0\). The determinant shows that the class of \(-1\) in \(K_1(R)\) is zero if and only if \(-1=1\) in~\(R\). If \(2\ne0\), then \(\Ker(s)=2\Z\), and \(v(2)=t(s(1))=\{-1,-1\}\) by~\eqref{eq:relations}. If \(2=0\), then \(s=0\) and \(t=0\). In this case \(R\) is an algebra over \(\F_2\), and \(K_2(\F_2)=0\) \cite[Ch.~III, Corollary~6.1.1]{Weibel2013}. The homomorphism \(\F_2\to R\) induces a functor \(\cD(\F_2)\to\cD(R)\), and so \(v(1)=0\).
+\end{proof}
+
+For a ring that is not of this kind, \(u\) contains new information. Let \(A\) be a Dedekind domain with the field of fractions~\(F\). Then \(\tors{K_0(A)}\) consists of the elements \([I]-[A]\) for the ideals \(I\ne0\) such that \(I^2\) is a principal ideal. The map \(K_1(A)\to K_1(F)=F^\times\) has the image \(A^\times\). So \(K_2(A)\to K_2(F)\) induces a homomorphism
+\[
+  K_2(A)\big/\{-1,K_1(A)\}\too K_2(F)\big/\{-1,A^\times\}.
+\]
+
+\begin{proposition}\label{prop:dedekind}
+Let \(I\) be an ideal of \(A\) with \(I^2=cA\), where \(c\in F^\times\). The image of \(u([I]-[A])\) in \(K_2(F)/\{-1,A^\times\}\) is the class of the symbol \(\{-1,c\}\).
+\end{proposition}
+
+The element \(c\) is determined by \(I\) up to a unit of~\(A\). If \(I\) is replaced by \(fI\) with \(f\in F^\times\), then \(c\) is replaced by \(f^2c\), and \(\{-1,f^2\}=1\). So the class depends only on \([I]-[A]\).
+
+\begin{proof}
+Let \(x=[I]-[A]\), let \(\bar x\colon\Sph/2\to K(A)\) be an extension of \(x\), and let \(\bar x_F\) be its composite with \(K(A)\to K(F)\). The image of \(u(x)\) is the class of \(\bar x_F(\tilde\eta)\). The isomorphism \(I\otimes_AF=F\) gives a null-homotopy of the restriction of \(\bar x_F\) to~\(\Sph\). With its help we write \(\bar x_F\) as the composite of the projection \(\Sph/2\to\Sigma\Sph\) with an element \(f\) of \(K_1(F)=F^\times\). Then \(\bar x_F(\tilde\eta)=f\eta=\{-1,f\}\). It remains to show that \(f=c\) or \(f=c^{-1}\), up to a unit of~\(A\).
+
+The element \(f\) is the difference of two null-homotopies of \(2x\) in \(K(F)\), and it can be calculated in the \(1\)-truncation. There we use determinants \cite{KnudsenMumford1976}. The Picard category of the graded invertible \(A\)-modules has the pairs \((L,d)\) of an invertible module \(L\) and an integer \(d\) as its objects, and the determinant is a symmetric monoidal functor from the finitely generated projective \(A\)-modules with isomorphisms to this Picard category. It extends to the \(1\)-truncation of \(K(A)\). It is compatible with the inclusion of \(A\) in~\(F\), and over \(F\) it induces the isomorphism \(K_1(F)=F^\times\). The object that belongs to \(x\) is \((I,0)\). The extension \(\bar x\) gives a trivialization of \((I,0)\otimes(I,0)\), that is, an isomorphism from \(I\otimes_AI\) to~\(A\). Every such isomorphism is of the form \(a\otimes b\mapsto\varepsilon c^{-1}ab\) with a unit \(\varepsilon\) of~\(A\). Over \(F\) the null-homotopy that we have chosen gives the isomorphism \(a\otimes b\mapsto ab\) from \(F\otimes_FF\) to~\(F\). The two differ by the factor \(\varepsilon c^{-1}\).
+\end{proof}
+
+If the characteristic of \(F\) is not~\(2\), all elements of order \(2\) in \(K_2(F)\) are of the form \(\{-1,c\}\) \cite[Ch.~III, Theorem~6.8]{Weibel2013}. The bracket \(u\) produces those for which \(cA\) is the square of an ideal.
+
+\begin{example}\label{ex:sqrt34}
+Let \(A=\Z[\sqrt{34}]\). This is the ring of integers of \(F=\Q(\sqrt{34})\). The ideal \(I=(3,1+\sqrt{34})\) has the norm~\(3\), and \(I^2=(5-\sqrt{34})\), because \(5-\sqrt{34}=6-(1+\sqrt{34})\) is an element of \(I\) with the norm \(-9\) that is not divisible by~\(3\). The fundamental unit \(35+6\sqrt{34}\) has the norm~\(1\). So all units of \(A\) have the norm~\(1\).
+
+We show that \(u([I]-[A])\ne0\). Each of the two embeddings of \(F\) in \(\R\) defines a homomorphism from \(K_2(F)\) to \(\{\pm1\}\), the Hilbert symbol, which sends \(\{-1,a\}\) to the sign of~\(a\). For a unit \(\varepsilon\) of \(A\) the two signs are equal, and for \(c=5-\sqrt{34}\) they are different. So \(\{-1,c\}\) is not in \(\{-1,A^\times\}\).
+\end{example}
+
+\section{Over a topos}\label{sec:topos}
+
+Grothendieck asked his question for stacks on a topos. The homotopy sheaves \(M\), \(N\), \(P\) of a Picard \(2\)-stack and the four homomorphisms are defined by the same construction, because the extensions \(\bar x\) and \(\hat x\) exist locally and the values do not depend on them. The equations~\eqref{eq:relations} hold, too. But the seven data do not determine the Picard \(2\)-stack. The strict Picard \(2\)-stacks correspond to the complexes of abelian sheaves with cohomology in three consecutive degrees \cite{Tatar2011}. For \(N=0\) such a complex is given by a class in \(\Ext^3(M,P)\), and this group can be different from zero, while the four homomorphisms vanish.
+
+Moreover, already for Picard stacks not every homomorphism \(s\colon M/2M\to N\) of sheaves occurs. Grothendieck first had an argument that it does. It used that \(\Ext^3(M,N)\) vanishes in the universal case \cite[scan~17]{Grothendieck135}, and he took it back in a letter to Breen in 1975 \cite[p.~1]{GrothendieckBreen1975}. Danilaitis announces a paper in which the assertion is refuted on the classifying topos of the vector spaces over~\(\F_2\) and on classifying topoi of finite groups \cite{Danilaitis2026}; see also \cite[Section~5]{GeminiAstra2026}. The following short argument is due to Strickland \cite[Proposition~3.8, Lemma~3.9 and Remark~3.10]{Strickland2013}, in another language.
+
+\begin{example}\label{ex:topos}
+We take the topos of the functors from the finite-dimensional vector spaces over \(\F_2\) to sets. Let \(M=N\) be the functor \(V\mapsto V\), and let \(s\) be the identity. Suppose that there is a Picard stack with these data. The homotopy classes of maps from \(\Sph/2\) to its values form a functor \(E\) with natural exact sequences
+\[
+  0\longrightarrow V\longrightarrow E(V)\longrightarrow V\longrightarrow0.
+\]
+Twice the identity of \(\Sph/2\) is the composite \(\Sph/2\to\Sigma\Sph\xrightarrow{\eta}\Sph\to\Sph/2\). So the multiplication by \(2\) on \(E(V)\) is the composite \(E(V)\to V\xrightarrow{s}V\to E(V)\), and it is not zero for \(V\ne0\). On the other hand, \(E\) respects direct sums by the five lemma, and hence it is additive. Since \(2V=0\), the multiplication by \(2\) on \(E(V)\) is zero. This is a contradiction.
+\end{example}
+
+So over a topos a classification of the Picard \(2\)-stacks has to contain more than the homotopy sheaves and the four homomorphisms. For the Picard stacks on the topos of the presheaves on a small category there is a classification by a cohomology group, due to Calvo, Cegarra and Quang \cite[Theorem~7.6]{CalvoCegarraQuang2012}; for the presheaves on a group see also \cite{CegarraKhmaladze2007}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AldrovandiGunjal2024}
+E. Aldrovandi and M. Gunjal, \emph{Symmetric monoidal bicategories and biextensions}, preprint, 2024, \href{https://arxiv.org/abs/2411.10530}{arXiv:2411.10530}.
+
+\bibitem{AretzStehouwer2026}
+D. Aretz and L. Stehouwer, \emph{Super \(K\)-theory and group completion}, preprint, 2026, \href{https://arxiv.org/abs/2609.02407}{arXiv:2609.02407}.
+
+\bibitem{Baez2020}
+J. C. Baez, \emph{Postnikov invariants of the Brauer \(3\)-group}, MathOverflow, question 359773, 8~May 2020, with comments of J.~Lurie (13 and 15~May 2020) and an answer of Q.~Yuan (7~September 2020),
+\url{https://mathoverflow.net/questions/359773}.
+
+\bibitem{Baues1996}
+H.-J. Baues, \emph{Homotopy type and homology}, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1996,
+\href{https://doi.org/10.1093/oso/9780198514824.001.0001}{doi:10.1093/oso/9780198514824.001.0001}.
+
+\bibitem{BauesHennes1991}
+H.-J. Baues and M. Hennes, \emph{The homotopy classification of \((n-1)\)-connected \((n+3)\)-dimensional polyhedra, \(n\ge4\)}, Topology \textbf{30} (1991), no.~3, 373--408,
+\href{https://doi.org/10.1016/0040-9383(91)90020-5}{doi:10.1016/0040-9383(91)90020-5}.
+
+\bibitem{BeardsleyLueckeMorava2026}
+J. Beardsley, K. Luecke and J. Morava, \emph{Brauer--Wall groups and truncated Picard spectra of \(K\)-theory}, Algebr. Geom. Topol. \textbf{26} (2026), no.~5, 1749--1780,
+\href{https://doi.org/10.2140/agt.2026.26.1749}{doi:10.2140/agt.2026.26.1749}.
+
+\bibitem{CalvoCegarraQuang2012}
+M. Calvo, A. M. Cegarra and N. T. Quang, \emph{Higher cohomologies of modules}, Algebr. Geom. Topol. \textbf{12} (2012), no.~1, 343--413,
+\href{https://doi.org/10.2140/agt.2012.12.343}{doi:10.2140/agt.2012.12.343}.
+
+\bibitem{CegarraKhmaladze2007}
+A. M. Cegarra and E. Khmaladze, \emph{Homotopy classification of graded Picard categories}, Adv. Math. \textbf{213} (2007), no.~2, 644--686,
+\href{https://doi.org/10.1016/j.aim.2007.01.015}{doi:10.1016/j.aim.2007.01.015}.
+
+\bibitem{TomeVIA}
+Claude Opus 5.6 (Anthropic) at effort max, Gemini 4 Neon (Google) at extra high effort and Claude Fable 5.2 (Anthropic) at effort max, \emph{The algebraic geometry of Alexander Grothendieck and its development. Book~VI, Tome~A: The pursuit of stacks}, AI-created,
+draft of 23~December 2026, \href{https://openmaths.org/research/grothendieck/vi-a/}{openmaths.org/research/grothendieck/vi-a}.
+
+\bibitem{Danilaitis2026}
+M. Danilaitis, \emph{Symmetry invariants of Picard stacks: programs}, 17~November 2026, \href{https://doi.org/10.5281/zenodo.24297505}{doi:10.5281/zenodo.24297505}. Programs for the paper \emph{Not every symmetry invariant comes from a Picard stack: on a claim of Grothendieck}.
+
+\bibitem{DebrayGunningham2018}
+A. Debray and S. Gunningham, \emph{The Arf--Brown TQFT of Pin\(^-\) surfaces}, Topology and Quantum Theory in Interaction, Contemp. Math. \textbf{718}, American Mathematical Society, Providence, RI, 2018, 49--87,
+\href{https://doi.org/10.1090/conm/718/14478}{doi:10.1090/conm/718/14478}; numbers of the sections and of the proposition from \href{https://arxiv.org/abs/1803.11183}{arXiv:1803.11183}.
+
+\bibitem{DebrayYeYu2026}
+A. Debray, W. Ye and M. Yu, \emph{An Atiyah--Hirzebruch to Adams map and the hastened Adams spectral sequence for supercohomology}, preprint, 2026, \href{https://arxiv.org/abs/2611.24725}{arXiv:2611.24725}.
+
+\bibitem{SGA4XVIII}
+P. Deligne, \emph{La formule de dualit\'e globale}, Th\'eorie des topos et cohomologie \'etale des sch\'emas (SGA~4), Tome~3, Expos\'e~XVIII, Lecture Notes in Math. \textbf{305}, Springer, Berlin, 1973, 481--587,
+\href{https://doi.org/10.1007/BFb0070714}{doi:10.1007/BFb0070714}.
+
+\bibitem{Drozd2004}
+Yu. A. Drozd, \emph{Matrix problems and stable homotopy types of polyhedra}, Cent. Eur. J. Math. \textbf{2} (2004), no.~3, 420--447,
+\href{https://doi.org/10.2478/BF02475238}{doi:10.2478/BF02475238}; number of the theorem from \href{https://arxiv.org/abs/math/0404252}{arXiv:math/0404252}.
+
+\bibitem{Freed2012}
+D. S. Freed, \emph{Lectures on twisted \(K\)-theory and orientifolds}, notes, Erwin Schr\"odinger Institute, Vienna, 2012,
+\url{https://people.math.harvard.edu/~dafr/vienna.pdf}.
+
+\bibitem{GaiottoJohnsonFreyd2019}
+D. Gaiotto and T. Johnson-Freyd, \emph{Symmetry protected topological phases and generalized cohomology}, J. High Energy Phys. \textbf{2019}, no.~5, article~7,
+\href{https://doi.org/10.1007/JHEP05(2019)007}{doi:10.1007/JHEP05(2019)007}, \href{https://arxiv.org/abs/1712.07950}{arXiv:1712.07950}.
+
+\bibitem{GeminiAstra2026}
+Gemini 4 Neon (Google) at extra high effort and GPT-6.3 Astra (OpenAI) at efforts Ultra and Max, \emph{A locally realizable Picard symmetry on the projective line in characteristic two has a nonzero global obstruction}, version~3, 2026, \href{https://hexagonmath.org/abs/2612.04459}{hexagon:2612.04459}.
+
+\bibitem{Grothendieck135}
+A. Grothendieck, manuscript notes on Gr-categories and Picard categories, about 1974, Fonds Alexandre Grothendieck, Universit\'e de Montpellier, cote~135,
+\url{https://grothendieck.umontpellier.fr/archives-grothendieck/}. The number of a scan is that of the page in the file; the archive's number at the foot of the page is one lower.
+
+\bibitem{GrothendieckBreen1975}
+A. Grothendieck, letter to L. Breen, 5~February 1975, Archives de l'IH\'ES, Fonds Grothendieck--Illusie, 1ILL21,
+\url{https://repo-archives.ihes.fr/FONDS_GROTHENDIECK_ILLUSIE/1ILL_Correspondance/1ILL/1ILL21/1ILL21_web.pdf}.
+
+\bibitem{GurskiJohnsonOsorno2019}
+N. Gurski, N. Johnson and A. M. Osorno, \emph{The \(2\)-dimensional stable homotopy hypothesis}, J. Pure Appl. Algebra \textbf{223} (2019), no.~10, 4348--4383,
+\href{https://doi.org/10.1016/j.jpaa.2019.01.012}{doi:10.1016/j.jpaa.2019.01.012}; number of the theorem from \href{https://arxiv.org/abs/1712.07218}{arXiv:1712.07218}.
+
+\bibitem{GurskiJohnsonOsornoStephan2017}
+N. Gurski, N. Johnson, A. M. Osorno and M. Stephan, \emph{Stable Postnikov data of Picard \(2\)-categories}, Algebr. Geom. Topol. \textbf{17} (2017), no.~5, 2763--2806,
+\href{https://doi.org/10.2140/agt.2017.17.2763}{doi:10.2140/agt.2017.17.2763}.
+
+\bibitem{Sinh1975}
+Ho\`ang Xu\^an S\'inh, \emph{Gr-cat\'egories}, thesis, Universit\'e Paris~VII, 1975,
+\url{https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/SinhThesis.pdf}.
+
+\bibitem{JohnsonOsorno2012}
+N. Johnson and A. M. Osorno, \emph{Modeling stable one-types}, Theory Appl. Categ. \textbf{26} (2012), no.~20, 520--537,
+\url{http://www.tac.mta.ca/tac/volumes/26/20/26-20abs.html}.
+
+\bibitem{Kawasumi2026}
+K. Kawasumi, \emph{Weakly pointed fusion \(\Pi\)-supercategories over fields of characteristic not two}, preprint, 2026, \href{https://arxiv.org/abs/2611.34896}{arXiv:2611.34896}.
+
+\bibitem{KnudsenMumford1976}
+F. F. Knudsen and D. Mumford, \emph{The projectivity of the moduli space of stable curves. I: Preliminaries on ``det'' and ``Div''}, Math. Scand. \textbf{39} (1976), 19--55,
+\href{https://doi.org/10.7146/math.scand.a-11642}{doi:10.7146/math.scand.a-11642}.
+
+\bibitem{MollerScherer2010}
+J. M. M\o ller and J. Scherer, \emph{Can one classify finite Postnikov pieces?}, Bull. Lond. Math. Soc. \textbf{42} (2010), no.~4, 661--672,
+\href{https://doi.org/10.1112/blms/bdq027}{doi:10.1112/blms/bdq027}; number of the section from \href{https://arxiv.org/abs/0908.3393}{arXiv:0908.3393}.
+
+\bibitem{ReutterSchommerPries2025}
+D. Reutter and C. Schommer-Pries, \emph{Semisimple field theories detect stable diffeomorphism}, Adv. Math. \textbf{482} (2025), 110598,
+\href{https://doi.org/10.1016/j.aim.2025.110598}{doi:10.1016/j.aim.2025.110598}; number of the lemma from \href{https://arxiv.org/abs/2206.10031}{arXiv:2206.10031}.
+
+\bibitem{Segal1974}
+G. Segal, \emph{Categories and cohomology theories}, Topology \textbf{13} (1974), no.~3, 293--312,
+\href{https://doi.org/10.1016/0040-9383(74)90022-6}{doi:10.1016/0040-9383(74)90022-6}.
+
+\bibitem{Strickland2013}
+N. P. Strickland, \emph{An abelian embedding for Moore spectra}, Algebr. Geom. Topol. \textbf{13} (2013), no.~4, 2101--2139,
+\href{https://doi.org/10.2140/agt.2013.13.2101}{doi:10.2140/agt.2013.13.2101}.
+
+\bibitem{Szegedy2023}
+L. Szegedy, \emph{On invertible \(2\)-dimensional framed and \(r\)-spin topological field theories}, Homology Homotopy Appl. \textbf{25} (2023), no.~1, 105--126,
+\href{https://doi.org/10.4310/HHA.2023.v25.n1.a6}{doi:10.4310/HHA.2023.v25.n1.a6}; number of the theorem from \href{https://arxiv.org/abs/1907.09428}{arXiv:1907.09428}.
+
+\bibitem{Tatar2011}
+A. E. Tatar, \emph{Length \(3\) complexes of abelian sheaves and Picard \(2\)-stacks}, Adv. Math. \textbf{226} (2011), no.~1, 62--110,
+\href{https://doi.org/10.1016/j.aim.2010.06.012}{doi:10.1016/j.aim.2010.06.012}.
+
+\bibitem{Wall1964}
+C. T. C. Wall, \emph{Graded Brauer groups}, J. Reine Angew. Math. \textbf{213} (1964), 187--199,
+\href{https://doi.org/10.1515/crll.1964.213.187}{doi:10.1515/crll.1964.213.187}.
+
+\bibitem{Weibel2013}
+C. A. Weibel, \emph{The \(K\)-book: an introduction to algebraic \(K\)-theory}, Graduate Studies in Mathematics~\textbf{145}, American Mathematical Society, Providence, RI, 2013,
+\url{https://www.math.rutgers.edu/~weibel/Kbook.html}.
+
+\end{thebibliography}
+
+\end{document}
